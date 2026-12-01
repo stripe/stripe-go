@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"math/rand"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -290,38 +291,6 @@ type BackendImplementation struct {
 	networkRetriesSleep bool
 
 	requestMetricsBuffer chan requestMetrics
-}
-
-type metricsResponseSetter struct {
-	LastResponseSetter
-	backend *BackendImplementation
-	params  *Params
-}
-
-func (s *metricsResponseSetter) SetLastResponse(response *APIResponse) {
-	var usage []string
-	if s.params != nil {
-		usage = s.params.usage
-	}
-	s.backend.maybeEnqueueTelemetryMetrics(response.RequestID, response.duration, usage)
-	s.LastResponseSetter.SetLastResponse(response)
-}
-
-func (s *metricsResponseSetter) UnmarshalJSON(b []byte) error {
-	return json.Unmarshal(b, s.LastResponseSetter)
-}
-
-type streamingLastResponseSetterWrapper struct {
-	StreamingLastResponseSetter
-	f func(*StreamingAPIResponse)
-}
-
-func (l *streamingLastResponseSetterWrapper) SetLastResponse(response *StreamingAPIResponse) {
-	l.f(response)
-	l.StreamingLastResponseSetter.SetLastResponse(response)
-}
-func (l *streamingLastResponseSetterWrapper) UnmarshalJSON(b []byte) error {
-	return json.Unmarshal(b, l.StreamingLastResponseSetter)
 }
 
 func extractParams(params ParamsContainer) (*form.Values, *Params, error) {
@@ -695,18 +664,7 @@ func (s *BackendImplementation) CallStreaming(method, path, key string, params P
 		return err
 	}
 
-	responseSetter := streamingLastResponseSetterWrapper{
-		v,
-		func(response *StreamingAPIResponse) {
-			var usage []string
-			if commonParams != nil {
-				usage = commonParams.usage
-			}
-			s.maybeEnqueueTelemetryMetrics(response.RequestID, response.duration, usage)
-		},
-	}
-
-	if err := s.DoStreaming(req, bodyBuffer, &responseSetter); err != nil {
+	if err := s.DoStreaming(req, bodyBuffer, v); err != nil {
 		return err
 	}
 
@@ -823,13 +781,16 @@ func (s *BackendImplementation) RawRequest(method, path, key, content string, pa
 	}
 
 	buf := bytes.NewBufferString(content)
-	resp, result, requestDuration, err := s.requestWithRetriesAndTelemetry(req, buf, handleResponse)
+	req = withTelemetryUsage(req, []string{"raw_request"})
+	resp, result, requestDuration, outcome, err := s.requestWithRetriesAndTelemetry(req, buf, handleResponse)
 	if err != nil {
 		return nil, err
 	}
-	requestID := resp.Header.Get("Request-Id")
-	s.maybeEnqueueTelemetryMetrics(requestID, requestDuration, []string{"raw_request"})
 	body, err := io.ReadAll(result.(io.ReadCloser))
+	if err != nil {
+		outcome.err = classifyConnectionError(err)
+	}
+	s.recordRequestMetrics(req, outcome)
 	if err != nil {
 		return nil, err
 	}
@@ -860,12 +821,7 @@ func (s *BackendImplementation) CallRaw(method, path, key string, body []byte, p
 		return err
 	}
 	buf := bytes.NewBuffer(body)
-	responseSetter := metricsResponseSetter{
-		LastResponseSetter: v,
-		backend:            s,
-		params:             params,
-	}
-	if err := s.Do(req, buf, &responseSetter); err != nil {
+	if err := s.Do(req, buf, v); err != nil {
 		return err
 	}
 	return nil
@@ -925,6 +881,8 @@ func (s *BackendImplementation) NewRequest(method, path, key, contentType string
 			req = req.WithContext(params.Context)
 		}
 
+		req = withTelemetryUsage(req, params.usage)
+
 		if params.StripeAccount != nil {
 			req.Header.Add("Stripe-Account", strings.TrimSpace(*params.StripeAccount))
 		}
@@ -963,28 +921,53 @@ func (s *BackendImplementation) maybeSetTelemetryHeader(req *http.Request) {
 	}
 }
 
-func (s *BackendImplementation) maybeEnqueueTelemetryMetrics(requestID string, requestDuration *time.Duration, usage []string) {
-	if !s.enableTelemetry || requestID == "" {
+// recordRequestMetrics buffers the outcome of a terminal client request so
+// that it is sent with a subsequent request. It never affects the result of
+// the request being recorded.
+func (s *BackendImplementation) recordRequestMetrics(req *http.Request, outcome *requestOutcome) {
+	if !s.enableTelemetry || outcome == nil {
 		return
 	}
-	// If there's no duration to report and no usage to report, don't bother
-	if requestDuration == nil && len(usage) == 0 {
+	metricID, err := newUUID4()
+	if err != nil {
 		return
 	}
+	durationMS := int(outcome.duration / time.Millisecond)
 	metrics := requestMetrics{
-		RequestID: requestID,
+		RequestID:         outcome.requestID,
+		HTTPStatus:        outcome.httpStatus,
+		Error:             outcome.err,
+		RequestStartMS:    outcome.startTime.UnixMilli(),
+		RetryCount:        outcome.retryCount,
+		RequestDurationMS: durationMS,
+		RequestMetricID:   metricID,
 	}
-	if requestDuration != nil {
-		requestDurationMS := int(*requestDuration / time.Millisecond)
-		metrics.RequestDurationMS = &requestDurationMS
-	}
-	if len(usage) > 0 {
+	if usage, _ := req.Context().Value(telemetryUsageKey{}).([]string); len(usage) > 0 {
 		metrics.Usage = usage
 	}
 	select {
 	case s.requestMetricsBuffer <- metrics:
 	default:
 	}
+}
+
+// withTelemetryUsage attaches the usage tags to the request so that they can
+// be reported alongside the request's telemetry.
+func withTelemetryUsage(req *http.Request, usage []string) *http.Request {
+	if len(usage) == 0 {
+		return req
+	}
+	return req.WithContext(context.WithValue(req.Context(), telemetryUsageKey{}, usage))
+}
+
+// classifyConnectionError reports whether a transport or body read error was
+// a timeout, as opposed to some other connection problem.
+func classifyConnectionError(err error) string {
+	var netErr net.Error
+	if errors.Is(err, context.DeadlineExceeded) || (errors.As(err, &netErr) && netErr.Timeout()) {
+		return requestErrorTimeout
+	}
+	return requestErrorConnection
 }
 
 // logDebugf logs a debug message, using context-aware logger if available
@@ -1073,27 +1056,41 @@ func resetBodyReader(body *bytes.Buffer, req *http.Request) {
 // whether the request was a failure or success, and to convert the
 // response/error into the appropriate type of error or an appropriate result
 // type.
+//
+// Telemetry for a failed request is recorded here. For a successful request
+// the outcome is returned so that the caller can record it once it has
+// finished processing the response.
 func (s *BackendImplementation) requestWithRetriesAndTelemetry(
 	req *http.Request,
 	body *bytes.Buffer,
 	handleResponse func(*http.Response, error) (interface{}, error),
-) (*http.Response, interface{}, *time.Duration, error) {
+) (*http.Response, interface{}, *time.Duration, *requestOutcome, error) {
 	s.logInfof(req.Context(), "Requesting %v %v%v", req.Method, req.URL.Host, req.URL.Path)
 	s.maybeSetTelemetryHeader(req)
 	var resp *http.Response
 	var err error
 	var requestDuration time.Duration
 	var result interface{}
-	for retry := 0; ; {
-		start := time.Now()
+	var start time.Time
+	var transportErr, bodyErr error
+	retry := 0
+	for {
+		start = time.Now()
 		resetBodyReader(body, req)
 
-		resp, err = s.HTTPClient.Do(req)
+		resp, transportErr = s.HTTPClient.Do(req)
 
 		requestDuration = time.Since(start)
 		s.logInfof(req.Context(), "Request completed in %v (retry: %v)", requestDuration, retry)
 
-		result, err = handleResponse(resp, err)
+		result, err = handleResponse(resp, transportErr)
+
+		bodyErr = nil
+		var readErr *bodyReadError
+		if errors.As(err, &readErr) {
+			bodyErr = readErr.err
+			err = readErr.err
+		}
 
 		// If the response was okay, or an error that shouldn't be retried,
 		// we're done, and it's safe to leave the retry loop.
@@ -1113,8 +1110,31 @@ func (s *BackendImplementation) requestWithRetriesAndTelemetry(
 		time.Sleep(sleepDuration)
 	}
 
+	outcome := &requestOutcome{
+		startTime:  start,
+		retryCount: retry,
+		duration:   requestDuration,
+	}
+	if transportErr == nil && resp != nil {
+		outcome.httpStatus = resp.StatusCode
+		outcome.requestID = resp.Header.Get("Request-Id")
+	}
+
 	if err != nil {
-		return nil, nil, nil, err
+		switch {
+		case transportErr != nil:
+			outcome.err = classifyConnectionError(transportErr)
+		case bodyErr != nil:
+			outcome.err = classifyConnectionError(bodyErr)
+		default:
+			if _, ok := err.(retrier); ok {
+				outcome.err = requestErrorAPI
+			} else {
+				outcome.err = requestErrorInvalidResponse
+			}
+		}
+		s.recordRequestMetrics(req, outcome)
+		return nil, nil, nil, nil, err
 	}
 
 	if notice := resp.Header.Get("Stripe-Notice"); notice != "" {
@@ -1123,7 +1143,7 @@ func (s *BackendImplementation) requestWithRetriesAndTelemetry(
 		}
 	}
 
-	return resp, result, &requestDuration, nil
+	return resp, result, &requestDuration, outcome, nil
 }
 
 func (s *BackendImplementation) logError(ctx context.Context, statusCode int, err error) {
@@ -1183,6 +1203,7 @@ func (s *BackendImplementation) handleResponseBufferingErrors(res *http.Response
 		err = s.ResponseToError(res, resBody)
 	} else {
 		s.logError(res.Request.Context(), res.StatusCode, err)
+		err = &bodyReadError{err: err}
 	}
 
 	return res.Body, err
@@ -1197,10 +1218,11 @@ func (s *BackendImplementation) DoStreaming(req *http.Request, body *bytes.Buffe
 		return s.handleResponseBufferingErrors(res, err)
 	}
 
-	resp, result, requestDuration, err := s.requestWithRetriesAndTelemetry(req, body, handleResponse)
+	resp, result, requestDuration, outcome, err := s.requestWithRetriesAndTelemetry(req, body, handleResponse)
 	if err != nil {
 		return err
 	}
+	s.recordRequestMetrics(req, outcome)
 	v.SetLastResponse(newStreamingAPIResponse(resp, result.(io.ReadCloser), requestDuration))
 	return nil
 }
@@ -1213,6 +1235,9 @@ func (s *BackendImplementation) Do(req *http.Request, body *bytes.Buffer, v Last
 		var resBody []byte
 		if err == nil {
 			resBody, err = io.ReadAll(res.Body)
+			if err != nil {
+				err = &bodyReadError{err: err}
+			}
 			if closeErr := res.Body.Close(); closeErr != nil {
 				// Body is already fully buffered; close error is a transport-layer issue that
 				// doesn't affect API semantics. Log but don't return it — the caller needs the
@@ -1240,7 +1265,7 @@ func (s *BackendImplementation) Do(req *http.Request, body *bytes.Buffer, v Last
 		return resBody, err
 	}
 
-	res, result, requestDuration, err := s.requestWithRetriesAndTelemetry(req, body, handleResponse)
+	res, result, requestDuration, outcome, err := s.requestWithRetriesAndTelemetry(req, body, handleResponse)
 	if err != nil {
 		return err
 	}
@@ -1248,6 +1273,10 @@ func (s *BackendImplementation) Do(req *http.Request, body *bytes.Buffer, v Last
 	s.logDebugf(req.Context(), "Response: %s", string(resBody))
 
 	err = s.unmarshalJSONVerbose(req.Context(), res.StatusCode, resBody, v)
+	if err != nil {
+		outcome.err = requestErrorInvalidResponse
+	}
+	s.recordRequestMetrics(req, outcome)
 	v.SetLastResponse(newAPIResponse(res, resBody, requestDuration))
 	return err
 }
@@ -2146,11 +2175,48 @@ type stripeClientUserAgent struct {
 	TelemetryID     string   `json:"telemetry_id,omitempty"`
 }
 
-// requestMetrics contains the id and duration of the last request sent
+// Values for the `error` field of a request metric.
+const (
+	requestErrorTimeout         = "timeout"
+	requestErrorConnection      = "connection_error"
+	requestErrorInvalidResponse = "invalid_response"
+	requestErrorAPI             = "api_error"
+)
+
+// telemetryUsageKey is the context key under which a request's usage tags are
+// stored for telemetry.
+type telemetryUsageKey struct{}
+
+// bodyReadError marks an error that occurred while reading a response body, so
+// that it can be told apart from a transport error. It is always unwrapped
+// before being returned to callers.
+type bodyReadError struct {
+	err error
+}
+
+func (e *bodyReadError) Error() string { return e.err.Error() }
+func (e *bodyReadError) Unwrap() error { return e.err }
+
+// requestOutcome describes the final attempt of a client request.
+type requestOutcome struct {
+	requestID  string
+	httpStatus int
+	err        string
+	startTime  time.Time
+	retryCount int
+	duration   time.Duration
+}
+
+// requestMetrics describes the outcome of the last request sent
 type requestMetrics struct {
-	RequestDurationMS *int     `json:"request_duration_ms"`
-	RequestID         string   `json:"request_id"`
-	Usage             []string `json:"usage"`
+	RequestID         string   `json:"request_id,omitempty"`
+	HTTPStatus        int      `json:"http_status,omitempty"`
+	Error             string   `json:"error,omitempty"`
+	RequestStartMS    int64    `json:"request_start_ms"`
+	RetryCount        int      `json:"retry_count"`
+	RequestDurationMS int      `json:"request_duration_ms"`
+	RequestMetricID   string   `json:"request_metric_id"`
+	Usage             []string `json:"usage,omitempty"`
 }
 
 // requestTelemetry contains the payload sent in the
