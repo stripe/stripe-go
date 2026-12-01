@@ -23426,8 +23426,9 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 // This is useful in unit tests and working with EventNotifications whose authenticity you've already validated.
 func EventNotificationFromJSON(payload []byte, client Client) (EventNotificationContainer, error) {
 	var result = &struct {
-		Type   string `json:"type"`
-		Object string `json:"object"`
+		Type    string   `json:"type"`
+		Object  string   `json:"object"`
+		Context *Context `json:"context"`
 	}{}
 	if err := json.Unmarshal(payload, result); err != nil {
 		return nil, err
@@ -23438,6 +23439,9 @@ func EventNotificationFromJSON(payload []byte, client Client) (EventNotification
 	}
 	if result.Object != "" && result.Object != "v2.core.event" {
 		return nil, fmt.Errorf("unexpected object type '%s'; expected 'v2.core.event' for an event notification", result.Object)
+	}
+	if result.Context == nil {
+		client = client.withoutDefaultStripeContext()
 	}
 
 	// V2EventNotificationTypes: The beginning of the section generated from our OpenAPI spec

@@ -557,6 +557,107 @@ func TestFetchedEventRelatedObjectUsesEventContext(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestNotificationFetchHelpersUseOnlyTheEventContext(t *testing.T) {
+	newBackends := map[string]func(url string) *stripe.Backends{
+		"backend": func(url string) *stripe.Backends {
+			backend := stripe.GetBackendWithConfig(stripe.APIBackend, &stripe.BackendConfig{
+				URL:           stripe.String(url),
+				StripeContext: stripe.String("acct_platform"),
+			})
+			return &stripe.Backends{API: backend, Connect: backend, Uploads: backend, MeterEvents: backend}
+		},
+		"usage-wrapped backend": func(url string) *stripe.Backends {
+			backend := &stripe.UsageBackend{B: stripe.GetBackendWithConfig(stripe.APIBackend, &stripe.BackendConfig{
+				URL:           stripe.String(url),
+				StripeContext: stripe.String("acct_platform"),
+			})}
+			return &stripe.Backends{API: backend, Connect: backend, Uploads: backend, MeterEvents: backend}
+		},
+		"backends with config": func(url string) *stripe.Backends {
+			return stripe.NewBackendsWithConfig(&stripe.BackendConfig{
+				URL:           stripe.String(url),
+				StripeContext: stripe.String("acct_platform"),
+			})
+		},
+	}
+	eventTypes := []string{"v1.product.updated", "unknown.event.type"}
+	contexts := map[string]*string{"no context": nil, "child context": stripe.String("acct_child")}
+
+	for backendName, newBackend := range newBackends {
+		for _, eventType := range eventTypes {
+			for contextName, eventContext := range contexts {
+				t.Run(fmt.Sprintf("%s/%s/%s", backendName, eventType, contextName), func(t *testing.T) {
+					contextJSON := "null"
+					if eventContext != nil {
+						contextJSON = fmt.Sprintf("%q", *eventContext)
+					}
+					payload := fmt.Sprintf(`{
+						"id": "evt_123",
+						"object": "v2.core.event",
+						"type": %q,
+						"context": %s,
+						"related_object": {
+							"id": "prod_shared",
+							"type": "product",
+							"url": "/v1/products/prod_shared"
+						}
+					}`, eventType, contextJSON)
+
+					requests := map[string]http.Header{}
+					server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+						requests[r.URL.Path] = r.Header.Clone()
+						switch r.URL.Path {
+						case "/v2/core/events/evt_123":
+							_, err := w.Write([]byte(payload))
+							assert.NoError(t, err)
+						case "/v1/products/prod_shared":
+							_, err := w.Write([]byte(`{"id":"prod_shared","object":"product"}`))
+							assert.NoError(t, err)
+						default:
+							t.Fatalf("unexpected request path: %s", r.URL.Path)
+						}
+					}))
+					defer server.Close()
+
+					client := stripe.NewClient(TestAPIKey, stripe.WithBackends(newBackend(server.URL)))
+					container, err := client.ParseEventNotificationWithoutVerification([]byte(payload))
+					assert.NoError(t, err)
+
+					switch n := container.(type) {
+					case *stripe.V1ProductUpdatedEventNotification:
+						_, err = n.FetchEvent(context.Background())
+						assert.NoError(t, err)
+						_, err = n.FetchRelatedObject(context.Background())
+						assert.NoError(t, err)
+					case *stripe.UnknownEventNotification:
+						_, err = n.FetchEvent(context.Background())
+						assert.NoError(t, err)
+						_, err = n.FetchRelatedObject(context.Background())
+						assert.NoError(t, err)
+					default:
+						t.Fatalf("unexpected notification type %T", container)
+					}
+
+					assert.Len(t, requests, 2)
+					for path, header := range requests {
+						values, ok := header["Stripe-Context"]
+						if eventContext == nil {
+							assert.False(t, ok, "%s sent Stripe-Context %q", path, values)
+						} else {
+							assert.Equal(t, []string{*eventContext}, values, path)
+						}
+					}
+
+					// The parsing client keeps its own default context.
+					_, err = client.V1Products.Retrieve(context.Background(), "prod_shared", nil)
+					assert.NoError(t, err)
+					assert.Equal(t, []string{"acct_platform"}, requests["/v1/products/prod_shared"]["Stripe-Context"])
+				})
+			}
+		}
+	}
+}
+
 func TestFetchRelatedObjectUnknownEvent(t *testing.T) {
 	// Create mock response for the V2 event retrieve call
 
