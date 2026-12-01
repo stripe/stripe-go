@@ -43,57 +43,6 @@ func (n V2CoreEventNotification) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprintf(f, fmt.FormatString(f, verb), p)
 }
 
-// withoutDefaultStripeContext returns a client like c whose backends send no
-// default Stripe-Context. A notification without a context is for the platform
-// itself, and its fetch helpers only set a per-request context when there is
-// one, so they would otherwise send the client's default context instead. The
-// backends are copied rather than rebuilt from their config so that the HTTP
-// client, telemetry and any backends set directly on [Backends] are kept.
-func (c Client) withoutDefaultStripeContext() Client {
-	if c.backends == nil {
-		return c
-	}
-	api, apiChanged := withoutStripeContext(c.backends.API)
-	connect, connectChanged := withoutStripeContext(c.backends.Connect)
-	uploads, uploadsChanged := withoutStripeContext(c.backends.Uploads)
-	meterEvents, meterEventsChanged := withoutStripeContext(c.backends.MeterEvents)
-	configChanged := c.backends.config != nil && c.backends.config.StripeContext != nil
-	if !apiChanged && !connectChanged && !uploadsChanged && !meterEventsChanged && !configChanged {
-		return c
-	}
-
-	backends := &Backends{API: api, Connect: connect, Uploads: uploads, MeterEvents: meterEvents}
-	if c.backends.config != nil {
-		config := *c.backends.config
-		config.StripeContext = nil
-		backends.config = &config
-	}
-	return *NewClient(*c.key, WithBackends(backends))
-}
-
-// withoutStripeContext returns b, or a copy of it without a default
-// Stripe-Context and true if it had one. Backends that aren't the SDK's own
-// have no default context to remove.
-func withoutStripeContext(b Backend) (Backend, bool) {
-	switch backend := b.(type) {
-	case *BackendImplementation:
-		if backend.StripeContext == nil {
-			return b, false
-		}
-		copied := *backend
-		copied.StripeContext = nil
-		return &copied, true
-	case *UsageBackend:
-		inner, changed := withoutStripeContext(backend.B)
-		if !changed {
-			return b, false
-		}
-		return &UsageBackend{B: inner, Usage: backend.Usage}, true
-	default:
-		return b, false
-	}
-}
-
 func (n *V2CoreEventNotification) fetchEvent(ctx context.Context) (V2CoreEvent, error) {
 	// TODO: usage?
 	params := &V2CoreEventRetrieveParams{}
