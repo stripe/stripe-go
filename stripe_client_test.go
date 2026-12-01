@@ -490,19 +490,28 @@ func TestFetchRelatedObject(t *testing.T) {
 
 func TestV2ListKeepsRequestHeadersAcrossPages(t *testing.T) {
 	for _, tc := range []struct {
-		name        string
-		context     *string
-		headers     http.Header
-		wantContext string
+		name         string
+		context      *string
+		headers      http.Header
+		key          *string
+		wantContext  string
+		wantFirstKey string
 	}{
-		{name: "request scope", context: stripe.String("acct_request"), wantContext: "acct_request"},
+		{
+			name:         "request scope and explicit idempotency key",
+			context:      stripe.String("acct_request"),
+			key:          stripe.String("explicit-key"),
+			wantContext:  "acct_request",
+			wantFirstKey: "explicit-key",
+		},
 		{name: "backend scope", wantContext: "acct_default"},
 		{name: "explicitly empty scope", context: stripe.String(""), wantContext: ""},
 		{
-			name:        "header override",
-			context:     stripe.String("acct_request"),
-			headers:     http.Header{"Stripe-Context": {"acct_override"}, "X-Custom": {"value"}},
-			wantContext: "acct_override",
+			name:         "header override and raw idempotency key",
+			context:      stripe.String("acct_request"),
+			headers:      http.Header{"Stripe-Context": {"acct_override"}, "X-Custom": {"value"}, "idempotency-key": {"raw-key"}},
+			wantContext:  "acct_override",
+			wantFirstKey: "raw-key",
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -539,9 +548,10 @@ func TestV2ListKeepsRequestHeadersAcrossPages(t *testing.T) {
 			client := stripe.NewClient(TestAPIKey, stripe.WithBackends(&stripe.Backends{API: backend}))
 			params := &stripe.V2CoreAccountListParams{
 				Params: stripe.Params{
-					StripeAccount: stripe.String("acct_connected"),
-					StripeContext: tc.context,
-					Headers:       tc.headers,
+					StripeAccount:  stripe.String("acct_connected"),
+					StripeContext:  tc.context,
+					Headers:        tc.headers,
+					IdempotencyKey: tc.key,
 				},
 				Limit: stripe.Int64(1),
 			}
@@ -566,6 +576,11 @@ func TestV2ListKeepsRequestHeadersAcrossPages(t *testing.T) {
 				req := <-requests
 				assert.Equal(t, uri, req.RequestURI)
 				assert.Equal(t, http.MethodGet, req.Method)
+				if uri == firstURI {
+					assert.Equal(t, tc.wantFirstKey, req.Header.Get("Idempotency-Key"))
+				} else {
+					assert.Empty(t, req.Header.Values("Idempotency-Key"))
+				}
 				assert.Equal(t, "acct_connected", req.Header.Get("Stripe-Account"))
 				assert.Equal(t, []string{tc.wantContext}, req.Header.Values("Stripe-Context"))
 				if tc.headers != nil {

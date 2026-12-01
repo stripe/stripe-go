@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/url"
 	"reflect"
+	"strings"
 
 	"github.com/stripe/stripe-go/v87/form"
 )
@@ -409,11 +410,17 @@ func v2ListHeaderParams(params *Params) Params {
 		}
 		return String(*value)
 	}
+	headers := params.Headers.Clone()
+	// Continuation requests are GETs, so an idempotency key has no effect.
+	for name := range headers {
+		if strings.EqualFold(name, "Idempotency-Key") {
+			delete(headers, name)
+		}
+	}
 	return Params{
-		Headers:        params.Headers.Clone(),
-		IdempotencyKey: copyString(params.IdempotencyKey),
-		StripeAccount:  copyString(params.StripeAccount),
-		StripeContext:  copyString(params.StripeContext),
+		Headers:       headers,
+		StripeAccount: copyString(params.StripeAccount),
+		StripeContext: copyString(params.StripeContext),
 	}
 }
 
