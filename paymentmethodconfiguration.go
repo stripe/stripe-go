@@ -330,6 +330,25 @@ const (
 )
 
 // The account's display preference.
+type PaymentMethodConfigurationCarecreditDisplayPreferencePreference string
+
+// List of values that PaymentMethodConfigurationCarecreditDisplayPreferencePreference can take
+const (
+	PaymentMethodConfigurationCarecreditDisplayPreferencePreferenceNone PaymentMethodConfigurationCarecreditDisplayPreferencePreference = "none"
+	PaymentMethodConfigurationCarecreditDisplayPreferencePreferenceOff  PaymentMethodConfigurationCarecreditDisplayPreferencePreference = "off"
+	PaymentMethodConfigurationCarecreditDisplayPreferencePreferenceOn   PaymentMethodConfigurationCarecreditDisplayPreferencePreference = "on"
+)
+
+// The effective display preference value.
+type PaymentMethodConfigurationCarecreditDisplayPreferenceValue string
+
+// List of values that PaymentMethodConfigurationCarecreditDisplayPreferenceValue can take
+const (
+	PaymentMethodConfigurationCarecreditDisplayPreferenceValueOff PaymentMethodConfigurationCarecreditDisplayPreferenceValue = "off"
+	PaymentMethodConfigurationCarecreditDisplayPreferenceValueOn  PaymentMethodConfigurationCarecreditDisplayPreferenceValue = "on"
+)
+
+// The account's display preference.
 type PaymentMethodConfigurationCartesBancairesDisplayPreferencePreference string
 
 // List of values that PaymentMethodConfigurationCartesBancairesDisplayPreferencePreference can take
@@ -460,6 +479,25 @@ type PaymentMethodConfigurationFPXDisplayPreferenceValue string
 const (
 	PaymentMethodConfigurationFPXDisplayPreferenceValueOff PaymentMethodConfigurationFPXDisplayPreferenceValue = "off"
 	PaymentMethodConfigurationFPXDisplayPreferenceValueOn  PaymentMethodConfigurationFPXDisplayPreferenceValue = "on"
+)
+
+// The account's display preference.
+type PaymentMethodConfigurationGetflexDisplayPreferencePreference string
+
+// List of values that PaymentMethodConfigurationGetflexDisplayPreferencePreference can take
+const (
+	PaymentMethodConfigurationGetflexDisplayPreferencePreferenceNone PaymentMethodConfigurationGetflexDisplayPreferencePreference = "none"
+	PaymentMethodConfigurationGetflexDisplayPreferencePreferenceOff  PaymentMethodConfigurationGetflexDisplayPreferencePreference = "off"
+	PaymentMethodConfigurationGetflexDisplayPreferencePreferenceOn   PaymentMethodConfigurationGetflexDisplayPreferencePreference = "on"
+)
+
+// The effective display preference value.
+type PaymentMethodConfigurationGetflexDisplayPreferenceValue string
+
+// List of values that PaymentMethodConfigurationGetflexDisplayPreferenceValue can take
+const (
+	PaymentMethodConfigurationGetflexDisplayPreferenceValueOff PaymentMethodConfigurationGetflexDisplayPreferenceValue = "off"
+	PaymentMethodConfigurationGetflexDisplayPreferenceValueOn  PaymentMethodConfigurationGetflexDisplayPreferenceValue = "on"
 )
 
 // The account's display preference.
@@ -1147,6 +1185,25 @@ const (
 )
 
 // The account's display preference.
+type PaymentMethodConfigurationSezzleDisplayPreferencePreference string
+
+// List of values that PaymentMethodConfigurationSezzleDisplayPreferencePreference can take
+const (
+	PaymentMethodConfigurationSezzleDisplayPreferencePreferenceNone PaymentMethodConfigurationSezzleDisplayPreferencePreference = "none"
+	PaymentMethodConfigurationSezzleDisplayPreferencePreferenceOff  PaymentMethodConfigurationSezzleDisplayPreferencePreference = "off"
+	PaymentMethodConfigurationSezzleDisplayPreferencePreferenceOn   PaymentMethodConfigurationSezzleDisplayPreferencePreference = "on"
+)
+
+// The effective display preference value.
+type PaymentMethodConfigurationSezzleDisplayPreferenceValue string
+
+// List of values that PaymentMethodConfigurationSezzleDisplayPreferenceValue can take
+const (
+	PaymentMethodConfigurationSezzleDisplayPreferenceValueOff PaymentMethodConfigurationSezzleDisplayPreferenceValue = "off"
+	PaymentMethodConfigurationSezzleDisplayPreferenceValueOn  PaymentMethodConfigurationSezzleDisplayPreferenceValue = "on"
+)
+
+// The account's display preference.
 type PaymentMethodConfigurationShopeepayDisplayPreferencePreference string
 
 // List of values that PaymentMethodConfigurationShopeepayDisplayPreferencePreference can take
@@ -1588,6 +1645,18 @@ type PaymentMethodConfigurationCardParams struct {
 }
 
 // Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationCarecreditDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// CareCredit is a health and wellness credit card that customers can use to pay for eligible purchases, including with promotional financing. Customers are redirected from your website or app, authorize the payment with CareCredit, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+type PaymentMethodConfigurationCarecreditParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationCarecreditDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
 type PaymentMethodConfigurationCartesBancairesDisplayPreferenceParams struct {
 	// The account's preference for whether or not to display this payment method.
 	Preference *string `form:"preference" json:"preference,omitempty"`
@@ -1681,6 +1750,18 @@ type PaymentMethodConfigurationFRMealVoucherConecsDisplayPreferenceParams struct
 type PaymentMethodConfigurationFRMealVoucherConecsParams struct {
 	// Whether or not the payment method should be displayed.
 	DisplayPreference *PaymentMethodConfigurationFRMealVoucherConecsDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationGetflexDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers split a bill into smaller payments. Customers are redirected from your website or app, authorize the payment with Flex, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+type PaymentMethodConfigurationGetflexParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationGetflexDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
 }
 
 // Whether or not the payment method should be displayed.
@@ -2116,6 +2197,18 @@ type PaymentMethodConfigurationSequraParams struct {
 }
 
 // Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationSezzleDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+type PaymentMethodConfigurationSezzleParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationSezzleDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
 type PaymentMethodConfigurationShopeepayDisplayPreferenceParams struct {
 	// The account's preference for whether or not to display this payment method.
 	Preference *string `form:"preference" json:"preference,omitempty"`
@@ -2288,6 +2381,8 @@ type PaymentMethodConfigurationParams struct {
 	Boleto *PaymentMethodConfigurationBoletoParams `form:"boleto" json:"boleto,omitempty"`
 	// Cards are a popular way for consumers and businesses to pay online or in person. Stripe supports global and local card networks.
 	Card *PaymentMethodConfigurationCardParams `form:"card" json:"card,omitempty"`
+	// CareCredit is a health and wellness credit card that customers can use to pay for eligible purchases, including with promotional financing. Customers are redirected from your website or app, authorize the payment with CareCredit, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+	Carecredit *PaymentMethodConfigurationCarecreditParams `form:"carecredit" json:"carecredit,omitempty"`
 	// Cartes Bancaires is France's local card network. More than 95% of these cards are co-branded with either Visa or Mastercard, meaning you can process these cards over either Cartes Bancaires or the Visa or Mastercard networks. Check this [page](https://docs.stripe.com/payments/cartes-bancaires) for more details.
 	CartesBancaires *PaymentMethodConfigurationCartesBancairesParams `form:"cartes_bancaires" json:"cartes_bancaires,omitempty"`
 	// Cash App is a popular consumer app in the US that allows customers to bank, invest, send, and receive money using their digital wallet. Check this [page](https://docs.stripe.com/payments/cash-app-pay) for more details.
@@ -2306,6 +2401,8 @@ type PaymentMethodConfigurationParams struct {
 	FPX *PaymentMethodConfigurationFPXParams `form:"fpx" json:"fpx,omitempty"`
 	// Meal vouchers in France, or “titres-restaurant”, is a local benefits program commonly offered by employers for their employees to purchase prepared food and beverages on working days. Check this [page](https://docs.stripe.com/payments/meal-vouchers/fr-meal-vouchers) for more details.
 	FRMealVoucherConecs *PaymentMethodConfigurationFRMealVoucherConecsParams `form:"fr_meal_voucher_conecs" json:"fr_meal_voucher_conecs,omitempty"`
+	// Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers split a bill into smaller payments. Customers are redirected from your website or app, authorize the payment with Flex, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+	Getflex *PaymentMethodConfigurationGetflexParams `form:"getflex" json:"getflex,omitempty"`
 	// giropay is a German payment method based on online banking, introduced in 2006. It allows customers to complete transactions online using their online banking environment, with funds debited from their bank account. Depending on their bank, customers confirm payments on giropay using a second factor of authentication or a PIN. giropay accounts for 10% of online checkouts in Germany. Check this [page](https://docs.stripe.com/payments/giropay) for more details.
 	Giropay *PaymentMethodConfigurationGiropayParams `form:"giropay" json:"giropay,omitempty"`
 	// Google Pay allows customers to make payments in your app or website using any credit or debit card saved to their Google Account, including those from Google Play, YouTube, Chrome, or an Android device. Use the Google Pay API to request any credit or debit card stored in your customer's Google account. Check this [page](https://docs.stripe.com/google-pay) for more details.
@@ -2382,6 +2479,8 @@ type PaymentMethodConfigurationParams struct {
 	SEPADebit *PaymentMethodConfigurationSEPADebitParams `form:"sepa_debit" json:"sepa_debit,omitempty"`
 	// SeQura is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) payment method that offers customers payment terms ranging from 7-120 days. Customers are redirected from your website or app, authorize the payment with SeQura, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
 	Sequra *PaymentMethodConfigurationSequraParams `form:"sequra" json:"sequra,omitempty"`
+	// Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+	Sezzle *PaymentMethodConfigurationSezzleParams `form:"sezzle" json:"sezzle,omitempty"`
 	// ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
 	Shopeepay *PaymentMethodConfigurationShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// Stripe users in Europe and the United States can use the [Payment Intents API](https://stripe.com/docs/payments/payment-intents)—a single integration path for creating payments using any supported method—to accept [Sofort](https://www.sofort.com/) payments from customers. Check this [page](https://docs.stripe.com/payments/sofort) for more details.
@@ -2628,6 +2727,18 @@ type PaymentMethodConfigurationCreateCardParams struct {
 }
 
 // Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationCreateCarecreditDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// CareCredit is a health and wellness credit card that customers can use to pay for eligible purchases, including with promotional financing. Customers are redirected from your website or app, authorize the payment with CareCredit, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+type PaymentMethodConfigurationCreateCarecreditParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationCreateCarecreditDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
 type PaymentMethodConfigurationCreateCartesBancairesDisplayPreferenceParams struct {
 	// The account's preference for whether or not to display this payment method.
 	Preference *string `form:"preference" json:"preference,omitempty"`
@@ -2721,6 +2832,18 @@ type PaymentMethodConfigurationCreateFRMealVoucherConecsDisplayPreferenceParams 
 type PaymentMethodConfigurationCreateFRMealVoucherConecsParams struct {
 	// Whether or not the payment method should be displayed.
 	DisplayPreference *PaymentMethodConfigurationCreateFRMealVoucherConecsDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationCreateGetflexDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers split a bill into smaller payments. Customers are redirected from your website or app, authorize the payment with Flex, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+type PaymentMethodConfigurationCreateGetflexParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationCreateGetflexDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
 }
 
 // Whether or not the payment method should be displayed.
@@ -3156,6 +3279,18 @@ type PaymentMethodConfigurationCreateSequraParams struct {
 }
 
 // Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationCreateSezzleDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+type PaymentMethodConfigurationCreateSezzleParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationCreateSezzleDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
 type PaymentMethodConfigurationCreateShopeepayDisplayPreferenceParams struct {
 	// The account's preference for whether or not to display this payment method.
 	Preference *string `form:"preference" json:"preference,omitempty"`
@@ -3326,6 +3461,8 @@ type PaymentMethodConfigurationCreateParams struct {
 	Boleto *PaymentMethodConfigurationCreateBoletoParams `form:"boleto" json:"boleto,omitempty"`
 	// Cards are a popular way for consumers and businesses to pay online or in person. Stripe supports global and local card networks.
 	Card *PaymentMethodConfigurationCreateCardParams `form:"card" json:"card,omitempty"`
+	// CareCredit is a health and wellness credit card that customers can use to pay for eligible purchases, including with promotional financing. Customers are redirected from your website or app, authorize the payment with CareCredit, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+	Carecredit *PaymentMethodConfigurationCreateCarecreditParams `form:"carecredit" json:"carecredit,omitempty"`
 	// Cartes Bancaires is France's local card network. More than 95% of these cards are co-branded with either Visa or Mastercard, meaning you can process these cards over either Cartes Bancaires or the Visa or Mastercard networks. Check this [page](https://docs.stripe.com/payments/cartes-bancaires) for more details.
 	CartesBancaires *PaymentMethodConfigurationCreateCartesBancairesParams `form:"cartes_bancaires" json:"cartes_bancaires,omitempty"`
 	// Cash App is a popular consumer app in the US that allows customers to bank, invest, send, and receive money using their digital wallet. Check this [page](https://docs.stripe.com/payments/cash-app-pay) for more details.
@@ -3344,6 +3481,8 @@ type PaymentMethodConfigurationCreateParams struct {
 	FPX *PaymentMethodConfigurationCreateFPXParams `form:"fpx" json:"fpx,omitempty"`
 	// Meal vouchers in France, or “titres-restaurant”, is a local benefits program commonly offered by employers for their employees to purchase prepared food and beverages on working days. Check this [page](https://docs.stripe.com/payments/meal-vouchers/fr-meal-vouchers) for more details.
 	FRMealVoucherConecs *PaymentMethodConfigurationCreateFRMealVoucherConecsParams `form:"fr_meal_voucher_conecs" json:"fr_meal_voucher_conecs,omitempty"`
+	// Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers split a bill into smaller payments. Customers are redirected from your website or app, authorize the payment with Flex, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+	Getflex *PaymentMethodConfigurationCreateGetflexParams `form:"getflex" json:"getflex,omitempty"`
 	// giropay is a German payment method based on online banking, introduced in 2006. It allows customers to complete transactions online using their online banking environment, with funds debited from their bank account. Depending on their bank, customers confirm payments on giropay using a second factor of authentication or a PIN. giropay accounts for 10% of online checkouts in Germany. Check this [page](https://docs.stripe.com/payments/giropay) for more details.
 	Giropay *PaymentMethodConfigurationCreateGiropayParams `form:"giropay" json:"giropay,omitempty"`
 	// Google Pay allows customers to make payments in your app or website using any credit or debit card saved to their Google Account, including those from Google Play, YouTube, Chrome, or an Android device. Use the Google Pay API to request any credit or debit card stored in your customer's Google account. Check this [page](https://docs.stripe.com/google-pay) for more details.
@@ -3420,6 +3559,8 @@ type PaymentMethodConfigurationCreateParams struct {
 	SEPADebit *PaymentMethodConfigurationCreateSEPADebitParams `form:"sepa_debit" json:"sepa_debit,omitempty"`
 	// SeQura is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) payment method that offers customers payment terms ranging from 7-120 days. Customers are redirected from your website or app, authorize the payment with SeQura, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
 	Sequra *PaymentMethodConfigurationCreateSequraParams `form:"sequra" json:"sequra,omitempty"`
+	// Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+	Sezzle *PaymentMethodConfigurationCreateSezzleParams `form:"sezzle" json:"sezzle,omitempty"`
 	// ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
 	Shopeepay *PaymentMethodConfigurationCreateShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// Stripe users in Europe and the United States can use the [Payment Intents API](https://stripe.com/docs/payments/payment-intents)—a single integration path for creating payments using any supported method—to accept [Sofort](https://www.sofort.com/) payments from customers. Check this [page](https://docs.stripe.com/payments/sofort) for more details.
@@ -3678,6 +3819,18 @@ type PaymentMethodConfigurationUpdateCardParams struct {
 }
 
 // Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationUpdateCarecreditDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// CareCredit is a health and wellness credit card that customers can use to pay for eligible purchases, including with promotional financing. Customers are redirected from your website or app, authorize the payment with CareCredit, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+type PaymentMethodConfigurationUpdateCarecreditParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationUpdateCarecreditDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
 type PaymentMethodConfigurationUpdateCartesBancairesDisplayPreferenceParams struct {
 	// The account's preference for whether or not to display this payment method.
 	Preference *string `form:"preference" json:"preference,omitempty"`
@@ -3771,6 +3924,18 @@ type PaymentMethodConfigurationUpdateFRMealVoucherConecsDisplayPreferenceParams 
 type PaymentMethodConfigurationUpdateFRMealVoucherConecsParams struct {
 	// Whether or not the payment method should be displayed.
 	DisplayPreference *PaymentMethodConfigurationUpdateFRMealVoucherConecsDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationUpdateGetflexDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers split a bill into smaller payments. Customers are redirected from your website or app, authorize the payment with Flex, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+type PaymentMethodConfigurationUpdateGetflexParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationUpdateGetflexDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
 }
 
 // Whether or not the payment method should be displayed.
@@ -4206,6 +4371,18 @@ type PaymentMethodConfigurationUpdateSequraParams struct {
 }
 
 // Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationUpdateSezzleDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+type PaymentMethodConfigurationUpdateSezzleParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationUpdateSezzleDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
 type PaymentMethodConfigurationUpdateShopeepayDisplayPreferenceParams struct {
 	// The account's preference for whether or not to display this payment method.
 	Preference *string `form:"preference" json:"preference,omitempty"`
@@ -4378,6 +4555,8 @@ type PaymentMethodConfigurationUpdateParams struct {
 	Boleto *PaymentMethodConfigurationUpdateBoletoParams `form:"boleto" json:"boleto,omitempty"`
 	// Cards are a popular way for consumers and businesses to pay online or in person. Stripe supports global and local card networks.
 	Card *PaymentMethodConfigurationUpdateCardParams `form:"card" json:"card,omitempty"`
+	// CareCredit is a health and wellness credit card that customers can use to pay for eligible purchases, including with promotional financing. Customers are redirected from your website or app, authorize the payment with CareCredit, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+	Carecredit *PaymentMethodConfigurationUpdateCarecreditParams `form:"carecredit" json:"carecredit,omitempty"`
 	// Cartes Bancaires is France's local card network. More than 95% of these cards are co-branded with either Visa or Mastercard, meaning you can process these cards over either Cartes Bancaires or the Visa or Mastercard networks. Check this [page](https://docs.stripe.com/payments/cartes-bancaires) for more details.
 	CartesBancaires *PaymentMethodConfigurationUpdateCartesBancairesParams `form:"cartes_bancaires" json:"cartes_bancaires,omitempty"`
 	// Cash App is a popular consumer app in the US that allows customers to bank, invest, send, and receive money using their digital wallet. Check this [page](https://docs.stripe.com/payments/cash-app-pay) for more details.
@@ -4396,6 +4575,8 @@ type PaymentMethodConfigurationUpdateParams struct {
 	FPX *PaymentMethodConfigurationUpdateFPXParams `form:"fpx" json:"fpx,omitempty"`
 	// Meal vouchers in France, or “titres-restaurant”, is a local benefits program commonly offered by employers for their employees to purchase prepared food and beverages on working days. Check this [page](https://docs.stripe.com/payments/meal-vouchers/fr-meal-vouchers) for more details.
 	FRMealVoucherConecs *PaymentMethodConfigurationUpdateFRMealVoucherConecsParams `form:"fr_meal_voucher_conecs" json:"fr_meal_voucher_conecs,omitempty"`
+	// Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers split a bill into smaller payments. Customers are redirected from your website or app, authorize the payment with Flex, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+	Getflex *PaymentMethodConfigurationUpdateGetflexParams `form:"getflex" json:"getflex,omitempty"`
 	// giropay is a German payment method based on online banking, introduced in 2006. It allows customers to complete transactions online using their online banking environment, with funds debited from their bank account. Depending on their bank, customers confirm payments on giropay using a second factor of authentication or a PIN. giropay accounts for 10% of online checkouts in Germany. Check this [page](https://docs.stripe.com/payments/giropay) for more details.
 	Giropay *PaymentMethodConfigurationUpdateGiropayParams `form:"giropay" json:"giropay,omitempty"`
 	// Google Pay allows customers to make payments in your app or website using any credit or debit card saved to their Google Account, including those from Google Play, YouTube, Chrome, or an Android device. Use the Google Pay API to request any credit or debit card stored in your customer's Google account. Check this [page](https://docs.stripe.com/google-pay) for more details.
@@ -4470,6 +4651,8 @@ type PaymentMethodConfigurationUpdateParams struct {
 	SEPADebit *PaymentMethodConfigurationUpdateSEPADebitParams `form:"sepa_debit" json:"sepa_debit,omitempty"`
 	// SeQura is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) payment method that offers customers payment terms ranging from 7-120 days. Customers are redirected from your website or app, authorize the payment with SeQura, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
 	Sequra *PaymentMethodConfigurationUpdateSequraParams `form:"sequra" json:"sequra,omitempty"`
+	// Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+	Sezzle *PaymentMethodConfigurationUpdateSezzleParams `form:"sezzle" json:"sezzle,omitempty"`
 	// ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
 	Shopeepay *PaymentMethodConfigurationUpdateShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// Stripe users in Europe and the United States can use the [Payment Intents API](https://stripe.com/docs/payments/payment-intents)—a single integration path for creating payments using any supported method—to accept [Sofort](https://www.sofort.com/) payments from customers. Check this [page](https://docs.stripe.com/payments/sofort) for more details.
@@ -4720,6 +4903,19 @@ type PaymentMethodConfigurationCard struct {
 	Available         bool                                             `json:"available"`
 	DisplayPreference *PaymentMethodConfigurationCardDisplayPreference `json:"display_preference"`
 }
+type PaymentMethodConfigurationCarecreditDisplayPreference struct {
+	// For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+	Overridable bool `json:"overridable"`
+	// The account's display preference.
+	Preference PaymentMethodConfigurationCarecreditDisplayPreferencePreference `json:"preference"`
+	// The effective display preference value.
+	Value PaymentMethodConfigurationCarecreditDisplayPreferenceValue `json:"value"`
+}
+type PaymentMethodConfigurationCarecredit struct {
+	// Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+	Available         bool                                                   `json:"available"`
+	DisplayPreference *PaymentMethodConfigurationCarecreditDisplayPreference `json:"display_preference"`
+}
 type PaymentMethodConfigurationCartesBancairesDisplayPreference struct {
 	// For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
 	Overridable bool `json:"overridable"`
@@ -4810,6 +5006,19 @@ type PaymentMethodConfigurationFPX struct {
 	// Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
 	Available         bool                                            `json:"available"`
 	DisplayPreference *PaymentMethodConfigurationFPXDisplayPreference `json:"display_preference"`
+}
+type PaymentMethodConfigurationGetflexDisplayPreference struct {
+	// For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+	Overridable bool `json:"overridable"`
+	// The account's display preference.
+	Preference PaymentMethodConfigurationGetflexDisplayPreferencePreference `json:"preference"`
+	// The effective display preference value.
+	Value PaymentMethodConfigurationGetflexDisplayPreferenceValue `json:"value"`
+}
+type PaymentMethodConfigurationGetflex struct {
+	// Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+	Available         bool                                                `json:"available"`
+	DisplayPreference *PaymentMethodConfigurationGetflexDisplayPreference `json:"display_preference"`
 }
 type PaymentMethodConfigurationGiropayDisplayPreference struct {
 	// For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
@@ -5279,6 +5488,19 @@ type PaymentMethodConfigurationSequra struct {
 	Available         bool                                               `json:"available"`
 	DisplayPreference *PaymentMethodConfigurationSequraDisplayPreference `json:"display_preference"`
 }
+type PaymentMethodConfigurationSezzleDisplayPreference struct {
+	// For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+	Overridable bool `json:"overridable"`
+	// The account's display preference.
+	Preference PaymentMethodConfigurationSezzleDisplayPreferencePreference `json:"preference"`
+	// The effective display preference value.
+	Value PaymentMethodConfigurationSezzleDisplayPreferenceValue `json:"value"`
+}
+type PaymentMethodConfigurationSezzle struct {
+	// Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+	Available         bool                                               `json:"available"`
+	DisplayPreference *PaymentMethodConfigurationSezzleDisplayPreference `json:"display_preference"`
+}
 type PaymentMethodConfigurationShopeepayDisplayPreference struct {
 	// For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
 	Overridable bool `json:"overridable"`
@@ -5460,6 +5682,7 @@ type PaymentMethodConfiguration struct {
 	BLIK            *PaymentMethodConfigurationBLIK            `json:"blik,omitempty"`
 	Boleto          *PaymentMethodConfigurationBoleto          `json:"boleto,omitempty"`
 	Card            *PaymentMethodConfigurationCard            `json:"card,omitempty"`
+	Carecredit      *PaymentMethodConfigurationCarecredit      `json:"carecredit,omitempty"`
 	CartesBancaires *PaymentMethodConfigurationCartesBancaires `json:"cartes_bancaires,omitempty"`
 	CashApp         *PaymentMethodConfigurationCashApp         `json:"cashapp,omitempty"`
 	Crypto          *PaymentMethodConfigurationCrypto          `json:"crypto,omitempty"`
@@ -5467,6 +5690,7 @@ type PaymentMethodConfiguration struct {
 	Dbarai          *PaymentMethodConfigurationDbarai          `json:"dbarai,omitempty"`
 	EPS             *PaymentMethodConfigurationEPS             `json:"eps,omitempty"`
 	FPX             *PaymentMethodConfigurationFPX             `json:"fpx,omitempty"`
+	Getflex         *PaymentMethodConfigurationGetflex         `json:"getflex,omitempty"`
 	Giropay         *PaymentMethodConfigurationGiropay         `json:"giropay,omitempty"`
 	GooglePay       *PaymentMethodConfigurationGooglePay       `json:"google_pay,omitempty"`
 	Gopay           *PaymentMethodConfigurationGopay           `json:"gopay,omitempty"`
@@ -5515,6 +5739,7 @@ type PaymentMethodConfiguration struct {
 	Scalapay      *PaymentMethodConfigurationScalapay      `json:"scalapay,omitempty"`
 	SEPADebit     *PaymentMethodConfigurationSEPADebit     `json:"sepa_debit,omitempty"`
 	Sequra        *PaymentMethodConfigurationSequra        `json:"sequra,omitempty"`
+	Sezzle        *PaymentMethodConfigurationSezzle        `json:"sezzle,omitempty"`
 	Shopeepay     *PaymentMethodConfigurationShopeepay     `json:"shopeepay,omitempty"`
 	Sofort        *PaymentMethodConfigurationSofort        `json:"sofort,omitempty"`
 	Sunbit        *PaymentMethodConfigurationSunbit        `json:"sunbit,omitempty"`

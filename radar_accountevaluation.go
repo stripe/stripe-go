@@ -299,11 +299,27 @@ type RadarAccountEvaluationEvent struct {
 	// The type of event that occurred.
 	Type string `json:"type"`
 }
+type RadarAccountEvaluationSignalsAccountSharingAdditionalDetails struct {
+	// Whether the email address is disposable.
+	IsDisposableEmail bool `json:"is_disposable_email"`
+}
 type RadarAccountEvaluationSignalsAccountSharing struct {
+	AdditionalDetails *RadarAccountEvaluationSignalsAccountSharingAdditionalDetails `json:"additional_details,omitempty"`
 	// Score for this signal (float between 0.0-100.0).
 	Score float64 `json:"score"`
 }
+type RadarAccountEvaluationSignalsMultiAccountingAdditionalDetails struct {
+	// Whether the device fingerprint is reused.
+	IsDeviceFingerprintReuse bool `json:"is_device_fingerprint_reuse"`
+	// Whether the email address is disposable.
+	IsDisposableEmail bool `json:"is_disposable_email"`
+	// Whether the email address is reused.
+	IsEmailReuse bool `json:"is_email_reuse"`
+	// Whether the IP address is reused.
+	IsIPReuse bool `json:"is_ip_reuse"`
+}
 type RadarAccountEvaluationSignalsMultiAccounting struct {
+	AdditionalDetails *RadarAccountEvaluationSignalsMultiAccountingAdditionalDetails `json:"additional_details,omitempty"`
 	// Score for this signal (float between 0.0-100.0).
 	Score float64 `json:"score"`
 }

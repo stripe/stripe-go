@@ -1553,20 +1553,6 @@ func (p *SubscriptionSearchParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Attach a Billing Cadence to an existing subscription. When attached, the subscription is billed by the Billing Cadence, potentially sharing invoices with the other subscriptions linked to the Billing Cadence.
-type SubscriptionAttachCadenceParams struct {
-	Params `form:"*"`
-	// The Billing Cadence which controls the timing of recurring invoice generation for this subscription. If unset, the subscription will bill according to its own configured schedule and create its own invoices. If set, this subscription will be billed by the cadence instead, potentially sharing invoices with the other subscriptions linked to that Cadence.
-	BillingCadence *string `form:"billing_cadence" json:"billing_cadence"`
-	// Specifies which fields in the response should be expanded.
-	Expand []*string `form:"expand" json:"expand,omitempty"`
-}
-
-// AddExpand appends a new field to expand.
-func (p *SubscriptionAttachCadenceParams) AddExpand(f string) {
-	p.Expand = append(p.Expand, &f)
-}
-
 // Configure behavior for flexible billing mode.
 type SubscriptionMigrateBillingModeFlexibleParams struct {
 	// Controls how invoices and invoice items display proration amounts and discount amounts.

@@ -81,6 +81,12 @@ type BillingPortalSessionFlowDataAfterCompletionParams struct {
 	Type *string `form:"type" json:"type"`
 }
 
+// Configuration when `flow_data.type=payment_method_update`.
+type BillingPortalSessionFlowDataPaymentMethodUpdateParams struct {
+	// The ID of the subscription whose payment method the customer will update. The new payment method is set as the subscription's `default_payment_method` instead of the customer's `invoice_settings.default_payment_method`. Only supported in the redesigned customer portal.
+	Subscription *string `form:"subscription" json:"subscription,omitempty"`
+}
+
 // Configuration when `retention.type=coupon_offer`.
 type BillingPortalSessionFlowDataSubscriptionCancelRetentionCouponOfferParams struct {
 	// The ID of the coupon to be offered.
@@ -147,6 +153,8 @@ type BillingPortalSessionFlowDataSubscriptionUpdateConfirmParams struct {
 type BillingPortalSessionFlowDataParams struct {
 	// Behavior after the flow is completed.
 	AfterCompletion *BillingPortalSessionFlowDataAfterCompletionParams `form:"after_completion" json:"after_completion,omitempty"`
+	// Configuration when `flow_data.type=payment_method_update`.
+	PaymentMethodUpdate *BillingPortalSessionFlowDataPaymentMethodUpdateParams `form:"payment_method_update" json:"payment_method_update,omitempty"`
 	// Configuration when `flow_data.type=subscription_cancel`.
 	SubscriptionCancel *BillingPortalSessionFlowDataSubscriptionCancelParams `form:"subscription_cancel" json:"subscription_cancel,omitempty"`
 	// Configuration when `flow_data.type=subscription_pause`.
@@ -223,6 +231,12 @@ type BillingPortalSessionCreateFlowDataAfterCompletionParams struct {
 	Type *string `form:"type" json:"type"`
 }
 
+// Configuration when `flow_data.type=payment_method_update`.
+type BillingPortalSessionCreateFlowDataPaymentMethodUpdateParams struct {
+	// The ID of the subscription whose payment method the customer will update. The new payment method is set as the subscription's `default_payment_method` instead of the customer's `invoice_settings.default_payment_method`. Only supported in the redesigned customer portal.
+	Subscription *string `form:"subscription" json:"subscription,omitempty"`
+}
+
 // Configuration when `retention.type=coupon_offer`.
 type BillingPortalSessionCreateFlowDataSubscriptionCancelRetentionCouponOfferParams struct {
 	// The ID of the coupon to be offered.
@@ -289,6 +303,8 @@ type BillingPortalSessionCreateFlowDataSubscriptionUpdateConfirmParams struct {
 type BillingPortalSessionCreateFlowDataParams struct {
 	// Behavior after the flow is completed.
 	AfterCompletion *BillingPortalSessionCreateFlowDataAfterCompletionParams `form:"after_completion" json:"after_completion,omitempty"`
+	// Configuration when `flow_data.type=payment_method_update`.
+	PaymentMethodUpdate *BillingPortalSessionCreateFlowDataPaymentMethodUpdateParams `form:"payment_method_update" json:"payment_method_update,omitempty"`
 	// Configuration when `flow_data.type=subscription_cancel`.
 	SubscriptionCancel *BillingPortalSessionCreateFlowDataSubscriptionCancelParams `form:"subscription_cancel" json:"subscription_cancel,omitempty"`
 	// Configuration when `flow_data.type=subscription_pause`.
@@ -366,6 +382,12 @@ type BillingPortalSessionFlowAfterCompletion struct {
 // Configuration when `flow.type=customer_update`.
 type BillingPortalSessionFlowCustomerUpdate struct{}
 
+// Configuration when `flow.type=payment_method_update`.
+type BillingPortalSessionFlowPaymentMethodUpdate struct {
+	// The ID of the subscription whose payment method the customer will update.
+	Subscription string `json:"subscription"`
+}
+
 // Configuration when `retention.type=coupon_offer`.
 type BillingPortalSessionFlowSubscriptionCancelRetentionCouponOffer struct {
 	// The ID of the coupon to be offered.
@@ -433,6 +455,8 @@ type BillingPortalSessionFlow struct {
 	AfterCompletion *BillingPortalSessionFlowAfterCompletion `json:"after_completion"`
 	// Configuration when `flow.type=customer_update`.
 	CustomerUpdate *BillingPortalSessionFlowCustomerUpdate `json:"customer_update"`
+	// Configuration when `flow.type=payment_method_update`.
+	PaymentMethodUpdate *BillingPortalSessionFlowPaymentMethodUpdate `json:"payment_method_update,omitempty"`
 	// Configuration when `flow.type=subscription_cancel`.
 	SubscriptionCancel *BillingPortalSessionFlowSubscriptionCancel `json:"subscription_cancel"`
 	// Configuration when `flow.type=subscription_pause`.

@@ -8,6 +8,15 @@ package stripe
 
 import "encoding/json"
 
+// How was the exemption created
+type CustomerTaxExemptionCreationSource string
+
+// List of values that CustomerTaxExemptionCreationSource can take
+const (
+	CustomerTaxExemptionCreationSourceAutomaticCustomerLiabilityShift CustomerTaxExemptionCreationSource = "automatic_customer_liability_shift"
+	CustomerTaxExemptionCreationSourceManual                          CustomerTaxExemptionCreationSource = "manual"
+)
+
 // The reason the customer is exempt.
 type CustomerTaxExemptionReason string
 
@@ -224,6 +233,8 @@ type CustomerTaxExemption struct {
 	Country string `json:"country"`
 	// Time at which the object was created. Measured in seconds since the Unix epoch.
 	Created int64 `json:"created"`
+	// How was the exemption created
+	CreationSource CustomerTaxExemptionCreationSource `json:"creation_source,omitempty"`
 	// ID of the customer this tax exemption belongs to.
 	Customer string `json:"customer"`
 	// Present and true when the exemption has been deleted.

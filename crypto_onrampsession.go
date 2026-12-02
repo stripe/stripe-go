@@ -161,6 +161,8 @@ type CryptoOnrampSessionParams struct {
 	LockWalletAddress *bool `form:"lock_wallet_address" json:"lock_wallet_address,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
+	// ID of a card PaymentMethod (pm_...) owned by the authenticated merchant. Only supported for headless sessions. Mutually exclusive with `payment_token`.
+	PaymentMethod *string `form:"payment_method" json:"payment_method,omitempty"`
 	// Speed at which the cryptocurrency is delivered to the wallet
 	// One of:
 	//  `instant` (default): crypto is delivered when payment is confirmed
@@ -226,6 +228,31 @@ type CryptoOnrampSessionCheckoutMandateDataParams struct {
 	CustomerAcceptance *CryptoOnrampSessionCheckoutMandateDataCustomerAcceptanceParams `form:"customer_acceptance" json:"customer_acceptance"`
 }
 
+// Network token specific transaction options.
+type CryptoOnrampSessionCheckoutPaymentMethodOptionsCardNetworkTokenParams struct {
+	// The cryptogram, also known as the "token authentication verification value" (TAVV).
+	// This value is base64-encoded and is retrieved from your Token Service
+	// Provider. Provide a fresh cryptogram for each new authorization attempt.
+	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	// The Electronic Commerce Indicator (ECI) returned by your Token Service
+	// Provider along with the cryptogram for Visa network tokens. When used
+	// alongside 3-D Secure, provide the ECI returned by your Token Service
+	// Provider. Required for Visa network tokens. Omit for Mastercard network tokens.
+	ElectronicCommerceIndicator *string `form:"electronic_commerce_indicator" json:"electronic_commerce_indicator,omitempty"`
+}
+
+// Configuration for any card payments attempted during checkout.
+type CryptoOnrampSessionCheckoutPaymentMethodOptionsCardParams struct {
+	// Network token specific transaction options.
+	NetworkToken *CryptoOnrampSessionCheckoutPaymentMethodOptionsCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
+}
+
+// Payment method-specific configuration for this checkout.
+type CryptoOnrampSessionCheckoutPaymentMethodOptionsParams struct {
+	// Configuration for any card payments attempted during checkout.
+	Card *CryptoOnrampSessionCheckoutPaymentMethodOptionsCardParams `form:"card" json:"card,omitempty"`
+}
+
 // Completes a headless CryptoOnrampSession.
 //
 // This method will attempt to confirm the payment and execute the quote to deliver the crypto to the customer.
@@ -235,6 +262,8 @@ type CryptoOnrampSessionCheckoutParams struct {
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// This hash contains details about the mandate to create
 	MandateData *CryptoOnrampSessionCheckoutMandateDataParams `form:"mandate_data" json:"mandate_data,omitempty"`
+	// Payment method-specific configuration for this checkout.
+	PaymentMethodOptions *CryptoOnrampSessionCheckoutPaymentMethodOptionsParams `form:"payment_method_options" json:"payment_method_options,omitempty"`
 }
 
 // AddExpand appends a new field to expand.
@@ -325,6 +354,8 @@ type CryptoOnrampSessionCreateParams struct {
 	LockWalletAddress *bool `form:"lock_wallet_address" json:"lock_wallet_address,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
+	// ID of a card PaymentMethod (pm_...) owned by the authenticated merchant. Only supported for headless sessions. Mutually exclusive with `payment_token`.
+	PaymentMethod *string `form:"payment_method" json:"payment_method,omitempty"`
 	// Speed at which the cryptocurrency is delivered to the wallet
 	// One of:
 	//  `instant` (default): crypto is delivered when payment is confirmed

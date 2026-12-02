@@ -122,23 +122,6 @@ func (c Client) Update(id string, params *stripe.SubscriptionParams) (*stripe.Su
 	return subscription, err
 }
 
-// Attach a Billing Cadence to an existing subscription. When attached, the subscription is billed by the Billing Cadence, potentially sharing invoices with the other subscriptions linked to the Billing Cadence.
-func AttachCadence(id string, params *stripe.SubscriptionAttachCadenceParams) (*stripe.Subscription, error) {
-	return getC().AttachCadence(id, params)
-}
-
-// Attach a Billing Cadence to an existing subscription. When attached, the subscription is billed by the Billing Cadence, potentially sharing invoices with the other subscriptions linked to the Billing Cadence.
-//
-// Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
-//
-// [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
-func (c Client) AttachCadence(id string, params *stripe.SubscriptionAttachCadenceParams) (*stripe.Subscription, error) {
-	path := stripe.FormatURLPath("/v1/subscriptions/%s/attach_cadence", id)
-	subscription := &stripe.Subscription{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscription)
-	return subscription, err
-}
-
 // Cancels a customer's subscription immediately. The customer won't be charged again for the subscription. After it's canceled, the subscription is largely immutable. You can still update its [metadata](https://docs.stripe.com/metadata) and cancellation_details.
 //
 // Pending invoice items are included on a final invoice if you generate one. Otherwise, they remain pending and can be billed on another invoice for the customer. To prevent billing, manually [delete](https://docs.stripe.com/api/invoiceitems/delete) them. If you've set the subscription to cancel at the end of the period, any pending prorations are also left in place and collected at the end of the period. But if the subscription is set to cancel immediately, pending prorations are removed if invoice_now and prorate are both set to false.

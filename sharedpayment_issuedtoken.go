@@ -202,7 +202,7 @@ type SharedPaymentIssuedTokenCreateParams struct {
 	// If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
 	ReturnURL *string `form:"return_url" json:"return_url,omitempty"`
 	// Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
-	SellerDetails *SharedPaymentIssuedTokenCreateSellerDetailsParams `form:"seller_details" json:"seller_details"`
+	SellerDetails *SharedPaymentIssuedTokenCreateSellerDetailsParams `form:"seller_details" json:"seller_details,omitempty"`
 	// Indicates that you intend to save the PaymentMethod of this SharedPaymentToken to a customer later.
 	SetupFutureUsage *string `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the SharedPaymentIssuedToken. The values here are visible by default with the party that you share this SharedPaymentIssuedToken with.

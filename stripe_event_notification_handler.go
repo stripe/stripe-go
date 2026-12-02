@@ -2501,6 +2501,34 @@ func (h *eventNotificationHandlerBase) OnV2MoneyManagementDebitDisputeSucceeded(
 		h, "v2.money_management.debit_dispute.succeeded", callback)
 }
 
+// OnV2MoneyManagementDisputeCreated registers a callback to handle notifications about the "v2.money_management.dispute.created" event.
+func (h *eventNotificationHandlerBase) OnV2MoneyManagementDisputeCreated(callback func(ctx context.Context, notif *V2MoneyManagementDisputeCreatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.money_management.dispute.created", callback)
+}
+
+// OnV2MoneyManagementDisputeLost registers a callback to handle notifications about the "v2.money_management.dispute.lost" event.
+func (h *eventNotificationHandlerBase) OnV2MoneyManagementDisputeLost(callback func(ctx context.Context, notif *V2MoneyManagementDisputeLostEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v2.money_management.dispute.lost", callback)
+}
+
+// OnV2MoneyManagementDisputeUpdated registers a callback to handle notifications about the "v2.money_management.dispute.updated" event.
+func (h *eventNotificationHandlerBase) OnV2MoneyManagementDisputeUpdated(callback func(ctx context.Context, notif *V2MoneyManagementDisputeUpdatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.money_management.dispute.updated", callback)
+}
+
+// OnV2MoneyManagementDisputeWon registers a callback to handle notifications about the "v2.money_management.dispute.won" event.
+func (h *eventNotificationHandlerBase) OnV2MoneyManagementDisputeWon(callback func(ctx context.Context, notif *V2MoneyManagementDisputeWonEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v2.money_management.dispute.won", callback)
+}
+
+// OnV2MoneyManagementDisputeAdjustmentCreated registers a callback to handle notifications about the "v2.money_management.dispute_adjustment.created" event.
+func (h *eventNotificationHandlerBase) OnV2MoneyManagementDisputeAdjustmentCreated(callback func(ctx context.Context, notif *V2MoneyManagementDisputeAdjustmentCreatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.money_management.dispute_adjustment.created", callback)
+}
+
 // OnV2MoneyManagementEarnedCreditSucceeded registers a callback to handle notifications about the "v2.money_management.earned_credit.succeeded" event.
 func (h *eventNotificationHandlerBase) OnV2MoneyManagementEarnedCreditSucceeded(callback func(ctx context.Context, notif *V2MoneyManagementEarnedCreditSucceededEventNotification, client *Client) error) error {
 	return registerTypedHandler(
@@ -3181,6 +3209,12 @@ func (h *eventNotificationHandlerBase) OnV2ReportingReportRunUpdated(callback fu
 	return registerTypedHandler(h, "v2.reporting.report_run.updated", callback)
 }
 
+// OnV2RiskEvaluationOutcomeDelinquencyReady registers a callback to handle notifications about the "v2.risk.evaluation_outcome.delinquency_ready" event.
+func (h *eventNotificationHandlerBase) OnV2RiskEvaluationOutcomeDelinquencyReady(callback func(ctx context.Context, notif *V2RiskEvaluationOutcomeDelinquencyReadyEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.risk.evaluation_outcome.delinquency_ready", callback)
+}
+
 // OnV2SignalsAccountEvaluationComplete registers a callback to handle notifications about the "v2.signals.account_evaluation.complete" event.
 func (h *eventNotificationHandlerBase) OnV2SignalsAccountEvaluationComplete(callback func(ctx context.Context, notif *V2SignalsAccountEvaluationCompleteEventNotification, client *Client) error) error {
 	return registerTypedHandler(
@@ -3255,19 +3289,6 @@ func (h *eventNotificationHandlerBase) OnV2SignalsPaymentRetryEvaluationsRetryRe
 
 // event-handler-methods: The end of the section generated from our OpenAPI spec
 
-// createClientWithContext creates a new Client with a custom stripe_context.
-// It reuses the HTTPClient and other expensive resources from the base backend
-// to avoid re-establishing TLS connections (Flyweight pattern).
-func (h *eventNotificationHandlerBase) createClientWithContext(stripeContext *string) (*Client, error) {
-	baseConfig := h.client.backends.config
-	if baseConfig == nil {
-		return nil, fmt.Errorf("EventNotificationHandler requires a Backend created with NewBackendsWithConfig. If you're seeing this error, please file an issue at https://github.com/stripe/stripe-go/issues")
-	}
-	newConfig := *baseConfig
-	newConfig.StripeContext = stripeContext
-	return NewClient(h.client.key, WithBackends(NewBackendsWithConfig(&newConfig))), nil
-}
-
 // Handle processes an incoming webhook payload by routing it to the appropriate CallbackFunc (or the FallbackCallbackFunc if none is available).
 func (h *EventNotificationHandler) Handle(ctx context.Context, webhookBody []byte, sigHeader string) error {
 	// intentionally not worried about concurrency because we expect all registrations to happen
@@ -3288,10 +3309,12 @@ func (h *eventNotificationHandlerBase) dispatch(ctx context.Context, notif Event
 
 	// Create a new client with the event's context instead of modifying the shared backend
 	// This makes the code thread-safe for parallel webhook processing
-	clientWithContext, err := h.createClientWithContext(n.Context.StringPtr())
-	if err != nil {
-		return err
+	stripeContext := ""
+	if c := n.Context.StringPtr(); c != nil {
+		stripeContext = *c
 	}
+	scoped := h.client.withStripeContext(stripeContext)
+	clientWithContext := &scoped
 
 	if h.preHandleFunc != nil {
 		shouldContinue, err := h.preHandleFunc(ctx, notif, clientWithContext)
