@@ -13,9 +13,10 @@ type V2CoreFeeEntryChargedByType string
 
 // List of values that V2CoreFeeEntryChargedByType can take
 const (
-	V2CoreFeeEntryChargedByTypeApplication V2CoreFeeEntryChargedByType = "application"
-	V2CoreFeeEntryChargedByTypeNetwork     V2CoreFeeEntryChargedByType = "network"
-	V2CoreFeeEntryChargedByTypeStripe      V2CoreFeeEntryChargedByType = "stripe"
+	V2CoreFeeEntryChargedByTypeApplication              V2CoreFeeEntryChargedByType = "application"
+	V2CoreFeeEntryChargedByTypeNetwork                  V2CoreFeeEntryChargedByType = "network"
+	V2CoreFeeEntryChargedByTypeSharedPaymentTokenIssuer V2CoreFeeEntryChargedByType = "shared_payment_token_issuer"
+	V2CoreFeeEntryChargedByTypeStripe                   V2CoreFeeEntryChargedByType = "stripe"
 )
 
 // The reason this fee entry was created.
@@ -31,6 +32,18 @@ const (
 	V2CoreFeeEntryReasonTierTrueUp    V2CoreFeeEntryReason = "tier_true_up"
 )
 
+// The current billing status of the fee. Every FeeEntry eventually transitions
+// from `assessed` to `billed` when its associated FeeBatch is billed. While
+// `assessed`, its FeeBatch association can change if the assigned batch is canceled.
+// Once `billed`, the status and FeeBatch association are terminal.
+type V2CoreFeeEntryStatus string
+
+// List of values that V2CoreFeeEntryStatus can take
+const (
+	V2CoreFeeEntryStatusAssessed V2CoreFeeEntryStatus = "assessed"
+	V2CoreFeeEntryStatusBilled   V2CoreFeeEntryStatus = "billed"
+)
+
 // The category of this fee.
 type V2CoreFeeEntryType string
 
@@ -38,6 +51,7 @@ type V2CoreFeeEntryType string
 const (
 	V2CoreFeeEntryTypeApplicationFee V2CoreFeeEntryType = "application_fee"
 	V2CoreFeeEntryTypePassthroughFee V2CoreFeeEntryType = "passthrough_fee"
+	V2CoreFeeEntryTypeReferralFee    V2CoreFeeEntryType = "referral_fee"
 	V2CoreFeeEntryTypeStripeFee      V2CoreFeeEntryType = "stripe_fee"
 )
 
@@ -61,6 +75,12 @@ type V2CoreFeeEntryChargedByNetwork struct {
 	FeatureName string `json:"feature_name,omitempty"`
 }
 
+// Details for a referral fee charged by a Shared Payment Token issuer.
+type V2CoreFeeEntryChargedBySharedPaymentTokenIssuer struct {
+	// Human-readable product name, e.g. "Card payments - Stripe fee".
+	FeatureName string `json:"feature_name,omitempty"`
+}
+
 // Details for a fee charged by Stripe.
 type V2CoreFeeEntryChargedByStripe struct {
 	// Human-readable product name, e.g. "Card payments - Stripe fee".
@@ -73,6 +93,8 @@ type V2CoreFeeEntryChargedBy struct {
 	Application *V2CoreFeeEntryChargedByApplication `json:"application,omitempty"`
 	// Details for a fee charged by the payment network.
 	Network *V2CoreFeeEntryChargedByNetwork `json:"network,omitempty"`
+	// Details for a referral fee charged by a Shared Payment Token issuer.
+	SharedPaymentTokenIssuer *V2CoreFeeEntryChargedBySharedPaymentTokenIssuer `json:"shared_payment_token_issuer,omitempty"`
 	// Details for a fee charged by Stripe.
 	Stripe *V2CoreFeeEntryChargedByStripe `json:"stripe,omitempty"`
 	// The type of entity that charged this fee.
@@ -105,7 +127,9 @@ type V2CoreFeeEntryTax struct {
 	Amount *V2CoreFeeEntryTaxAmount `json:"amount"`
 }
 
-// A FeeEntry is the atomic, append-only record of an assessed fee.
+// A FeeEntry is an atomic record of an assessed fee. Its assessment attributes are
+// immutable, while its FeeBatch association and derived status can change as the fee
+// progresses through billing.
 type V2CoreFeeEntry struct {
 	APIResource
 	// The fee amount.
@@ -114,7 +138,10 @@ type V2CoreFeeEntry struct {
 	ChargedBy *V2CoreFeeEntryChargedBy `json:"charged_by"`
 	// Timestamp of when this fee entry was created.
 	Created time.Time `json:"created"`
-	// The ID of the FeeBatch that collected this fee, if any.
+	// The ID of the FeeBatch currently assigned to collect this fee, if any. If Stripe
+	// cancels the assigned FeeBatch before billing, Stripe reassigns the FeeEntry to a
+	// replacement FeeBatch. During reassociation, this field can temporarily continue
+	// to reference the canceled FeeBatch.
 	FeeBatch string `json:"fee_batch,omitempty"`
 	// Unique identifier for the FeeEntry.
 	ID string `json:"id"`
@@ -126,6 +153,11 @@ type V2CoreFeeEntry struct {
 	Object string `json:"object"`
 	// The reason this fee entry was created.
 	Reason V2CoreFeeEntryReason `json:"reason"`
+	// The current billing status of the fee. Every FeeEntry eventually transitions
+	// from `assessed` to `billed` when its associated FeeBatch is billed. While
+	// `assessed`, its FeeBatch association can change if the assigned batch is canceled.
+	// Once `billed`, the status and FeeBatch association are terminal.
+	Status V2CoreFeeEntryStatus `json:"status"`
 	// The tax portion of the fee, if applicable.
 	Tax *V2CoreFeeEntryTax `json:"tax,omitempty"`
 	// The category of this fee.

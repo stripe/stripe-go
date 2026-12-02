@@ -36,6 +36,7 @@ type PaymentLinkAutomaticSurchargeProvider string
 const (
 	PaymentLinkAutomaticSurchargeProviderDaikin        PaymentLinkAutomaticSurchargeProvider = "daikin"
 	PaymentLinkAutomaticSurchargeProviderDealerfx      PaymentLinkAutomaticSurchargeProvider = "dealerfx"
+	PaymentLinkAutomaticSurchargeProviderHeycentric    PaymentLinkAutomaticSurchargeProvider = "heycentric"
 	PaymentLinkAutomaticSurchargeProviderInterpayments PaymentLinkAutomaticSurchargeProvider = "interpayments"
 	PaymentLinkAutomaticSurchargeProviderProserv       PaymentLinkAutomaticSurchargeProvider = "proserv"
 	PaymentLinkAutomaticSurchargeProviderYeeld         PaymentLinkAutomaticSurchargeProvider = "yeeld"
@@ -180,11 +181,13 @@ type PaymentLinkPaymentMethodType string
 
 // List of values that PaymentLinkPaymentMethodType can take
 const (
+	PaymentLinkPaymentMethodTypeAeonPay          PaymentLinkPaymentMethodType = "aeon_pay"
 	PaymentLinkPaymentMethodTypeAffirm           PaymentLinkPaymentMethodType = "affirm"
 	PaymentLinkPaymentMethodTypeAfterpayClearpay PaymentLinkPaymentMethodType = "afterpay_clearpay"
 	PaymentLinkPaymentMethodTypeAlipay           PaymentLinkPaymentMethodType = "alipay"
 	PaymentLinkPaymentMethodTypeAlma             PaymentLinkPaymentMethodType = "alma"
 	PaymentLinkPaymentMethodTypeAUBECSDebit      PaymentLinkPaymentMethodType = "au_becs_debit"
+	PaymentLinkPaymentMethodTypeAuPay            PaymentLinkPaymentMethodType = "au_pay"
 	PaymentLinkPaymentMethodTypeBACSDebit        PaymentLinkPaymentMethodType = "bacs_debit"
 	PaymentLinkPaymentMethodTypeBancontact       PaymentLinkPaymentMethodType = "bancontact"
 	PaymentLinkPaymentMethodTypeBillie           PaymentLinkPaymentMethodType = "billie"
@@ -193,6 +196,7 @@ const (
 	PaymentLinkPaymentMethodTypeBoleto           PaymentLinkPaymentMethodType = "boleto"
 	PaymentLinkPaymentMethodTypeCard             PaymentLinkPaymentMethodType = "card"
 	PaymentLinkPaymentMethodTypeCashApp          PaymentLinkPaymentMethodType = "cashapp"
+	PaymentLinkPaymentMethodTypeDbarai           PaymentLinkPaymentMethodType = "dbarai"
 	PaymentLinkPaymentMethodTypeEPS              PaymentLinkPaymentMethodType = "eps"
 	PaymentLinkPaymentMethodTypeFPX              PaymentLinkPaymentMethodType = "fpx"
 	PaymentLinkPaymentMethodTypeGiropay          PaymentLinkPaymentMethodType = "giropay"
@@ -203,6 +207,7 @@ const (
 	PaymentLinkPaymentMethodTypeKonbini          PaymentLinkPaymentMethodType = "konbini"
 	PaymentLinkPaymentMethodTypeLink             PaymentLinkPaymentMethodType = "link"
 	PaymentLinkPaymentMethodTypeMbWay            PaymentLinkPaymentMethodType = "mb_way"
+	PaymentLinkPaymentMethodTypeMerpay           PaymentLinkPaymentMethodType = "merpay"
 	PaymentLinkPaymentMethodTypeMobilepay        PaymentLinkPaymentMethodType = "mobilepay"
 	PaymentLinkPaymentMethodTypeMultibanco       PaymentLinkPaymentMethodType = "multibanco"
 	PaymentLinkPaymentMethodTypeOXXO             PaymentLinkPaymentMethodType = "oxxo"
@@ -215,6 +220,7 @@ const (
 	PaymentLinkPaymentMethodTypePix              PaymentLinkPaymentMethodType = "pix"
 	PaymentLinkPaymentMethodTypePromptPay        PaymentLinkPaymentMethodType = "promptpay"
 	PaymentLinkPaymentMethodTypeQris             PaymentLinkPaymentMethodType = "qris"
+	PaymentLinkPaymentMethodTypeRakutenPay       PaymentLinkPaymentMethodType = "rakuten_pay"
 	PaymentLinkPaymentMethodTypeRechnung         PaymentLinkPaymentMethodType = "rechnung"
 	PaymentLinkPaymentMethodTypeSatispay         PaymentLinkPaymentMethodType = "satispay"
 	PaymentLinkPaymentMethodTypeScalapay         PaymentLinkPaymentMethodType = "scalapay"
@@ -2734,6 +2740,8 @@ type PaymentLinkInvoiceCreationInvoiceDataRenderingOptions struct {
 	AmountTaxDisplay string `json:"amount_tax_display"`
 	// ID of the invoice rendering template to be used for the generated invoice.
 	Template string `json:"template"`
+	// The version of the invoice rendering template to be used for the generated invoice. If null, the latest version of the template will be used. Only available in unified mode.
+	TemplateVersion int64 `json:"template_version,omitempty"`
 }
 
 // Configuration for the invoice. Default invoice values will be used if unspecified.

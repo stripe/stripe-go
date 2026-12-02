@@ -624,7 +624,7 @@ func (p *TestHelpersConfirmationTokenShippingParams) AddUnsetField(field TestHel
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
-// Creates a test mode Confirmation Token server side for your integration tests.
+// Creates a test Confirmation Token server side for your integration tests.
 type TestHelpersConfirmationTokenParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -1268,7 +1268,7 @@ func (p *TestHelpersConfirmationTokenCreateShippingParams) AddUnsetField(field T
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
-// Creates a test mode Confirmation Token server side for your integration tests.
+// Creates a test Confirmation Token server side for your integration tests.
 type TestHelpersConfirmationTokenCreateParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.

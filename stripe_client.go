@@ -1,5 +1,10 @@
 package stripe
 
+import (
+	"bytes"
+	"fmt"
+)
+
 // Client is the Stripe client. It contains all the different services available.
 type Client struct {
 	// stripeClientStruct: The beginning of the section generated from our OpenAPI spec
@@ -554,6 +559,10 @@ type Client struct {
 	V2MoneyManagementCurrencyConversions *v2MoneyManagementCurrencyConversionService
 	// V2MoneyManagementDebitDisputes is the service used to invoke /v2/money_management/debit_disputes APIs.
 	V2MoneyManagementDebitDisputes *v2MoneyManagementDebitDisputeService
+	// V2MoneyManagementDisputeAdjustments is the service used to invoke /v2/money_management/dispute_adjustments APIs.
+	V2MoneyManagementDisputeAdjustments *v2MoneyManagementDisputeAdjustmentService
+	// V2MoneyManagementDisputes is the service used to invoke /v2/money_management/disputes APIs.
+	V2MoneyManagementDisputes *v2MoneyManagementDisputeService
 	// V2MoneyManagementEarnedCredits is the service used to invoke /v2/money_management/earned_credits APIs.
 	V2MoneyManagementEarnedCredits *v2MoneyManagementEarnedCreditService
 	// V2MoneyManagementFinancialAccounts is the service used to invoke /v2/money_management/financial_accounts APIs.
@@ -644,6 +653,8 @@ type Client struct {
 	V2ReportingReportRuns *v2ReportingReportRunService
 	// V2ReportingReports is the service used to invoke report related APIs.
 	V2ReportingReports *v2ReportingReportService
+	// V2RiskEvaluationOutcomes is the service used to invoke /v2/risk/evaluation_outcomes APIs.
+	V2RiskEvaluationOutcomes *v2RiskEvaluationOutcomeService
 	// V2RiskForms is the service used to invoke form related APIs.
 	V2RiskForms *v2RiskFormService
 	// V2SignalsAccountActivities is the service used to invoke /v2/signals/account_activities APIs.
@@ -662,12 +673,17 @@ type Client struct {
 	V2TaxManualRules *v2TaxManualRuleService
 	// V2TaxOperations is the service used to invoke operation related APIs.
 	V2TaxOperations *v2TaxOperationService
+	// V2TestHelpersMoneyManagementInboundTransfers is the service used to invoke inboundtransfer related APIs.
+	V2TestHelpersMoneyManagementInboundTransfers *v2TestHelpersMoneyManagementInboundTransferService
 	// V2TestHelpersMoneyManagements is the service used to invoke moneymanagement related APIs.
 	V2TestHelpersMoneyManagements *v2TestHelpersMoneyManagementService
 	// stripeClientStruct: The end of the section generated from our OpenAPI spec
 
 	backends *Backends
-	key      string
+	// A pointer so that output fmt produces without calling Format (e.g. %p on a
+	// Client value, or a notification reached through an unexported field)
+	// prints an address instead of the key.
+	key *string
 }
 
 // NewClient creates a new Stripe [Client] with the given API key.
@@ -698,7 +714,7 @@ func initClient(client *Client, cfg clientConfig) {
 	backends := cfg.backends
 	key := cfg.key
 	client.backends = backends
-	client.key = key
+	client.key = &key
 
 	// stripeClientInit: The beginning of the section generated from our OpenAPI spec
 	client.OAuth = &oauthService{B: backends.Connect, Key: key}
@@ -976,6 +992,8 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2MoneyManagementAdjustments = &v2MoneyManagementAdjustmentService{B: backends.API, Key: key}
 	client.V2MoneyManagementCurrencyConversions = &v2MoneyManagementCurrencyConversionService{B: backends.API, Key: key}
 	client.V2MoneyManagementDebitDisputes = &v2MoneyManagementDebitDisputeService{B: backends.API, Key: key}
+	client.V2MoneyManagementDisputeAdjustments = &v2MoneyManagementDisputeAdjustmentService{B: backends.API, Key: key}
+	client.V2MoneyManagementDisputes = &v2MoneyManagementDisputeService{B: backends.API, Key: key}
 	client.V2MoneyManagementEarnedCredits = &v2MoneyManagementEarnedCreditService{B: backends.API, Key: key}
 	client.V2MoneyManagementFinancialAccounts = &v2MoneyManagementFinancialAccountService{B: backends.API, Key: key}
 	client.V2MoneyManagementFinancialAccountsStatements = &v2MoneyManagementFinancialAccountsStatementService{B: backends.API, Key: key}
@@ -1021,6 +1039,7 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2ProvisioningResources = &v2ProvisioningResourceService{B: backends.API, Key: key}
 	client.V2ReportingReportRuns = &v2ReportingReportRunService{B: backends.API, Key: key}
 	client.V2ReportingReports = &v2ReportingReportService{B: backends.API, Key: key}
+	client.V2RiskEvaluationOutcomes = &v2RiskEvaluationOutcomeService{B: backends.API, Key: key}
 	client.V2RiskForms = &v2RiskFormService{B: backends.API, Key: key}
 	client.V2SignalsAccountActivities = &v2SignalsAccountActivityService{B: backends.API, Key: key}
 	client.V2SignalsAccountEvaluations = &v2SignalsAccountEvaluationService{B: backends.API, Key: key}
@@ -1030,6 +1049,7 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2TaxIntegrationConfigurations = &v2TaxIntegrationConfigurationService{B: backends.API, Key: key}
 	client.V2TaxManualRules = &v2TaxManualRuleService{B: backends.API, Key: key}
 	client.V2TaxOperations = &v2TaxOperationService{B: backends.API, Key: key}
+	client.V2TestHelpersMoneyManagementInboundTransfers = &v2TestHelpersMoneyManagementInboundTransferService{B: backends.API, Key: key}
 	client.V2TestHelpersMoneyManagements = &v2TestHelpersMoneyManagementService{B: backends.API, Key: key}
 	// stripeClientInit: The end of the section generated from our OpenAPI spec
 }
@@ -1050,6 +1070,13 @@ func WithBackends(backends *Backends) ClientOption {
 	return func(c *clientConfig) {
 		c.backends = backends
 	}
+}
+
+// Format implements [fmt.Formatter] so that printing a Client with fmt or
+// slog's TextHandler doesn't write out its API key. It has a value receiver so
+// that it also covers Client values, not just pointers.
+func (c Client) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.Client{...}")
 }
 
 // ConstructEvent constructs a [snapshot event] from an incoming webhook after
@@ -1091,6 +1118,9 @@ func (c *Client) ConstructEventWithoutVerification(payload []byte, opts ...Webho
 //
 // [thin event notification]: https://docs.stripe.com/event-destinations#thin-payload
 func (c *Client) ParseEventNotification(payload []byte, header string, secret string, opts ...WebhookOption) (EventNotificationContainer, error) {
+	// Verify and parse a private copy, so both steps see the same bytes even if
+	// the caller's slice changes during the call.
+	payload = bytes.Clone(payload)
 	if err := ValidatePayload(payload, header, secret, opts...); err != nil {
 		return nil, err
 	}

@@ -1098,6 +1098,14 @@ type IssuingAuthorizationAmountDetails struct {
 	// The amount of cash requested by the cardholder.
 	CashbackAmount int64 `json:"cashback_amount"`
 }
+
+// Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+type IssuingAuthorizationAtmData struct {
+	// The ATM location as provided by the card network, such as a street address or branch descriptor. Not a validated postal address.
+	LocationDescriptor string `json:"location_descriptor,omitempty"`
+	// The ATM institution or operator name, label, or identifier as provided by the card network. Not guaranteed to be human-readable.
+	NameDescriptor string `json:"name_descriptor,omitempty"`
+}
 type IssuingAuthorizationBalanceResponse struct {
 	// The cardholder account type affected by this authorization.
 	AccountType IssuingAuthorizationBalanceResponseAccountType `json:"account_type"`
@@ -1787,6 +1795,8 @@ type IssuingAuthorization struct {
 	AmountDetails *IssuingAuthorizationAmountDetails `json:"amount_details"`
 	// Whether the authorization has been approved.
 	Approved bool `json:"approved"`
+	// Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+	AtmData *IssuingAuthorizationAtmData `json:"atm_data,omitempty"`
 	// How the card details were provided.
 	AuthorizationMethod IssuingAuthorizationAuthorizationMethod `json:"authorization_method"`
 	BalanceResponse     *IssuingAuthorizationBalanceResponse    `json:"balance_response,omitempty"`

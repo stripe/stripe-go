@@ -247,11 +247,11 @@ type IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator strin
 
 // List of values that IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator can take
 const (
-	IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicatorDOBMismatch    IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator = "dob_mismatch"
-	IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicatorForgedDocument IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator = "forged_document"
-	IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicatorNameMismatch   IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator = "name_mismatch"
-	IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicatorOther          IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator = "other"
-	IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicatorStaticDocument IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator = "static_document"
+	IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicatorDOBMismatch        IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator = "dob_mismatch"
+	IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicatorForgedDocument     IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator = "forged_document"
+	IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicatorNameMismatch       IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator = "name_mismatch"
+	IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicatorOther              IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator = "other"
+	IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicatorPresentationAttack IdentityVerificationReportSignalsFraudulentDocumentIndicatorIndicator = "presentation_attack"
 )
 
 // Categorical assessment of the document risk.
@@ -401,7 +401,7 @@ const (
 	IdentityVerificationReportSignalsFraudulentSelfieIndicatorIndicatorDuplicateSelfieMismatchedData IdentityVerificationReportSignalsFraudulentSelfieIndicatorIndicator = "duplicate_selfie_mismatched_data"
 	IdentityVerificationReportSignalsFraudulentSelfieIndicatorIndicatorFaceMismatch                  IdentityVerificationReportSignalsFraudulentSelfieIndicatorIndicator = "face_mismatch"
 	IdentityVerificationReportSignalsFraudulentSelfieIndicatorIndicatorOther                         IdentityVerificationReportSignalsFraudulentSelfieIndicatorIndicator = "other"
-	IdentityVerificationReportSignalsFraudulentSelfieIndicatorIndicatorStaticSelfie                  IdentityVerificationReportSignalsFraudulentSelfieIndicatorIndicator = "static_selfie"
+	IdentityVerificationReportSignalsFraudulentSelfieIndicatorIndicatorPresentationAttack            IdentityVerificationReportSignalsFraudulentSelfieIndicatorIndicator = "presentation_attack"
 )
 
 // Categorical assessment of the selfie risk.
@@ -415,6 +415,39 @@ const (
 	IdentityVerificationReportSignalsFraudulentSelfieRiskLevelNormal      IdentityVerificationReportSignalsFraudulentSelfieRiskLevel = "normal"
 	IdentityVerificationReportSignalsFraudulentSelfieRiskLevelNotAssessed IdentityVerificationReportSignalsFraudulentSelfieRiskLevel = "not_assessed"
 	IdentityVerificationReportSignalsFraudulentSelfieRiskLevelUnknown     IdentityVerificationReportSignalsFraudulentSelfieRiskLevel = "unknown"
+)
+
+// The effect this indicator had on the overall risk level.
+type IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpact string
+
+// List of values that IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpact can take
+const (
+	IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpactDecrease       IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpact = "decrease"
+	IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpactNeutral        IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpact = "neutral"
+	IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpactSlightIncrease IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpact = "slight_increase"
+	IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpactStrongIncrease IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpact = "strong_increase"
+)
+
+// The name of the specific indicator used in the risk assessment.
+type IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorIndicator string
+
+// List of values that IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorIndicator can take
+const (
+	IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorIndicatorGeolocation IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorIndicator = "geolocation"
+	IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorIndicatorOther       IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorIndicator = "other"
+)
+
+// Categorical assessment of the behavior risk.
+type IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevel string
+
+// List of values that IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevel can take
+const (
+	IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevelElevated    IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevel = "elevated"
+	IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevelHighest     IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevel = "highest"
+	IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevelLow         IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevel = "low"
+	IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevelNormal      IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevel = "normal"
+	IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevelNotAssessed IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevel = "not_assessed"
+	IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevelUnknown     IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevel = "unknown"
 )
 
 // Type of report.
@@ -761,12 +794,29 @@ type IdentityVerificationReportSignalsFraudulentSelfie struct {
 	// Categorical assessment of the selfie risk.
 	RiskLevel IdentityVerificationReportSignalsFraudulentSelfieRiskLevel `json:"risk_level"`
 }
+
+// Array of objects representing individual factors that contributed to the calculated risk level.
+type IdentityVerificationReportSignalsSuspiciousBehaviorIndicator struct {
+	// A brief explanation of how this indicator contributed to the risk level.
+	Explanation string `json:"explanation"`
+	// The effect this indicator had on the overall risk level.
+	Impact IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorImpact `json:"impact"`
+	// The name of the specific indicator used in the risk assessment.
+	Indicator IdentityVerificationReportSignalsSuspiciousBehaviorIndicatorIndicator `json:"indicator"`
+}
+type IdentityVerificationReportSignalsSuspiciousBehavior struct {
+	// Array of objects representing individual factors that contributed to the calculated risk level.
+	Indicators []*IdentityVerificationReportSignalsSuspiciousBehaviorIndicator `json:"indicators"`
+	// Categorical assessment of the behavior risk.
+	RiskLevel IdentityVerificationReportSignalsSuspiciousBehaviorRiskLevel `json:"risk_level"`
+}
 type IdentityVerificationReportSignals struct {
 	FraudulentDocument *IdentityVerificationReportSignalsFraudulentDocument `json:"fraudulent_document,omitempty"`
 	FraudulentEmail    *IdentityVerificationReportSignalsFraudulentEmail    `json:"fraudulent_email,omitempty"`
 	FraudulentPerson   *IdentityVerificationReportSignalsFraudulentPerson   `json:"fraudulent_person,omitempty"`
 	FraudulentPhone    *IdentityVerificationReportSignalsFraudulentPhone    `json:"fraudulent_phone,omitempty"`
 	FraudulentSelfie   *IdentityVerificationReportSignalsFraudulentSelfie   `json:"fraudulent_selfie,omitempty"`
+	SuspiciousBehavior *IdentityVerificationReportSignalsSuspiciousBehavior `json:"suspicious_behavior,omitempty"`
 }
 
 // A VerificationReport is the result of an attempt to collect and verify data from a user.

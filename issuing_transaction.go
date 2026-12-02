@@ -197,6 +197,14 @@ type IssuingTransactionAmountDetails struct {
 	CashbackAmount int64 `json:"cashback_amount"`
 }
 
+// Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+type IssuingTransactionAtmData struct {
+	// The ATM location as provided by the card network, such as a street address or branch descriptor. Not a validated postal address.
+	LocationDescriptor string `json:"location_descriptor,omitempty"`
+	// The ATM institution or operator name, label, or identifier as provided by the card network. Not guaranteed to be human-readable.
+	NameDescriptor string `json:"name_descriptor,omitempty"`
+}
+
 // Fees associated with the transaction.
 type IssuingTransactionCryptoTransactionCryptoTransactionConfirmedFee struct {
 	// The fee amount.
@@ -496,6 +504,8 @@ type IssuingTransaction struct {
 	Amount int64 `json:"amount"`
 	// Detailed breakdown of amount components. These amounts are denominated in `currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
 	AmountDetails *IssuingTransactionAmountDetails `json:"amount_details"`
+	// Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+	AtmData *IssuingTransactionAtmData `json:"atm_data,omitempty"`
 	// The `Authorization` object that led to this transaction.
 	Authorization *IssuingAuthorization `json:"authorization"`
 	// ID of the [balance transaction](https://docs.stripe.com/api/balance_transactions) associated with this transaction.
