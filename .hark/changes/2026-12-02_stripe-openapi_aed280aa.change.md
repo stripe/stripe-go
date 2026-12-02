@@ -3,6 +3,7 @@ title: Update generated code
 pr_url: https://github.com/stripe/stripe-go/pull/2501
 semver_level: major
 is_stripe_api_change: true
+released_in_version: 87.3.0-alpha.2
 ---
 
 * Add support for new resources `V2MoneyManagementDisputeAdjustment`, `V2MoneyManagementDispute`, and `V2RiskEvaluationOutcome`
