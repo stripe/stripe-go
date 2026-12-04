@@ -5,6 +5,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"log"
+	"log/slog"
 	"reflect"
 	"testing"
 
@@ -929,6 +931,31 @@ func TestNewEventNotificationHandler_PanicsOnEmptySecret(t *testing.T) {
 			assert.PanicsWithValue(t, "webhookSecret must be a non-empty string", func() {
 				NewEventNotificationHandler(client, secret, onUnhandled)
 			})
+		})
+	}
+}
+
+func TestPrintingEventNotificationHandlerDoesNotLeakWebhookSecret(t *testing.T) {
+	handler := NewEventNotificationHandler(NewClient("sk_test_1234"), testWebhookSecret, nil)
+	for _, tc := range []struct {
+		name  string
+		value any
+	}{
+		{"value", *handler},
+		{"pointer", handler},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			for _, verb := range []string{"%v", "%+v", "%#v", "%s", "%q"} {
+				assert.NotContains(t, fmt.Sprintf(verb, tc.value), testWebhookSecret, verb)
+			}
+
+			var output bytes.Buffer
+			log.New(&output, "", 0).Print(tc.value)
+			assert.NotContains(t, output.String(), testWebhookSecret, "log")
+			output.Reset()
+
+			slog.New(slog.NewTextHandler(&output, nil)).Info("event", "handler", tc.value)
+			assert.NotContains(t, output.String(), testWebhookSecret, "slog.TextHandler")
 		})
 	}
 }
