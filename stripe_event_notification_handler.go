@@ -48,6 +48,12 @@ type EventNotificationHandler struct {
 	webhookSecret string
 }
 
+// Format implements [fmt.Formatter] for values and pointers so printing the
+// handler with fmt or slog's TextHandler doesn't write out its signing secret.
+func (h EventNotificationHandler) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.EventNotificationHandler{...}")
+}
+
 func NewEventNotificationHandler(client *Client, webhookSecret string, fallbackCallback FallbackCallbackFunc) *EventNotificationHandler {
 	if strings.Trim(webhookSecret, " \t\r\n\f\v") == "" {
 		panic("webhookSecret must be a non-empty string")
