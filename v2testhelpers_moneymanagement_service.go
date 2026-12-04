@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2TestHelpersMoneyManagementService is used to invoke moneymanagement related APIs.
 type v2TestHelpersMoneyManagementService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2TestHelpersMoneyManagementService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2TestHelpersMoneyManagementService{...}")
 }
 
 // Creates a RecipientVerification with a specified match result for testing purposes in a Sandbox environment.

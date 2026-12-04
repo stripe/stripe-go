@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v1TestHelpersTreasuryOutboundPaymentService is used to invoke /v1/treasury/outbound_payments APIs.
 type v1TestHelpersTreasuryOutboundPaymentService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1TestHelpersTreasuryOutboundPaymentService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersTreasuryOutboundPaymentService{...}")
 }
 
 // Updates a test OutboundPayment with tracking details. The OutboundPayment must not be cancelable, and can't be in the canceled or failed states.

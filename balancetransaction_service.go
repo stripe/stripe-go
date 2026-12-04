@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1BalanceTransactionService is used to invoke /v1/balance_transactions APIs.
 type v1BalanceTransactionService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1BalanceTransactionService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1BalanceTransactionService{...}")
 }
 
 // Retrieves the balance transaction with the given ID.

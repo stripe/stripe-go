@@ -8,6 +8,7 @@
 package quote
 
 import (
+	"fmt"
 	"net/http"
 
 	stripe "github.com/stripe/stripe-go/v87"
@@ -21,7 +22,12 @@ import (
 type Client struct {
 	B        stripe.Backend
 	BUploads stripe.Backend
-	Key      string
+	Key      string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c Client) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "quote.Client{...}")
 }
 
 // A quote models prices and services for a customer. Default options for header, description, footer, and expires_at can be set in the dashboard via the [quote template](https://dashboard.stripe.com/settings/billing/quote).

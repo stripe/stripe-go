@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2MoneyManagementTestHelpersFinancialAddressService is used to invoke financialaddress related APIs.
 type v2MoneyManagementTestHelpersFinancialAddressService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2MoneyManagementTestHelpersFinancialAddressService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementTestHelpersFinancialAddressService{...}")
 }
 
 // Simulate crediting a FinancialAddress in a Sandbox environment. This can be used to add virtual funds and increase your balance for testing.

@@ -18,7 +18,12 @@ import (
 type v1FileService struct {
 	B        Backend
 	BUploads Backend
-	Key      string
+	Key      string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1FileService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1FileService{...}")
 }
 
 // To upload a file to Stripe, you need to send a request of type multipart/form-data. Include the file you want to upload in the request, and the parameters for creating a file.

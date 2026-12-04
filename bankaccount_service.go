@@ -17,7 +17,12 @@ import (
 // v1BankAccountService is used to invoke bankaccount related APIs.
 type v1BankAccountService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1BankAccountService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1BankAccountService{...}")
 }
 
 // Create creates a new bank account

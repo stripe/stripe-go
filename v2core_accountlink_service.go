@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2CoreAccountLinkService is used to invoke accountlink related APIs.
 type v2CoreAccountLinkService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2CoreAccountLinkService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2CoreAccountLinkService{...}")
 }
 
 // Creates an AccountLink object that includes a single-use URL that an account can use to access a Stripe-hosted flow for collecting or updating required information, or to access its Stripe-hosted Dashboard.

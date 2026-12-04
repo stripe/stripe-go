@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v1BalanceSettingsService is used to invoke /v1/balance_settings APIs.
 type v1BalanceSettingsService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1BalanceSettingsService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1BalanceSettingsService{...}")
 }
 
 // Retrieves balance settings for a given connected account.

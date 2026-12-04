@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2MoneyManagementAdjustmentService is used to invoke adjustment related APIs.
 type v2MoneyManagementAdjustmentService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2MoneyManagementAdjustmentService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementAdjustmentService{...}")
 }
 
 // Retrieves the details of an Adjustment by ID.

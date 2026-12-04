@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1PromotionCodeService is used to invoke /v1/promotion_codes APIs.
 type v1PromotionCodeService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1PromotionCodeService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1PromotionCodeService{...}")
 }
 
 // A promotion code points to an underlying promotion. You can optionally restrict the code to a specific customer, redemption limit, and expiration date.

@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2MoneyManagementOutboundSetupIntentService is used to invoke outboundsetupintent related APIs.
 type v2MoneyManagementOutboundSetupIntentService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2MoneyManagementOutboundSetupIntentService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementOutboundSetupIntentService{...}")
 }
 
 // Create an OutboundSetupIntent object.

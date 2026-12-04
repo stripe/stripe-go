@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2MoneyManagementPayoutMethodsBankAccountSpecService is used to invoke payoutmethodsbankaccountspec related APIs.
 type v2MoneyManagementPayoutMethodsBankAccountSpecService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2MoneyManagementPayoutMethodsBankAccountSpecService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementPayoutMethodsBankAccountSpecService{...}")
 }
 
 // Fetch the specifications for a set of countries to know which

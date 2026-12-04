@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2MoneyManagementFinancialAddressService is used to invoke financialaddress related APIs.
 type v2MoneyManagementFinancialAddressService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2MoneyManagementFinancialAddressService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementFinancialAddressService{...}")
 }
 
 // Create a new FinancialAddress for a FinancialAccount (V2 shape).

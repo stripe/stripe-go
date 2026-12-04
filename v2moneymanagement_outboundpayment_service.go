@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2MoneyManagementOutboundPaymentService is used to invoke outboundpayment related APIs.
 type v2MoneyManagementOutboundPaymentService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2MoneyManagementOutboundPaymentService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementOutboundPaymentService{...}")
 }
 
 // Creates an OutboundPayment.

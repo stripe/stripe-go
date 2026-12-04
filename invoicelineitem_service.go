@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v1InvoiceLineItemService is used to invoke /v1/invoices/{invoice}/lines APIs.
 type v1InvoiceLineItemService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1InvoiceLineItemService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1InvoiceLineItemService{...}")
 }
 
 // Updates an invoice's line item. Some fields, such as tax_amounts, only live on the invoice line item,

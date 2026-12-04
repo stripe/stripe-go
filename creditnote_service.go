@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1CreditNoteService is used to invoke /v1/credit_notes APIs.
 type v1CreditNoteService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1CreditNoteService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1CreditNoteService{...}")
 }
 
 // Issue a credit note to adjust the amount of a finalized invoice. A credit note will first reduce the invoice's amount_remaining (and amount_due), but not below zero.

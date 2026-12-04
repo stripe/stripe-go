@@ -15,7 +15,12 @@ import (
 // v1CashBalanceService is used to invoke /v1/customers/{customer}/cash_balance APIs.
 type v1CashBalanceService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1CashBalanceService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1CashBalanceService{...}")
 }
 
 // Retrieves a customer's cash balance.

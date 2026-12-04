@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1BillingPortalConfigurationService is used to invoke /v1/billing_portal/configurations APIs.
 type v1BillingPortalConfigurationService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1BillingPortalConfigurationService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1BillingPortalConfigurationService{...}")
 }
 
 // Creates a configuration that describes the functionality and behavior of a PortalSession
