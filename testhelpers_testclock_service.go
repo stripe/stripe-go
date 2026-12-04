@@ -17,12 +17,16 @@ import (
 // v1TestHelpersTestClockService is used to invoke /v1/test_helpers/test_clocks APIs.
 type v1TestHelpersTestClockService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersTestClockService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersTestClockService{...}")
+}
+
+func (c v1TestHelpersTestClockService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new test clock that can be attached to new customers and quotes.
@@ -33,7 +37,7 @@ func (c v1TestHelpersTestClockService) Create(ctx context.Context, params *TestH
 	params.Context = ctx
 	testclock := &TestHelpersTestClock{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/test_helpers/test_clocks", c.Key, params, testclock)
+		http.MethodPost, "/v1/test_helpers/test_clocks", c.apiKey(), params, testclock)
 	return testclock, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TestHelpersTestClockService) Retrieve(ctx context.Context, id string, 
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/test_clocks/%s", id)
 	testclock := &TestHelpersTestClock{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, testclock)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, testclock)
 	return testclock, err
 }
 
@@ -57,7 +61,7 @@ func (c v1TestHelpersTestClockService) Delete(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/test_clocks/%s", id)
 	testclock := &TestHelpersTestClock{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, testclock)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, testclock)
 	return testclock, err
 }
 
@@ -69,7 +73,7 @@ func (c v1TestHelpersTestClockService) Advance(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/test_clocks/%s/advance", id)
 	testclock := &TestHelpersTestClock{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, testclock)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, testclock)
 	return testclock, err
 }
 
@@ -85,7 +89,7 @@ func (c v1TestHelpersTestClockService) List(ctx context.Context, listParams *Tes
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/test_helpers/test_clocks", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/test_helpers/test_clocks", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

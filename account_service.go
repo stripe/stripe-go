@@ -17,12 +17,16 @@ import (
 // v1AccountService is used to invoke /v1/accounts APIs.
 type v1AccountService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1AccountService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1AccountService{...}")
+}
+
+func (c v1AccountService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // With [Connect](https://docs.stripe.com/docs/connect), you can create Stripe accounts for your users.
@@ -37,7 +41,7 @@ func (c v1AccountService) Create(ctx context.Context, params *AccountCreateParam
 	}
 	params.Context = ctx
 	account := &Account{}
-	err := c.B.Call(http.MethodPost, "/v1/accounts", c.Key, params, account)
+	err := c.B.Call(http.MethodPost, "/v1/accounts", c.apiKey(), params, account)
 	return account, err
 }
 
@@ -48,7 +52,7 @@ func (c v1AccountService) Retrieve(ctx context.Context, params *AccountRetrieveP
 	}
 	params.Context = ctx
 	account := &Account{}
-	err := c.B.Call(http.MethodGet, "/v1/account", c.Key, params, account)
+	err := c.B.Call(http.MethodGet, "/v1/account", c.apiKey(), params, account)
 	return account, err
 }
 
@@ -60,7 +64,7 @@ func (c v1AccountService) GetByID(ctx context.Context, id string, params *Accoun
 	params.Context = ctx
 	path := FormatURLPath("/v1/accounts/%s", id)
 	account := &Account{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, account)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -84,7 +88,7 @@ func (c v1AccountService) Update(ctx context.Context, id string, params *Account
 	params.Context = ctx
 	path := FormatURLPath("/v1/accounts/%s", id)
 	account := &Account{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -102,7 +106,7 @@ func (c v1AccountService) Delete(ctx context.Context, id string, params *Account
 	params.Context = ctx
 	path := FormatURLPath("/v1/accounts/%s", id)
 	account := &Account{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, account)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -116,7 +120,7 @@ func (c v1AccountService) Reject(ctx context.Context, id string, params *Account
 	params.Context = ctx
 	path := FormatURLPath("/v1/accounts/%s/reject", id)
 	account := &Account{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -132,7 +136,7 @@ func (c v1AccountService) Unreject(ctx context.Context, id string, params *Accou
 	params.Context = ctx
 	path := FormatURLPath("/v1/accounts/%s/unreject", id)
 	account := &Account{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -148,7 +152,7 @@ func (c v1AccountService) List(ctx context.Context, listParams *AccountListParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/accounts", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/accounts", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

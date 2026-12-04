@@ -12,7 +12,7 @@ import (
 	_ "github.com/stripe/stripe-go/v87/testing"
 )
 
-func createTestClient(testServer *httptest.Server) Client {
+func createTestClient(testServer *httptest.Server) *Client {
 	backend := stripe.GetBackendWithConfig(
 		stripe.APIBackend,
 		&stripe.BackendConfig{
@@ -24,7 +24,7 @@ func createTestClient(testServer *httptest.Server) Client {
 		},
 	).(*stripe.BackendImplementation)
 
-	return Client{B: backend, Key: stripe.Key}
+	return NewClient(stripe.Key, backend)
 	// stripe.SetBackend(stripe.APIBackend, backend)
 }
 
@@ -170,7 +170,7 @@ func TestRawRequestTimeout_NilResponsePanic(t *testing.T) {
 			},
 		},
 	).(*stripe.BackendImplementation)
-	client := Client{B: backend, Key: "sk_test_123"}
+	client := NewClient("sk_test_123", backend)
 
 	_, err := client.RawRequest(http.MethodPost, "/v2/billing/meter_event_stream", `{"events":[]}`, nil)
 	assert.Error(t, err)

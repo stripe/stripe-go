@@ -15,12 +15,16 @@ import (
 // v2CoreAccountTokenService is used to invoke accounttoken related APIs.
 type v2CoreAccountTokenService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2CoreAccountTokenService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2CoreAccountTokenService{...}")
+}
+
+func (c v2CoreAccountTokenService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create an account token with a publishable key and pass it to the Accounts v2 API to
@@ -35,7 +39,7 @@ func (c v2CoreAccountTokenService) Create(ctx context.Context, params *V2CoreAcc
 	params.Context = ctx
 	accounttoken := &V2CoreAccountToken{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/core/account_tokens", c.Key, params, accounttoken)
+		http.MethodPost, "/v2/core/account_tokens", c.apiKey(), params, accounttoken)
 	return accounttoken, err
 }
 
@@ -47,6 +51,6 @@ func (c v2CoreAccountTokenService) Retrieve(ctx context.Context, id string, para
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/account_tokens/%s", id)
 	accounttoken := &V2CoreAccountToken{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, accounttoken)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, accounttoken)
 	return accounttoken, err
 }

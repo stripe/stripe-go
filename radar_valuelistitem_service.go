@@ -17,12 +17,16 @@ import (
 // v1RadarValueListItemService is used to invoke /v1/radar/value_list_items APIs.
 type v1RadarValueListItemService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1RadarValueListItemService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1RadarValueListItemService{...}")
+}
+
+func (c v1RadarValueListItemService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new ValueListItem object, which is added to the specified parent value list.
@@ -33,7 +37,7 @@ func (c v1RadarValueListItemService) Create(ctx context.Context, params *RadarVa
 	params.Context = ctx
 	valuelistitem := &RadarValueListItem{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/radar/value_list_items", c.Key, params, valuelistitem)
+		http.MethodPost, "/v1/radar/value_list_items", c.apiKey(), params, valuelistitem)
 	return valuelistitem, err
 }
 
@@ -45,7 +49,7 @@ func (c v1RadarValueListItemService) Retrieve(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/radar/value_list_items/%s", id)
 	valuelistitem := &RadarValueListItem{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, valuelistitem)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, valuelistitem)
 	return valuelistitem, err
 }
 
@@ -57,7 +61,7 @@ func (c v1RadarValueListItemService) Delete(ctx context.Context, id string, para
 	params.Context = ctx
 	path := FormatURLPath("/v1/radar/value_list_items/%s", id)
 	valuelistitem := &RadarValueListItem{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, valuelistitem)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, valuelistitem)
 	return valuelistitem, err
 }
 
@@ -73,7 +77,7 @@ func (c v1RadarValueListItemService) List(ctx context.Context, listParams *Radar
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/radar/value_list_items", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/radar/value_list_items", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

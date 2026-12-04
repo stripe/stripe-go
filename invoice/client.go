@@ -21,12 +21,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "invoice.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // This endpoint creates a draft invoice for a given customer. The invoice remains a draft until you [finalize the invoice, which allows you to [pay](/api/invoices/pay) or <a href="/api/invoices/send">send](https://docs.stripe.com/api/invoices/finalize) the invoice to your customers.
@@ -41,7 +50,7 @@ func New(params *stripe.InvoiceParams) (*stripe.Invoice, error) {
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 func (c Client) New(params *stripe.InvoiceParams) (*stripe.Invoice, error) {
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, "/v1/invoices", c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, "/v1/invoices", c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -58,7 +67,7 @@ func Get(id string, params *stripe.InvoiceParams) (*stripe.Invoice, error) {
 func (c Client) Get(id string, params *stripe.InvoiceParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -87,7 +96,7 @@ func Update(id string, params *stripe.InvoiceParams) (*stripe.Invoice, error) {
 func (c Client) Update(id string, params *stripe.InvoiceParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -104,7 +113,7 @@ func Del(id string, params *stripe.InvoiceParams) (*stripe.Invoice, error) {
 func (c Client) Del(id string, params *stripe.InvoiceParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -121,7 +130,7 @@ func AddLines(id string, params *stripe.InvoiceAddLinesParams) (*stripe.Invoice,
 func (c Client) AddLines(id string, params *stripe.InvoiceAddLinesParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s/add_lines", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -156,7 +165,7 @@ func AttachPayment(id string, params *stripe.InvoiceAttachPaymentParams) (*strip
 func (c Client) AttachPayment(id string, params *stripe.InvoiceAttachPaymentParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s/attach_payment", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -189,7 +198,7 @@ func CreatePreview(params *stripe.InvoiceCreatePreviewParams) (*stripe.Invoice, 
 func (c Client) CreatePreview(params *stripe.InvoiceCreatePreviewParams) (*stripe.Invoice, error) {
 	invoice := &stripe.Invoice{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/invoices/create_preview", c.Key, params, invoice)
+		http.MethodPost, "/v1/invoices/create_preview", c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -206,7 +215,7 @@ func FinalizeInvoice(id string, params *stripe.InvoiceFinalizeInvoiceParams) (*s
 func (c Client) FinalizeInvoice(id string, params *stripe.InvoiceFinalizeInvoiceParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s/finalize", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -223,7 +232,7 @@ func MarkUncollectible(id string, params *stripe.InvoiceMarkUncollectibleParams)
 func (c Client) MarkUncollectible(id string, params *stripe.InvoiceMarkUncollectibleParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s/mark_uncollectible", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -240,7 +249,7 @@ func Pay(id string, params *stripe.InvoicePayParams) (*stripe.Invoice, error) {
 func (c Client) Pay(id string, params *stripe.InvoicePayParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s/pay", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -257,7 +266,7 @@ func RemoveLines(id string, params *stripe.InvoiceRemoveLinesParams) (*stripe.In
 func (c Client) RemoveLines(id string, params *stripe.InvoiceRemoveLinesParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s/remove_lines", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -278,7 +287,7 @@ func SendInvoice(id string, params *stripe.InvoiceSendInvoiceParams) (*stripe.In
 func (c Client) SendInvoice(id string, params *stripe.InvoiceSendInvoiceParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s/send", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -295,7 +304,7 @@ func UpdateLines(id string, params *stripe.InvoiceUpdateLinesParams) (*stripe.In
 func (c Client) UpdateLines(id string, params *stripe.InvoiceUpdateLinesParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s/update_lines", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -316,7 +325,7 @@ func VoidInvoice(id string, params *stripe.InvoiceVoidInvoiceParams) (*stripe.In
 func (c Client) VoidInvoice(id string, params *stripe.InvoiceVoidInvoiceParams) (*stripe.Invoice, error) {
 	path := stripe.FormatURLPath("/v1/invoices/%s/void", id)
 	invoice := &stripe.Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -334,7 +343,7 @@ func (c Client) List(listParams *stripe.InvoiceListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.InvoiceList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/invoices", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/invoices", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -379,7 +388,7 @@ func (c Client) ListLines(listParams *stripe.InvoiceListLinesParams) *LineItemIt
 	return &LineItemIter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.InvoiceLineItemList{}
-			err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -428,7 +437,7 @@ func (c Client) Search(params *stripe.InvoiceSearchParams) *SearchIter {
 	return &SearchIter{
 		SearchIter: stripe.GetSearchIter(params, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.SearchContainer, error) {
 			list := &stripe.InvoiceSearchResult{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/invoices/search", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/invoices/search", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -457,6 +466,6 @@ func (i *SearchIter) InvoiceSearchResult() *stripe.InvoiceSearchResult {
 	return i.SearchResult().(*stripe.InvoiceSearchResult)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

@@ -17,12 +17,16 @@ import (
 // v1WebhookEndpointService is used to invoke /v1/webhook_endpoints APIs.
 type v1WebhookEndpointService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1WebhookEndpointService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1WebhookEndpointService{...}")
+}
+
+func (c v1WebhookEndpointService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // A webhook endpoint must have a url and a list of enabled_events. You may optionally specify the Boolean connect parameter. If set to true, then a Connect webhook endpoint that notifies the specified url about events from all connected accounts is created; otherwise an account webhook endpoint that notifies the specified url only about events from your account is created. You can also create webhook endpoints in the [webhooks settings](https://dashboard.stripe.com/account/webhooks) section of the Dashboard.
@@ -33,7 +37,7 @@ func (c v1WebhookEndpointService) Create(ctx context.Context, params *WebhookEnd
 	params.Context = ctx
 	webhookendpoint := &WebhookEndpoint{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/webhook_endpoints", c.Key, params, webhookendpoint)
+		http.MethodPost, "/v1/webhook_endpoints", c.apiKey(), params, webhookendpoint)
 	return webhookendpoint, err
 }
 
@@ -45,7 +49,7 @@ func (c v1WebhookEndpointService) Retrieve(ctx context.Context, id string, param
 	params.Context = ctx
 	path := FormatURLPath("/v1/webhook_endpoints/%s", id)
 	webhookendpoint := &WebhookEndpoint{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, webhookendpoint)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, webhookendpoint)
 	return webhookendpoint, err
 }
 
@@ -57,7 +61,7 @@ func (c v1WebhookEndpointService) Update(ctx context.Context, id string, params 
 	params.Context = ctx
 	path := FormatURLPath("/v1/webhook_endpoints/%s", id)
 	webhookendpoint := &WebhookEndpoint{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, webhookendpoint)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, webhookendpoint)
 	return webhookendpoint, err
 }
 
@@ -69,7 +73,7 @@ func (c v1WebhookEndpointService) Delete(ctx context.Context, id string, params 
 	params.Context = ctx
 	path := FormatURLPath("/v1/webhook_endpoints/%s", id)
 	webhookendpoint := &WebhookEndpoint{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, webhookendpoint)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, webhookendpoint)
 	return webhookendpoint, err
 }
 
@@ -85,7 +89,7 @@ func (c v1WebhookEndpointService) List(ctx context.Context, listParams *WebhookE
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/webhook_endpoints", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/webhook_endpoints", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

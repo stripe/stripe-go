@@ -22,12 +22,21 @@ import (
 type Client struct {
 	B        stripe.Backend
 	BUploads stripe.Backend
-	Key      string `json:"-"`
+	key      *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "file.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend, backendUploads stripe.Backend) *Client {
+	return &Client{B: backendAPI, BUploads: backendUploads, key: &key}
 }
 
 // To upload a file to Stripe, you need to send a request of type multipart/form-data. Include the file you want to upload in the request, and the parameters for creating a file.
@@ -55,7 +64,7 @@ func (c Client) New(params *stripe.FileParams) (*stripe.File, error) {
 	}
 
 	file := &stripe.File{}
-	err = c.BUploads.CallMultipart(http.MethodPost, "/v1/files", c.Key, boundary, bodyBuffer, &params.Params, file)
+	err = c.BUploads.CallMultipart(http.MethodPost, "/v1/files", c.apiKey(), boundary, bodyBuffer, &params.Params, file)
 	return file, err
 }
 
@@ -72,7 +81,7 @@ func Get(id string, params *stripe.FileParams) (*stripe.File, error) {
 func (c Client) Get(id string, params *stripe.FileParams) (*stripe.File, error) {
 	path := stripe.FormatURLPath("/v1/files/%s", id)
 	file := &stripe.File{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, file)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, file)
 	return file, err
 }
 
@@ -90,7 +99,7 @@ func (c Client) List(listParams *stripe.FileListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.FileList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/files", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/files", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -119,6 +128,6 @@ func (i *Iter) FileList() *stripe.FileList {
 	return i.List().(*stripe.FileList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.GetBackend(stripe.UploadsBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend), stripe.GetBackend(stripe.UploadsBackend))
 }

@@ -17,12 +17,16 @@ import (
 // v1BillingCreditGrantService is used to invoke /v1/billing/credit_grants APIs.
 type v1BillingCreditGrantService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1BillingCreditGrantService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1BillingCreditGrantService{...}")
+}
+
+func (c v1BillingCreditGrantService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a credit grant.
@@ -33,7 +37,7 @@ func (c v1BillingCreditGrantService) Create(ctx context.Context, params *Billing
 	params.Context = ctx
 	creditgrant := &BillingCreditGrant{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/billing/credit_grants", c.Key, params, creditgrant)
+		http.MethodPost, "/v1/billing/credit_grants", c.apiKey(), params, creditgrant)
 	return creditgrant, err
 }
 
@@ -45,7 +49,7 @@ func (c v1BillingCreditGrantService) Retrieve(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/credit_grants/%s", id)
 	creditgrant := &BillingCreditGrant{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, creditgrant)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, creditgrant)
 	return creditgrant, err
 }
 
@@ -57,7 +61,7 @@ func (c v1BillingCreditGrantService) Update(ctx context.Context, id string, para
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/credit_grants/%s", id)
 	creditgrant := &BillingCreditGrant{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, creditgrant)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, creditgrant)
 	return creditgrant, err
 }
 
@@ -69,7 +73,7 @@ func (c v1BillingCreditGrantService) Expire(ctx context.Context, id string, para
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/credit_grants/%s/expire", id)
 	creditgrant := &BillingCreditGrant{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, creditgrant)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, creditgrant)
 	return creditgrant, err
 }
 
@@ -81,7 +85,7 @@ func (c v1BillingCreditGrantService) VoidGrant(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/credit_grants/%s/void", id)
 	creditgrant := &BillingCreditGrant{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, creditgrant)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, creditgrant)
 	return creditgrant, err
 }
 
@@ -97,7 +101,7 @@ func (c v1BillingCreditGrantService) List(ctx context.Context, listParams *Billi
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/billing/credit_grants", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/billing/credit_grants", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

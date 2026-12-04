@@ -17,12 +17,16 @@ import (
 // v1ReportingReportTypeService is used to invoke /v1/reporting/report_types APIs.
 type v1ReportingReportTypeService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ReportingReportTypeService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ReportingReportTypeService{...}")
+}
+
+func (c v1ReportingReportTypeService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of a Report Type. (Certain report types require a [live-mode API key](https://stripe.com/docs/keys#test-live-modes).)
@@ -33,7 +37,7 @@ func (c v1ReportingReportTypeService) Retrieve(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/reporting/report_types/%s", id)
 	reporttype := &ReportingReportType{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, reporttype)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, reporttype)
 	return reporttype, err
 }
 
@@ -48,7 +52,7 @@ func (c v1ReportingReportTypeService) List(ctx context.Context, listParams *Repo
 	form.AppendTo(queryParams, listParams)
 	return newV1List(ctx, nil, func(ctx context.Context, _ *Params, _ *form.Values) (*v1Page[*ReportingReportType], error) {
 		list := &v1Page[*ReportingReportType]{}
-		err := c.B.CallRaw(http.MethodGet, "/v1/reporting/report_types", c.Key, []byte(queryParams.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/reporting/report_types", c.apiKey(), []byte(queryParams.Encode()), p, list)
 		return list, err
 	})
 }

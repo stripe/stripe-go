@@ -17,12 +17,16 @@ import (
 // v1TaxIDService is used to invoke /v1/tax_ids APIs.
 type v1TaxIDService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TaxIDService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TaxIDService{...}")
+}
+
+func (c v1TaxIDService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new tax_id object for a customer.
@@ -37,7 +41,7 @@ func (c v1TaxIDService) Create(ctx context.Context, params *TaxIDCreateParams) (
 			"/v1/customers/%s/tax_ids", StringValue(params.Customer))
 	}
 	taxid := &TaxID{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, taxid)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, taxid)
 	return taxid, err
 }
 
@@ -53,7 +57,7 @@ func (c v1TaxIDService) Retrieve(ctx context.Context, id string, params *TaxIDRe
 			"/v1/customers/%s/tax_ids/%s", StringValue(params.Customer), id)
 	}
 	taxid := &TaxID{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, taxid)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, taxid)
 	return taxid, err
 }
 
@@ -69,7 +73,7 @@ func (c v1TaxIDService) Delete(ctx context.Context, id string, params *TaxIDDele
 			"/v1/customers/%s/tax_ids/%s", StringValue(params.Customer), id)
 	}
 	taxid := &TaxID{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, taxid)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, taxid)
 	return taxid, err
 }
 
@@ -90,7 +94,7 @@ func (c v1TaxIDService) List(ctx context.Context, listParams *TaxIDListParams) *
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

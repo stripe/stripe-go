@@ -17,12 +17,16 @@ import (
 // v1InvoiceService is used to invoke /v1/invoices APIs.
 type v1InvoiceService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1InvoiceService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1InvoiceService{...}")
+}
+
+func (c v1InvoiceService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // This endpoint creates a draft invoice for a given customer. The invoice remains a draft until you [finalize the invoice, which allows you to [pay](/api/invoices/pay) or <a href="/api/invoices/send">send](https://docs.stripe.com/api/invoices/finalize) the invoice to your customers.
@@ -32,7 +36,7 @@ func (c v1InvoiceService) Create(ctx context.Context, params *InvoiceCreateParam
 	}
 	params.Context = ctx
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, "/v1/invoices", c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, "/v1/invoices", c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -44,7 +48,7 @@ func (c v1InvoiceService) Retrieve(ctx context.Context, id string, params *Invoi
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -62,7 +66,7 @@ func (c v1InvoiceService) Update(ctx context.Context, id string, params *Invoice
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -74,7 +78,7 @@ func (c v1InvoiceService) Delete(ctx context.Context, id string, params *Invoice
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -86,7 +90,7 @@ func (c v1InvoiceService) AddLines(ctx context.Context, id string, params *Invoi
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s/add_lines", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -107,7 +111,7 @@ func (c v1InvoiceService) AttachPayment(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s/attach_payment", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -127,7 +131,7 @@ func (c v1InvoiceService) CreatePreview(ctx context.Context, params *InvoiceCrea
 	params.Context = ctx
 	invoice := &Invoice{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/invoices/create_preview", c.Key, params, invoice)
+		http.MethodPost, "/v1/invoices/create_preview", c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -139,7 +143,7 @@ func (c v1InvoiceService) FinalizeInvoice(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s/finalize", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -151,7 +155,7 @@ func (c v1InvoiceService) MarkUncollectible(ctx context.Context, id string, para
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s/mark_uncollectible", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -163,7 +167,7 @@ func (c v1InvoiceService) Pay(ctx context.Context, id string, params *InvoicePay
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s/pay", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -175,7 +179,7 @@ func (c v1InvoiceService) RemoveLines(ctx context.Context, id string, params *In
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s/remove_lines", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -189,7 +193,7 @@ func (c v1InvoiceService) SendInvoice(ctx context.Context, id string, params *In
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s/send", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -201,7 +205,7 @@ func (c v1InvoiceService) UpdateLines(ctx context.Context, id string, params *In
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s/update_lines", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -215,7 +219,7 @@ func (c v1InvoiceService) VoidInvoice(ctx context.Context, id string, params *In
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoices/%s/void", id)
 	invoice := &Invoice{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoice)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoice)
 	return invoice, err
 }
 
@@ -231,7 +235,7 @@ func (c v1InvoiceService) List(ctx context.Context, listParams *InvoiceListParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/invoices", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/invoices", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -250,7 +254,7 @@ func (c v1InvoiceService) ListLines(ctx context.Context, listParams *InvoiceList
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -270,7 +274,7 @@ func (c v1InvoiceService) Search(ctx context.Context, params *InvoiceSearchParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/invoices/search", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/invoices/search", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

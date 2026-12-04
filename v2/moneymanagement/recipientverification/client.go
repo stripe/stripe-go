@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "recipientverification.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Creates a RecipientVerification to verify the recipient you intend to send funds to.
@@ -36,7 +45,7 @@ func (c Client) Format(f fmt.State, verb rune) {
 func (c Client) New(params *stripe.V2MoneyManagementRecipientVerificationParams) (*stripe.V2MoneyManagementRecipientVerification, error) {
 	recipientverification := &stripe.V2MoneyManagementRecipientVerification{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/money_management/recipient_verifications", c.Key, params, recipientverification)
+		http.MethodPost, "/v2/money_management/recipient_verifications", c.apiKey(), params, recipientverification)
 	return recipientverification, err
 }
 
@@ -49,7 +58,8 @@ func (c Client) Get(id string, params *stripe.V2MoneyManagementRecipientVerifica
 	path := stripe.FormatURLPath(
 		"/v2/money_management/recipient_verifications/%s", id)
 	recipientverification := &stripe.V2MoneyManagementRecipientVerification{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, recipientverification)
+	err := c.B.Call(
+		http.MethodGet, path, c.apiKey(), params, recipientverification)
 	return recipientverification, err
 }
 
@@ -62,6 +72,7 @@ func (c Client) Acknowledge(id string, params *stripe.V2MoneyManagementRecipient
 	path := stripe.FormatURLPath(
 		"/v2/money_management/recipient_verifications/%s/acknowledge", id)
 	recipientverification := &stripe.V2MoneyManagementRecipientVerification{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, recipientverification)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, recipientverification)
 	return recipientverification, err
 }

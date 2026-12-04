@@ -17,12 +17,16 @@ import (
 // v1ProductFeatureService is used to invoke /v1/products/{product}/features APIs.
 type v1ProductFeatureService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ProductFeatureService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ProductFeatureService{...}")
+}
+
+func (c v1ProductFeatureService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a product_feature, which represents a feature attachment to a product
@@ -33,7 +37,7 @@ func (c v1ProductFeatureService) Create(ctx context.Context, params *ProductFeat
 	params.Context = ctx
 	path := FormatURLPath("/v1/products/%s/features", StringValue(params.Product))
 	productfeature := &ProductFeature{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, productfeature)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, productfeature)
 	return productfeature, err
 }
 
@@ -46,7 +50,7 @@ func (c v1ProductFeatureService) Retrieve(ctx context.Context, id string, params
 	path := FormatURLPath(
 		"/v1/products/%s/features/%s", StringValue(params.Product), id)
 	productfeature := &ProductFeature{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, productfeature)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, productfeature)
 	return productfeature, err
 }
 
@@ -59,7 +63,7 @@ func (c v1ProductFeatureService) Delete(ctx context.Context, id string, params *
 	path := FormatURLPath(
 		"/v1/products/%s/features/%s", StringValue(params.Product), id)
 	productfeature := &ProductFeature{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, productfeature)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, productfeature)
 	return productfeature, err
 }
 
@@ -77,7 +81,7 @@ func (c v1ProductFeatureService) List(ctx context.Context, listParams *ProductFe
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

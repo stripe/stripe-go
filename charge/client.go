@@ -21,12 +21,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "charge.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // This method is deprecated and will be removed soon. If your integration uses it, you need to update it to use a different payment flow, such as [the Payment Intents API](https://docs.stripe.com/docs/payments/payment-intents).
@@ -41,7 +50,7 @@ func New(params *stripe.ChargeParams) (*stripe.Charge, error) {
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 func (c Client) New(params *stripe.ChargeParams) (*stripe.Charge, error) {
 	charge := &stripe.Charge{}
-	err := c.B.Call(http.MethodPost, "/v1/charges", c.Key, params, charge)
+	err := c.B.Call(http.MethodPost, "/v1/charges", c.apiKey(), params, charge)
 	return charge, err
 }
 
@@ -58,7 +67,7 @@ func Get(id string, params *stripe.ChargeParams) (*stripe.Charge, error) {
 func (c Client) Get(id string, params *stripe.ChargeParams) (*stripe.Charge, error) {
 	path := stripe.FormatURLPath("/v1/charges/%s", id)
 	charge := &stripe.Charge{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, charge)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, charge)
 	return charge, err
 }
 
@@ -75,7 +84,7 @@ func Update(id string, params *stripe.ChargeParams) (*stripe.Charge, error) {
 func (c Client) Update(id string, params *stripe.ChargeParams) (*stripe.Charge, error) {
 	path := stripe.FormatURLPath("/v1/charges/%s", id)
 	charge := &stripe.Charge{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, charge)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, charge)
 	return charge, err
 }
 
@@ -92,7 +101,7 @@ func Capture(id string, params *stripe.ChargeCaptureParams) (*stripe.Charge, err
 func (c Client) Capture(id string, params *stripe.ChargeCaptureParams) (*stripe.Charge, error) {
 	path := stripe.FormatURLPath("/v1/charges/%s/capture", id)
 	charge := &stripe.Charge{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, charge)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, charge)
 	return charge, err
 }
 
@@ -110,7 +119,7 @@ func (c Client) List(listParams *stripe.ChargeListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.ChargeList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/charges", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/charges", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -159,7 +168,7 @@ func (c Client) Search(params *stripe.ChargeSearchParams) *SearchIter {
 	return &SearchIter{
 		SearchIter: stripe.GetSearchIter(params, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.SearchContainer, error) {
 			list := &stripe.ChargeSearchResult{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/charges/search", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/charges/search", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -188,6 +197,6 @@ func (i *SearchIter) ChargeSearchResult() *stripe.ChargeSearchResult {
 	return i.SearchResult().(*stripe.ChargeSearchResult)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

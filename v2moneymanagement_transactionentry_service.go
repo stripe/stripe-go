@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementTransactionEntryService is used to invoke transactionentry related APIs.
 type v2MoneyManagementTransactionEntryService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementTransactionEntryService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementTransactionEntryService{...}")
+}
+
+func (c v2MoneyManagementTransactionEntryService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of a TransactionEntry by ID.
@@ -31,7 +35,7 @@ func (c v2MoneyManagementTransactionEntryService) Retrieve(ctx context.Context, 
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/transaction_entries/%s", id)
 	transactionentry := &V2MoneyManagementTransactionEntry{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, transactionentry)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, transactionentry)
 	return transactionentry, err
 }
 
@@ -46,7 +50,7 @@ func (c v2MoneyManagementTransactionEntryService) List(ctx context.Context, list
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementTransactionEntry]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

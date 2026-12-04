@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementReceivedCreditService is used to invoke receivedcredit related APIs.
 type v2MoneyManagementReceivedCreditService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementReceivedCreditService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementReceivedCreditService{...}")
+}
+
+func (c v2MoneyManagementReceivedCreditService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieve a ReceivedCredit by ID.
@@ -31,7 +35,7 @@ func (c v2MoneyManagementReceivedCreditService) Retrieve(ctx context.Context, id
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/received_credits/%s", id)
 	receivedcredit := &V2MoneyManagementReceivedCredit{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, receivedcredit)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, receivedcredit)
 	return receivedcredit, err
 }
 
@@ -46,7 +50,7 @@ func (c v2MoneyManagementReceivedCreditService) List(ctx context.Context, listPa
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementReceivedCredit]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

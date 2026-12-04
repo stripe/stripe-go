@@ -21,12 +21,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "account.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Retrieves the details of a Financial Connections Account.
@@ -42,7 +51,7 @@ func GetByID(id string, params *stripe.FinancialConnectionsAccountParams) (*stri
 func (c Client) GetByID(id string, params *stripe.FinancialConnectionsAccountParams) (*stripe.FinancialConnectionsAccount, error) {
 	path := stripe.FormatURLPath("/v1/financial_connections/accounts/%s", id)
 	account := &stripe.FinancialConnectionsAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, account)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -60,7 +69,7 @@ func (c Client) Disconnect(id string, params *stripe.FinancialConnectionsAccount
 	path := stripe.FormatURLPath(
 		"/v1/financial_connections/accounts/%s/disconnect", id)
 	account := &stripe.FinancialConnectionsAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -78,7 +87,7 @@ func (c Client) Refresh(id string, params *stripe.FinancialConnectionsAccountRef
 	path := stripe.FormatURLPath(
 		"/v1/financial_connections/accounts/%s/refresh", id)
 	account := &stripe.FinancialConnectionsAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -96,7 +105,7 @@ func (c Client) Subscribe(id string, params *stripe.FinancialConnectionsAccountS
 	path := stripe.FormatURLPath(
 		"/v1/financial_connections/accounts/%s/subscribe", id)
 	account := &stripe.FinancialConnectionsAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -114,7 +123,7 @@ func (c Client) Unsubscribe(id string, params *stripe.FinancialConnectionsAccoun
 	path := stripe.FormatURLPath(
 		"/v1/financial_connections/accounts/%s/unsubscribe", id)
 	account := &stripe.FinancialConnectionsAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -132,7 +141,7 @@ func (c Client) List(listParams *stripe.FinancialConnectionsAccountListParams) *
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.FinancialConnectionsAccountList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/financial_connections/accounts", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/financial_connections/accounts", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -178,7 +187,7 @@ func (c Client) ListOwners(listParams *stripe.FinancialConnectionsAccountListOwn
 	return &OwnerIter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.FinancialConnectionsAccountOwnerList{}
-			err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -207,6 +216,6 @@ func (i *OwnerIter) FinancialConnectionsAccountOwnerList() *stripe.FinancialConn
 	return i.List().(*stripe.FinancialConnectionsAccountOwnerList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

@@ -15,12 +15,16 @@ import (
 // v1TaxSettingsService is used to invoke /v1/tax/settings APIs.
 type v1TaxSettingsService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TaxSettingsService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TaxSettingsService{...}")
+}
+
+func (c v1TaxSettingsService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves Tax Settings for a merchant.
@@ -30,7 +34,8 @@ func (c v1TaxSettingsService) Retrieve(ctx context.Context, params *TaxSettingsR
 	}
 	params.Context = ctx
 	settings := &TaxSettings{}
-	err := c.B.Call(http.MethodGet, "/v1/tax/settings", c.Key, params, settings)
+	err := c.B.Call(
+		http.MethodGet, "/v1/tax/settings", c.apiKey(), params, settings)
 	return settings, err
 }
 
@@ -41,6 +46,7 @@ func (c v1TaxSettingsService) Update(ctx context.Context, params *TaxSettingsUpd
 	}
 	params.Context = ctx
 	settings := &TaxSettings{}
-	err := c.B.Call(http.MethodPost, "/v1/tax/settings", c.Key, params, settings)
+	err := c.B.Call(
+		http.MethodPost, "/v1/tax/settings", c.apiKey(), params, settings)
 	return settings, err
 }

@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "authorization.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Create a test-mode authorization.
@@ -41,7 +50,7 @@ func New(params *stripe.TestHelpersIssuingAuthorizationParams) (*stripe.IssuingA
 func (c Client) New(params *stripe.TestHelpersIssuingAuthorizationParams) (*stripe.IssuingAuthorization, error) {
 	authorization := &stripe.IssuingAuthorization{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/test_helpers/issuing/authorizations", c.Key, params, authorization)
+		http.MethodPost, "/v1/test_helpers/issuing/authorizations", c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -59,7 +68,7 @@ func (c Client) Capture(id string, params *stripe.TestHelpersIssuingAuthorizatio
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/capture", id)
 	authorization := &stripe.IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -77,7 +86,7 @@ func (c Client) Expire(id string, params *stripe.TestHelpersIssuingAuthorization
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/expire", id)
 	authorization := &stripe.IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -95,7 +104,7 @@ func (c Client) FinalizeAmount(id string, params *stripe.TestHelpersIssuingAutho
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/finalize_amount", id)
 	authorization := &stripe.IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -113,7 +122,7 @@ func (c Client) Increment(id string, params *stripe.TestHelpersIssuingAuthorizat
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/increment", id)
 	authorization := &stripe.IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -131,7 +140,7 @@ func (c Client) Respond(id string, params *stripe.TestHelpersIssuingAuthorizatio
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/fraud_challenges/respond", id)
 	authorization := &stripe.IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -149,10 +158,10 @@ func (c Client) Reverse(id string, params *stripe.TestHelpersIssuingAuthorizatio
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/reverse", id)
 	authorization := &stripe.IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

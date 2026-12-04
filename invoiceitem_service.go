@@ -17,12 +17,16 @@ import (
 // v1InvoiceItemService is used to invoke /v1/invoiceitems APIs.
 type v1InvoiceItemService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1InvoiceItemService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1InvoiceItemService{...}")
+}
+
+func (c v1InvoiceItemService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates an item to be added to a draft invoice (up to 250 items per invoice). If no invoice is specified, the item will be on the next invoice created for the customer specified.
@@ -33,7 +37,7 @@ func (c v1InvoiceItemService) Create(ctx context.Context, params *InvoiceItemCre
 	params.Context = ctx
 	invoiceitem := &InvoiceItem{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/invoiceitems", c.Key, params, invoiceitem)
+		http.MethodPost, "/v1/invoiceitems", c.apiKey(), params, invoiceitem)
 	return invoiceitem, err
 }
 
@@ -45,7 +49,7 @@ func (c v1InvoiceItemService) Retrieve(ctx context.Context, id string, params *I
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoiceitems/%s", id)
 	invoiceitem := &InvoiceItem{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, invoiceitem)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, invoiceitem)
 	return invoiceitem, err
 }
 
@@ -57,7 +61,7 @@ func (c v1InvoiceItemService) Update(ctx context.Context, id string, params *Inv
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoiceitems/%s", id)
 	invoiceitem := &InvoiceItem{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoiceitem)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoiceitem)
 	return invoiceitem, err
 }
 
@@ -69,7 +73,7 @@ func (c v1InvoiceItemService) Delete(ctx context.Context, id string, params *Inv
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoiceitems/%s", id)
 	invoiceitem := &InvoiceItem{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, invoiceitem)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, invoiceitem)
 	return invoiceitem, err
 }
 
@@ -85,7 +89,7 @@ func (c v1InvoiceItemService) List(ctx context.Context, listParams *InvoiceItemL
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/invoiceitems", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/invoiceitems", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -17,12 +17,16 @@ import (
 // v1ReviewService is used to invoke /v1/reviews APIs.
 type v1ReviewService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ReviewService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ReviewService{...}")
+}
+
+func (c v1ReviewService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves a Review object.
@@ -33,7 +37,7 @@ func (c v1ReviewService) Retrieve(ctx context.Context, id string, params *Review
 	params.Context = ctx
 	path := FormatURLPath("/v1/reviews/%s", id)
 	review := &Review{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, review)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, review)
 	return review, err
 }
 
@@ -45,7 +49,7 @@ func (c v1ReviewService) Approve(ctx context.Context, id string, params *ReviewA
 	params.Context = ctx
 	path := FormatURLPath("/v1/reviews/%s/approve", id)
 	review := &Review{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, review)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, review)
 	return review, err
 }
 
@@ -61,7 +65,7 @@ func (c v1ReviewService) List(ctx context.Context, listParams *ReviewListParams)
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/reviews", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/reviews", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

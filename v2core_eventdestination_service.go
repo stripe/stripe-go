@@ -15,12 +15,16 @@ import (
 // v2CoreEventDestinationService is used to invoke eventdestination related APIs.
 type v2CoreEventDestinationService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2CoreEventDestinationService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2CoreEventDestinationService{...}")
+}
+
+func (c v2CoreEventDestinationService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create a new event destination.
@@ -31,7 +35,7 @@ func (c v2CoreEventDestinationService) Create(ctx context.Context, params *V2Cor
 	params.Context = ctx
 	eventdestination := &V2CoreEventDestination{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/core/event_destinations", c.Key, params, eventdestination)
+		http.MethodPost, "/v2/core/event_destinations", c.apiKey(), params, eventdestination)
 	return eventdestination, err
 }
 
@@ -43,7 +47,7 @@ func (c v2CoreEventDestinationService) Retrieve(ctx context.Context, id string, 
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/event_destinations/%s", id)
 	eventdestination := &V2CoreEventDestination{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, eventdestination)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, eventdestination)
 	return eventdestination, err
 }
 
@@ -55,7 +59,7 @@ func (c v2CoreEventDestinationService) Update(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/event_destinations/%s", id)
 	eventdestination := &V2CoreEventDestination{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, eventdestination)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, eventdestination)
 	return eventdestination, err
 }
 
@@ -67,7 +71,7 @@ func (c v2CoreEventDestinationService) Delete(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/event_destinations/%s", id)
 	deletedObj := &V2DeletedObject{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, deletedObj)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, deletedObj)
 	return deletedObj, err
 }
 
@@ -79,7 +83,7 @@ func (c v2CoreEventDestinationService) Disable(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/event_destinations/%s/disable", id)
 	eventdestination := &V2CoreEventDestination{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, eventdestination)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, eventdestination)
 	return eventdestination, err
 }
 
@@ -91,7 +95,7 @@ func (c v2CoreEventDestinationService) Enable(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/event_destinations/%s/enable", id)
 	eventdestination := &V2CoreEventDestination{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, eventdestination)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, eventdestination)
 	return eventdestination, err
 }
 
@@ -103,11 +107,11 @@ func (c v2CoreEventDestinationService) Ping(ctx context.Context, id string, para
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/event_destinations/%s/ping", id)
 	raw := &V2CoreRawEvent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, raw)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, raw)
 	if err != nil {
 		return nil, err
 	}
-	return ConvertRawEvent(raw, c.B, c.Key)
+	return ConvertRawEvent(raw, c.B, c.apiKey())
 }
 
 // Lists all event destinations.
@@ -121,7 +125,7 @@ func (c v2CoreEventDestinationService) List(ctx context.Context, listParams *V2C
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2CoreEventDestination]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

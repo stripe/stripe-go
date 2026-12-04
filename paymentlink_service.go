@@ -17,12 +17,16 @@ import (
 // v1PaymentLinkService is used to invoke /v1/payment_links APIs.
 type v1PaymentLinkService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PaymentLinkService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PaymentLinkService{...}")
+}
+
+func (c v1PaymentLinkService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a payment link.
@@ -33,7 +37,7 @@ func (c v1PaymentLinkService) Create(ctx context.Context, params *PaymentLinkCre
 	params.Context = ctx
 	paymentlink := &PaymentLink{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/payment_links", c.Key, params, paymentlink)
+		http.MethodPost, "/v1/payment_links", c.apiKey(), params, paymentlink)
 	return paymentlink, err
 }
 
@@ -45,7 +49,7 @@ func (c v1PaymentLinkService) Retrieve(ctx context.Context, id string, params *P
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_links/%s", id)
 	paymentlink := &PaymentLink{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, paymentlink)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, paymentlink)
 	return paymentlink, err
 }
 
@@ -57,7 +61,7 @@ func (c v1PaymentLinkService) Update(ctx context.Context, id string, params *Pay
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_links/%s", id)
 	paymentlink := &PaymentLink{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentlink)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentlink)
 	return paymentlink, err
 }
 
@@ -73,7 +77,7 @@ func (c v1PaymentLinkService) List(ctx context.Context, listParams *PaymentLinkL
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/payment_links", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/payment_links", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -92,7 +96,7 @@ func (c v1PaymentLinkService) ListLineItems(ctx context.Context, listParams *Pay
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -15,12 +15,16 @@ import (
 // v1TestHelpersIssuingAuthorizationService is used to invoke /v1/issuing/authorizations APIs.
 type v1TestHelpersIssuingAuthorizationService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersIssuingAuthorizationService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersIssuingAuthorizationService{...}")
+}
+
+func (c v1TestHelpersIssuingAuthorizationService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create a test-mode authorization.
@@ -31,7 +35,7 @@ func (c v1TestHelpersIssuingAuthorizationService) Create(ctx context.Context, pa
 	params.Context = ctx
 	authorization := &IssuingAuthorization{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/test_helpers/issuing/authorizations", c.Key, params, authorization)
+		http.MethodPost, "/v1/test_helpers/issuing/authorizations", c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -44,7 +48,7 @@ func (c v1TestHelpersIssuingAuthorizationService) Capture(ctx context.Context, i
 	path := FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/capture", id)
 	authorization := &IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -56,7 +60,7 @@ func (c v1TestHelpersIssuingAuthorizationService) Expire(ctx context.Context, id
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/issuing/authorizations/%s/expire", id)
 	authorization := &IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -69,7 +73,7 @@ func (c v1TestHelpersIssuingAuthorizationService) FinalizeAmount(ctx context.Con
 	path := FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/finalize_amount", id)
 	authorization := &IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -82,7 +86,7 @@ func (c v1TestHelpersIssuingAuthorizationService) Increment(ctx context.Context,
 	path := FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/increment", id)
 	authorization := &IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -95,7 +99,7 @@ func (c v1TestHelpersIssuingAuthorizationService) Respond(ctx context.Context, i
 	path := FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/fraud_challenges/respond", id)
 	authorization := &IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -108,6 +112,6 @@ func (c v1TestHelpersIssuingAuthorizationService) Reverse(ctx context.Context, i
 	path := FormatURLPath(
 		"/v1/test_helpers/issuing/authorizations/%s/reverse", id)
 	authorization := &IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }

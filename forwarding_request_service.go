@@ -17,12 +17,16 @@ import (
 // v1ForwardingRequestService is used to invoke /v1/forwarding/requests APIs.
 type v1ForwardingRequestService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ForwardingRequestService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ForwardingRequestService{...}")
+}
+
+func (c v1ForwardingRequestService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a ForwardingRequest object.
@@ -33,7 +37,7 @@ func (c v1ForwardingRequestService) Create(ctx context.Context, params *Forwardi
 	params.Context = ctx
 	request := &ForwardingRequest{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/forwarding/requests", c.Key, params, request)
+		http.MethodPost, "/v1/forwarding/requests", c.apiKey(), params, request)
 	return request, err
 }
 
@@ -45,7 +49,7 @@ func (c v1ForwardingRequestService) Retrieve(ctx context.Context, id string, par
 	params.Context = ctx
 	path := FormatURLPath("/v1/forwarding/requests/%s", id)
 	request := &ForwardingRequest{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, request)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, request)
 	return request, err
 }
 
@@ -61,7 +65,7 @@ func (c v1ForwardingRequestService) List(ctx context.Context, listParams *Forwar
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/forwarding/requests", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/forwarding/requests", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

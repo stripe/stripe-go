@@ -17,12 +17,16 @@ import (
 // v1EventService is used to invoke /v1/events APIs.
 type v1EventService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1EventService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1EventService{...}")
+}
+
+func (c v1EventService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of an event if it was created in the last 30 days. Supply the unique identifier of the event, which you might have received in a webhook.
@@ -33,7 +37,7 @@ func (c v1EventService) Retrieve(ctx context.Context, id string, params *EventRe
 	params.Context = ctx
 	path := FormatURLPath("/v1/events/%s", id)
 	event := &Event{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, event)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, event)
 	return event, err
 }
 
@@ -49,7 +53,7 @@ func (c v1EventService) List(ctx context.Context, listParams *EventListParams) *
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/events", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/events", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

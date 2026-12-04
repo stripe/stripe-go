@@ -21,12 +21,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "promotioncode.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // A promotion code points to an underlying promotion. You can optionally restrict the code to a specific customer, redemption limit, and expiration date.
@@ -42,7 +51,7 @@ func New(params *stripe.PromotionCodeParams) (*stripe.PromotionCode, error) {
 func (c Client) New(params *stripe.PromotionCodeParams) (*stripe.PromotionCode, error) {
 	promotioncode := &stripe.PromotionCode{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/promotion_codes", c.Key, params, promotioncode)
+		http.MethodPost, "/v1/promotion_codes", c.apiKey(), params, promotioncode)
 	return promotioncode, err
 }
 
@@ -59,7 +68,7 @@ func Get(id string, params *stripe.PromotionCodeParams) (*stripe.PromotionCode, 
 func (c Client) Get(id string, params *stripe.PromotionCodeParams) (*stripe.PromotionCode, error) {
 	path := stripe.FormatURLPath("/v1/promotion_codes/%s", id)
 	promotioncode := &stripe.PromotionCode{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, promotioncode)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, promotioncode)
 	return promotioncode, err
 }
 
@@ -76,7 +85,7 @@ func Update(id string, params *stripe.PromotionCodeParams) (*stripe.PromotionCod
 func (c Client) Update(id string, params *stripe.PromotionCodeParams) (*stripe.PromotionCode, error) {
 	path := stripe.FormatURLPath("/v1/promotion_codes/%s", id)
 	promotioncode := &stripe.PromotionCode{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, promotioncode)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, promotioncode)
 	return promotioncode, err
 }
 
@@ -94,7 +103,7 @@ func (c Client) List(listParams *stripe.PromotionCodeListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.PromotionCodeList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/promotion_codes", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/promotion_codes", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -123,6 +132,6 @@ func (i *Iter) PromotionCodeList() *stripe.PromotionCodeList {
 	return i.List().(*stripe.PromotionCodeList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

@@ -17,12 +17,16 @@ import (
 // v1CountrySpecService is used to invoke /v1/country_specs APIs.
 type v1CountrySpecService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1CountrySpecService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1CountrySpecService{...}")
+}
+
+func (c v1CountrySpecService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Returns a Country Spec for a given Country code.
@@ -33,7 +37,7 @@ func (c v1CountrySpecService) Retrieve(ctx context.Context, id string, params *C
 	params.Context = ctx
 	path := FormatURLPath("/v1/country_specs/%s", id)
 	countryspec := &CountrySpec{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, countryspec)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, countryspec)
 	return countryspec, err
 }
 
@@ -49,7 +53,7 @@ func (c v1CountrySpecService) List(ctx context.Context, listParams *CountrySpecL
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/country_specs", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/country_specs", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

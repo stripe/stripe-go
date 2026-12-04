@@ -15,12 +15,16 @@ import (
 // v1TestHelpersCustomerService is used to invoke /v1/customers APIs.
 type v1TestHelpersCustomerService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersCustomerService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersCustomerService{...}")
+}
+
+func (c v1TestHelpersCustomerService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create a test incoming bank transfer
@@ -32,6 +36,6 @@ func (c v1TestHelpersCustomerService) FundCashBalance(ctx context.Context, id st
 	path := FormatURLPath("/v1/test_helpers/customers/%s/fund_cash_balance", id)
 	customercashbalancetransaction := &CustomerCashBalanceTransaction{}
 	err := c.B.Call(
-		http.MethodPost, path, c.Key, params, customercashbalancetransaction)
+		http.MethodPost, path, c.apiKey(), params, customercashbalancetransaction)
 	return customercashbalancetransaction, err
 }

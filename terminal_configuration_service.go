@@ -17,12 +17,16 @@ import (
 // v1TerminalConfigurationService is used to invoke /v1/terminal/configurations APIs.
 type v1TerminalConfigurationService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TerminalConfigurationService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TerminalConfigurationService{...}")
+}
+
+func (c v1TerminalConfigurationService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new Configuration object.
@@ -33,7 +37,7 @@ func (c v1TerminalConfigurationService) Create(ctx context.Context, params *Term
 	params.Context = ctx
 	configuration := &TerminalConfiguration{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/terminal/configurations", c.Key, params, configuration)
+		http.MethodPost, "/v1/terminal/configurations", c.apiKey(), params, configuration)
 	return configuration, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TerminalConfigurationService) Retrieve(ctx context.Context, id string,
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/configurations/%s", id)
 	configuration := &TerminalConfiguration{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, configuration)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, configuration)
 	return configuration, err
 }
 
@@ -57,7 +61,7 @@ func (c v1TerminalConfigurationService) Update(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/configurations/%s", id)
 	configuration := &TerminalConfiguration{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, configuration)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, configuration)
 	return configuration, err
 }
 
@@ -69,7 +73,7 @@ func (c v1TerminalConfigurationService) Delete(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/configurations/%s", id)
 	configuration := &TerminalConfiguration{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, configuration)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, configuration)
 	return configuration, err
 }
 
@@ -85,7 +89,7 @@ func (c v1TerminalConfigurationService) List(ctx context.Context, listParams *Te
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/terminal/configurations", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/terminal/configurations", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

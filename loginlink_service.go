@@ -15,12 +15,16 @@ import (
 // v1LoginLinkService is used to invoke /v1/accounts/{account}/login_links APIs.
 type v1LoginLinkService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1LoginLinkService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1LoginLinkService{...}")
+}
+
+func (c v1LoginLinkService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a login link for a connected account to access the Express Dashboard.
@@ -34,6 +38,6 @@ func (c v1LoginLinkService) Create(ctx context.Context, params *LoginLinkCreateP
 	path := FormatURLPath(
 		"/v1/accounts/%s/login_links", StringValue(params.Account))
 	loginlink := &LoginLink{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, loginlink)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, loginlink)
 	return loginlink, err
 }

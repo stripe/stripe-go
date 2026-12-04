@@ -17,12 +17,16 @@ import (
 // v1PaymentRecordService is used to invoke /v1/payment_records APIs.
 type v1PaymentRecordService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PaymentRecordService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PaymentRecordService{...}")
+}
+
+func (c v1PaymentRecordService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves a Payment Record with the given ID
@@ -33,7 +37,7 @@ func (c v1PaymentRecordService) Retrieve(ctx context.Context, id string, params 
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_records/%s", id)
 	paymentrecord := &PaymentRecord{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -48,7 +52,7 @@ func (c v1PaymentRecordService) ReportPayment(ctx context.Context, params *Payme
 	params.Context = ctx
 	paymentrecord := &PaymentRecord{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/payment_records/report_payment", c.Key, params, paymentrecord)
+		http.MethodPost, "/v1/payment_records/report_payment", c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -62,7 +66,7 @@ func (c v1PaymentRecordService) ReportPaymentAttempt(ctx context.Context, id str
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_records/%s/report_payment_attempt", id)
 	paymentrecord := &PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -77,7 +81,7 @@ func (c v1PaymentRecordService) ReportPaymentAttemptCanceled(ctx context.Context
 	path := FormatURLPath(
 		"/v1/payment_records/%s/report_payment_attempt_canceled", id)
 	paymentrecord := &PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -92,7 +96,7 @@ func (c v1PaymentRecordService) ReportPaymentAttemptFailed(ctx context.Context, 
 	path := FormatURLPath(
 		"/v1/payment_records/%s/report_payment_attempt_failed", id)
 	paymentrecord := &PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -107,7 +111,7 @@ func (c v1PaymentRecordService) ReportPaymentAttemptGuaranteed(ctx context.Conte
 	path := FormatURLPath(
 		"/v1/payment_records/%s/report_payment_attempt_guaranteed", id)
 	paymentrecord := &PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -120,7 +124,7 @@ func (c v1PaymentRecordService) ReportPaymentAttemptInformational(ctx context.Co
 	path := FormatURLPath(
 		"/v1/payment_records/%s/report_payment_attempt_informational", id)
 	paymentrecord := &PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -134,7 +138,7 @@ func (c v1PaymentRecordService) ReportRefund(ctx context.Context, id string, par
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_records/%s/report_refund", id)
 	paymentrecord := &PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -150,7 +154,7 @@ func (c v1PaymentRecordService) List(ctx context.Context, listParams *PaymentRec
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/payment_records", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/payment_records", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -10,7 +10,12 @@ import (
 // Client is used to invoke raw requests against the specified backend
 type Client struct {
 	B   stripe.RawRequestBackend
-	Key string `json:"-"`
+	key *string
+}
+
+// NewClient creates a raw request client with the given API key and backend.
+func NewClient(key string, b stripe.RawRequestBackend) *Client {
+	return &Client{B: b, key: &key}
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
@@ -19,5 +24,5 @@ func (c Client) Format(f fmt.State, verb rune) {
 }
 
 func (c Client) RawRequest(method string, path string, content string, params *stripe.RawParams) (*stripe.APIResponse, error) {
-	return c.B.RawRequest(method, path, c.Key, content, params)
+	return c.B.RawRequest(method, path, stripe.StringValue(c.key), content, params)
 }

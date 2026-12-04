@@ -17,12 +17,16 @@ import (
 // v1ClimateSupplierService is used to invoke /v1/climate/suppliers APIs.
 type v1ClimateSupplierService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ClimateSupplierService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ClimateSupplierService{...}")
+}
+
+func (c v1ClimateSupplierService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves a Climate supplier object.
@@ -33,7 +37,7 @@ func (c v1ClimateSupplierService) Retrieve(ctx context.Context, id string, param
 	params.Context = ctx
 	path := FormatURLPath("/v1/climate/suppliers/%s", id)
 	supplier := &ClimateSupplier{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, supplier)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, supplier)
 	return supplier, err
 }
 
@@ -49,7 +53,7 @@ func (c v1ClimateSupplierService) List(ctx context.Context, listParams *ClimateS
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/climate/suppliers", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/climate/suppliers", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -17,12 +17,16 @@ import (
 // v1TreasuryDebitReversalService is used to invoke /v1/treasury/debit_reversals APIs.
 type v1TreasuryDebitReversalService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TreasuryDebitReversalService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TreasuryDebitReversalService{...}")
+}
+
+func (c v1TreasuryDebitReversalService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Reverses a ReceivedDebit and creates a DebitReversal object.
@@ -33,7 +37,7 @@ func (c v1TreasuryDebitReversalService) Create(ctx context.Context, params *Trea
 	params.Context = ctx
 	debitreversal := &TreasuryDebitReversal{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/treasury/debit_reversals", c.Key, params, debitreversal)
+		http.MethodPost, "/v1/treasury/debit_reversals", c.apiKey(), params, debitreversal)
 	return debitreversal, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TreasuryDebitReversalService) Retrieve(ctx context.Context, id string,
 	params.Context = ctx
 	path := FormatURLPath("/v1/treasury/debit_reversals/%s", id)
 	debitreversal := &TreasuryDebitReversal{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, debitreversal)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, debitreversal)
 	return debitreversal, err
 }
 
@@ -61,7 +65,7 @@ func (c v1TreasuryDebitReversalService) List(ctx context.Context, listParams *Tr
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/debit_reversals", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/debit_reversals", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

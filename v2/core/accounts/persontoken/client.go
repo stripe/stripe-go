@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "persontoken.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Creates a single-use token that represents the details for a person. Use this when you create or update persons associated with an Account v2. Learn more about [account tokens](https://docs.stripe.com/connect/account-tokens).
@@ -39,7 +48,7 @@ func (c Client) New(params *stripe.V2CoreAccountsPersonTokenParams) (*stripe.V2C
 	path := stripe.FormatURLPath(
 		"/v2/core/accounts/%s/person_tokens", stripe.StringValue(params.AccountID))
 	accountpersontoken := &stripe.V2CoreAccountPersonToken{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, accountpersontoken)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, accountpersontoken)
 	return accountpersontoken, err
 }
 
@@ -53,6 +62,6 @@ func (c Client) Get(id string, params *stripe.V2CoreAccountsPersonTokenParams) (
 		"/v2/core/accounts/%s/person_tokens/%s", stripe.StringValue(
 			params.AccountID), id)
 	accountpersontoken := &stripe.V2CoreAccountPersonToken{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, accountpersontoken)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, accountpersontoken)
 	return accountpersontoken, err
 }

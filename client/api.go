@@ -565,182 +565,247 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 		}
 	}
 
-	a.AccountLinks = &accountlink.Client{B: backends.API, Key: key}
-	a.Accounts = &account.Client{B: backends.API, Key: key}
-	a.AccountSessions = &accountsession.Client{B: backends.API, Key: key}
-	a.ApplePayDomains = &applepaydomain.Client{B: backends.API, Key: key}
-	a.ApplicationFees = &applicationfee.Client{B: backends.API, Key: key}
-	a.AppsInstalls = &appsinstall.Client{B: backends.API, Key: key}
-	a.AppsSecrets = &appssecret.Client{B: backends.API, Key: key}
-	a.Balance = &balance.Client{B: backends.API, Key: key}
-	a.BalanceSettings = &balancesettings.Client{B: backends.API, Key: key}
-	a.BalanceTransactions = &balancetransaction.Client{B: backends.API, Key: key}
-	a.BankAccounts = &bankaccount.Client{B: backends.API, Key: key}
-	a.BillingAlerts = &billingalert.Client{B: backends.API, Key: key}
-	a.BillingCreditBalanceSummary = &billingcreditbalancesummary.Client{B: backends.API, Key: key}
-	a.BillingCreditBalanceTransactions = &billingcreditbalancetransaction.Client{B: backends.API, Key: key}
-	a.BillingCreditGrants = &billingcreditgrant.Client{B: backends.API, Key: key}
-	a.BillingFeedbackOptions = &billingfeedbackoption.Client{B: backends.API, Key: key}
-	a.BillingMeterEventAdjustments = &billingmetereventadjustment.Client{B: backends.API, Key: key}
-	a.BillingMeterEvents = &billingmeterevent.Client{B: backends.API, Key: key}
-	a.BillingMeterEventSummaries = &billingmetereventsummary.Client{B: backends.API, Key: key}
-	a.BillingMeters = &billingmeter.Client{B: backends.API, Key: key}
-	a.BillingPortalConfigurations = &billingportalconfiguration.Client{B: backends.API, Key: key}
-	a.BillingPortalSessions = &billingportalsession.Client{B: backends.API, Key: key}
-	a.Capabilities = &capability.Client{B: backends.API, Key: key}
-	a.Cards = &card.Client{B: backends.API, Key: key}
-	a.CashBalances = &cashbalance.Client{B: backends.API, Key: key}
-	a.Charges = &charge.Client{B: backends.API, Key: key}
-	a.CheckoutSessions = &checkoutsession.Client{B: backends.API, Key: key}
-	a.ClimateOrders = &climateorder.Client{B: backends.API, Key: key}
-	a.ClimateProducts = &climateproduct.Client{B: backends.API, Key: key}
-	a.ClimateSuppliers = &climatesupplier.Client{B: backends.API, Key: key}
-	a.ConfirmationTokens = &confirmationtoken.Client{B: backends.API, Key: key}
-	a.CountrySpecs = &countryspec.Client{B: backends.API, Key: key}
-	a.Coupons = &coupon.Client{B: backends.API, Key: key}
-	a.CreditNotes = &creditnote.Client{B: backends.API, Key: key}
-	a.CustomerBalanceTransactions = &customerbalancetransaction.Client{B: backends.API, Key: key}
-	a.CustomerCashBalanceTransactions = &customercashbalancetransaction.Client{B: backends.API, Key: key}
-	a.Customers = &customer.Client{B: backends.API, Key: key}
-	a.CustomerSessions = &customersession.Client{B: backends.API, Key: key}
-	a.Disputes = &dispute.Client{B: backends.API, Key: key}
-	a.EntitlementsActiveEntitlements = &entitlementsactiveentitlement.Client{B: backends.API, Key: key}
-	a.EntitlementsFeatures = &entitlementsfeature.Client{B: backends.API, Key: key}
-	a.EphemeralKeys = &ephemeralkey.Client{B: backends.API, Key: key}
-	a.Events = &event.Client{B: backends.API, Key: key}
-	a.FeeRefunds = &feerefund.Client{B: backends.API, Key: key}
-	a.FileLinks = &filelink.Client{B: backends.API, Key: key}
-	a.Files = &file.Client{B: backends.API, BUploads: backends.Uploads, Key: key}
-	a.FinancialConnectionsAccounts = &financialconnectionsaccount.Client{B: backends.API, Key: key}
-	a.FinancialConnectionsSessions = &financialconnectionssession.Client{B: backends.API, Key: key}
-	a.FinancialConnectionsTransactions = &financialconnectionstransaction.Client{B: backends.API, Key: key}
-	a.ForwardingRequests = &forwardingrequest.Client{B: backends.API, Key: key}
-	a.IdentityVerificationReports = &identityverificationreport.Client{B: backends.API, Key: key}
-	a.IdentityVerificationSessions = &identityverificationsession.Client{B: backends.API, Key: key}
-	a.InvoiceItems = &invoiceitem.Client{B: backends.API, Key: key}
-	a.InvoiceLineItems = &invoicelineitem.Client{B: backends.API, Key: key}
-	a.InvoicePayments = &invoicepayment.Client{B: backends.API, Key: key}
-	a.InvoiceRenderingTemplates = &invoicerenderingtemplate.Client{B: backends.API, Key: key}
-	a.Invoices = &invoice.Client{B: backends.API, Key: key}
-	a.IssuingAuthorizations = &issuingauthorization.Client{B: backends.API, Key: key}
-	a.IssuingCardholders = &issuingcardholder.Client{B: backends.API, Key: key}
-	a.IssuingCards = &issuingcard.Client{B: backends.API, Key: key}
-	a.IssuingDisputes = &issuingdispute.Client{B: backends.API, Key: key}
-	a.IssuingPersonalizationDesigns = &issuingpersonalizationdesign.Client{B: backends.API, Key: key}
-	a.IssuingPhysicalBundles = &issuingphysicalbundle.Client{B: backends.API, Key: key}
-	a.IssuingTokens = &issuingtoken.Client{B: backends.API, Key: key}
-	a.IssuingTransactions = &issuingtransaction.Client{B: backends.API, Key: key}
-	a.LoginLinks = &loginlink.Client{B: backends.API, Key: key}
-	a.Mandates = &mandate.Client{B: backends.API, Key: key}
-	a.OAuth = &oauth.Client{B: backends.Connect, Key: key}
-	a.PaymentAttemptRecords = &paymentattemptrecord.Client{B: backends.API, Key: key}
-	a.PaymentIntentAmountDetailsLineItems = &paymentintentamountdetailslineitem.Client{B: backends.API, Key: key}
-	a.PaymentIntents = &paymentintent.Client{B: backends.API, Key: key}
-	a.PaymentLinks = &paymentlink.Client{B: backends.API, Key: key}
-	a.PaymentMethodConfigurations = &paymentmethodconfiguration.Client{B: backends.API, Key: key}
-	a.PaymentMethodDomains = &paymentmethoddomain.Client{B: backends.API, Key: key}
-	a.PaymentMethods = &paymentmethod.Client{B: backends.API, Key: key}
-	a.PaymentRecords = &paymentrecord.Client{B: backends.API, Key: key}
-	a.PaymentSources = &paymentsource.Client{B: backends.API, Key: key}
-	a.Payouts = &payout.Client{B: backends.API, Key: key}
-	a.Persons = &person.Client{B: backends.API, Key: key}
-	a.Plans = &plan.Client{B: backends.API, Key: key}
-	a.Prices = &price.Client{B: backends.API, Key: key}
-	a.ProductCatalogTrialOffers = &productcatalogtrialoffer.Client{B: backends.API, Key: key}
-	a.ProductFeatures = &productfeature.Client{B: backends.API, Key: key}
-	a.Products = &product.Client{B: backends.API, Key: key}
-	a.PromotionCodes = &promotioncode.Client{B: backends.API, Key: key}
-	a.Quotes = &quote.Client{B: backends.API, BUploads: backends.Uploads, Key: key}
-	a.RadarEarlyFraudWarnings = &radarearlyfraudwarning.Client{B: backends.API, Key: key}
-	a.RadarPaymentEvaluations = &radarpaymentevaluation.Client{B: backends.API, Key: key}
-	a.RadarValueListItems = &radarvaluelistitem.Client{B: backends.API, Key: key}
-	a.RadarValueLists = &radarvaluelist.Client{B: backends.API, Key: key}
-	a.Refunds = &refund.Client{B: backends.API, Key: key}
-	a.ReportingReportRuns = &reportingreportrun.Client{B: backends.API, Key: key}
-	a.ReportingReportTypes = &reportingreporttype.Client{B: backends.API, Key: key}
-	a.Reviews = &review.Client{B: backends.API, Key: key}
-	a.SetupAttempts = &setupattempt.Client{B: backends.API, Key: key}
-	a.SetupIntents = &setupintent.Client{B: backends.API, Key: key}
-	a.ShippingRates = &shippingrate.Client{B: backends.API, Key: key}
-	a.SigmaScheduledQueryRuns = &sigmascheduledqueryrun.Client{B: backends.API, Key: key}
-	a.Sources = &source.Client{B: backends.API, Key: key}
-	a.SourceTransactions = &sourcetransaction.Client{B: backends.API, Key: key}
-	a.SubscriptionItems = &subscriptionitem.Client{B: backends.API, Key: key}
-	a.Subscriptions = &subscription.Client{B: backends.API, Key: key}
-	a.SubscriptionSchedules = &subscriptionschedule.Client{B: backends.API, Key: key}
-	a.TaxAssociations = &taxassociation.Client{B: backends.API, Key: key}
-	a.TaxCalculations = &taxcalculation.Client{B: backends.API, Key: key}
-	a.TaxCodes = &taxcode.Client{B: backends.API, Key: key}
-	a.TaxIDs = &taxid.Client{B: backends.API, Key: key}
-	a.TaxLocations = &taxlocation.Client{B: backends.API, Key: key}
-	a.TaxRates = &taxrate.Client{B: backends.API, Key: key}
-	a.TaxRegistrations = &taxregistration.Client{B: backends.API, Key: key}
-	a.TaxSettings = &taxsettings.Client{B: backends.API, Key: key}
-	a.TaxTransactions = &taxtransaction.Client{B: backends.API, Key: key}
-	a.TerminalConfigurations = &terminalconfiguration.Client{B: backends.API, Key: key}
-	a.TerminalConnectionTokens = &terminalconnectiontoken.Client{B: backends.API, Key: key}
-	a.TerminalLocations = &terminallocation.Client{B: backends.API, Key: key}
-	a.TerminalOnboardingLinks = &terminalonboardinglink.Client{B: backends.API, Key: key}
-	a.TerminalReaders = &terminalreader.Client{B: backends.API, Key: key}
-	a.TestHelpersConfirmationTokens = &testhelpersconfirmationtoken.Client{B: backends.API, Key: key}
-	a.TestHelpersCustomers = &testhelperscustomer.Client{B: backends.API, Key: key}
-	a.TestHelpersIssuingAuthorizations = &testhelpersissuingauthorization.Client{B: backends.API, Key: key}
-	a.TestHelpersIssuingCards = &testhelpersissuingcard.Client{B: backends.API, Key: key}
-	a.TestHelpersIssuingPersonalizationDesigns = &testhelpersissuingpersonalizationdesign.Client{B: backends.API, Key: key}
-	a.TestHelpersIssuingTransactions = &testhelpersissuingtransaction.Client{B: backends.API, Key: key}
-	a.TestHelpersRefunds = &testhelpersrefund.Client{B: backends.API, Key: key}
-	a.TestHelpersTerminalReaders = &testhelpersterminalreader.Client{B: backends.API, Key: key}
-	a.TestHelpersTestClocks = &testhelperstestclock.Client{B: backends.API, Key: key}
-	a.TestHelpersTreasuryInboundTransfers = &testhelperstreasuryinboundtransfer.Client{B: backends.API, Key: key}
-	a.TestHelpersTreasuryOutboundPayments = &testhelperstreasuryoutboundpayment.Client{B: backends.API, Key: key}
-	a.TestHelpersTreasuryOutboundTransfers = &testhelperstreasuryoutboundtransfer.Client{B: backends.API, Key: key}
-	a.TestHelpersTreasuryReceivedCredits = &testhelperstreasuryreceivedcredit.Client{B: backends.API, Key: key}
-	a.TestHelpersTreasuryReceivedDebits = &testhelperstreasuryreceiveddebit.Client{B: backends.API, Key: key}
-	a.ThreeDSecureAuthentications = &threedsecureauthentication.Client{B: backends.API, Key: key}
-	a.Tokens = &token.Client{B: backends.API, Key: key}
-	a.Topups = &topup.Client{B: backends.API, Key: key}
-	a.TransferReversals = &transferreversal.Client{B: backends.API, Key: key}
-	a.Transfers = &transfer.Client{B: backends.API, Key: key}
-	a.TreasuryCreditReversals = &treasurycreditreversal.Client{B: backends.API, Key: key}
-	a.TreasuryDebitReversals = &treasurydebitreversal.Client{B: backends.API, Key: key}
-	a.TreasuryFinancialAccounts = &treasuryfinancialaccount.Client{B: backends.API, Key: key}
-	a.TreasuryInboundTransfers = &treasuryinboundtransfer.Client{B: backends.API, Key: key}
-	a.TreasuryOutboundPayments = &treasuryoutboundpayment.Client{B: backends.API, Key: key}
-	a.TreasuryOutboundTransfers = &treasuryoutboundtransfer.Client{B: backends.API, Key: key}
-	a.TreasuryReceivedCredits = &treasuryreceivedcredit.Client{B: backends.API, Key: key}
-	a.TreasuryReceivedDebits = &treasuryreceiveddebit.Client{B: backends.API, Key: key}
-	a.TreasuryTransactionEntries = &treasurytransactionentry.Client{B: backends.API, Key: key}
-	a.TreasuryTransactions = &treasurytransaction.Client{B: backends.API, Key: key}
-	a.V2BillingMeterEventAdjustments = &v2billingmetereventadjustment.Client{B: backends.API, Key: key}
-	a.V2BillingMeterEvents = &v2billingmeterevent.Client{B: backends.API, Key: key}
-	a.V2BillingMeterEventSessions = &v2billingmetereventsession.Client{B: backends.API, Key: key}
-	a.V2BillingMeterEventStreams = &v2billingmetereventstream.Client{BMeterEvents: backends.MeterEvents, Key: key}
-	a.V2CoreAccountLinks = &v2coreaccountlink.Client{B: backends.API, Key: key}
-	a.V2CoreAccounts = &v2coreaccount.Client{B: backends.API, Key: key}
-	a.V2CoreAccountsPersons = &v2coreaccountsperson.Client{B: backends.API, Key: key}
-	a.V2CoreAccountsPersonTokens = &v2coreaccountspersontoken.Client{B: backends.API, Key: key}
-	a.V2CoreAccountTokens = &v2coreaccounttoken.Client{B: backends.API, Key: key}
-	a.V2CoreClaimableSandboxes = &v2coreclaimablesandbox.Client{B: backends.API, Key: key}
-	a.V2CoreEventDestinations = &v2coreeventdestination.Client{B: backends.API, Key: key}
-	a.V2CoreEvents = &v2coreevent.Client{B: backends.API, Key: key}
-	a.V2CoreVaultGBBankAccounts = &v2corevaultgbbankaccount.Client{B: backends.API, Key: key}
-	a.V2CoreVaultUSBankAccounts = &v2corevaultusbankaccount.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementAdjustments = &v2moneymanagementadjustment.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementFinancialAccounts = &v2moneymanagementfinancialaccount.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementFinancialAddresses = &v2moneymanagementfinancialaddress.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementInboundTransfers = &v2moneymanagementinboundtransfer.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementOutboundPayments = &v2moneymanagementoutboundpayment.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementOutboundSetupIntents = &v2moneymanagementoutboundsetupintent.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementPayoutIntents = &v2moneymanagementpayoutintent.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementPayoutMethods = &v2moneymanagementpayoutmethod.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementPayoutMethodsBankAccountSpecs = &v2moneymanagementpayoutmethodsbankaccountspec.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementReceivedCredits = &v2moneymanagementreceivedcredit.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementRecipientVerifications = &v2moneymanagementrecipientverification.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementTestHelpersFinancialAddresses = &v2moneymanagementtesthelpersfinancialaddress.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementTransactionEntries = &v2moneymanagementtransactionentry.Client{B: backends.API, Key: key}
-	a.V2MoneyManagementTransactions = &v2moneymanagementtransaction.Client{B: backends.API, Key: key}
-	a.V2TestHelpersMoneyManagements = &v2testhelpersmoneymanagement.Client{B: backends.API, Key: key}
-	a.WebhookEndpoints = &webhookendpoint.Client{B: backends.API, Key: key}
+	a.AccountLinks = accountlink.NewClient(key, backends.API)
+	a.Accounts = account.NewClient(key, backends.API)
+	a.AccountSessions = accountsession.NewClient(key, backends.API)
+	a.ApplePayDomains = applepaydomain.NewClient(key, backends.API)
+	a.ApplicationFees = applicationfee.NewClient(key, backends.API)
+	a.AppsInstalls = appsinstall.NewClient(key, backends.API)
+	a.AppsSecrets = appssecret.NewClient(key, backends.API)
+	a.Balance = balance.NewClient(key, backends.API)
+	a.BalanceSettings = balancesettings.NewClient(key, backends.API)
+	a.BalanceTransactions = balancetransaction.NewClient(key, backends.API)
+	a.BankAccounts = bankaccount.NewClient(key, backends.API)
+	a.BillingAlerts = billingalert.NewClient(key, backends.API)
+	a.BillingCreditBalanceSummary = billingcreditbalancesummary.NewClient(
+		key, backends.API)
+	a.BillingCreditBalanceTransactions = billingcreditbalancetransaction.NewClient(
+		key, backends.API)
+	a.BillingCreditGrants = billingcreditgrant.NewClient(key, backends.API)
+	a.BillingFeedbackOptions = billingfeedbackoption.NewClient(key, backends.API)
+	a.BillingMeterEventAdjustments = billingmetereventadjustment.NewClient(
+		key, backends.API)
+	a.BillingMeterEvents = billingmeterevent.NewClient(key, backends.API)
+	a.BillingMeterEventSummaries = billingmetereventsummary.NewClient(
+		key, backends.API)
+	a.BillingMeters = billingmeter.NewClient(key, backends.API)
+	a.BillingPortalConfigurations = billingportalconfiguration.NewClient(
+		key, backends.API)
+	a.BillingPortalSessions = billingportalsession.NewClient(key, backends.API)
+	a.Capabilities = capability.NewClient(key, backends.API)
+	a.Cards = card.NewClient(key, backends.API)
+	a.CashBalances = cashbalance.NewClient(key, backends.API)
+	a.Charges = charge.NewClient(key, backends.API)
+	a.CheckoutSessions = checkoutsession.NewClient(key, backends.API)
+	a.ClimateOrders = climateorder.NewClient(key, backends.API)
+	a.ClimateProducts = climateproduct.NewClient(key, backends.API)
+	a.ClimateSuppliers = climatesupplier.NewClient(key, backends.API)
+	a.ConfirmationTokens = confirmationtoken.NewClient(key, backends.API)
+	a.CountrySpecs = countryspec.NewClient(key, backends.API)
+	a.Coupons = coupon.NewClient(key, backends.API)
+	a.CreditNotes = creditnote.NewClient(key, backends.API)
+	a.CustomerBalanceTransactions = customerbalancetransaction.NewClient(
+		key, backends.API)
+	a.CustomerCashBalanceTransactions = customercashbalancetransaction.NewClient(
+		key, backends.API)
+	a.Customers = customer.NewClient(key, backends.API)
+	a.CustomerSessions = customersession.NewClient(key, backends.API)
+	a.Disputes = dispute.NewClient(key, backends.API)
+	a.EntitlementsActiveEntitlements = entitlementsactiveentitlement.NewClient(
+		key, backends.API)
+	a.EntitlementsFeatures = entitlementsfeature.NewClient(key, backends.API)
+	a.EphemeralKeys = ephemeralkey.NewClient(key, backends.API)
+	a.Events = event.NewClient(key, backends.API)
+	a.FeeRefunds = feerefund.NewClient(key, backends.API)
+	a.FileLinks = filelink.NewClient(key, backends.API)
+	a.Files = file.NewClient(key, backends.API, backends.Uploads)
+	a.FinancialConnectionsAccounts = financialconnectionsaccount.NewClient(
+		key, backends.API)
+	a.FinancialConnectionsSessions = financialconnectionssession.NewClient(
+		key, backends.API)
+	a.FinancialConnectionsTransactions = financialconnectionstransaction.NewClient(
+		key, backends.API)
+	a.ForwardingRequests = forwardingrequest.NewClient(key, backends.API)
+	a.IdentityVerificationReports = identityverificationreport.NewClient(
+		key, backends.API)
+	a.IdentityVerificationSessions = identityverificationsession.NewClient(
+		key, backends.API)
+	a.InvoiceItems = invoiceitem.NewClient(key, backends.API)
+	a.InvoiceLineItems = invoicelineitem.NewClient(key, backends.API)
+	a.InvoicePayments = invoicepayment.NewClient(key, backends.API)
+	a.InvoiceRenderingTemplates = invoicerenderingtemplate.NewClient(
+		key, backends.API)
+	a.Invoices = invoice.NewClient(key, backends.API)
+	a.IssuingAuthorizations = issuingauthorization.NewClient(key, backends.API)
+	a.IssuingCardholders = issuingcardholder.NewClient(key, backends.API)
+	a.IssuingCards = issuingcard.NewClient(key, backends.API)
+	a.IssuingDisputes = issuingdispute.NewClient(key, backends.API)
+	a.IssuingPersonalizationDesigns = issuingpersonalizationdesign.NewClient(
+		key, backends.API)
+	a.IssuingPhysicalBundles = issuingphysicalbundle.NewClient(key, backends.API)
+	a.IssuingTokens = issuingtoken.NewClient(key, backends.API)
+	a.IssuingTransactions = issuingtransaction.NewClient(key, backends.API)
+	a.LoginLinks = loginlink.NewClient(key, backends.API)
+	a.Mandates = mandate.NewClient(key, backends.API)
+	a.OAuth = oauth.NewClient(key, backends.Connect)
+	a.PaymentAttemptRecords = paymentattemptrecord.NewClient(key, backends.API)
+	a.PaymentIntentAmountDetailsLineItems = paymentintentamountdetailslineitem.NewClient(
+		key, backends.API)
+	a.PaymentIntents = paymentintent.NewClient(key, backends.API)
+	a.PaymentLinks = paymentlink.NewClient(key, backends.API)
+	a.PaymentMethodConfigurations = paymentmethodconfiguration.NewClient(
+		key, backends.API)
+	a.PaymentMethodDomains = paymentmethoddomain.NewClient(key, backends.API)
+	a.PaymentMethods = paymentmethod.NewClient(key, backends.API)
+	a.PaymentRecords = paymentrecord.NewClient(key, backends.API)
+	a.PaymentSources = paymentsource.NewClient(key, backends.API)
+	a.Payouts = payout.NewClient(key, backends.API)
+	a.Persons = person.NewClient(key, backends.API)
+	a.Plans = plan.NewClient(key, backends.API)
+	a.Prices = price.NewClient(key, backends.API)
+	a.ProductCatalogTrialOffers = productcatalogtrialoffer.NewClient(
+		key, backends.API)
+	a.ProductFeatures = productfeature.NewClient(key, backends.API)
+	a.Products = product.NewClient(key, backends.API)
+	a.PromotionCodes = promotioncode.NewClient(key, backends.API)
+	a.Quotes = quote.NewClient(key, backends.API, backends.Uploads)
+	a.RadarEarlyFraudWarnings = radarearlyfraudwarning.NewClient(
+		key, backends.API)
+	a.RadarPaymentEvaluations = radarpaymentevaluation.NewClient(
+		key, backends.API)
+	a.RadarValueListItems = radarvaluelistitem.NewClient(key, backends.API)
+	a.RadarValueLists = radarvaluelist.NewClient(key, backends.API)
+	a.Refunds = refund.NewClient(key, backends.API)
+	a.ReportingReportRuns = reportingreportrun.NewClient(key, backends.API)
+	a.ReportingReportTypes = reportingreporttype.NewClient(key, backends.API)
+	a.Reviews = review.NewClient(key, backends.API)
+	a.SetupAttempts = setupattempt.NewClient(key, backends.API)
+	a.SetupIntents = setupintent.NewClient(key, backends.API)
+	a.ShippingRates = shippingrate.NewClient(key, backends.API)
+	a.SigmaScheduledQueryRuns = sigmascheduledqueryrun.NewClient(
+		key, backends.API)
+	a.Sources = source.NewClient(key, backends.API)
+	a.SourceTransactions = sourcetransaction.NewClient(key, backends.API)
+	a.SubscriptionItems = subscriptionitem.NewClient(key, backends.API)
+	a.Subscriptions = subscription.NewClient(key, backends.API)
+	a.SubscriptionSchedules = subscriptionschedule.NewClient(key, backends.API)
+	a.TaxAssociations = taxassociation.NewClient(key, backends.API)
+	a.TaxCalculations = taxcalculation.NewClient(key, backends.API)
+	a.TaxCodes = taxcode.NewClient(key, backends.API)
+	a.TaxIDs = taxid.NewClient(key, backends.API)
+	a.TaxLocations = taxlocation.NewClient(key, backends.API)
+	a.TaxRates = taxrate.NewClient(key, backends.API)
+	a.TaxRegistrations = taxregistration.NewClient(key, backends.API)
+	a.TaxSettings = taxsettings.NewClient(key, backends.API)
+	a.TaxTransactions = taxtransaction.NewClient(key, backends.API)
+	a.TerminalConfigurations = terminalconfiguration.NewClient(key, backends.API)
+	a.TerminalConnectionTokens = terminalconnectiontoken.NewClient(
+		key, backends.API)
+	a.TerminalLocations = terminallocation.NewClient(key, backends.API)
+	a.TerminalOnboardingLinks = terminalonboardinglink.NewClient(
+		key, backends.API)
+	a.TerminalReaders = terminalreader.NewClient(key, backends.API)
+	a.TestHelpersConfirmationTokens = testhelpersconfirmationtoken.NewClient(
+		key, backends.API)
+	a.TestHelpersCustomers = testhelperscustomer.NewClient(key, backends.API)
+	a.TestHelpersIssuingAuthorizations = testhelpersissuingauthorization.NewClient(
+		key, backends.API)
+	a.TestHelpersIssuingCards = testhelpersissuingcard.NewClient(
+		key, backends.API)
+	a.TestHelpersIssuingPersonalizationDesigns = testhelpersissuingpersonalizationdesign.NewClient(
+		key, backends.API)
+	a.TestHelpersIssuingTransactions = testhelpersissuingtransaction.NewClient(
+		key, backends.API)
+	a.TestHelpersRefunds = testhelpersrefund.NewClient(key, backends.API)
+	a.TestHelpersTerminalReaders = testhelpersterminalreader.NewClient(
+		key, backends.API)
+	a.TestHelpersTestClocks = testhelperstestclock.NewClient(key, backends.API)
+	a.TestHelpersTreasuryInboundTransfers = testhelperstreasuryinboundtransfer.NewClient(
+		key, backends.API)
+	a.TestHelpersTreasuryOutboundPayments = testhelperstreasuryoutboundpayment.NewClient(
+		key, backends.API)
+	a.TestHelpersTreasuryOutboundTransfers = testhelperstreasuryoutboundtransfer.NewClient(
+		key, backends.API)
+	a.TestHelpersTreasuryReceivedCredits = testhelperstreasuryreceivedcredit.NewClient(
+		key, backends.API)
+	a.TestHelpersTreasuryReceivedDebits = testhelperstreasuryreceiveddebit.NewClient(
+		key, backends.API)
+	a.ThreeDSecureAuthentications = threedsecureauthentication.NewClient(
+		key, backends.API)
+	a.Tokens = token.NewClient(key, backends.API)
+	a.Topups = topup.NewClient(key, backends.API)
+	a.TransferReversals = transferreversal.NewClient(key, backends.API)
+	a.Transfers = transfer.NewClient(key, backends.API)
+	a.TreasuryCreditReversals = treasurycreditreversal.NewClient(
+		key, backends.API)
+	a.TreasuryDebitReversals = treasurydebitreversal.NewClient(key, backends.API)
+	a.TreasuryFinancialAccounts = treasuryfinancialaccount.NewClient(
+		key, backends.API)
+	a.TreasuryInboundTransfers = treasuryinboundtransfer.NewClient(
+		key, backends.API)
+	a.TreasuryOutboundPayments = treasuryoutboundpayment.NewClient(
+		key, backends.API)
+	a.TreasuryOutboundTransfers = treasuryoutboundtransfer.NewClient(
+		key, backends.API)
+	a.TreasuryReceivedCredits = treasuryreceivedcredit.NewClient(
+		key, backends.API)
+	a.TreasuryReceivedDebits = treasuryreceiveddebit.NewClient(key, backends.API)
+	a.TreasuryTransactionEntries = treasurytransactionentry.NewClient(
+		key, backends.API)
+	a.TreasuryTransactions = treasurytransaction.NewClient(key, backends.API)
+	a.V2BillingMeterEventAdjustments = v2billingmetereventadjustment.NewClient(
+		key, backends.API)
+	a.V2BillingMeterEvents = v2billingmeterevent.NewClient(key, backends.API)
+	a.V2BillingMeterEventSessions = v2billingmetereventsession.NewClient(
+		key, backends.API)
+	a.V2BillingMeterEventStreams = v2billingmetereventstream.NewClient(
+		key, backends.MeterEvents)
+	a.V2CoreAccountLinks = v2coreaccountlink.NewClient(key, backends.API)
+	a.V2CoreAccounts = v2coreaccount.NewClient(key, backends.API)
+	a.V2CoreAccountsPersons = v2coreaccountsperson.NewClient(key, backends.API)
+	a.V2CoreAccountsPersonTokens = v2coreaccountspersontoken.NewClient(
+		key, backends.API)
+	a.V2CoreAccountTokens = v2coreaccounttoken.NewClient(key, backends.API)
+	a.V2CoreClaimableSandboxes = v2coreclaimablesandbox.NewClient(
+		key, backends.API)
+	a.V2CoreEventDestinations = v2coreeventdestination.NewClient(
+		key, backends.API)
+	a.V2CoreEvents = v2coreevent.NewClient(key, backends.API)
+	a.V2CoreVaultGBBankAccounts = v2corevaultgbbankaccount.NewClient(
+		key, backends.API)
+	a.V2CoreVaultUSBankAccounts = v2corevaultusbankaccount.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementAdjustments = v2moneymanagementadjustment.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementFinancialAccounts = v2moneymanagementfinancialaccount.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementFinancialAddresses = v2moneymanagementfinancialaddress.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementInboundTransfers = v2moneymanagementinboundtransfer.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementOutboundPayments = v2moneymanagementoutboundpayment.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementOutboundSetupIntents = v2moneymanagementoutboundsetupintent.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementPayoutIntents = v2moneymanagementpayoutintent.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementPayoutMethods = v2moneymanagementpayoutmethod.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementPayoutMethodsBankAccountSpecs = v2moneymanagementpayoutmethodsbankaccountspec.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementReceivedCredits = v2moneymanagementreceivedcredit.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementRecipientVerifications = v2moneymanagementrecipientverification.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementTestHelpersFinancialAddresses = v2moneymanagementtesthelpersfinancialaddress.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementTransactionEntries = v2moneymanagementtransactionentry.NewClient(
+		key, backends.API)
+	a.V2MoneyManagementTransactions = v2moneymanagementtransaction.NewClient(
+		key, backends.API)
+	a.V2TestHelpersMoneyManagements = v2testhelpersmoneymanagement.NewClient(
+		key, backends.API)
+	a.WebhookEndpoints = webhookendpoint.NewClient(key, backends.API)
 }
 
 // New creates a new Stripe client with the appropriate secret key

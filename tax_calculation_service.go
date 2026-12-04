@@ -17,12 +17,16 @@ import (
 // v1TaxCalculationService is used to invoke /v1/tax/calculations APIs.
 type v1TaxCalculationService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TaxCalculationService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TaxCalculationService{...}")
+}
+
+func (c v1TaxCalculationService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Calculates tax based on the input and returns a Tax Calculation object.
@@ -33,7 +37,7 @@ func (c v1TaxCalculationService) Create(ctx context.Context, params *TaxCalculat
 	params.Context = ctx
 	calculation := &TaxCalculation{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/tax/calculations", c.Key, params, calculation)
+		http.MethodPost, "/v1/tax/calculations", c.apiKey(), params, calculation)
 	return calculation, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TaxCalculationService) Retrieve(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/tax/calculations/%s", id)
 	calculation := &TaxCalculation{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, calculation)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, calculation)
 	return calculation, err
 }
 
@@ -63,7 +67,7 @@ func (c v1TaxCalculationService) ListLineItems(ctx context.Context, listParams *
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

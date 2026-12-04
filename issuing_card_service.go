@@ -17,12 +17,16 @@ import (
 // v1IssuingCardService is used to invoke /v1/issuing/cards APIs.
 type v1IssuingCardService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1IssuingCardService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1IssuingCardService{...}")
+}
+
+func (c v1IssuingCardService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates an Issuing Card object.
@@ -32,7 +36,8 @@ func (c v1IssuingCardService) Create(ctx context.Context, params *IssuingCardCre
 	}
 	params.Context = ctx
 	card := &IssuingCard{}
-	err := c.B.Call(http.MethodPost, "/v1/issuing/cards", c.Key, params, card)
+	err := c.B.Call(
+		http.MethodPost, "/v1/issuing/cards", c.apiKey(), params, card)
 	return card, err
 }
 
@@ -44,7 +49,7 @@ func (c v1IssuingCardService) Retrieve(ctx context.Context, id string, params *I
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/cards/%s", id)
 	card := &IssuingCard{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, card)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -56,7 +61,7 @@ func (c v1IssuingCardService) Update(ctx context.Context, id string, params *Iss
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/cards/%s", id)
 	card := &IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -72,7 +77,7 @@ func (c v1IssuingCardService) List(ctx context.Context, listParams *IssuingCardL
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/cards", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/cards", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

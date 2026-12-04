@@ -15,12 +15,16 @@ import (
 // v1TestHelpersTreasuryInboundTransferService is used to invoke /v1/treasury/inbound_transfers APIs.
 type v1TestHelpersTreasuryInboundTransferService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersTreasuryInboundTransferService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersTreasuryInboundTransferService{...}")
+}
+
+func (c v1TestHelpersTreasuryInboundTransferService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Transitions a test InboundTransfer to the failed status. The InboundTransfer must already be in the processing state.
@@ -32,7 +36,7 @@ func (c v1TestHelpersTreasuryInboundTransferService) Fail(ctx context.Context, i
 	path := FormatURLPath(
 		"/v1/test_helpers/treasury/inbound_transfers/%s/fail", id)
 	inboundtransfer := &TreasuryInboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, inboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TestHelpersTreasuryInboundTransferService) ReturnInboundTransfer(ctx c
 	path := FormatURLPath(
 		"/v1/test_helpers/treasury/inbound_transfers/%s/return", id)
 	inboundtransfer := &TreasuryInboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, inboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }
 
@@ -58,6 +62,6 @@ func (c v1TestHelpersTreasuryInboundTransferService) Succeed(ctx context.Context
 	path := FormatURLPath(
 		"/v1/test_helpers/treasury/inbound_transfers/%s/succeed", id)
 	inboundtransfer := &TreasuryInboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, inboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }

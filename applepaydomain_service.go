@@ -17,12 +17,16 @@ import (
 // v1ApplePayDomainService is used to invoke /v1/apple_pay/domains APIs.
 type v1ApplePayDomainService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ApplePayDomainService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ApplePayDomainService{...}")
+}
+
+func (c v1ApplePayDomainService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create an apple pay domain.
@@ -33,7 +37,7 @@ func (c v1ApplePayDomainService) Create(ctx context.Context, params *ApplePayDom
 	params.Context = ctx
 	applepaydomain := &ApplePayDomain{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/apple_pay/domains", c.Key, params, applepaydomain)
+		http.MethodPost, "/v1/apple_pay/domains", c.apiKey(), params, applepaydomain)
 	return applepaydomain, err
 }
 
@@ -45,7 +49,7 @@ func (c v1ApplePayDomainService) Retrieve(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/apple_pay/domains/%s", id)
 	applepaydomain := &ApplePayDomain{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, applepaydomain)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, applepaydomain)
 	return applepaydomain, err
 }
 
@@ -57,7 +61,7 @@ func (c v1ApplePayDomainService) Delete(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/apple_pay/domains/%s", id)
 	applepaydomain := &ApplePayDomain{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, applepaydomain)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, applepaydomain)
 	return applepaydomain, err
 }
 
@@ -73,7 +77,7 @@ func (c v1ApplePayDomainService) List(ctx context.Context, listParams *ApplePayD
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/apple_pay/domains", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/apple_pay/domains", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

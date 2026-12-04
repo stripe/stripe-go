@@ -17,12 +17,16 @@ import (
 // v1SubscriptionItemService is used to invoke /v1/subscription_items APIs.
 type v1SubscriptionItemService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1SubscriptionItemService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1SubscriptionItemService{...}")
+}
+
+func (c v1SubscriptionItemService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Adds a new item to an existing subscription. No existing items will be changed or replaced.
@@ -33,7 +37,7 @@ func (c v1SubscriptionItemService) Create(ctx context.Context, params *Subscript
 	params.Context = ctx
 	subscriptionitem := &SubscriptionItem{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/subscription_items", c.Key, params, subscriptionitem)
+		http.MethodPost, "/v1/subscription_items", c.apiKey(), params, subscriptionitem)
 	return subscriptionitem, err
 }
 
@@ -45,7 +49,7 @@ func (c v1SubscriptionItemService) Retrieve(ctx context.Context, id string, para
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscription_items/%s", id)
 	subscriptionitem := &SubscriptionItem{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, subscriptionitem)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, subscriptionitem)
 	return subscriptionitem, err
 }
 
@@ -57,7 +61,7 @@ func (c v1SubscriptionItemService) Update(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscription_items/%s", id)
 	subscriptionitem := &SubscriptionItem{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscriptionitem)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, subscriptionitem)
 	return subscriptionitem, err
 }
 
@@ -69,7 +73,7 @@ func (c v1SubscriptionItemService) Delete(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscription_items/%s", id)
 	subscriptionitem := &SubscriptionItem{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, subscriptionitem)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, subscriptionitem)
 	return subscriptionitem, err
 }
 
@@ -85,7 +89,7 @@ func (c v1SubscriptionItemService) List(ctx context.Context, listParams *Subscri
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/subscription_items", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/subscription_items", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

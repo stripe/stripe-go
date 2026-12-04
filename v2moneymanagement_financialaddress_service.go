@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementFinancialAddressService is used to invoke financialaddress related APIs.
 type v2MoneyManagementFinancialAddressService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementFinancialAddressService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementFinancialAddressService{...}")
+}
+
+func (c v2MoneyManagementFinancialAddressService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create a new FinancialAddress for a FinancialAccount (V2 shape).
@@ -31,7 +35,7 @@ func (c v2MoneyManagementFinancialAddressService) Create(ctx context.Context, pa
 	params.Context = ctx
 	financialaddress := &V2MoneyManagementFinancialAddress{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/money_management/financial_addresses", c.Key, params, financialaddress)
+		http.MethodPost, "/v2/money_management/financial_addresses", c.apiKey(), params, financialaddress)
 	return financialaddress, err
 }
 
@@ -43,7 +47,7 @@ func (c v2MoneyManagementFinancialAddressService) Retrieve(ctx context.Context, 
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/financial_addresses/%s", id)
 	financialaddress := &V2MoneyManagementFinancialAddress{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, financialaddress)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, financialaddress)
 	return financialaddress, err
 }
 
@@ -58,7 +62,7 @@ func (c v2MoneyManagementFinancialAddressService) List(ctx context.Context, list
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementFinancialAddress]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

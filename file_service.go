@@ -18,12 +18,16 @@ import (
 type v1FileService struct {
 	B        Backend
 	BUploads Backend
-	Key      string `json:"-"`
+	key      *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1FileService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1FileService{...}")
+}
+
+func (c v1FileService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // To upload a file to Stripe, you need to send a request of type multipart/form-data. Include the file you want to upload in the request, and the parameters for creating a file.
@@ -40,7 +44,7 @@ func (c v1FileService) Create(ctx context.Context, params *FileCreateParams) (*F
 	}
 	params.Context = ctx
 	file := &File{}
-	err = c.BUploads.CallMultipart(http.MethodPost, "/v1/files", c.Key, boundary, bodyBuffer, &params.Params, file)
+	err = c.BUploads.CallMultipart(http.MethodPost, "/v1/files", c.apiKey(), boundary, bodyBuffer, &params.Params, file)
 	return file, err
 }
 
@@ -52,7 +56,7 @@ func (c v1FileService) Retrieve(ctx context.Context, id string, params *FileRetr
 	params.Context = ctx
 	path := FormatURLPath("/v1/files/%s", id)
 	file := &File{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, file)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, file)
 	return file, err
 }
 
@@ -68,7 +72,7 @@ func (c v1FileService) List(ctx context.Context, listParams *FileListParams) *V1
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/files", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/files", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

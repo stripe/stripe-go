@@ -17,12 +17,16 @@ import (
 // v1BankAccountService is used to invoke bankaccount related APIs.
 type v1BankAccountService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1BankAccountService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1BankAccountService{...}")
+}
+
+func (c v1BankAccountService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create creates a new bank account
@@ -53,7 +57,7 @@ func (c v1BankAccountService) Create(ctx context.Context, params *BankAccountCre
 	// make an explicit call using a form and CallRaw instead of the standard
 	// Call (which takes a set of parameters).
 	bankaccount := &BankAccount{}
-	err := c.B.CallRaw(http.MethodPost, path, c.Key, []byte(body.Encode()), &params.Params, bankaccount)
+	err := c.B.CallRaw(http.MethodPost, path, c.apiKey(), []byte(body.Encode()), &params.Params, bankaccount)
 	return bankaccount, err
 }
 
@@ -72,7 +76,7 @@ func (c v1BankAccountService) Retrieve(ctx context.Context, id string, params *B
 	}
 	params.Context = ctx
 	bankaccount := &BankAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, bankaccount)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, bankaccount)
 	return bankaccount, err
 }
 
@@ -98,7 +102,7 @@ func (c v1BankAccountService) Update(ctx context.Context, id string, params *Ban
 	}
 	params.Context = ctx
 	bankaccount := &BankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, bankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, bankaccount)
 	return bankaccount, err
 }
 
@@ -117,7 +121,7 @@ func (c v1BankAccountService) Delete(ctx context.Context, id string, params *Ban
 	}
 	params.Context = ctx
 	bankaccount := &BankAccount{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, bankaccount)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, bankaccount)
 	return bankaccount, err
 }
 func (c v1BankAccountService) List(ctx context.Context, listParams *BankAccountListParams) *V1List[*BankAccount] {
@@ -151,7 +155,7 @@ func (c v1BankAccountService) List(ctx context.Context, listParams *BankAccountL
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

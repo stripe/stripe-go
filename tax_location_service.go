@@ -17,12 +17,16 @@ import (
 // v1TaxLocationService is used to invoke /v1/tax/locations APIs.
 type v1TaxLocationService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TaxLocationService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TaxLocationService{...}")
+}
+
+func (c v1TaxLocationService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create a tax location to use in calculating taxes for a service, ticket, or other type of product. The resulting object contains the ID, address, type, and description of the tax location.
@@ -32,7 +36,8 @@ func (c v1TaxLocationService) Create(ctx context.Context, params *TaxLocationCre
 	}
 	params.Context = ctx
 	location := &TaxLocation{}
-	err := c.B.Call(http.MethodPost, "/v1/tax/locations", c.Key, params, location)
+	err := c.B.Call(
+		http.MethodPost, "/v1/tax/locations", c.apiKey(), params, location)
 	return location, err
 }
 
@@ -44,7 +49,7 @@ func (c v1TaxLocationService) Retrieve(ctx context.Context, id string, params *T
 	params.Context = ctx
 	path := FormatURLPath("/v1/tax/locations/%s", id)
 	location := &TaxLocation{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, location)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, location)
 	return location, err
 }
 
@@ -64,7 +69,7 @@ func (c v1TaxLocationService) List(ctx context.Context, listParams *TaxLocationL
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/tax/locations", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/tax/locations", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

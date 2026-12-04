@@ -21,12 +21,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "customerbalancetransaction.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Creates an immutable transaction that updates the customer's credit [balance](https://docs.stripe.com/docs/billing/customer/balance).
@@ -49,7 +58,7 @@ func (c Client) New(params *stripe.CustomerBalanceTransactionParams) (*stripe.Cu
 			params.Customer))
 	customerbalancetransaction := &stripe.CustomerBalanceTransaction{}
 	err := c.B.Call(
-		http.MethodPost, path, c.Key, params, customerbalancetransaction)
+		http.MethodPost, path, c.apiKey(), params, customerbalancetransaction)
 	return customerbalancetransaction, err
 }
 
@@ -73,7 +82,7 @@ func (c Client) Get(id string, params *stripe.CustomerBalanceTransactionParams) 
 			params.Customer), id)
 	customerbalancetransaction := &stripe.CustomerBalanceTransaction{}
 	err := c.B.Call(
-		http.MethodGet, path, c.Key, params, customerbalancetransaction)
+		http.MethodGet, path, c.apiKey(), params, customerbalancetransaction)
 	return customerbalancetransaction, err
 }
 
@@ -93,7 +102,7 @@ func (c Client) Update(id string, params *stripe.CustomerBalanceTransactionParam
 			params.Customer), id)
 	customerbalancetransaction := &stripe.CustomerBalanceTransaction{}
 	err := c.B.Call(
-		http.MethodPost, path, c.Key, params, customerbalancetransaction)
+		http.MethodPost, path, c.apiKey(), params, customerbalancetransaction)
 	return customerbalancetransaction, err
 }
 
@@ -114,7 +123,7 @@ func (c Client) List(listParams *stripe.CustomerBalanceTransactionListParams) *I
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.CustomerBalanceTransactionList{}
-			err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -143,6 +152,6 @@ func (i *Iter) CustomerBalanceTransactionList() *stripe.CustomerBalanceTransacti
 	return i.List().(*stripe.CustomerBalanceTransactionList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

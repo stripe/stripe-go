@@ -21,12 +21,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "payout.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // To send funds to your own bank account, create a new payout object. Your [Stripe balance](https://docs.stripe.com/api#balance) must cover the payout amount. If it doesn't, you receive an “Insufficient Funds” error.
@@ -49,7 +58,7 @@ func New(params *stripe.PayoutParams) (*stripe.Payout, error) {
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 func (c Client) New(params *stripe.PayoutParams) (*stripe.Payout, error) {
 	payout := &stripe.Payout{}
-	err := c.B.Call(http.MethodPost, "/v1/payouts", c.Key, params, payout)
+	err := c.B.Call(http.MethodPost, "/v1/payouts", c.apiKey(), params, payout)
 	return payout, err
 }
 
@@ -66,7 +75,7 @@ func Get(id string, params *stripe.PayoutParams) (*stripe.Payout, error) {
 func (c Client) Get(id string, params *stripe.PayoutParams) (*stripe.Payout, error) {
 	path := stripe.FormatURLPath("/v1/payouts/%s", id)
 	payout := &stripe.Payout{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, payout)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, payout)
 	return payout, err
 }
 
@@ -83,7 +92,7 @@ func Update(id string, params *stripe.PayoutParams) (*stripe.Payout, error) {
 func (c Client) Update(id string, params *stripe.PayoutParams) (*stripe.Payout, error) {
 	path := stripe.FormatURLPath("/v1/payouts/%s", id)
 	payout := &stripe.Payout{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payout)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payout)
 	return payout, err
 }
 
@@ -100,7 +109,7 @@ func Cancel(id string, params *stripe.PayoutParams) (*stripe.Payout, error) {
 func (c Client) Cancel(id string, params *stripe.PayoutParams) (*stripe.Payout, error) {
 	path := stripe.FormatURLPath("/v1/payouts/%s/cancel", id)
 	payout := &stripe.Payout{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payout)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payout)
 	return payout, err
 }
 
@@ -121,7 +130,7 @@ func Reverse(id string, params *stripe.PayoutReverseParams) (*stripe.Payout, err
 func (c Client) Reverse(id string, params *stripe.PayoutReverseParams) (*stripe.Payout, error) {
 	path := stripe.FormatURLPath("/v1/payouts/%s/reverse", id)
 	payout := &stripe.Payout{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payout)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payout)
 	return payout, err
 }
 
@@ -139,7 +148,7 @@ func (c Client) List(listParams *stripe.PayoutListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.PayoutList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/payouts", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/payouts", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -168,6 +177,6 @@ func (i *Iter) PayoutList() *stripe.PayoutList {
 	return i.List().(*stripe.PayoutList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

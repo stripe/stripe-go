@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "moneymanagement.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Creates a RecipientVerification with a specified match result for testing purposes in a Sandbox environment.
@@ -36,6 +45,6 @@ func (c Client) Format(f fmt.State, verb rune) {
 func (c Client) RecipientVerifications(params *stripe.V2TestHelpersMoneyManagementRecipientVerificationsParams) (*stripe.V2MoneyManagementRecipientVerification, error) {
 	recipientverification := &stripe.V2MoneyManagementRecipientVerification{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/test_helpers/money_management/recipient_verifications", c.Key, params, recipientverification)
+		http.MethodPost, "/v2/test_helpers/money_management/recipient_verifications", c.apiKey(), params, recipientverification)
 	return recipientverification, err
 }

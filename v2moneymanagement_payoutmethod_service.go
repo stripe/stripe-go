@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementPayoutMethodService is used to invoke payoutmethod related APIs.
 type v2MoneyManagementPayoutMethodService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementPayoutMethodService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementPayoutMethodService{...}")
+}
+
+func (c v2MoneyManagementPayoutMethodService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieve a PayoutMethod object.
@@ -31,7 +35,7 @@ func (c v2MoneyManagementPayoutMethodService) Retrieve(ctx context.Context, id s
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/payout_methods/%s", id)
 	payoutmethod := &V2MoneyManagementPayoutMethod{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, payoutmethod)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, payoutmethod)
 	return payoutmethod, err
 }
 
@@ -45,7 +49,7 @@ func (c v2MoneyManagementPayoutMethodService) Archive(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/payout_methods/%s/archive", id)
 	payoutmethod := &V2MoneyManagementPayoutMethod{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutmethod)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutmethod)
 	return payoutmethod, err
 }
 
@@ -58,7 +62,7 @@ func (c v2MoneyManagementPayoutMethodService) Unarchive(ctx context.Context, id 
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/payout_methods/%s/unarchive", id)
 	payoutmethod := &V2MoneyManagementPayoutMethod{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutmethod)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutmethod)
 	return payoutmethod, err
 }
 
@@ -73,7 +77,7 @@ func (c v2MoneyManagementPayoutMethodService) List(ctx context.Context, listPara
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementPayoutMethod]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

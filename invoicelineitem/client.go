@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "invoicelineitem.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Updates an invoice's line item. Some fields, such as tax_amounts, only live on the invoice line item,
@@ -48,10 +57,10 @@ func (c Client) Update(id string, params *stripe.InvoiceLineItemParams) (*stripe
 	path := stripe.FormatURLPath(
 		"/v1/invoices/%s/lines/%s", stripe.StringValue(params.Invoice), id)
 	invoicelineitem := &stripe.InvoiceLineItem{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoicelineitem)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoicelineitem)
 	return invoicelineitem, err
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

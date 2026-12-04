@@ -17,12 +17,16 @@ import (
 // v1IssuingAuthorizationService is used to invoke /v1/issuing/authorizations APIs.
 type v1IssuingAuthorizationService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1IssuingAuthorizationService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1IssuingAuthorizationService{...}")
+}
+
+func (c v1IssuingAuthorizationService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves an Issuing Authorization object.
@@ -33,7 +37,7 @@ func (c v1IssuingAuthorizationService) Retrieve(ctx context.Context, id string, 
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/authorizations/%s", id)
 	authorization := &IssuingAuthorization{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -45,7 +49,7 @@ func (c v1IssuingAuthorizationService) Update(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/authorizations/%s", id)
 	authorization := &IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -58,7 +62,7 @@ func (c v1IssuingAuthorizationService) Approve(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/authorizations/%s/approve", id)
 	authorization := &IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -71,7 +75,7 @@ func (c v1IssuingAuthorizationService) Decline(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/authorizations/%s/decline", id)
 	authorization := &IssuingAuthorization{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authorization)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authorization)
 	return authorization, err
 }
 
@@ -87,7 +91,7 @@ func (c v1IssuingAuthorizationService) List(ctx context.Context, listParams *Iss
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/authorizations", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/authorizations", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

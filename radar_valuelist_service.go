@@ -17,12 +17,16 @@ import (
 // v1RadarValueListService is used to invoke /v1/radar/value_lists APIs.
 type v1RadarValueListService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1RadarValueListService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1RadarValueListService{...}")
+}
+
+func (c v1RadarValueListService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new ValueList object, which can then be referenced in rules.
@@ -33,7 +37,7 @@ func (c v1RadarValueListService) Create(ctx context.Context, params *RadarValueL
 	params.Context = ctx
 	valuelist := &RadarValueList{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/radar/value_lists", c.Key, params, valuelist)
+		http.MethodPost, "/v1/radar/value_lists", c.apiKey(), params, valuelist)
 	return valuelist, err
 }
 
@@ -45,7 +49,7 @@ func (c v1RadarValueListService) Retrieve(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/radar/value_lists/%s", id)
 	valuelist := &RadarValueList{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, valuelist)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, valuelist)
 	return valuelist, err
 }
 
@@ -57,7 +61,7 @@ func (c v1RadarValueListService) Update(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/radar/value_lists/%s", id)
 	valuelist := &RadarValueList{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, valuelist)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, valuelist)
 	return valuelist, err
 }
 
@@ -69,7 +73,7 @@ func (c v1RadarValueListService) Delete(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/radar/value_lists/%s", id)
 	valuelist := &RadarValueList{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, valuelist)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, valuelist)
 	return valuelist, err
 }
 
@@ -85,7 +89,7 @@ func (c v1RadarValueListService) List(ctx context.Context, listParams *RadarValu
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/radar/value_lists", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/radar/value_lists", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

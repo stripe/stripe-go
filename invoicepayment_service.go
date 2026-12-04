@@ -17,12 +17,16 @@ import (
 // v1InvoicePaymentService is used to invoke /v1/invoice_payments APIs.
 type v1InvoicePaymentService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1InvoicePaymentService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1InvoicePaymentService{...}")
+}
+
+func (c v1InvoicePaymentService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the invoice payment with the given ID.
@@ -33,7 +37,7 @@ func (c v1InvoicePaymentService) Retrieve(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoice_payments/%s", id)
 	invoicepayment := &InvoicePayment{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, invoicepayment)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, invoicepayment)
 	return invoicepayment, err
 }
 
@@ -49,7 +53,7 @@ func (c v1InvoicePaymentService) List(ctx context.Context, listParams *InvoicePa
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/invoice_payments", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/invoice_payments", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -17,12 +17,16 @@ import (
 // v1ThreeDSecureAuthenticationService is used to invoke /v1/three_d_secure/authentications APIs.
 type v1ThreeDSecureAuthenticationService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ThreeDSecureAuthenticationService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ThreeDSecureAuthenticationService{...}")
+}
+
+func (c v1ThreeDSecureAuthenticationService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // This endpoint creates a 3DS Authentication. Refer to the [Create a 3DS Authentication object section of the Standalone 3DS guide](https://docs.stripe.com/payments/3d-secure/standalone-3d-secure#create-a-3ds-authentication-object) for more information.
@@ -35,7 +39,7 @@ func (c v1ThreeDSecureAuthenticationService) Create(ctx context.Context, params 
 	params.Context = ctx
 	authentication := &ThreeDSecureAuthentication{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/three_d_secure/authentications", c.Key, params, authentication)
+		http.MethodPost, "/v1/three_d_secure/authentications", c.apiKey(), params, authentication)
 	return authentication, err
 }
 
@@ -47,7 +51,7 @@ func (c v1ThreeDSecureAuthenticationService) Retrieve(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v1/three_d_secure/authentications/%s", id)
 	authentication := &ThreeDSecureAuthentication{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, authentication)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, authentication)
 	return authentication, err
 }
 
@@ -60,7 +64,7 @@ func (c v1ThreeDSecureAuthenticationService) Cancel(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v1/three_d_secure/authentications/%s/cancel", id)
 	authentication := &ThreeDSecureAuthentication{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authentication)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authentication)
 	return authentication, err
 }
 
@@ -72,7 +76,7 @@ func (c v1ThreeDSecureAuthenticationService) Submit(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v1/three_d_secure/authentications/%s/submit", id)
 	authentication := &ThreeDSecureAuthentication{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, authentication)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, authentication)
 	return authentication, err
 }
 
@@ -88,7 +92,7 @@ func (c v1ThreeDSecureAuthenticationService) List(ctx context.Context, listParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/three_d_secure/authentications", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/three_d_secure/authentications", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

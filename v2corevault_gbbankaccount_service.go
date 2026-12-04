@@ -15,12 +15,16 @@ import (
 // v2CoreVaultGBBankAccountService is used to invoke gbbankaccount related APIs.
 type v2CoreVaultGBBankAccountService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2CoreVaultGBBankAccountService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2CoreVaultGBBankAccountService{...}")
+}
+
+func (c v2CoreVaultGBBankAccountService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create a GB bank account.
@@ -31,7 +35,7 @@ func (c v2CoreVaultGBBankAccountService) Create(ctx context.Context, params *V2C
 	params.Context = ctx
 	gbbankaccount := &V2CoreVaultGBBankAccount{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/core/vault/gb_bank_accounts", c.Key, params, gbbankaccount)
+		http.MethodPost, "/v2/core/vault/gb_bank_accounts", c.apiKey(), params, gbbankaccount)
 	return gbbankaccount, err
 }
 
@@ -43,7 +47,7 @@ func (c v2CoreVaultGBBankAccountService) Retrieve(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/vault/gb_bank_accounts/%s", id)
 	gbbankaccount := &V2CoreVaultGBBankAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, gbbankaccount)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, gbbankaccount)
 	return gbbankaccount, err
 }
 
@@ -56,7 +60,7 @@ func (c v2CoreVaultGBBankAccountService) Archive(ctx context.Context, id string,
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/vault/gb_bank_accounts/%s/archive", id)
 	gbbankaccount := &V2CoreVaultGBBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, gbbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, gbbankaccount)
 	return gbbankaccount, err
 }
 
@@ -68,7 +72,7 @@ func (c v2CoreVaultGBBankAccountService) Unarchive(ctx context.Context, id strin
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/vault/gb_bank_accounts/%s/unarchive", id)
 	gbbankaccount := &V2CoreVaultGBBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, gbbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, gbbankaccount)
 	return gbbankaccount, err
 }
 
@@ -83,7 +87,7 @@ func (c v2CoreVaultGBBankAccountService) List(ctx context.Context, listParams *V
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2CoreVaultGBBankAccount]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

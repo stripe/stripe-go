@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementOutboundSetupIntentService is used to invoke outboundsetupintent related APIs.
 type v2MoneyManagementOutboundSetupIntentService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementOutboundSetupIntentService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementOutboundSetupIntentService{...}")
+}
+
+func (c v2MoneyManagementOutboundSetupIntentService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create an OutboundSetupIntent object.
@@ -31,7 +35,7 @@ func (c v2MoneyManagementOutboundSetupIntentService) Create(ctx context.Context,
 	params.Context = ctx
 	outboundsetupintent := &V2MoneyManagementOutboundSetupIntent{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/money_management/outbound_setup_intents", c.Key, params, outboundsetupintent)
+		http.MethodPost, "/v2/money_management/outbound_setup_intents", c.apiKey(), params, outboundsetupintent)
 	return outboundsetupintent, err
 }
 
@@ -43,7 +47,7 @@ func (c v2MoneyManagementOutboundSetupIntentService) Retrieve(ctx context.Contex
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/outbound_setup_intents/%s", id)
 	outboundsetupintent := &V2MoneyManagementOutboundSetupIntent{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, outboundsetupintent)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, outboundsetupintent)
 	return outboundsetupintent, err
 }
 
@@ -55,7 +59,8 @@ func (c v2MoneyManagementOutboundSetupIntentService) Update(ctx context.Context,
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/outbound_setup_intents/%s", id)
 	outboundsetupintent := &V2MoneyManagementOutboundSetupIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundsetupintent)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, outboundsetupintent)
 	return outboundsetupintent, err
 }
 
@@ -68,7 +73,8 @@ func (c v2MoneyManagementOutboundSetupIntentService) Cancel(ctx context.Context,
 	path := FormatURLPath(
 		"/v2/money_management/outbound_setup_intents/%s/cancel", id)
 	outboundsetupintent := &V2MoneyManagementOutboundSetupIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundsetupintent)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, outboundsetupintent)
 	return outboundsetupintent, err
 }
 
@@ -83,7 +89,7 @@ func (c v2MoneyManagementOutboundSetupIntentService) List(ctx context.Context, l
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementOutboundSetupIntent]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

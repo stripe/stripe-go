@@ -17,12 +17,16 @@ import (
 // v1SetupAttemptService is used to invoke /v1/setup_attempts APIs.
 type v1SetupAttemptService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1SetupAttemptService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1SetupAttemptService{...}")
+}
+
+func (c v1SetupAttemptService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Returns a list of SetupAttempts that associate with a provided SetupIntent.
@@ -37,7 +41,7 @@ func (c v1SetupAttemptService) List(ctx context.Context, listParams *SetupAttemp
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/setup_attempts", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/setup_attempts", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

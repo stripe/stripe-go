@@ -17,12 +17,16 @@ import (
 // v1TreasuryInboundTransferService is used to invoke /v1/treasury/inbound_transfers APIs.
 type v1TreasuryInboundTransferService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TreasuryInboundTransferService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TreasuryInboundTransferService{...}")
+}
+
+func (c v1TreasuryInboundTransferService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates an InboundTransfer.
@@ -33,7 +37,7 @@ func (c v1TreasuryInboundTransferService) Create(ctx context.Context, params *Tr
 	params.Context = ctx
 	inboundtransfer := &TreasuryInboundTransfer{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/treasury/inbound_transfers", c.Key, params, inboundtransfer)
+		http.MethodPost, "/v1/treasury/inbound_transfers", c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TreasuryInboundTransferService) Retrieve(ctx context.Context, id strin
 	params.Context = ctx
 	path := FormatURLPath("/v1/treasury/inbound_transfers/%s", id)
 	inboundtransfer := &TreasuryInboundTransfer{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, inboundtransfer)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }
 
@@ -57,7 +61,7 @@ func (c v1TreasuryInboundTransferService) Cancel(ctx context.Context, id string,
 	params.Context = ctx
 	path := FormatURLPath("/v1/treasury/inbound_transfers/%s/cancel", id)
 	inboundtransfer := &TreasuryInboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, inboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }
 
@@ -73,7 +77,7 @@ func (c v1TreasuryInboundTransferService) List(ctx context.Context, listParams *
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/inbound_transfers", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/inbound_transfers", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

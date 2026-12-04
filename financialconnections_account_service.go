@@ -17,12 +17,16 @@ import (
 // v1FinancialConnectionsAccountService is used to invoke /v1/financial_connections/accounts APIs.
 type v1FinancialConnectionsAccountService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1FinancialConnectionsAccountService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1FinancialConnectionsAccountService{...}")
+}
+
+func (c v1FinancialConnectionsAccountService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of a Financial Connections Account.
@@ -33,7 +37,7 @@ func (c v1FinancialConnectionsAccountService) GetByID(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v1/financial_connections/accounts/%s", id)
 	account := &FinancialConnectionsAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, account)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -45,7 +49,7 @@ func (c v1FinancialConnectionsAccountService) Disconnect(ctx context.Context, id
 	params.Context = ctx
 	path := FormatURLPath("/v1/financial_connections/accounts/%s/disconnect", id)
 	account := &FinancialConnectionsAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -57,7 +61,7 @@ func (c v1FinancialConnectionsAccountService) Refresh(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v1/financial_connections/accounts/%s/refresh", id)
 	account := &FinancialConnectionsAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -69,7 +73,7 @@ func (c v1FinancialConnectionsAccountService) Subscribe(ctx context.Context, id 
 	params.Context = ctx
 	path := FormatURLPath("/v1/financial_connections/accounts/%s/subscribe", id)
 	account := &FinancialConnectionsAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -81,7 +85,7 @@ func (c v1FinancialConnectionsAccountService) Unsubscribe(ctx context.Context, i
 	params.Context = ctx
 	path := FormatURLPath("/v1/financial_connections/accounts/%s/unsubscribe", id)
 	account := &FinancialConnectionsAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -97,7 +101,7 @@ func (c v1FinancialConnectionsAccountService) List(ctx context.Context, listPara
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/financial_connections/accounts", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/financial_connections/accounts", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -117,7 +121,7 @@ func (c v1FinancialConnectionsAccountService) ListOwners(ctx context.Context, li
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

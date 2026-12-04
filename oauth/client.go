@@ -12,7 +12,12 @@ import (
 // Client is used to invoke /oauth and related APIs.
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
+}
+
+// NewClient creates an OAuth client with the given API key and backend.
+func NewClient(key string, b stripe.Backend) *Client {
+	return &Client{B: b, key: &key}
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
@@ -54,7 +59,7 @@ func (c Client) New(params *stripe.OAuthTokenParams) (*stripe.OAuthToken, error)
 	}
 
 	oauthToken := &stripe.OAuthToken{}
-	err := c.B.Call(http.MethodPost, "/oauth/token", c.Key, params, oauthToken)
+	err := c.B.Call(http.MethodPost, "/oauth/token", stripe.StringValue(c.key), params, oauthToken)
 
 	return oauthToken, err
 }
@@ -70,13 +75,13 @@ func (c Client) Del(params *stripe.DeauthorizeParams) (*stripe.Deauthorize, erro
 	err := c.B.Call(
 		http.MethodPost,
 		"/oauth/deauthorize",
-		c.Key,
+		stripe.StringValue(c.key),
 		params,
 		deauthorization,
 	)
 	return deauthorization, err
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.ConnectBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.ConnectBackend))
 }

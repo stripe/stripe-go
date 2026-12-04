@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "eventdestination.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Create a new event destination.
@@ -36,7 +45,7 @@ func (c Client) Format(f fmt.State, verb rune) {
 func (c Client) New(params *stripe.V2CoreEventDestinationParams) (*stripe.V2CoreEventDestination, error) {
 	eventdestination := &stripe.V2CoreEventDestination{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/core/event_destinations", c.Key, params, eventdestination)
+		http.MethodPost, "/v2/core/event_destinations", c.apiKey(), params, eventdestination)
 	return eventdestination, err
 }
 
@@ -48,7 +57,7 @@ func (c Client) New(params *stripe.V2CoreEventDestinationParams) (*stripe.V2Core
 func (c Client) Get(id string, params *stripe.V2CoreEventDestinationParams) (*stripe.V2CoreEventDestination, error) {
 	path := stripe.FormatURLPath("/v2/core/event_destinations/%s", id)
 	eventdestination := &stripe.V2CoreEventDestination{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, eventdestination)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, eventdestination)
 	return eventdestination, err
 }
 
@@ -60,7 +69,7 @@ func (c Client) Get(id string, params *stripe.V2CoreEventDestinationParams) (*st
 func (c Client) Update(id string, params *stripe.V2CoreEventDestinationParams) (*stripe.V2CoreEventDestination, error) {
 	path := stripe.FormatURLPath("/v2/core/event_destinations/%s", id)
 	eventdestination := &stripe.V2CoreEventDestination{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, eventdestination)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, eventdestination)
 	return eventdestination, err
 }
 
@@ -72,7 +81,7 @@ func (c Client) Update(id string, params *stripe.V2CoreEventDestinationParams) (
 func (c Client) Del(id string, params *stripe.V2CoreEventDestinationParams) (*stripe.V2DeletedObject, error) {
 	path := stripe.FormatURLPath("/v2/core/event_destinations/%s", id)
 	deletedObj := &stripe.V2DeletedObject{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, deletedObj)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, deletedObj)
 	return deletedObj, err
 }
 
@@ -84,7 +93,7 @@ func (c Client) Del(id string, params *stripe.V2CoreEventDestinationParams) (*st
 func (c Client) Disable(id string, params *stripe.V2CoreEventDestinationDisableParams) (*stripe.V2CoreEventDestination, error) {
 	path := stripe.FormatURLPath("/v2/core/event_destinations/%s/disable", id)
 	eventdestination := &stripe.V2CoreEventDestination{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, eventdestination)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, eventdestination)
 	return eventdestination, err
 }
 
@@ -96,7 +105,7 @@ func (c Client) Disable(id string, params *stripe.V2CoreEventDestinationDisableP
 func (c Client) Enable(id string, params *stripe.V2CoreEventDestinationEnableParams) (*stripe.V2CoreEventDestination, error) {
 	path := stripe.FormatURLPath("/v2/core/event_destinations/%s/enable", id)
 	eventdestination := &stripe.V2CoreEventDestination{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, eventdestination)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, eventdestination)
 	return eventdestination, err
 }
 
@@ -108,11 +117,11 @@ func (c Client) Enable(id string, params *stripe.V2CoreEventDestinationEnablePar
 func (c Client) Ping(id string, params *stripe.V2CoreEventDestinationPingParams) (stripe.V2CoreEvent, error) {
 	path := stripe.FormatURLPath("/v2/core/event_destinations/%s/ping", id)
 	raw := &stripe.V2CoreRawEvent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, raw)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, raw)
 	if err != nil {
 		return nil, err
 	}
-	return stripe.ConvertRawEvent(raw, c.B, c.Key)
+	return stripe.ConvertRawEvent(raw, c.B, c.apiKey())
 }
 
 // Lists all event destinations.
@@ -126,7 +135,7 @@ func (c Client) All(listParams *stripe.V2CoreEventDestinationListParams) stripe.
 	}
 	return stripe.NewV2List("/v2/core/event_destinations", listParams, func(path string, p stripe.ParamsContainer) (*stripe.V2Page[*stripe.V2CoreEventDestination], error) {
 		page := &stripe.V2Page[*stripe.V2CoreEventDestination]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	}).All(listParams.Context)
 }

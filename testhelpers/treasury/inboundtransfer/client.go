@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "inboundtransfer.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Transitions a test InboundTransfer to the failed status. The InboundTransfer must already be in the processing state.
@@ -42,7 +51,7 @@ func (c Client) Fail(id string, params *stripe.TestHelpersTreasuryInboundTransfe
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/treasury/inbound_transfers/%s/fail", id)
 	inboundtransfer := &stripe.TreasuryInboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, inboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }
 
@@ -60,7 +69,7 @@ func (c Client) ReturnInboundTransfer(id string, params *stripe.TestHelpersTreas
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/treasury/inbound_transfers/%s/return", id)
 	inboundtransfer := &stripe.TreasuryInboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, inboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }
 
@@ -78,10 +87,10 @@ func (c Client) Succeed(id string, params *stripe.TestHelpersTreasuryInboundTran
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/treasury/inbound_transfers/%s/succeed", id)
 	inboundtransfer := &stripe.TreasuryInboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, inboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

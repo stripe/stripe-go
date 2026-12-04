@@ -17,12 +17,16 @@ import (
 // v1CustomerCashBalanceTransactionService is used to invoke /v1/customers/{customer}/cash_balance_transactions APIs.
 type v1CustomerCashBalanceTransactionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1CustomerCashBalanceTransactionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1CustomerCashBalanceTransactionService{...}")
+}
+
+func (c v1CustomerCashBalanceTransactionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves a specific cash balance transaction, which updated the customer's [cash balance](https://docs.stripe.com/docs/payments/customer-balance).
@@ -36,7 +40,7 @@ func (c v1CustomerCashBalanceTransactionService) Retrieve(ctx context.Context, i
 			params.Customer), id)
 	customercashbalancetransaction := &CustomerCashBalanceTransaction{}
 	err := c.B.Call(
-		http.MethodGet, path, c.Key, params, customercashbalancetransaction)
+		http.MethodGet, path, c.apiKey(), params, customercashbalancetransaction)
 	return customercashbalancetransaction, err
 }
 
@@ -55,7 +59,7 @@ func (c v1CustomerCashBalanceTransactionService) List(ctx context.Context, listP
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

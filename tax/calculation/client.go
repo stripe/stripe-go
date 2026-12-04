@@ -21,12 +21,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "calculation.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Calculates tax based on the input and returns a Tax Calculation object.
@@ -42,7 +51,7 @@ func New(params *stripe.TaxCalculationParams) (*stripe.TaxCalculation, error) {
 func (c Client) New(params *stripe.TaxCalculationParams) (*stripe.TaxCalculation, error) {
 	calculation := &stripe.TaxCalculation{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/tax/calculations", c.Key, params, calculation)
+		http.MethodPost, "/v1/tax/calculations", c.apiKey(), params, calculation)
 	return calculation, err
 }
 
@@ -59,7 +68,7 @@ func Get(id string, params *stripe.TaxCalculationParams) (*stripe.TaxCalculation
 func (c Client) Get(id string, params *stripe.TaxCalculationParams) (*stripe.TaxCalculation, error) {
 	path := stripe.FormatURLPath("/v1/tax/calculations/%s", id)
 	calculation := &stripe.TaxCalculation{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, calculation)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, calculation)
 	return calculation, err
 }
 
@@ -80,7 +89,7 @@ func (c Client) ListLineItems(listParams *stripe.TaxCalculationListLineItemsPara
 	return &LineItemIter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.TaxCalculationLineItemList{}
-			err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -109,6 +118,6 @@ func (i *LineItemIter) TaxCalculationLineItemList() *stripe.TaxCalculationLineIt
 	return i.List().(*stripe.TaxCalculationLineItemList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

@@ -17,12 +17,16 @@ import (
 // v1TaxRateService is used to invoke /v1/tax_rates APIs.
 type v1TaxRateService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TaxRateService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TaxRateService{...}")
+}
+
+func (c v1TaxRateService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new tax rate.
@@ -32,7 +36,7 @@ func (c v1TaxRateService) Create(ctx context.Context, params *TaxRateCreateParam
 	}
 	params.Context = ctx
 	taxrate := &TaxRate{}
-	err := c.B.Call(http.MethodPost, "/v1/tax_rates", c.Key, params, taxrate)
+	err := c.B.Call(http.MethodPost, "/v1/tax_rates", c.apiKey(), params, taxrate)
 	return taxrate, err
 }
 
@@ -44,7 +48,7 @@ func (c v1TaxRateService) Retrieve(ctx context.Context, id string, params *TaxRa
 	params.Context = ctx
 	path := FormatURLPath("/v1/tax_rates/%s", id)
 	taxrate := &TaxRate{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, taxrate)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, taxrate)
 	return taxrate, err
 }
 
@@ -56,7 +60,7 @@ func (c v1TaxRateService) Update(ctx context.Context, id string, params *TaxRate
 	params.Context = ctx
 	path := FormatURLPath("/v1/tax_rates/%s", id)
 	taxrate := &TaxRate{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, taxrate)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, taxrate)
 	return taxrate, err
 }
 
@@ -72,7 +76,7 @@ func (c v1TaxRateService) List(ctx context.Context, listParams *TaxRateListParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/tax_rates", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/tax_rates", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

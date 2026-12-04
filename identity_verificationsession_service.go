@@ -17,12 +17,16 @@ import (
 // v1IdentityVerificationSessionService is used to invoke /v1/identity/verification_sessions APIs.
 type v1IdentityVerificationSessionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1IdentityVerificationSessionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1IdentityVerificationSessionService{...}")
+}
+
+func (c v1IdentityVerificationSessionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a VerificationSession object.
@@ -39,7 +43,7 @@ func (c v1IdentityVerificationSessionService) Create(ctx context.Context, params
 	params.Context = ctx
 	verificationsession := &IdentityVerificationSession{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/identity/verification_sessions", c.Key, params, verificationsession)
+		http.MethodPost, "/v1/identity/verification_sessions", c.apiKey(), params, verificationsession)
 	return verificationsession, err
 }
 
@@ -54,7 +58,7 @@ func (c v1IdentityVerificationSessionService) Retrieve(ctx context.Context, id s
 	params.Context = ctx
 	path := FormatURLPath("/v1/identity/verification_sessions/%s", id)
 	verificationsession := &IdentityVerificationSession{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, verificationsession)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, verificationsession)
 	return verificationsession, err
 }
 
@@ -69,7 +73,8 @@ func (c v1IdentityVerificationSessionService) Update(ctx context.Context, id str
 	params.Context = ctx
 	path := FormatURLPath("/v1/identity/verification_sessions/%s", id)
 	verificationsession := &IdentityVerificationSession{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, verificationsession)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, verificationsession)
 	return verificationsession, err
 }
 
@@ -83,7 +88,8 @@ func (c v1IdentityVerificationSessionService) Cancel(ctx context.Context, id str
 	params.Context = ctx
 	path := FormatURLPath("/v1/identity/verification_sessions/%s/cancel", id)
 	verificationsession := &IdentityVerificationSession{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, verificationsession)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, verificationsession)
 	return verificationsession, err
 }
 
@@ -113,7 +119,8 @@ func (c v1IdentityVerificationSessionService) Redact(ctx context.Context, id str
 	params.Context = ctx
 	path := FormatURLPath("/v1/identity/verification_sessions/%s/redact", id)
 	verificationsession := &IdentityVerificationSession{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, verificationsession)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, verificationsession)
 	return verificationsession, err
 }
 
@@ -129,7 +136,7 @@ func (c v1IdentityVerificationSessionService) List(ctx context.Context, listPara
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/identity/verification_sessions", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/identity/verification_sessions", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

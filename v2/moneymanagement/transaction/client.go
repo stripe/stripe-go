@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "transaction.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Retrieves the details of a Transaction by ID.
@@ -36,7 +45,7 @@ func (c Client) Format(f fmt.State, verb rune) {
 func (c Client) Get(id string, params *stripe.V2MoneyManagementTransactionParams) (*stripe.V2MoneyManagementTransaction, error) {
 	path := stripe.FormatURLPath("/v2/money_management/transactions/%s", id)
 	transaction := &stripe.V2MoneyManagementTransaction{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -48,7 +57,7 @@ func (c Client) Get(id string, params *stripe.V2MoneyManagementTransactionParams
 func (c Client) Update(id string, params *stripe.V2MoneyManagementTransactionParams) (*stripe.V2MoneyManagementTransaction, error) {
 	path := stripe.FormatURLPath("/v2/money_management/transactions/%s", id)
 	transaction := &stripe.V2MoneyManagementTransaction{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -61,7 +70,7 @@ func (c Client) RefreshRegulatoryReceipt(id string, params *stripe.V2MoneyManage
 	path := stripe.FormatURLPath(
 		"/v2/money_management/transactions/%s/refresh_regulatory_receipt", id)
 	transaction := &stripe.V2MoneyManagementTransaction{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -76,7 +85,7 @@ func (c Client) All(listParams *stripe.V2MoneyManagementTransactionListParams) s
 	}
 	return stripe.NewV2List("/v2/money_management/transactions", listParams, func(path string, p stripe.ParamsContainer) (*stripe.V2Page[*stripe.V2MoneyManagementTransaction], error) {
 		page := &stripe.V2Page[*stripe.V2MoneyManagementTransaction]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	}).All(listParams.Context)
 }

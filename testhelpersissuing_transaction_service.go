@@ -15,12 +15,16 @@ import (
 // v1TestHelpersIssuingTransactionService is used to invoke /v1/issuing/transactions APIs.
 type v1TestHelpersIssuingTransactionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersIssuingTransactionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersIssuingTransactionService{...}")
+}
+
+func (c v1TestHelpersIssuingTransactionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Allows the user to capture an arbitrary amount, also known as a forced capture.
@@ -31,7 +35,7 @@ func (c v1TestHelpersIssuingTransactionService) CreateForceCapture(ctx context.C
 	params.Context = ctx
 	transaction := &IssuingTransaction{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/test_helpers/issuing/transactions/create_force_capture", c.Key, params, transaction)
+		http.MethodPost, "/v1/test_helpers/issuing/transactions/create_force_capture", c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -43,7 +47,7 @@ func (c v1TestHelpersIssuingTransactionService) CreateUnlinkedRefund(ctx context
 	params.Context = ctx
 	transaction := &IssuingTransaction{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/test_helpers/issuing/transactions/create_unlinked_refund", c.Key, params, transaction)
+		http.MethodPost, "/v1/test_helpers/issuing/transactions/create_unlinked_refund", c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -55,6 +59,6 @@ func (c v1TestHelpersIssuingTransactionService) Refund(ctx context.Context, id s
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/issuing/transactions/%s/refund", id)
 	transaction := &IssuingTransaction{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, transaction)
 	return transaction, err
 }

@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "personalizationdesign.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Updates the status of the specified testmode personalization design object to active.
@@ -42,7 +51,8 @@ func (c Client) Activate(id string, params *stripe.TestHelpersIssuingPersonaliza
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/personalization_designs/%s/activate", id)
 	personalizationdesign := &stripe.IssuingPersonalizationDesign{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, personalizationdesign)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, personalizationdesign)
 	return personalizationdesign, err
 }
 
@@ -60,7 +70,8 @@ func (c Client) Deactivate(id string, params *stripe.TestHelpersIssuingPersonali
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/personalization_designs/%s/deactivate", id)
 	personalizationdesign := &stripe.IssuingPersonalizationDesign{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, personalizationdesign)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, personalizationdesign)
 	return personalizationdesign, err
 }
 
@@ -78,10 +89,11 @@ func (c Client) Reject(id string, params *stripe.TestHelpersIssuingPersonalizati
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/personalization_designs/%s/reject", id)
 	personalizationdesign := &stripe.IssuingPersonalizationDesign{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, personalizationdesign)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, personalizationdesign)
 	return personalizationdesign, err
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

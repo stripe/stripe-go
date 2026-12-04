@@ -17,12 +17,16 @@ import (
 // v1IssuingDisputeService is used to invoke /v1/issuing/disputes APIs.
 type v1IssuingDisputeService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1IssuingDisputeService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1IssuingDisputeService{...}")
+}
+
+func (c v1IssuingDisputeService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates an Issuing Dispute object. Individual pieces of evidence within the evidence object are optional at this point. Stripe only validates that required evidence is present during submission. Refer to [Dispute reasons and evidence](https://docs.stripe.com/docs/issuing/purchases/disputes#dispute-reasons-and-evidence) for more details about evidence requirements.
@@ -33,7 +37,7 @@ func (c v1IssuingDisputeService) Create(ctx context.Context, params *IssuingDisp
 	params.Context = ctx
 	dispute := &IssuingDispute{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/issuing/disputes", c.Key, params, dispute)
+		http.MethodPost, "/v1/issuing/disputes", c.apiKey(), params, dispute)
 	return dispute, err
 }
 
@@ -45,7 +49,7 @@ func (c v1IssuingDisputeService) Retrieve(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/disputes/%s", id)
 	dispute := &IssuingDispute{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, dispute)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, dispute)
 	return dispute, err
 }
 
@@ -57,7 +61,7 @@ func (c v1IssuingDisputeService) Update(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/disputes/%s", id)
 	dispute := &IssuingDispute{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, dispute)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, dispute)
 	return dispute, err
 }
 
@@ -69,7 +73,7 @@ func (c v1IssuingDisputeService) Submit(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/disputes/%s/submit", id)
 	dispute := &IssuingDispute{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, dispute)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, dispute)
 	return dispute, err
 }
 
@@ -85,7 +89,7 @@ func (c v1IssuingDisputeService) List(ctx context.Context, listParams *IssuingDi
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/disputes", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/disputes", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -17,12 +17,16 @@ import (
 // v1TransferService is used to invoke /v1/transfers APIs.
 type v1TransferService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TransferService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TransferService{...}")
+}
+
+func (c v1TransferService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // To send funds from your Stripe account to a connected account, you create a new transfer object. Your [Stripe balance](https://docs.stripe.com/api#balance) must be able to cover the transfer amount, or you'll receive an “Insufficient Funds” error.
@@ -32,7 +36,8 @@ func (c v1TransferService) Create(ctx context.Context, params *TransferCreatePar
 	}
 	params.Context = ctx
 	transfer := &Transfer{}
-	err := c.B.Call(http.MethodPost, "/v1/transfers", c.Key, params, transfer)
+	err := c.B.Call(
+		http.MethodPost, "/v1/transfers", c.apiKey(), params, transfer)
 	return transfer, err
 }
 
@@ -44,7 +49,7 @@ func (c v1TransferService) Retrieve(ctx context.Context, id string, params *Tran
 	params.Context = ctx
 	path := FormatURLPath("/v1/transfers/%s", id)
 	transfer := &Transfer{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, transfer)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, transfer)
 	return transfer, err
 }
 
@@ -58,7 +63,7 @@ func (c v1TransferService) Update(ctx context.Context, id string, params *Transf
 	params.Context = ctx
 	path := FormatURLPath("/v1/transfers/%s", id)
 	transfer := &Transfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, transfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, transfer)
 	return transfer, err
 }
 
@@ -74,7 +79,7 @@ func (c v1TransferService) List(ctx context.Context, listParams *TransferListPar
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/transfers", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/transfers", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

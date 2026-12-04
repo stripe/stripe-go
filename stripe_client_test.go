@@ -251,9 +251,9 @@ func TestServiceClientOutputDoesNotLeakAPIKey(t *testing.T) {
 	const key = "sk_test_do_not_serialize"
 	backend := &jsonServiceBackend{Label: "custom backend"}
 	client := stripe.NewClient(key, stripe.WithBackends(&stripe.Backends{API: backend, Connect: backend}))
-	legacy := customer.Client{B: backend, Key: key}
-	legacyOAuth := oauth.Client{B: backend, Key: key}
-	rawClient := rawrequest.Client{B: backend, Key: key}
+	legacy := customer.NewClient(key, backend)
+	legacyOAuth := oauth.NewClient(key, backend)
+	rawClient := rawrequest.NewClient(key, backend)
 
 	for _, v := range []struct {
 		name  string
@@ -261,20 +261,16 @@ func TestServiceClientOutputDoesNotLeakAPIKey(t *testing.T) {
 	}{
 		{"service pointer", client.V1Customers},
 		{"service value", *client.V1Customers},
-		{"legacy client pointer", &legacy},
-		{"legacy client value", legacy},
+		{"legacy client pointer", legacy},
+		{"legacy client value", *legacy},
 		{"OAuth service", client.OAuth},
-		{"legacy OAuth client", legacyOAuth},
-		{"raw request client", rawClient},
+		{"OAuth service value", *client.OAuth},
+		{"legacy OAuth client", *legacyOAuth},
+		{"raw request client", *rawClient},
 		{"parent client", client},
 	} {
 		t.Run(v.name, func(t *testing.T) {
-			for _, verb := range []string{"%v", "%+v", "%#v", "%s", "%q"} {
-				assert.NotContains(t, fmt.Sprintf(verb, v.value), key, verb)
-			}
-			var buf bytes.Buffer
-			slog.New(slog.NewTextHandler(&buf, nil)).Info("service", "value", v.value)
-			assert.NotContains(t, buf.String(), key)
+			formatsWithoutKey(t, v.value, key)
 
 			data, err := json.Marshal(v.value)
 			assert.NoError(t, err)
@@ -284,13 +280,30 @@ func TestServiceClientOutputDoesNotLeakAPIKey(t *testing.T) {
 		})
 	}
 
-	assert.Equal(t, key, client.V1Customers.Key)
 	_, err := client.V1Customers.Retrieve(context.Background(), "cus_test", nil)
 	assert.NoError(t, err)
 	assert.Equal(t, key, backend.requestKey)
 
 	backend.requestKey = ""
 	_, err = legacy.Get("cus_test", nil)
+	assert.NoError(t, err)
+	assert.Equal(t, key, backend.requestKey)
+
+	backend.requestKey = ""
+	params := &stripe.OAuthTokenParams{}
+	_, err = client.OAuth.Create(context.Background(), params)
+	assert.NoError(t, err)
+	assert.Equal(t, key, backend.requestKey)
+	assert.Equal(t, key, stripe.StringValue(params.ClientSecret))
+
+	*params.ClientSecret = "sk_test_other"
+	backend.requestKey = ""
+	_, err = client.OAuth.Delete(context.Background(), nil)
+	assert.NoError(t, err)
+	assert.Equal(t, key, backend.requestKey)
+
+	backend.requestKey = ""
+	_, err = legacyOAuth.Del(&stripe.DeauthorizeParams{})
 	assert.NoError(t, err)
 	assert.Equal(t, key, backend.requestKey)
 

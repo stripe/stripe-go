@@ -17,12 +17,16 @@ import (
 // v1PaymentSourceService is used to invoke /v1/customers/{customer}/sources APIs.
 type v1PaymentSourceService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PaymentSourceService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PaymentSourceService{...}")
+}
+
+func (c v1PaymentSourceService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // When you create a new credit card, you must specify a customer or recipient on which to create it.
@@ -38,7 +42,7 @@ func (c v1PaymentSourceService) Create(ctx context.Context, params *PaymentSourc
 	path := FormatURLPath(
 		"/v1/customers/%s/sources", StringValue(params.Customer))
 	paymentsource := &PaymentSource{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentsource)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentsource)
 	return paymentsource, err
 }
 
@@ -51,7 +55,7 @@ func (c v1PaymentSourceService) Retrieve(ctx context.Context, id string, params 
 	path := FormatURLPath(
 		"/v1/customers/%s/sources/%s", StringValue(params.Customer), id)
 	paymentsource := &PaymentSource{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, paymentsource)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, paymentsource)
 	return paymentsource, err
 }
 
@@ -70,7 +74,7 @@ func (c v1PaymentSourceService) Update(ctx context.Context, id string, params *P
 	path := FormatURLPath(
 		"/v1/customers/%s/sources/%s", StringValue(params.Customer), id)
 	paymentsource := &PaymentSource{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentsource)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentsource)
 	return paymentsource, err
 }
 
@@ -83,7 +87,7 @@ func (c v1PaymentSourceService) Delete(ctx context.Context, id string, params *P
 	path := FormatURLPath(
 		"/v1/customers/%s/sources/%s", StringValue(params.Customer), id)
 	paymentsource := &PaymentSource{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, paymentsource)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, paymentsource)
 	return paymentsource, err
 }
 
@@ -97,7 +101,7 @@ func (c v1PaymentSourceService) Verify(ctx context.Context, id string, params *P
 	path := FormatURLPath(
 		"/v1/customers/%s/sources/%s/verify", StringValue(params.Customer), id)
 	paymentsource := &PaymentSource{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentsource)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentsource)
 	return paymentsource, err
 }
 
@@ -115,7 +119,7 @@ func (c v1PaymentSourceService) List(ctx context.Context, listParams *PaymentSou
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

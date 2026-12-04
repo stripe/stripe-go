@@ -17,12 +17,16 @@ import (
 // v1PriceService is used to invoke /v1/prices APIs.
 type v1PriceService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PriceService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PriceService{...}")
+}
+
+func (c v1PriceService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new [Price for an existing <a href="https://docs.stripe.com/api/products">Product](https://docs.stripe.com/api/prices). The Price can be recurring or one-time.
@@ -32,7 +36,7 @@ func (c v1PriceService) Create(ctx context.Context, params *PriceCreateParams) (
 	}
 	params.Context = ctx
 	price := &Price{}
-	err := c.B.Call(http.MethodPost, "/v1/prices", c.Key, params, price)
+	err := c.B.Call(http.MethodPost, "/v1/prices", c.apiKey(), params, price)
 	return price, err
 }
 
@@ -44,7 +48,7 @@ func (c v1PriceService) Retrieve(ctx context.Context, id string, params *PriceRe
 	params.Context = ctx
 	path := FormatURLPath("/v1/prices/%s", id)
 	price := &Price{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, price)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, price)
 	return price, err
 }
 
@@ -56,7 +60,7 @@ func (c v1PriceService) Update(ctx context.Context, id string, params *PriceUpda
 	params.Context = ctx
 	path := FormatURLPath("/v1/prices/%s", id)
 	price := &Price{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, price)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, price)
 	return price, err
 }
 
@@ -72,7 +76,7 @@ func (c v1PriceService) List(ctx context.Context, listParams *PriceListParams) *
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/prices", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/prices", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -92,7 +96,7 @@ func (c v1PriceService) Search(ctx context.Context, params *PriceSearchParams) *
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/prices/search", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/prices/search", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

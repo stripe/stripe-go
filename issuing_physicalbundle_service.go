@@ -17,12 +17,16 @@ import (
 // v1IssuingPhysicalBundleService is used to invoke /v1/issuing/physical_bundles APIs.
 type v1IssuingPhysicalBundleService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1IssuingPhysicalBundleService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1IssuingPhysicalBundleService{...}")
+}
+
+func (c v1IssuingPhysicalBundleService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves a physical bundle object.
@@ -33,7 +37,7 @@ func (c v1IssuingPhysicalBundleService) Retrieve(ctx context.Context, id string,
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/physical_bundles/%s", id)
 	physicalbundle := &IssuingPhysicalBundle{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, physicalbundle)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, physicalbundle)
 	return physicalbundle, err
 }
 
@@ -49,7 +53,7 @@ func (c v1IssuingPhysicalBundleService) List(ctx context.Context, listParams *Is
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/physical_bundles", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/physical_bundles", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

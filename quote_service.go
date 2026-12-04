@@ -18,12 +18,16 @@ import (
 type v1QuoteService struct {
 	B        Backend
 	BUploads Backend
-	Key      string `json:"-"`
+	key      *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1QuoteService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1QuoteService{...}")
+}
+
+func (c v1QuoteService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // A quote models prices and services for a customer. Default options for header, description, footer, and expires_at can be set in the dashboard via the [quote template](https://dashboard.stripe.com/settings/billing/quote).
@@ -33,7 +37,7 @@ func (c v1QuoteService) Create(ctx context.Context, params *QuoteCreateParams) (
 	}
 	params.Context = ctx
 	quote := &Quote{}
-	err := c.B.Call(http.MethodPost, "/v1/quotes", c.Key, params, quote)
+	err := c.B.Call(http.MethodPost, "/v1/quotes", c.apiKey(), params, quote)
 	return quote, err
 }
 
@@ -45,7 +49,7 @@ func (c v1QuoteService) Retrieve(ctx context.Context, id string, params *QuoteRe
 	params.Context = ctx
 	path := FormatURLPath("/v1/quotes/%s", id)
 	quote := &Quote{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, quote)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, quote)
 	return quote, err
 }
 
@@ -57,7 +61,7 @@ func (c v1QuoteService) Update(ctx context.Context, id string, params *QuoteUpda
 	params.Context = ctx
 	path := FormatURLPath("/v1/quotes/%s", id)
 	quote := &Quote{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, quote)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, quote)
 	return quote, err
 }
 
@@ -69,7 +73,7 @@ func (c v1QuoteService) Accept(ctx context.Context, id string, params *QuoteAcce
 	params.Context = ctx
 	path := FormatURLPath("/v1/quotes/%s/accept", id)
 	quote := &Quote{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, quote)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, quote)
 	return quote, err
 }
 
@@ -81,7 +85,7 @@ func (c v1QuoteService) Cancel(ctx context.Context, id string, params *QuoteCanc
 	params.Context = ctx
 	path := FormatURLPath("/v1/quotes/%s/cancel", id)
 	quote := &Quote{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, quote)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, quote)
 	return quote, err
 }
 
@@ -93,7 +97,7 @@ func (c v1QuoteService) FinalizeQuote(ctx context.Context, id string, params *Qu
 	params.Context = ctx
 	path := FormatURLPath("/v1/quotes/%s/finalize", id)
 	quote := &Quote{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, quote)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, quote)
 	return quote, err
 }
 
@@ -105,7 +109,8 @@ func (c v1QuoteService) PDF(ctx context.Context, id string, params *QuotePDFPara
 	params.Context = ctx
 	path := FormatURLPath("/v1/quotes/%s/pdf", id)
 	stream := &APIStream{}
-	err := c.BUploads.CallStreaming(http.MethodGet, path, c.Key, params, stream)
+	err := c.BUploads.CallStreaming(
+		http.MethodGet, path, c.apiKey(), params, stream)
 	return stream, err
 }
 
@@ -121,7 +126,7 @@ func (c v1QuoteService) List(ctx context.Context, listParams *QuoteListParams) *
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/quotes", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/quotes", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -140,7 +145,7 @@ func (c v1QuoteService) ListComputedUpfrontLineItems(ctx context.Context, listPa
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -159,7 +164,7 @@ func (c v1QuoteService) ListLineItems(ctx context.Context, listParams *QuoteList
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

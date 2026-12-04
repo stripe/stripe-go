@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "card.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Updates the shipping status of the specified Issuing Card object to delivered.
@@ -42,7 +51,7 @@ func (c Client) DeliverCard(id string, params *stripe.TestHelpersIssuingCardDeli
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/cards/%s/shipping/deliver", id)
 	card := &stripe.IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -60,7 +69,7 @@ func (c Client) FailCard(id string, params *stripe.TestHelpersIssuingCardFailCar
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/cards/%s/shipping/fail", id)
 	card := &stripe.IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -78,7 +87,7 @@ func (c Client) ReturnCard(id string, params *stripe.TestHelpersIssuingCardRetur
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/cards/%s/shipping/return", id)
 	card := &stripe.IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -96,7 +105,7 @@ func (c Client) ShipCard(id string, params *stripe.TestHelpersIssuingCardShipCar
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/cards/%s/shipping/ship", id)
 	card := &stripe.IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -114,10 +123,10 @@ func (c Client) SubmitCard(id string, params *stripe.TestHelpersIssuingCardSubmi
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/cards/%s/shipping/submit", id)
 	card := &stripe.IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

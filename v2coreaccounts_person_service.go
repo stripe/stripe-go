@@ -15,12 +15,16 @@ import (
 // v2CoreAccountsPersonService is used to invoke person related APIs.
 type v2CoreAccountsPersonService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2CoreAccountsPersonService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2CoreAccountsPersonService{...}")
+}
+
+func (c v2CoreAccountsPersonService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create a Person. Adds an individual to an Account's identity. You can set relationship attributes and identity information at creation.
@@ -32,7 +36,7 @@ func (c v2CoreAccountsPersonService) Create(ctx context.Context, params *V2CoreA
 	path := FormatURLPath(
 		"/v2/core/accounts/%s/persons", StringValue(params.AccountID))
 	accountperson := &V2CoreAccountPerson{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, accountperson)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, accountperson)
 	return accountperson, err
 }
 
@@ -45,7 +49,7 @@ func (c v2CoreAccountsPersonService) Retrieve(ctx context.Context, id string, pa
 	path := FormatURLPath(
 		"/v2/core/accounts/%s/persons/%s", StringValue(params.AccountID), id)
 	accountperson := &V2CoreAccountPerson{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, accountperson)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, accountperson)
 	return accountperson, err
 }
 
@@ -58,7 +62,7 @@ func (c v2CoreAccountsPersonService) Update(ctx context.Context, id string, para
 	path := FormatURLPath(
 		"/v2/core/accounts/%s/persons/%s", StringValue(params.AccountID), id)
 	accountperson := &V2CoreAccountPerson{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, accountperson)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, accountperson)
 	return accountperson, err
 }
 
@@ -71,7 +75,7 @@ func (c v2CoreAccountsPersonService) Delete(ctx context.Context, id string, para
 	path := FormatURLPath(
 		"/v2/core/accounts/%s/persons/%s", StringValue(params.AccountID), id)
 	deletedObj := &V2DeletedObject{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, deletedObj)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, deletedObj)
 	return deletedObj, err
 }
 
@@ -88,7 +92,7 @@ func (c v2CoreAccountsPersonService) List(ctx context.Context, listParams *V2Cor
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2CoreAccountPerson]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

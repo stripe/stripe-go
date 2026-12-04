@@ -17,12 +17,16 @@ import (
 // v1BillingAlertService is used to invoke /v1/billing/alerts APIs.
 type v1BillingAlertService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1BillingAlertService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1BillingAlertService{...}")
+}
+
+func (c v1BillingAlertService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a billing alert
@@ -32,7 +36,8 @@ func (c v1BillingAlertService) Create(ctx context.Context, params *BillingAlertC
 	}
 	params.Context = ctx
 	alert := &BillingAlert{}
-	err := c.B.Call(http.MethodPost, "/v1/billing/alerts", c.Key, params, alert)
+	err := c.B.Call(
+		http.MethodPost, "/v1/billing/alerts", c.apiKey(), params, alert)
 	return alert, err
 }
 
@@ -44,7 +49,7 @@ func (c v1BillingAlertService) Retrieve(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/alerts/%s", id)
 	alert := &BillingAlert{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, alert)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, alert)
 	return alert, err
 }
 
@@ -56,7 +61,7 @@ func (c v1BillingAlertService) Activate(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/alerts/%s/activate", id)
 	alert := &BillingAlert{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, alert)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, alert)
 	return alert, err
 }
 
@@ -68,7 +73,7 @@ func (c v1BillingAlertService) Archive(ctx context.Context, id string, params *B
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/alerts/%s/archive", id)
 	alert := &BillingAlert{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, alert)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, alert)
 	return alert, err
 }
 
@@ -80,7 +85,7 @@ func (c v1BillingAlertService) Deactivate(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/alerts/%s/deactivate", id)
 	alert := &BillingAlert{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, alert)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, alert)
 	return alert, err
 }
 
@@ -96,7 +101,7 @@ func (c v1BillingAlertService) List(ctx context.Context, listParams *BillingAler
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/billing/alerts", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/billing/alerts", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -15,12 +15,16 @@ import (
 // v1BalanceService is used to invoke /v1/balance APIs.
 type v1BalanceService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1BalanceService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1BalanceService{...}")
+}
+
+func (c v1BalanceService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the current account balance, based on the authentication that was used to make the request.
@@ -32,6 +36,6 @@ func (c v1BalanceService) Retrieve(ctx context.Context, params *BalanceRetrieveP
 	}
 	params.Context = ctx
 	balance := &Balance{}
-	err := c.B.Call(http.MethodGet, "/v1/balance", c.Key, params, balance)
+	err := c.B.Call(http.MethodGet, "/v1/balance", c.apiKey(), params, balance)
 	return balance, err
 }

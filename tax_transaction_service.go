@@ -17,12 +17,16 @@ import (
 // v1TaxTransactionService is used to invoke /v1/tax/transactions APIs.
 type v1TaxTransactionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TaxTransactionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TaxTransactionService{...}")
+}
+
+func (c v1TaxTransactionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves a Tax Transaction object.
@@ -33,7 +37,7 @@ func (c v1TaxTransactionService) Retrieve(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/tax/transactions/%s", id)
 	transaction := &TaxTransaction{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TaxTransactionService) CreateFromCalculation(ctx context.Context, para
 	params.Context = ctx
 	transaction := &TaxTransaction{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/tax/transactions/create_from_calculation", c.Key, params, transaction)
+		http.MethodPost, "/v1/tax/transactions/create_from_calculation", c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -57,7 +61,7 @@ func (c v1TaxTransactionService) CreateReversal(ctx context.Context, params *Tax
 	params.Context = ctx
 	transaction := &TaxTransaction{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/tax/transactions/create_reversal", c.Key, params, transaction)
+		http.MethodPost, "/v1/tax/transactions/create_reversal", c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -75,7 +79,7 @@ func (c v1TaxTransactionService) ListLineItems(ctx context.Context, listParams *
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

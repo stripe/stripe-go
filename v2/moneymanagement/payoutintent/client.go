@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "payoutintent.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Creates a PayoutIntent.
@@ -36,7 +45,7 @@ func (c Client) Format(f fmt.State, verb rune) {
 func (c Client) New(params *stripe.V2MoneyManagementPayoutIntentParams) (*stripe.V2MoneyManagementPayoutIntent, error) {
 	payoutintent := &stripe.V2MoneyManagementPayoutIntent{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/money_management/payout_intents", c.Key, params, payoutintent)
+		http.MethodPost, "/v2/money_management/payout_intents", c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -48,7 +57,7 @@ func (c Client) New(params *stripe.V2MoneyManagementPayoutIntentParams) (*stripe
 func (c Client) Get(id string, params *stripe.V2MoneyManagementPayoutIntentParams) (*stripe.V2MoneyManagementPayoutIntent, error) {
 	path := stripe.FormatURLPath("/v2/money_management/payout_intents/%s", id)
 	payoutintent := &stripe.V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -60,7 +69,7 @@ func (c Client) Get(id string, params *stripe.V2MoneyManagementPayoutIntentParam
 func (c Client) Update(id string, params *stripe.V2MoneyManagementPayoutIntentParams) (*stripe.V2MoneyManagementPayoutIntent, error) {
 	path := stripe.FormatURLPath("/v2/money_management/payout_intents/%s", id)
 	payoutintent := &stripe.V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -73,7 +82,7 @@ func (c Client) Cancel(id string, params *stripe.V2MoneyManagementPayoutIntentCa
 	path := stripe.FormatURLPath(
 		"/v2/money_management/payout_intents/%s/cancel", id)
 	payoutintent := &stripe.V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -86,7 +95,7 @@ func (c Client) Confirm(id string, params *stripe.V2MoneyManagementPayoutIntentC
 	path := stripe.FormatURLPath(
 		"/v2/money_management/payout_intents/%s/confirm", id)
 	payoutintent := &stripe.V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -99,7 +108,7 @@ func (c Client) RefreshFxQuote(id string, params *stripe.V2MoneyManagementPayout
 	path := stripe.FormatURLPath(
 		"/v2/money_management/payout_intents/%s/refresh_fx_quote", id)
 	payoutintent := &stripe.V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -112,7 +121,7 @@ func (c Client) RefreshRecipientVerification(id string, params *stripe.V2MoneyMa
 	path := stripe.FormatURLPath(
 		"/v2/money_management/payout_intents/%s/refresh_recipient_verification", id)
 	payoutintent := &stripe.V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -127,7 +136,7 @@ func (c Client) All(listParams *stripe.V2MoneyManagementPayoutIntentListParams) 
 	}
 	return stripe.NewV2List("/v2/money_management/payout_intents", listParams, func(path string, p stripe.ParamsContainer) (*stripe.V2Page[*stripe.V2MoneyManagementPayoutIntent], error) {
 		page := &stripe.V2Page[*stripe.V2MoneyManagementPayoutIntent]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	}).All(listParams.Context)
 }

@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "settings.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Retrieves Tax Settings for a merchant.
@@ -40,7 +49,8 @@ func Get(params *stripe.TaxSettingsParams) (*stripe.TaxSettings, error) {
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 func (c Client) Get(params *stripe.TaxSettingsParams) (*stripe.TaxSettings, error) {
 	settings := &stripe.TaxSettings{}
-	err := c.B.Call(http.MethodGet, "/v1/tax/settings", c.Key, params, settings)
+	err := c.B.Call(
+		http.MethodGet, "/v1/tax/settings", c.apiKey(), params, settings)
 	return settings, err
 }
 
@@ -56,10 +66,11 @@ func Update(params *stripe.TaxSettingsParams) (*stripe.TaxSettings, error) {
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 func (c Client) Update(params *stripe.TaxSettingsParams) (*stripe.TaxSettings, error) {
 	settings := &stripe.TaxSettings{}
-	err := c.B.Call(http.MethodPost, "/v1/tax/settings", c.Key, params, settings)
+	err := c.B.Call(
+		http.MethodPost, "/v1/tax/settings", c.apiKey(), params, settings)
 	return settings, err
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

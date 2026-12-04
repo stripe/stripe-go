@@ -21,12 +21,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "customercashbalancetransaction.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Retrieves a specific cash balance transaction, which updated the customer's [cash balance](https://docs.stripe.com/docs/payments/customer-balance).
@@ -45,7 +54,7 @@ func (c Client) Get(id string, params *stripe.CustomerCashBalanceTransactionPara
 			params.Customer), id)
 	customercashbalancetransaction := &stripe.CustomerCashBalanceTransaction{}
 	err := c.B.Call(
-		http.MethodGet, path, c.Key, params, customercashbalancetransaction)
+		http.MethodGet, path, c.apiKey(), params, customercashbalancetransaction)
 	return customercashbalancetransaction, err
 }
 
@@ -66,7 +75,7 @@ func (c Client) List(listParams *stripe.CustomerCashBalanceTransactionListParams
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.CustomerCashBalanceTransactionList{}
-			err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -95,6 +104,6 @@ func (i *Iter) CustomerCashBalanceTransactionList() *stripe.CustomerCashBalanceT
 	return i.List().(*stripe.CustomerCashBalanceTransactionList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

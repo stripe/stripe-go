@@ -17,12 +17,16 @@ import (
 // v1AppsSecretService is used to invoke /v1/apps/secrets APIs.
 type v1AppsSecretService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1AppsSecretService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1AppsSecretService{...}")
+}
+
+func (c v1AppsSecretService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create or replace a secret in the secret store.
@@ -32,7 +36,8 @@ func (c v1AppsSecretService) Create(ctx context.Context, params *AppsSecretCreat
 	}
 	params.Context = ctx
 	secret := &AppsSecret{}
-	err := c.B.Call(http.MethodPost, "/v1/apps/secrets", c.Key, params, secret)
+	err := c.B.Call(
+		http.MethodPost, "/v1/apps/secrets", c.apiKey(), params, secret)
 	return secret, err
 }
 
@@ -44,7 +49,7 @@ func (c v1AppsSecretService) DeleteWhere(ctx context.Context, params *AppsSecret
 	params.Context = ctx
 	secret := &AppsSecret{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/apps/secrets/delete", c.Key, params, secret)
+		http.MethodPost, "/v1/apps/secrets/delete", c.apiKey(), params, secret)
 	return secret, err
 }
 
@@ -56,7 +61,7 @@ func (c v1AppsSecretService) Find(ctx context.Context, params *AppsSecretFindPar
 	params.Context = ctx
 	secret := &AppsSecret{}
 	err := c.B.Call(
-		http.MethodGet, "/v1/apps/secrets/find", c.Key, params, secret)
+		http.MethodGet, "/v1/apps/secrets/find", c.apiKey(), params, secret)
 	return secret, err
 }
 
@@ -72,7 +77,7 @@ func (c v1AppsSecretService) List(ctx context.Context, listParams *AppsSecretLis
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/apps/secrets", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/apps/secrets", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementAdjustmentService is used to invoke adjustment related APIs.
 type v2MoneyManagementAdjustmentService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementAdjustmentService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementAdjustmentService{...}")
+}
+
+func (c v2MoneyManagementAdjustmentService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of an Adjustment by ID.
@@ -31,7 +35,7 @@ func (c v2MoneyManagementAdjustmentService) Retrieve(ctx context.Context, id str
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/adjustments/%s", id)
 	adjustment := &V2MoneyManagementAdjustment{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, adjustment)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, adjustment)
 	return adjustment, err
 }
 
@@ -46,7 +50,7 @@ func (c v2MoneyManagementAdjustmentService) List(ctx context.Context, listParams
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementAdjustment]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

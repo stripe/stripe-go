@@ -17,12 +17,16 @@ import (
 // v1RadarEarlyFraudWarningService is used to invoke /v1/radar/early_fraud_warnings APIs.
 type v1RadarEarlyFraudWarningService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1RadarEarlyFraudWarningService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1RadarEarlyFraudWarningService{...}")
+}
+
+func (c v1RadarEarlyFraudWarningService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of an early fraud warning that has previously been created.
@@ -35,7 +39,7 @@ func (c v1RadarEarlyFraudWarningService) Retrieve(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v1/radar/early_fraud_warnings/%s", id)
 	earlyfraudwarning := &RadarEarlyFraudWarning{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, earlyfraudwarning)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, earlyfraudwarning)
 	return earlyfraudwarning, err
 }
 
@@ -51,7 +55,7 @@ func (c v1RadarEarlyFraudWarningService) List(ctx context.Context, listParams *R
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/radar/early_fraud_warnings", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/radar/early_fraud_warnings", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

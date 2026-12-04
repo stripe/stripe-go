@@ -20,12 +20,21 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "account.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Create an Account that represents a company, individual, or other entity that your business interacts with. Accounts contain identifying information about the entity, and configurations that store the features an account has access to. An account can be configured as any or all of the following configurations: Customer, Merchant and/or Recipient.
@@ -35,7 +44,8 @@ func (c Client) Format(f fmt.State, verb rune) {
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 func (c Client) New(params *stripe.V2CoreAccountParams) (*stripe.V2CoreAccount, error) {
 	account := &stripe.V2CoreAccount{}
-	err := c.B.Call(http.MethodPost, "/v2/core/accounts", c.Key, params, account)
+	err := c.B.Call(
+		http.MethodPost, "/v2/core/accounts", c.apiKey(), params, account)
 	return account, err
 }
 
@@ -47,7 +57,7 @@ func (c Client) New(params *stripe.V2CoreAccountParams) (*stripe.V2CoreAccount, 
 func (c Client) Get(id string, params *stripe.V2CoreAccountParams) (*stripe.V2CoreAccount, error) {
 	path := stripe.FormatURLPath("/v2/core/accounts/%s", id)
 	account := &stripe.V2CoreAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, account)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -59,7 +69,7 @@ func (c Client) Get(id string, params *stripe.V2CoreAccountParams) (*stripe.V2Co
 func (c Client) Update(id string, params *stripe.V2CoreAccountParams) (*stripe.V2CoreAccount, error) {
 	path := stripe.FormatURLPath("/v2/core/accounts/%s", id)
 	account := &stripe.V2CoreAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -71,7 +81,7 @@ func (c Client) Update(id string, params *stripe.V2CoreAccountParams) (*stripe.V
 func (c Client) Close(id string, params *stripe.V2CoreAccountCloseParams) (*stripe.V2CoreAccount, error) {
 	path := stripe.FormatURLPath("/v2/core/accounts/%s/close", id)
 	account := &stripe.V2CoreAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -86,7 +96,7 @@ func (c Client) All(listParams *stripe.V2CoreAccountListParams) stripe.Seq2[*str
 	}
 	return stripe.NewV2List("/v2/core/accounts", listParams, func(path string, p stripe.ParamsContainer) (*stripe.V2Page[*stripe.V2CoreAccount], error) {
 		page := &stripe.V2Page[*stripe.V2CoreAccount]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	}).All(listParams.Context)
 }

@@ -17,12 +17,16 @@ import (
 // v1DisputeService is used to invoke /v1/disputes APIs.
 type v1DisputeService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1DisputeService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1DisputeService{...}")
+}
+
+func (c v1DisputeService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the dispute with the given ID.
@@ -33,7 +37,7 @@ func (c v1DisputeService) Retrieve(ctx context.Context, id string, params *Dispu
 	params.Context = ctx
 	path := FormatURLPath("/v1/disputes/%s", id)
 	dispute := &Dispute{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, dispute)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, dispute)
 	return dispute, err
 }
 
@@ -47,7 +51,7 @@ func (c v1DisputeService) Update(ctx context.Context, id string, params *Dispute
 	params.Context = ctx
 	path := FormatURLPath("/v1/disputes/%s", id)
 	dispute := &Dispute{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, dispute)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, dispute)
 	return dispute, err
 }
 
@@ -61,7 +65,7 @@ func (c v1DisputeService) Close(ctx context.Context, id string, params *DisputeC
 		params = &DisputeCloseParams{}
 	}
 	params.Context = ctx
-	err := c.B.Call(http.MethodPost, path, c.Key, params, dispute)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, dispute)
 	return dispute, err
 }
 
@@ -77,7 +81,7 @@ func (c v1DisputeService) List(ctx context.Context, listParams *DisputeListParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/disputes", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/disputes", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

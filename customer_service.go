@@ -17,12 +17,16 @@ import (
 // v1CustomerService is used to invoke /v1/customers APIs.
 type v1CustomerService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1CustomerService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1CustomerService{...}")
+}
+
+func (c v1CustomerService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new customer object.
@@ -32,7 +36,8 @@ func (c v1CustomerService) Create(ctx context.Context, params *CustomerCreatePar
 	}
 	params.Context = ctx
 	customer := &Customer{}
-	err := c.B.Call(http.MethodPost, "/v1/customers", c.Key, params, customer)
+	err := c.B.Call(
+		http.MethodPost, "/v1/customers", c.apiKey(), params, customer)
 	return customer, err
 }
 
@@ -44,7 +49,7 @@ func (c v1CustomerService) Retrieve(ctx context.Context, id string, params *Cust
 	params.Context = ctx
 	path := FormatURLPath("/v1/customers/%s", id)
 	customer := &Customer{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, customer)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, customer)
 	return customer, err
 }
 
@@ -58,7 +63,7 @@ func (c v1CustomerService) Update(ctx context.Context, id string, params *Custom
 	params.Context = ctx
 	path := FormatURLPath("/v1/customers/%s", id)
 	customer := &Customer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, customer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, customer)
 	return customer, err
 }
 
@@ -70,7 +75,7 @@ func (c v1CustomerService) Delete(ctx context.Context, id string, params *Custom
 	params.Context = ctx
 	path := FormatURLPath("/v1/customers/%s", id)
 	customer := &Customer{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, customer)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, customer)
 	return customer, err
 }
 
@@ -84,7 +89,8 @@ func (c v1CustomerService) CreateFundingInstructions(ctx context.Context, id str
 	params.Context = ctx
 	path := FormatURLPath("/v1/customers/%s/funding_instructions", id)
 	fundinginstructions := &FundingInstructions{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, fundinginstructions)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, fundinginstructions)
 	return fundinginstructions, err
 }
 
@@ -96,7 +102,7 @@ func (c v1CustomerService) DeleteDiscount(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/customers/%s/discount", id)
 	customer := &Customer{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, customer)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, customer)
 	return customer, err
 }
 
@@ -109,7 +115,7 @@ func (c v1CustomerService) RetrievePaymentMethod(ctx context.Context, id string,
 	path := FormatURLPath(
 		"/v1/customers/%s/payment_methods/%s", StringValue(params.Customer), id)
 	paymentmethod := &PaymentMethod{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, paymentmethod)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, paymentmethod)
 	return paymentmethod, err
 }
 
@@ -125,7 +131,7 @@ func (c v1CustomerService) List(ctx context.Context, listParams *CustomerListPar
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/customers", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/customers", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -144,7 +150,7 @@ func (c v1CustomerService) ListPaymentMethods(ctx context.Context, listParams *C
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -164,7 +170,7 @@ func (c v1CustomerService) Search(ctx context.Context, params *CustomerSearchPar
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/customers/search", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/customers/search", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

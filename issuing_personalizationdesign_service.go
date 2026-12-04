@@ -17,12 +17,16 @@ import (
 // v1IssuingPersonalizationDesignService is used to invoke /v1/issuing/personalization_designs APIs.
 type v1IssuingPersonalizationDesignService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1IssuingPersonalizationDesignService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1IssuingPersonalizationDesignService{...}")
+}
+
+func (c v1IssuingPersonalizationDesignService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a personalization design object.
@@ -33,7 +37,7 @@ func (c v1IssuingPersonalizationDesignService) Create(ctx context.Context, param
 	params.Context = ctx
 	personalizationdesign := &IssuingPersonalizationDesign{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/issuing/personalization_designs", c.Key, params, personalizationdesign)
+		http.MethodPost, "/v1/issuing/personalization_designs", c.apiKey(), params, personalizationdesign)
 	return personalizationdesign, err
 }
 
@@ -45,7 +49,8 @@ func (c v1IssuingPersonalizationDesignService) Retrieve(ctx context.Context, id 
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/personalization_designs/%s", id)
 	personalizationdesign := &IssuingPersonalizationDesign{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, personalizationdesign)
+	err := c.B.Call(
+		http.MethodGet, path, c.apiKey(), params, personalizationdesign)
 	return personalizationdesign, err
 }
 
@@ -57,7 +62,8 @@ func (c v1IssuingPersonalizationDesignService) Update(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/personalization_designs/%s", id)
 	personalizationdesign := &IssuingPersonalizationDesign{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, personalizationdesign)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, personalizationdesign)
 	return personalizationdesign, err
 }
 
@@ -73,7 +79,7 @@ func (c v1IssuingPersonalizationDesignService) List(ctx context.Context, listPar
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/personalization_designs", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/personalization_designs", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

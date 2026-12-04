@@ -17,12 +17,16 @@ import (
 // v1TreasuryTransactionService is used to invoke /v1/treasury/transactions APIs.
 type v1TreasuryTransactionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TreasuryTransactionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TreasuryTransactionService{...}")
+}
+
+func (c v1TreasuryTransactionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of an existing Transaction.
@@ -33,7 +37,7 @@ func (c v1TreasuryTransactionService) Retrieve(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/treasury/transactions/%s", id)
 	transaction := &TreasuryTransaction{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -49,7 +53,7 @@ func (c v1TreasuryTransactionService) List(ctx context.Context, listParams *Trea
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/transactions", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/transactions", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

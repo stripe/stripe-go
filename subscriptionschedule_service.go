@@ -17,12 +17,16 @@ import (
 // v1SubscriptionScheduleService is used to invoke /v1/subscription_schedules APIs.
 type v1SubscriptionScheduleService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1SubscriptionScheduleService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1SubscriptionScheduleService{...}")
+}
+
+func (c v1SubscriptionScheduleService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new subscription schedule object. Each customer can have up to 500 active or scheduled subscriptions.
@@ -33,7 +37,7 @@ func (c v1SubscriptionScheduleService) Create(ctx context.Context, params *Subsc
 	params.Context = ctx
 	subscriptionschedule := &SubscriptionSchedule{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/subscription_schedules", c.Key, params, subscriptionschedule)
+		http.MethodPost, "/v1/subscription_schedules", c.apiKey(), params, subscriptionschedule)
 	return subscriptionschedule, err
 }
 
@@ -45,7 +49,8 @@ func (c v1SubscriptionScheduleService) Retrieve(ctx context.Context, id string, 
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscription_schedules/%s", id)
 	subscriptionschedule := &SubscriptionSchedule{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, subscriptionschedule)
+	err := c.B.Call(
+		http.MethodGet, path, c.apiKey(), params, subscriptionschedule)
 	return subscriptionschedule, err
 }
 
@@ -57,7 +62,8 @@ func (c v1SubscriptionScheduleService) Update(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscription_schedules/%s", id)
 	subscriptionschedule := &SubscriptionSchedule{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscriptionschedule)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, subscriptionschedule)
 	return subscriptionschedule, err
 }
 
@@ -69,7 +75,8 @@ func (c v1SubscriptionScheduleService) Cancel(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscription_schedules/%s/cancel", id)
 	subscriptionschedule := &SubscriptionSchedule{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscriptionschedule)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, subscriptionschedule)
 	return subscriptionschedule, err
 }
 
@@ -81,7 +88,8 @@ func (c v1SubscriptionScheduleService) Release(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscription_schedules/%s/release", id)
 	subscriptionschedule := &SubscriptionSchedule{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscriptionschedule)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, subscriptionschedule)
 	return subscriptionschedule, err
 }
 
@@ -97,7 +105,7 @@ func (c v1SubscriptionScheduleService) List(ctx context.Context, listParams *Sub
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/subscription_schedules", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/subscription_schedules", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

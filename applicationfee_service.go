@@ -17,12 +17,16 @@ import (
 // v1ApplicationFeeService is used to invoke /v1/application_fees APIs.
 type v1ApplicationFeeService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ApplicationFeeService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ApplicationFeeService{...}")
+}
+
+func (c v1ApplicationFeeService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of an application fee that your account has collected. The same information is returned when refunding the application fee.
@@ -33,7 +37,7 @@ func (c v1ApplicationFeeService) Retrieve(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/application_fees/%s", id)
 	applicationfee := &ApplicationFee{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, applicationfee)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, applicationfee)
 	return applicationfee, err
 }
 
@@ -49,7 +53,7 @@ func (c v1ApplicationFeeService) List(ctx context.Context, listParams *Applicati
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/application_fees", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/application_fees", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
