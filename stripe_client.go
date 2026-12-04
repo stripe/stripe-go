@@ -1,5 +1,10 @@
 package stripe
 
+import (
+	"bytes"
+	"fmt"
+)
+
 // Client is the Stripe client. It contains all the different services available.
 type Client struct {
 	// stripeClientStruct: The beginning of the section generated from our OpenAPI spec
@@ -467,7 +472,10 @@ type Client struct {
 	// stripeClientStruct: The end of the section generated from our OpenAPI spec
 
 	backends *Backends
-	key      string
+	// A pointer so that output fmt produces without calling Format (e.g. %p on a
+	// Client value, or a notification reached through an unexported field)
+	// prints an address instead of the key.
+	key *string
 }
 
 // NewClient creates a new Stripe [Client] with the given API key.
@@ -498,7 +506,7 @@ func initClient(client *Client, cfg clientConfig) {
 	backends := cfg.backends
 	key := cfg.key
 	client.backends = backends
-	client.key = key
+	client.key = &key
 
 	// stripeClientInit: The beginning of the section generated from our OpenAPI spec
 	client.OAuth = &oauthService{B: backends.Connect, Key: key}
@@ -752,6 +760,13 @@ func WithBackends(backends *Backends) ClientOption {
 	}
 }
 
+// Format implements [fmt.Formatter] so that printing a Client with fmt or
+// slog's TextHandler doesn't write out its API key. It has a value receiver so
+// that it also covers Client values, not just pointers.
+func (c Client) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.Client{...}")
+}
+
 // ConstructEvent constructs a [snapshot event] from an incoming webhook after
 // verifying its authenticity. To work with a webhook that has already been
 // verified (i.e. one from a cloud provider, an asynchronous queue, or during
@@ -791,6 +806,9 @@ func (c *Client) ConstructEventWithoutVerification(payload []byte, opts ...Webho
 //
 // [thin event notification]: https://docs.stripe.com/event-destinations#thin-payload
 func (c *Client) ParseEventNotification(payload []byte, header string, secret string, opts ...WebhookOption) (EventNotificationContainer, error) {
+	// Verify and parse a private copy, so both steps see the same bytes even if
+	// the caller's slice changes during the call.
+	payload = bytes.Clone(payload)
 	if err := ValidatePayload(payload, header, secret, opts...); err != nil {
 		return nil, err
 	}
