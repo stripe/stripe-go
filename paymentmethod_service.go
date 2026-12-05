@@ -17,12 +17,16 @@ import (
 // v1PaymentMethodService is used to invoke /v1/payment_methods APIs.
 type v1PaymentMethodService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PaymentMethodService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PaymentMethodService{...}")
+}
+
+func (c v1PaymentMethodService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a PaymentMethod object. Read the [Stripe.js reference](https://docs.stripe.com/docs/stripe-js/reference#stripe-create-payment-method) to learn how to create PaymentMethods via Stripe.js.
@@ -35,7 +39,7 @@ func (c v1PaymentMethodService) Create(ctx context.Context, params *PaymentMetho
 	params.Context = ctx
 	paymentmethod := &PaymentMethod{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/payment_methods", c.Key, params, paymentmethod)
+		http.MethodPost, "/v1/payment_methods", c.apiKey(), params, paymentmethod)
 	return paymentmethod, err
 }
 
@@ -47,7 +51,7 @@ func (c v1PaymentMethodService) Retrieve(ctx context.Context, id string, params 
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_methods/%s", id)
 	paymentmethod := &PaymentMethod{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, paymentmethod)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, paymentmethod)
 	return paymentmethod, err
 }
 
@@ -59,7 +63,7 @@ func (c v1PaymentMethodService) Update(ctx context.Context, id string, params *P
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_methods/%s", id)
 	paymentmethod := &PaymentMethod{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentmethod)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentmethod)
 	return paymentmethod, err
 }
 
@@ -83,7 +87,7 @@ func (c v1PaymentMethodService) Attach(ctx context.Context, id string, params *P
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_methods/%s/attach", id)
 	paymentmethod := &PaymentMethod{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentmethod)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentmethod)
 	return paymentmethod, err
 }
 
@@ -95,7 +99,7 @@ func (c v1PaymentMethodService) Detach(ctx context.Context, id string, params *P
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_methods/%s/detach", id)
 	paymentmethod := &PaymentMethod{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentmethod)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentmethod)
 	return paymentmethod, err
 }
 
@@ -111,7 +115,7 @@ func (c v1PaymentMethodService) List(ctx context.Context, listParams *PaymentMet
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/payment_methods", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/payment_methods", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

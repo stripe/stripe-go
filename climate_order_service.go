@@ -17,12 +17,16 @@ import (
 // v1ClimateOrderService is used to invoke /v1/climate/orders APIs.
 type v1ClimateOrderService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ClimateOrderService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ClimateOrderService{...}")
+}
+
+func (c v1ClimateOrderService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a Climate order object for a given Climate product. The order will be processed immediately
@@ -33,7 +37,8 @@ func (c v1ClimateOrderService) Create(ctx context.Context, params *ClimateOrderC
 	}
 	params.Context = ctx
 	order := &ClimateOrder{}
-	err := c.B.Call(http.MethodPost, "/v1/climate/orders", c.Key, params, order)
+	err := c.B.Call(
+		http.MethodPost, "/v1/climate/orders", c.apiKey(), params, order)
 	return order, err
 }
 
@@ -45,7 +50,7 @@ func (c v1ClimateOrderService) Retrieve(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/climate/orders/%s", id)
 	order := &ClimateOrder{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, order)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, order)
 	return order, err
 }
 
@@ -57,7 +62,7 @@ func (c v1ClimateOrderService) Update(ctx context.Context, id string, params *Cl
 	params.Context = ctx
 	path := FormatURLPath("/v1/climate/orders/%s", id)
 	order := &ClimateOrder{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, order)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, order)
 	return order, err
 }
 
@@ -72,7 +77,7 @@ func (c v1ClimateOrderService) Cancel(ctx context.Context, id string, params *Cl
 	params.Context = ctx
 	path := FormatURLPath("/v1/climate/orders/%s/cancel", id)
 	order := &ClimateOrder{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, order)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, order)
 	return order, err
 }
 
@@ -89,7 +94,7 @@ func (c v1ClimateOrderService) List(ctx context.Context, listParams *ClimateOrde
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/climate/orders", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/climate/orders", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

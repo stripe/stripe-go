@@ -17,12 +17,16 @@ import (
 // v1TaxRegistrationService is used to invoke /v1/tax/registrations APIs.
 type v1TaxRegistrationService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TaxRegistrationService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TaxRegistrationService{...}")
+}
+
+func (c v1TaxRegistrationService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new Tax Registration object.
@@ -33,7 +37,7 @@ func (c v1TaxRegistrationService) Create(ctx context.Context, params *TaxRegistr
 	params.Context = ctx
 	registration := &TaxRegistration{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/tax/registrations", c.Key, params, registration)
+		http.MethodPost, "/v1/tax/registrations", c.apiKey(), params, registration)
 	return registration, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TaxRegistrationService) Retrieve(ctx context.Context, id string, param
 	params.Context = ctx
 	path := FormatURLPath("/v1/tax/registrations/%s", id)
 	registration := &TaxRegistration{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, registration)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, registration)
 	return registration, err
 }
 
@@ -59,7 +63,7 @@ func (c v1TaxRegistrationService) Update(ctx context.Context, id string, params 
 	params.Context = ctx
 	path := FormatURLPath("/v1/tax/registrations/%s", id)
 	registration := &TaxRegistration{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, registration)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, registration)
 	return registration, err
 }
 
@@ -75,7 +79,7 @@ func (c v1TaxRegistrationService) List(ctx context.Context, listParams *TaxRegis
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/tax/registrations", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/tax/registrations", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

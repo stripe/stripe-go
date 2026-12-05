@@ -17,12 +17,16 @@ import (
 // v1AppsInstallService is used to invoke /v1/apps/installs APIs.
 type v1AppsInstallService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1AppsInstallService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1AppsInstallService{...}")
+}
+
+func (c v1AppsInstallService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates an app install. An account installs its own private app with its own key; public and testing installs are made from the Dashboard. An app developer acting on a connected account through Stripe-Account installs or reinstalls its app there, and an embedding platform can do the same once the app's developer approves its request to embed the app and the platform has accepted the Embedding Platform Terms and Conditions in the Dashboard. For a private app, creating an install installs the newest completed upload; when that version is already installed with nothing pending, the existing install is returned.
@@ -32,7 +36,8 @@ func (c v1AppsInstallService) Create(ctx context.Context, params *AppsInstallCre
 	}
 	params.Context = ctx
 	install := &AppsInstall{}
-	err := c.B.Call(http.MethodPost, "/v1/apps/installs", c.Key, params, install)
+	err := c.B.Call(
+		http.MethodPost, "/v1/apps/installs", c.apiKey(), params, install)
 	return install, err
 }
 
@@ -44,7 +49,7 @@ func (c v1AppsInstallService) Retrieve(ctx context.Context, id string, params *A
 	params.Context = ctx
 	path := FormatURLPath("/v1/apps/installs/%s", id)
 	install := &AppsInstall{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, install)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, install)
 	return install, err
 }
 
@@ -56,7 +61,7 @@ func (c v1AppsInstallService) Update(ctx context.Context, id string, params *App
 	params.Context = ctx
 	path := FormatURLPath("/v1/apps/installs/%s", id)
 	install := &AppsInstall{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, install)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, install)
 	return install, err
 }
 
@@ -68,7 +73,7 @@ func (c v1AppsInstallService) Uninstall(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/apps/installs/%s/uninstall", id)
 	install := &AppsInstall{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, install)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, install)
 	return install, err
 }
 
@@ -84,7 +89,7 @@ func (c v1AppsInstallService) List(ctx context.Context, listParams *AppsInstallL
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/apps/installs", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/apps/installs", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

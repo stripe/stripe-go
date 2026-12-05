@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "paymentrecord.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Retrieves a Payment Record with the given ID
@@ -42,7 +58,7 @@ func Get(id string, params *stripe.PaymentRecordParams) (*stripe.PaymentRecord, 
 func (c Client) Get(id string, params *stripe.PaymentRecordParams) (*stripe.PaymentRecord, error) {
 	path := stripe.FormatURLPath("/v1/payment_records/%s", id)
 	paymentrecord := &stripe.PaymentRecord{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -65,7 +81,7 @@ func ReportPayment(params *stripe.PaymentRecordReportPaymentParams) (*stripe.Pay
 func (c Client) ReportPayment(params *stripe.PaymentRecordReportPaymentParams) (*stripe.PaymentRecord, error) {
 	paymentrecord := &stripe.PaymentRecord{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/payment_records/report_payment", c.Key, params, paymentrecord)
+		http.MethodPost, "/v1/payment_records/report_payment", c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -87,7 +103,7 @@ func (c Client) ReportPaymentAttempt(id string, params *stripe.PaymentRecordRepo
 	path := stripe.FormatURLPath(
 		"/v1/payment_records/%s/report_payment_attempt", id)
 	paymentrecord := &stripe.PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -109,7 +125,7 @@ func (c Client) ReportPaymentAttemptCanceled(id string, params *stripe.PaymentRe
 	path := stripe.FormatURLPath(
 		"/v1/payment_records/%s/report_payment_attempt_canceled", id)
 	paymentrecord := &stripe.PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -131,7 +147,7 @@ func (c Client) ReportPaymentAttemptFailed(id string, params *stripe.PaymentReco
 	path := stripe.FormatURLPath(
 		"/v1/payment_records/%s/report_payment_attempt_failed", id)
 	paymentrecord := &stripe.PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -153,7 +169,7 @@ func (c Client) ReportPaymentAttemptGuaranteed(id string, params *stripe.Payment
 	path := stripe.FormatURLPath(
 		"/v1/payment_records/%s/report_payment_attempt_guaranteed", id)
 	paymentrecord := &stripe.PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -171,7 +187,7 @@ func (c Client) ReportPaymentAttemptInformational(id string, params *stripe.Paym
 	path := stripe.FormatURLPath(
 		"/v1/payment_records/%s/report_payment_attempt_informational", id)
 	paymentrecord := &stripe.PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -192,7 +208,7 @@ func ReportRefund(id string, params *stripe.PaymentRecordReportRefundParams) (*s
 func (c Client) ReportRefund(id string, params *stripe.PaymentRecordReportRefundParams) (*stripe.PaymentRecord, error) {
 	path := stripe.FormatURLPath("/v1/payment_records/%s/report_refund", id)
 	paymentrecord := &stripe.PaymentRecord{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentrecord)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentrecord)
 	return paymentrecord, err
 }
 
@@ -210,7 +226,7 @@ func (c Client) List(listParams *stripe.PaymentRecordListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.PaymentRecordList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/payment_records", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/payment_records", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -239,6 +255,6 @@ func (i *Iter) PaymentRecordList() *stripe.PaymentRecordList {
 	return i.List().(*stripe.PaymentRecordList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

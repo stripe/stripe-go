@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementInboundTransferService is used to invoke inboundtransfer related APIs.
 type v2MoneyManagementInboundTransferService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementInboundTransferService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementInboundTransferService{...}")
+}
+
+func (c v2MoneyManagementInboundTransferService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates an InboundTransfer to pull funds from a bank account into a financial account. Per-transfer and rolling weekly limits vary by account and payment rail. See [transfer limits](https://docs.stripe.com/treasury/add-funds#transfer-limits).
@@ -31,7 +35,7 @@ func (c v2MoneyManagementInboundTransferService) Create(ctx context.Context, par
 	params.Context = ctx
 	inboundtransfer := &V2MoneyManagementInboundTransfer{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/money_management/inbound_transfers", c.Key, params, inboundtransfer)
+		http.MethodPost, "/v2/money_management/inbound_transfers", c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }
 
@@ -43,7 +47,7 @@ func (c v2MoneyManagementInboundTransferService) Retrieve(ctx context.Context, i
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/inbound_transfers/%s", id)
 	inboundtransfer := &V2MoneyManagementInboundTransfer{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, inboundtransfer)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, inboundtransfer)
 	return inboundtransfer, err
 }
 
@@ -58,7 +62,7 @@ func (c v2MoneyManagementInboundTransferService) List(ctx context.Context, listP
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementInboundTransfer]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

@@ -17,12 +17,16 @@ import (
 // v1SigmaScheduledQueryRunService is used to invoke /v1/sigma/scheduled_query_runs APIs.
 type v1SigmaScheduledQueryRunService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1SigmaScheduledQueryRunService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1SigmaScheduledQueryRunService{...}")
+}
+
+func (c v1SigmaScheduledQueryRunService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of a scheduled query run.
@@ -33,7 +37,7 @@ func (c v1SigmaScheduledQueryRunService) Retrieve(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v1/sigma/scheduled_query_runs/%s", id)
 	scheduledqueryrun := &SigmaScheduledQueryRun{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, scheduledqueryrun)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, scheduledqueryrun)
 	return scheduledqueryrun, err
 }
 
@@ -49,7 +53,7 @@ func (c v1SigmaScheduledQueryRunService) List(ctx context.Context, listParams *S
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/sigma/scheduled_query_runs", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/sigma/scheduled_query_runs", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

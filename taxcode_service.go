@@ -17,12 +17,16 @@ import (
 // v1TaxCodeService is used to invoke /v1/tax_codes APIs.
 type v1TaxCodeService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TaxCodeService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TaxCodeService{...}")
+}
+
+func (c v1TaxCodeService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of an existing tax code. Supply the unique tax code ID and Stripe will return the corresponding tax code information.
@@ -33,7 +37,7 @@ func (c v1TaxCodeService) Retrieve(ctx context.Context, id string, params *TaxCo
 	params.Context = ctx
 	path := FormatURLPath("/v1/tax_codes/%s", id)
 	taxcode := &TaxCode{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, taxcode)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, taxcode)
 	return taxcode, err
 }
 
@@ -49,7 +53,7 @@ func (c v1TaxCodeService) List(ctx context.Context, listParams *TaxCodeListParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/tax_codes", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/tax_codes", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -15,12 +15,16 @@ import (
 // v1TokenService is used to invoke /v1/tokens APIs.
 type v1TokenService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TokenService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TokenService{...}")
+}
+
+func (c v1TokenService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a single-use token that represents a bank account's details.
@@ -31,7 +35,7 @@ func (c v1TokenService) Create(ctx context.Context, params *TokenCreateParams) (
 	}
 	params.Context = ctx
 	token := &Token{}
-	err := c.B.Call(http.MethodPost, "/v1/tokens", c.Key, params, token)
+	err := c.B.Call(http.MethodPost, "/v1/tokens", c.apiKey(), params, token)
 	return token, err
 }
 
@@ -43,6 +47,6 @@ func (c v1TokenService) Retrieve(ctx context.Context, id string, params *TokenRe
 	params.Context = ctx
 	path := FormatURLPath("/v1/tokens/%s", id)
 	token := &Token{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, token)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, token)
 	return token, err
 }

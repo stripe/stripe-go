@@ -15,12 +15,16 @@ import (
 // v1TestHelpersTerminalReaderService is used to invoke /v1/terminal/readers APIs.
 type v1TestHelpersTerminalReaderService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersTerminalReaderService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersTerminalReaderService{...}")
+}
+
+func (c v1TestHelpersTerminalReaderService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Presents a payment method on a simulated reader. Can be used to simulate accepting a payment, saving a card or refunding a transaction.
@@ -32,7 +36,7 @@ func (c v1TestHelpersTerminalReaderService) PresentPaymentMethod(ctx context.Con
 	path := FormatURLPath(
 		"/v1/test_helpers/terminal/readers/%s/present_payment_method", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TestHelpersTerminalReaderService) SucceedInputCollection(ctx context.C
 	path := FormatURLPath(
 		"/v1/test_helpers/terminal/readers/%s/succeed_input_collection", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -58,6 +62,6 @@ func (c v1TestHelpersTerminalReaderService) TimeoutInputCollection(ctx context.C
 	path := FormatURLPath(
 		"/v1/test_helpers/terminal/readers/%s/timeout_input_collection", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }

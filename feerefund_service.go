@@ -17,12 +17,16 @@ import (
 // v1FeeRefundService is used to invoke /v1/application_fees/{id}/refunds APIs.
 type v1FeeRefundService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1FeeRefundService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1FeeRefundService{...}")
+}
+
+func (c v1FeeRefundService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Refunds an application fee that has previously been collected but not yet refunded.
@@ -42,7 +46,7 @@ func (c v1FeeRefundService) Create(ctx context.Context, params *FeeRefundCreateP
 	path := FormatURLPath(
 		"/v1/application_fees/%s/refunds", StringValue(params.ID))
 	feerefund := &FeeRefund{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, feerefund)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, feerefund)
 	return feerefund, err
 }
 
@@ -55,7 +59,7 @@ func (c v1FeeRefundService) Retrieve(ctx context.Context, id string, params *Fee
 	path := FormatURLPath(
 		"/v1/application_fees/%s/refunds/%s", StringValue(params.Fee), id)
 	feerefund := &FeeRefund{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, feerefund)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, feerefund)
 	return feerefund, err
 }
 
@@ -76,7 +80,7 @@ func (c v1FeeRefundService) Update(ctx context.Context, id string, params *FeeRe
 	path := FormatURLPath(
 		"/v1/application_fees/%s/refunds/%s", StringValue(params.Fee), id)
 	feerefund := &FeeRefund{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, feerefund)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, feerefund)
 	return feerefund, err
 }
 
@@ -94,7 +98,7 @@ func (c v1FeeRefundService) List(ctx context.Context, listParams *FeeRefundListP
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -17,12 +17,16 @@ import (
 // v1ShippingRateService is used to invoke /v1/shipping_rates APIs.
 type v1ShippingRateService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ShippingRateService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ShippingRateService{...}")
+}
+
+func (c v1ShippingRateService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new shipping rate object.
@@ -33,7 +37,7 @@ func (c v1ShippingRateService) Create(ctx context.Context, params *ShippingRateC
 	params.Context = ctx
 	shippingrate := &ShippingRate{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/shipping_rates", c.Key, params, shippingrate)
+		http.MethodPost, "/v1/shipping_rates", c.apiKey(), params, shippingrate)
 	return shippingrate, err
 }
 
@@ -45,7 +49,7 @@ func (c v1ShippingRateService) Retrieve(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/shipping_rates/%s", id)
 	shippingrate := &ShippingRate{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, shippingrate)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, shippingrate)
 	return shippingrate, err
 }
 
@@ -57,7 +61,7 @@ func (c v1ShippingRateService) Update(ctx context.Context, id string, params *Sh
 	params.Context = ctx
 	path := FormatURLPath("/v1/shipping_rates/%s", id)
 	shippingrate := &ShippingRate{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, shippingrate)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, shippingrate)
 	return shippingrate, err
 }
 
@@ -73,7 +77,7 @@ func (c v1ShippingRateService) List(ctx context.Context, listParams *ShippingRat
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/shipping_rates", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/shipping_rates", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

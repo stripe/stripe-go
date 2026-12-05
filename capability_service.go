@@ -17,12 +17,16 @@ import (
 // v1CapabilityService is used to invoke /v1/accounts/{account}/capabilities APIs.
 type v1CapabilityService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1CapabilityService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1CapabilityService{...}")
+}
+
+func (c v1CapabilityService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves information about the specified Account Capability.
@@ -34,7 +38,7 @@ func (c v1CapabilityService) Retrieve(ctx context.Context, id string, params *Ca
 	path := FormatURLPath(
 		"/v1/accounts/%s/capabilities/%s", StringValue(params.Account), id)
 	capability := &Capability{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, capability)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, capability)
 	return capability, err
 }
 
@@ -47,7 +51,7 @@ func (c v1CapabilityService) Update(ctx context.Context, id string, params *Capa
 	path := FormatURLPath(
 		"/v1/accounts/%s/capabilities/%s", StringValue(params.Account), id)
 	capability := &Capability{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, capability)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, capability)
 	return capability, err
 }
 
@@ -64,7 +68,7 @@ func (c v1CapabilityService) List(ctx context.Context, listParams *CapabilityLis
 	form.AppendTo(queryParams, listParams)
 	return newV1List(ctx, nil, func(ctx context.Context, _ *Params, _ *form.Values) (*v1Page[*Capability], error) {
 		list := &v1Page[*Capability]{}
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(queryParams.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(queryParams.Encode()), p, list)
 		return list, err
 	})
 }

@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "product.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Retrieves the details of a Climate product with the given ID.
@@ -42,7 +58,7 @@ func Get(id string, params *stripe.ClimateProductParams) (*stripe.ClimateProduct
 func (c Client) Get(id string, params *stripe.ClimateProductParams) (*stripe.ClimateProduct, error) {
 	path := stripe.FormatURLPath("/v1/climate/products/%s", id)
 	product := &stripe.ClimateProduct{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, product)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, product)
 	return product, err
 }
 
@@ -60,7 +76,7 @@ func (c Client) List(listParams *stripe.ClimateProductListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.ClimateProductList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/climate/products", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/climate/products", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -89,6 +105,6 @@ func (i *Iter) ClimateProductList() *stripe.ClimateProductList {
 	return i.List().(*stripe.ClimateProductList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

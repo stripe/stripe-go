@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "valuelist.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Creates a new ValueList object, which can then be referenced in rules.
@@ -42,7 +58,7 @@ func New(params *stripe.RadarValueListParams) (*stripe.RadarValueList, error) {
 func (c Client) New(params *stripe.RadarValueListParams) (*stripe.RadarValueList, error) {
 	valuelist := &stripe.RadarValueList{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/radar/value_lists", c.Key, params, valuelist)
+		http.MethodPost, "/v1/radar/value_lists", c.apiKey(), params, valuelist)
 	return valuelist, err
 }
 
@@ -59,7 +75,7 @@ func Get(id string, params *stripe.RadarValueListParams) (*stripe.RadarValueList
 func (c Client) Get(id string, params *stripe.RadarValueListParams) (*stripe.RadarValueList, error) {
 	path := stripe.FormatURLPath("/v1/radar/value_lists/%s", id)
 	valuelist := &stripe.RadarValueList{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, valuelist)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, valuelist)
 	return valuelist, err
 }
 
@@ -76,7 +92,7 @@ func Update(id string, params *stripe.RadarValueListParams) (*stripe.RadarValueL
 func (c Client) Update(id string, params *stripe.RadarValueListParams) (*stripe.RadarValueList, error) {
 	path := stripe.FormatURLPath("/v1/radar/value_lists/%s", id)
 	valuelist := &stripe.RadarValueList{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, valuelist)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, valuelist)
 	return valuelist, err
 }
 
@@ -93,7 +109,7 @@ func Del(id string, params *stripe.RadarValueListParams) (*stripe.RadarValueList
 func (c Client) Del(id string, params *stripe.RadarValueListParams) (*stripe.RadarValueList, error) {
 	path := stripe.FormatURLPath("/v1/radar/value_lists/%s", id)
 	valuelist := &stripe.RadarValueList{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, valuelist)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, valuelist)
 	return valuelist, err
 }
 
@@ -111,7 +127,7 @@ func (c Client) List(listParams *stripe.RadarValueListListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.RadarValueListList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/radar/value_lists", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/radar/value_lists", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -140,6 +156,6 @@ func (i *Iter) RadarValueListList() *stripe.RadarValueListList {
 	return i.List().(*stripe.RadarValueListList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

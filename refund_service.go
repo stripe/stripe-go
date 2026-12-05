@@ -17,12 +17,16 @@ import (
 // v1RefundService is used to invoke /v1/refunds APIs.
 type v1RefundService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1RefundService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1RefundService{...}")
+}
+
+func (c v1RefundService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // When you create a new refund, you must specify a Charge or a PaymentIntent object on which to create it.
@@ -42,7 +46,7 @@ func (c v1RefundService) Create(ctx context.Context, params *RefundCreateParams)
 	}
 	params.Context = ctx
 	refund := &Refund{}
-	err := c.B.Call(http.MethodPost, "/v1/refunds", c.Key, params, refund)
+	err := c.B.Call(http.MethodPost, "/v1/refunds", c.apiKey(), params, refund)
 	return refund, err
 }
 
@@ -54,7 +58,7 @@ func (c v1RefundService) Retrieve(ctx context.Context, id string, params *Refund
 	params.Context = ctx
 	path := FormatURLPath("/v1/refunds/%s", id)
 	refund := &Refund{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, refund)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, refund)
 	return refund, err
 }
 
@@ -68,7 +72,7 @@ func (c v1RefundService) Update(ctx context.Context, id string, params *RefundUp
 	params.Context = ctx
 	path := FormatURLPath("/v1/refunds/%s", id)
 	refund := &Refund{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, refund)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, refund)
 	return refund, err
 }
 
@@ -82,7 +86,7 @@ func (c v1RefundService) Cancel(ctx context.Context, id string, params *RefundCa
 	params.Context = ctx
 	path := FormatURLPath("/v1/refunds/%s/cancel", id)
 	refund := &Refund{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, refund)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, refund)
 	return refund, err
 }
 
@@ -98,7 +102,7 @@ func (c v1RefundService) List(ctx context.Context, listParams *RefundListParams)
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/refunds", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/refunds", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

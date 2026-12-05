@@ -17,12 +17,16 @@ import (
 // v1TopupService is used to invoke /v1/topups APIs.
 type v1TopupService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TopupService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TopupService{...}")
+}
+
+func (c v1TopupService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Top up the balance of an account
@@ -32,7 +36,7 @@ func (c v1TopupService) Create(ctx context.Context, params *TopupCreateParams) (
 	}
 	params.Context = ctx
 	topup := &Topup{}
-	err := c.B.Call(http.MethodPost, "/v1/topups", c.Key, params, topup)
+	err := c.B.Call(http.MethodPost, "/v1/topups", c.apiKey(), params, topup)
 	return topup, err
 }
 
@@ -44,7 +48,7 @@ func (c v1TopupService) Retrieve(ctx context.Context, id string, params *TopupRe
 	params.Context = ctx
 	path := FormatURLPath("/v1/topups/%s", id)
 	topup := &Topup{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, topup)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, topup)
 	return topup, err
 }
 
@@ -56,7 +60,7 @@ func (c v1TopupService) Update(ctx context.Context, id string, params *TopupUpda
 	params.Context = ctx
 	path := FormatURLPath("/v1/topups/%s", id)
 	topup := &Topup{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, topup)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, topup)
 	return topup, err
 }
 
@@ -68,7 +72,7 @@ func (c v1TopupService) Cancel(ctx context.Context, id string, params *TopupCanc
 		params = &TopupCancelParams{}
 	}
 	params.Context = ctx
-	err := c.B.Call(http.MethodPost, path, c.Key, params, topup)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, topup)
 	return topup, err
 }
 
@@ -84,7 +88,7 @@ func (c v1TopupService) List(ctx context.Context, listParams *TopupListParams) *
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/topups", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/topups", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

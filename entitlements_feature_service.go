@@ -17,12 +17,16 @@ import (
 // v1EntitlementsFeatureService is used to invoke /v1/entitlements/features APIs.
 type v1EntitlementsFeatureService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1EntitlementsFeatureService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1EntitlementsFeatureService{...}")
+}
+
+func (c v1EntitlementsFeatureService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a feature
@@ -33,7 +37,7 @@ func (c v1EntitlementsFeatureService) Create(ctx context.Context, params *Entitl
 	params.Context = ctx
 	feature := &EntitlementsFeature{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/entitlements/features", c.Key, params, feature)
+		http.MethodPost, "/v1/entitlements/features", c.apiKey(), params, feature)
 	return feature, err
 }
 
@@ -45,7 +49,7 @@ func (c v1EntitlementsFeatureService) Retrieve(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/entitlements/features/%s", id)
 	feature := &EntitlementsFeature{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, feature)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, feature)
 	return feature, err
 }
 
@@ -57,7 +61,7 @@ func (c v1EntitlementsFeatureService) Update(ctx context.Context, id string, par
 	params.Context = ctx
 	path := FormatURLPath("/v1/entitlements/features/%s", id)
 	feature := &EntitlementsFeature{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, feature)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, feature)
 	return feature, err
 }
 
@@ -73,7 +77,7 @@ func (c v1EntitlementsFeatureService) List(ctx context.Context, listParams *Enti
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/entitlements/features", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/entitlements/features", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

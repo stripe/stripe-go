@@ -17,12 +17,16 @@ import (
 // v1TerminalReaderService is used to invoke /v1/terminal/readers APIs.
 type v1TerminalReaderService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TerminalReaderService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TerminalReaderService{...}")
+}
+
+func (c v1TerminalReaderService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new Reader object.
@@ -33,7 +37,7 @@ func (c v1TerminalReaderService) Create(ctx context.Context, params *TerminalRea
 	params.Context = ctx
 	reader := &TerminalReader{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/terminal/readers", c.Key, params, reader)
+		http.MethodPost, "/v1/terminal/readers", c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TerminalReaderService) Retrieve(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -57,7 +61,7 @@ func (c v1TerminalReaderService) Update(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -69,7 +73,7 @@ func (c v1TerminalReaderService) Delete(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -81,7 +85,7 @@ func (c v1TerminalReaderService) CancelAction(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s/cancel_action", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -93,7 +97,7 @@ func (c v1TerminalReaderService) CollectInputs(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s/collect_inputs", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -105,7 +109,7 @@ func (c v1TerminalReaderService) CollectPaymentMethod(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s/collect_payment_method", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -117,7 +121,7 @@ func (c v1TerminalReaderService) ConfirmPaymentIntent(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s/confirm_payment_intent", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -129,7 +133,7 @@ func (c v1TerminalReaderService) ProcessPaymentIntent(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s/process_payment_intent", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -141,7 +145,7 @@ func (c v1TerminalReaderService) ProcessSetupIntent(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s/process_setup_intent", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -153,7 +157,7 @@ func (c v1TerminalReaderService) RefundPayment(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s/refund_payment", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -165,7 +169,7 @@ func (c v1TerminalReaderService) SetReaderDisplay(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v1/terminal/readers/%s/set_reader_display", id)
 	reader := &TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -181,7 +185,7 @@ func (c v1TerminalReaderService) List(ctx context.Context, listParams *TerminalR
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/terminal/readers", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/terminal/readers", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

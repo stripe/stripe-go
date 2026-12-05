@@ -17,12 +17,16 @@ import (
 // v1IssuingTransactionService is used to invoke /v1/issuing/transactions APIs.
 type v1IssuingTransactionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1IssuingTransactionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1IssuingTransactionService{...}")
+}
+
+func (c v1IssuingTransactionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves an Issuing Transaction object.
@@ -33,7 +37,7 @@ func (c v1IssuingTransactionService) Retrieve(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/transactions/%s", id)
 	transaction := &IssuingTransaction{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -45,7 +49,7 @@ func (c v1IssuingTransactionService) Update(ctx context.Context, id string, para
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/transactions/%s", id)
 	transaction := &IssuingTransaction{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -61,7 +65,7 @@ func (c v1IssuingTransactionService) List(ctx context.Context, listParams *Issui
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/transactions", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/transactions", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -15,12 +15,16 @@ import (
 // v1TestHelpersTreasuryOutboundPaymentService is used to invoke /v1/treasury/outbound_payments APIs.
 type v1TestHelpersTreasuryOutboundPaymentService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersTreasuryOutboundPaymentService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersTreasuryOutboundPaymentService{...}")
+}
+
+func (c v1TestHelpersTreasuryOutboundPaymentService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Updates a test OutboundPayment with tracking details. The OutboundPayment must not be cancelable, and can't be in the canceled or failed states.
@@ -31,7 +35,7 @@ func (c v1TestHelpersTreasuryOutboundPaymentService) Update(ctx context.Context,
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/treasury/outbound_payments/%s", id)
 	outboundpayment := &TreasuryOutboundPayment{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundpayment)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, outboundpayment)
 	return outboundpayment, err
 }
 
@@ -44,7 +48,7 @@ func (c v1TestHelpersTreasuryOutboundPaymentService) Fail(ctx context.Context, i
 	path := FormatURLPath(
 		"/v1/test_helpers/treasury/outbound_payments/%s/fail", id)
 	outboundpayment := &TreasuryOutboundPayment{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundpayment)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, outboundpayment)
 	return outboundpayment, err
 }
 
@@ -57,7 +61,7 @@ func (c v1TestHelpersTreasuryOutboundPaymentService) Post(ctx context.Context, i
 	path := FormatURLPath(
 		"/v1/test_helpers/treasury/outbound_payments/%s/post", id)
 	outboundpayment := &TreasuryOutboundPayment{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundpayment)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, outboundpayment)
 	return outboundpayment, err
 }
 
@@ -70,6 +74,6 @@ func (c v1TestHelpersTreasuryOutboundPaymentService) ReturnOutboundPayment(ctx c
 	path := FormatURLPath(
 		"/v1/test_helpers/treasury/outbound_payments/%s/return", id)
 	outboundpayment := &TreasuryOutboundPayment{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundpayment)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, outboundpayment)
 	return outboundpayment, err
 }

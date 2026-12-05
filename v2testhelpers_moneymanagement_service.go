@@ -15,12 +15,16 @@ import (
 // v2TestHelpersMoneyManagementService is used to invoke moneymanagement related APIs.
 type v2TestHelpersMoneyManagementService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2TestHelpersMoneyManagementService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2TestHelpersMoneyManagementService{...}")
+}
+
+func (c v2TestHelpersMoneyManagementService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a RecipientVerification with a specified match result for testing purposes in a Sandbox environment.
@@ -31,6 +35,6 @@ func (c v2TestHelpersMoneyManagementService) RecipientVerifications(ctx context.
 	params.Context = ctx
 	recipientverification := &V2MoneyManagementRecipientVerification{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/test_helpers/money_management/recipient_verifications", c.Key, params, recipientverification)
+		http.MethodPost, "/v2/test_helpers/money_management/recipient_verifications", c.apiKey(), params, recipientverification)
 	return recipientverification, err
 }

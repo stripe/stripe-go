@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementPayoutIntentService is used to invoke payoutintent related APIs.
 type v2MoneyManagementPayoutIntentService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementPayoutIntentService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementPayoutIntentService{...}")
+}
+
+func (c v2MoneyManagementPayoutIntentService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a PayoutIntent.
@@ -31,7 +35,7 @@ func (c v2MoneyManagementPayoutIntentService) Create(ctx context.Context, params
 	params.Context = ctx
 	payoutintent := &V2MoneyManagementPayoutIntent{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/money_management/payout_intents", c.Key, params, payoutintent)
+		http.MethodPost, "/v2/money_management/payout_intents", c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -43,7 +47,7 @@ func (c v2MoneyManagementPayoutIntentService) Retrieve(ctx context.Context, id s
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/payout_intents/%s", id)
 	payoutintent := &V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -55,7 +59,7 @@ func (c v2MoneyManagementPayoutIntentService) Update(ctx context.Context, id str
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/payout_intents/%s", id)
 	payoutintent := &V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -67,7 +71,7 @@ func (c v2MoneyManagementPayoutIntentService) Cancel(ctx context.Context, id str
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/payout_intents/%s/cancel", id)
 	payoutintent := &V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -79,7 +83,7 @@ func (c v2MoneyManagementPayoutIntentService) Confirm(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/payout_intents/%s/confirm", id)
 	payoutintent := &V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -92,7 +96,7 @@ func (c v2MoneyManagementPayoutIntentService) RefreshFxQuote(ctx context.Context
 	path := FormatURLPath(
 		"/v2/money_management/payout_intents/%s/refresh_fx_quote", id)
 	payoutintent := &V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -105,7 +109,7 @@ func (c v2MoneyManagementPayoutIntentService) RefreshRecipientVerification(ctx c
 	path := FormatURLPath(
 		"/v2/money_management/payout_intents/%s/refresh_recipient_verification", id)
 	payoutintent := &V2MoneyManagementPayoutIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payoutintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payoutintent)
 	return payoutintent, err
 }
 
@@ -120,7 +124,7 @@ func (c v2MoneyManagementPayoutIntentService) List(ctx context.Context, listPara
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementPayoutIntent]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

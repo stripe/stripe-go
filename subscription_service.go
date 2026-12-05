@@ -17,12 +17,16 @@ import (
 // v1SubscriptionService is used to invoke /v1/subscriptions APIs.
 type v1SubscriptionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1SubscriptionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1SubscriptionService{...}")
+}
+
+func (c v1SubscriptionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new subscription on an existing customer. Each customer can have up to 500 active or scheduled subscriptions.
@@ -39,7 +43,7 @@ func (c v1SubscriptionService) Create(ctx context.Context, params *SubscriptionC
 	params.Context = ctx
 	subscription := &Subscription{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/subscriptions", c.Key, params, subscription)
+		http.MethodPost, "/v1/subscriptions", c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -51,7 +55,7 @@ func (c v1SubscriptionService) Retrieve(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscriptions/%s", id)
 	subscription := &Subscription{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -81,7 +85,7 @@ func (c v1SubscriptionService) Update(ctx context.Context, id string, params *Su
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscriptions/%s", id)
 	subscription := &Subscription{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -97,7 +101,7 @@ func (c v1SubscriptionService) Cancel(ctx context.Context, id string, params *Su
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscriptions/%s", id)
 	subscription := &Subscription{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -109,7 +113,7 @@ func (c v1SubscriptionService) DeleteDiscount(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscriptions/%s/discount", id)
 	subscription := &Subscription{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -121,7 +125,7 @@ func (c v1SubscriptionService) Migrate(ctx context.Context, id string, params *S
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscriptions/%s/migrate", id)
 	subscription := &Subscription{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -133,7 +137,7 @@ func (c v1SubscriptionService) Pause(ctx context.Context, id string, params *Sub
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscriptions/%s/pause", id)
 	subscription := &Subscription{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -145,7 +149,7 @@ func (c v1SubscriptionService) Resume(ctx context.Context, id string, params *Su
 	params.Context = ctx
 	path := FormatURLPath("/v1/subscriptions/%s/resume", id)
 	subscription := &Subscription{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -161,7 +165,7 @@ func (c v1SubscriptionService) List(ctx context.Context, listParams *Subscriptio
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/subscriptions", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/subscriptions", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -181,7 +185,7 @@ func (c v1SubscriptionService) Search(ctx context.Context, params *SubscriptionS
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/subscriptions/search", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/subscriptions/search", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -17,12 +17,16 @@ import (
 // v1ProductCatalogTrialOfferService is used to invoke /v1/product_catalog/trial_offers APIs.
 type v1ProductCatalogTrialOfferService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ProductCatalogTrialOfferService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ProductCatalogTrialOfferService{...}")
+}
+
+func (c v1ProductCatalogTrialOfferService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a trial offer.
@@ -33,7 +37,7 @@ func (c v1ProductCatalogTrialOfferService) Create(ctx context.Context, params *P
 	params.Context = ctx
 	trialoffer := &ProductCatalogTrialOffer{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/product_catalog/trial_offers", c.Key, params, trialoffer)
+		http.MethodPost, "/v1/product_catalog/trial_offers", c.apiKey(), params, trialoffer)
 	return trialoffer, err
 }
 
@@ -45,7 +49,7 @@ func (c v1ProductCatalogTrialOfferService) Retrieve(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v1/product_catalog/trial_offers/%s", id)
 	trialoffer := &ProductCatalogTrialOffer{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, trialoffer)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, trialoffer)
 	return trialoffer, err
 }
 
@@ -57,7 +61,7 @@ func (c v1ProductCatalogTrialOfferService) Update(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v1/product_catalog/trial_offers/%s", id)
 	trialoffer := &ProductCatalogTrialOffer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, trialoffer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, trialoffer)
 	return trialoffer, err
 }
 
@@ -73,7 +77,7 @@ func (c v1ProductCatalogTrialOfferService) List(ctx context.Context, listParams 
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/product_catalog/trial_offers", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/product_catalog/trial_offers", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

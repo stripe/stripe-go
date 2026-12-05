@@ -579,7 +579,7 @@ func make_raw_request() error {
 		return err
 	}
 
-	client := rawrequest.Client{B: b, Key: apiKey}
+	client := rawrequest.NewClient(apiKey, b)
 
 	payload := map[string]interface{}{
 		"event_name": "hotdogs_eaten",

@@ -17,12 +17,16 @@ import (
 // v1ReportingReportRunService is used to invoke /v1/reporting/report_runs APIs.
 type v1ReportingReportRunService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ReportingReportRunService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ReportingReportRunService{...}")
+}
+
+func (c v1ReportingReportRunService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new object and begin running the report. (Certain report types require a [live-mode API key](https://stripe.com/docs/keys#test-live-modes).)
@@ -33,7 +37,7 @@ func (c v1ReportingReportRunService) Create(ctx context.Context, params *Reporti
 	params.Context = ctx
 	reportrun := &ReportingReportRun{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/reporting/report_runs", c.Key, params, reportrun)
+		http.MethodPost, "/v1/reporting/report_runs", c.apiKey(), params, reportrun)
 	return reportrun, err
 }
 
@@ -45,7 +49,7 @@ func (c v1ReportingReportRunService) Retrieve(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/reporting/report_runs/%s", id)
 	reportrun := &ReportingReportRun{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, reportrun)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, reportrun)
 	return reportrun, err
 }
 
@@ -61,7 +65,7 @@ func (c v1ReportingReportRunService) List(ctx context.Context, listParams *Repor
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/reporting/report_runs", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/reporting/report_runs", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

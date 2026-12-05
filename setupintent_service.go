@@ -17,12 +17,16 @@ import (
 // v1SetupIntentService is used to invoke /v1/setup_intents APIs.
 type v1SetupIntentService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1SetupIntentService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1SetupIntentService{...}")
+}
+
+func (c v1SetupIntentService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a SetupIntent object.
@@ -36,7 +40,7 @@ func (c v1SetupIntentService) Create(ctx context.Context, params *SetupIntentCre
 	params.Context = ctx
 	setupintent := &SetupIntent{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/setup_intents", c.Key, params, setupintent)
+		http.MethodPost, "/v1/setup_intents", c.apiKey(), params, setupintent)
 	return setupintent, err
 }
 
@@ -52,7 +56,7 @@ func (c v1SetupIntentService) Retrieve(ctx context.Context, id string, params *S
 	params.Context = ctx
 	path := FormatURLPath("/v1/setup_intents/%s", id)
 	setupintent := &SetupIntent{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, setupintent)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, setupintent)
 	return setupintent, err
 }
 
@@ -64,7 +68,7 @@ func (c v1SetupIntentService) Update(ctx context.Context, id string, params *Set
 	params.Context = ctx
 	path := FormatURLPath("/v1/setup_intents/%s", id)
 	setupintent := &SetupIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, setupintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, setupintent)
 	return setupintent, err
 }
 
@@ -78,7 +82,7 @@ func (c v1SetupIntentService) Cancel(ctx context.Context, id string, params *Set
 	params.Context = ctx
 	path := FormatURLPath("/v1/setup_intents/%s/cancel", id)
 	setupintent := &SetupIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, setupintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, setupintent)
 	return setupintent, err
 }
 
@@ -103,7 +107,7 @@ func (c v1SetupIntentService) Confirm(ctx context.Context, id string, params *Se
 	params.Context = ctx
 	path := FormatURLPath("/v1/setup_intents/%s/confirm", id)
 	setupintent := &SetupIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, setupintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, setupintent)
 	return setupintent, err
 }
 
@@ -115,7 +119,7 @@ func (c v1SetupIntentService) VerifyMicrodeposits(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v1/setup_intents/%s/verify_microdeposits", id)
 	setupintent := &SetupIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, setupintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, setupintent)
 	return setupintent, err
 }
 
@@ -131,7 +135,7 @@ func (c v1SetupIntentService) List(ctx context.Context, listParams *SetupIntentL
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/setup_intents", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/setup_intents", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -17,12 +17,16 @@ import (
 // v1EntitlementsActiveEntitlementService is used to invoke /v1/entitlements/active_entitlements APIs.
 type v1EntitlementsActiveEntitlementService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1EntitlementsActiveEntitlementService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1EntitlementsActiveEntitlementService{...}")
+}
+
+func (c v1EntitlementsActiveEntitlementService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieve an active entitlement
@@ -33,7 +37,7 @@ func (c v1EntitlementsActiveEntitlementService) Retrieve(ctx context.Context, id
 	params.Context = ctx
 	path := FormatURLPath("/v1/entitlements/active_entitlements/%s", id)
 	activeentitlement := &EntitlementsActiveEntitlement{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, activeentitlement)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, activeentitlement)
 	return activeentitlement, err
 }
 
@@ -49,7 +53,7 @@ func (c v1EntitlementsActiveEntitlementService) List(ctx context.Context, listPa
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/entitlements/active_entitlements", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/entitlements/active_entitlements", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

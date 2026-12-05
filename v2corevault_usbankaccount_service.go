@@ -15,12 +15,16 @@ import (
 // v2CoreVaultUSBankAccountService is used to invoke usbankaccount related APIs.
 type v2CoreVaultUSBankAccountService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2CoreVaultUSBankAccountService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2CoreVaultUSBankAccountService{...}")
+}
+
+func (c v2CoreVaultUSBankAccountService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create a USBankAccount object.
@@ -31,7 +35,7 @@ func (c v2CoreVaultUSBankAccountService) Create(ctx context.Context, params *V2C
 	params.Context = ctx
 	usbankaccount := &V2CoreVaultUSBankAccount{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/core/vault/us_bank_accounts", c.Key, params, usbankaccount)
+		http.MethodPost, "/v2/core/vault/us_bank_accounts", c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -43,7 +47,7 @@ func (c v2CoreVaultUSBankAccountService) Retrieve(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/vault/us_bank_accounts/%s", id)
 	usbankaccount := &V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -55,7 +59,7 @@ func (c v2CoreVaultUSBankAccountService) Update(ctx context.Context, id string, 
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/vault/us_bank_accounts/%s", id)
 	usbankaccount := &V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -69,7 +73,7 @@ func (c v2CoreVaultUSBankAccountService) Archive(ctx context.Context, id string,
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/vault/us_bank_accounts/%s/archive", id)
 	usbankaccount := &V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -82,7 +86,7 @@ func (c v2CoreVaultUSBankAccountService) ConfirmMicrodeposits(ctx context.Contex
 	path := FormatURLPath(
 		"/v2/core/vault/us_bank_accounts/%s/confirm_microdeposits", id)
 	usbankaccount := &V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -95,7 +99,7 @@ func (c v2CoreVaultUSBankAccountService) SendMicrodeposits(ctx context.Context, 
 	path := FormatURLPath(
 		"/v2/core/vault/us_bank_accounts/%s/send_microdeposits", id)
 	usbankaccount := &V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -107,7 +111,7 @@ func (c v2CoreVaultUSBankAccountService) Unarchive(ctx context.Context, id strin
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/vault/us_bank_accounts/%s/unarchive", id)
 	usbankaccount := &V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -122,7 +126,7 @@ func (c v2CoreVaultUSBankAccountService) List(ctx context.Context, listParams *V
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2CoreVaultUSBankAccount]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

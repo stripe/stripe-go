@@ -15,12 +15,16 @@ import (
 // v1EphemeralKeyService is used to invoke /v1/ephemeral_keys APIs.
 type v1EphemeralKeyService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1EphemeralKeyService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1EphemeralKeyService{...}")
+}
+
+func (c v1EphemeralKeyService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a short-lived API key for a given resource.
@@ -31,7 +35,7 @@ func (c v1EphemeralKeyService) Create(ctx context.Context, params *EphemeralKeyC
 	params.Context = ctx
 	ephemeralkey := &EphemeralKey{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/ephemeral_keys", c.Key, params, ephemeralkey)
+		http.MethodPost, "/v1/ephemeral_keys", c.apiKey(), params, ephemeralkey)
 	return ephemeralkey, err
 }
 
@@ -43,6 +47,6 @@ func (c v1EphemeralKeyService) Delete(ctx context.Context, id string, params *Ep
 	params.Context = ctx
 	path := FormatURLPath("/v1/ephemeral_keys/%s", id)
 	ephemeralkey := &EphemeralKey{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, ephemeralkey)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, ephemeralkey)
 	return ephemeralkey, err
 }

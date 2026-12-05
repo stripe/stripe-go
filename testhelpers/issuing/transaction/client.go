@@ -19,13 +19,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "transaction.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Allows the user to capture an arbitrary amount, also known as a forced capture.
@@ -41,7 +57,7 @@ func CreateForceCapture(params *stripe.TestHelpersIssuingTransactionCreateForceC
 func (c Client) CreateForceCapture(params *stripe.TestHelpersIssuingTransactionCreateForceCaptureParams) (*stripe.IssuingTransaction, error) {
 	transaction := &stripe.IssuingTransaction{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/test_helpers/issuing/transactions/create_force_capture", c.Key, params, transaction)
+		http.MethodPost, "/v1/test_helpers/issuing/transactions/create_force_capture", c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -58,7 +74,7 @@ func CreateUnlinkedRefund(params *stripe.TestHelpersIssuingTransactionCreateUnli
 func (c Client) CreateUnlinkedRefund(params *stripe.TestHelpersIssuingTransactionCreateUnlinkedRefundParams) (*stripe.IssuingTransaction, error) {
 	transaction := &stripe.IssuingTransaction{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/test_helpers/issuing/transactions/create_unlinked_refund", c.Key, params, transaction)
+		http.MethodPost, "/v1/test_helpers/issuing/transactions/create_unlinked_refund", c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -76,10 +92,10 @@ func (c Client) Refund(id string, params *stripe.TestHelpersIssuingTransactionRe
 	path := stripe.FormatURLPath(
 		"/v1/test_helpers/issuing/transactions/%s/refund", id)
 	transaction := &stripe.IssuingTransaction{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

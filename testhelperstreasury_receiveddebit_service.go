@@ -15,12 +15,16 @@ import (
 // v1TestHelpersTreasuryReceivedDebitService is used to invoke /v1/treasury/received_debits APIs.
 type v1TestHelpersTreasuryReceivedDebitService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersTreasuryReceivedDebitService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersTreasuryReceivedDebitService{...}")
+}
+
+func (c v1TestHelpersTreasuryReceivedDebitService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Simulates a test ReceivedDebit initiated by a third party. In live mode, you can't directly create ReceivedDebit objects initiated by third parties.
@@ -31,6 +35,6 @@ func (c v1TestHelpersTreasuryReceivedDebitService) Create(ctx context.Context, p
 	params.Context = ctx
 	receiveddebit := &TreasuryReceivedDebit{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/test_helpers/treasury/received_debits", c.Key, params, receiveddebit)
+		http.MethodPost, "/v1/test_helpers/treasury/received_debits", c.apiKey(), params, receiveddebit)
 	return receiveddebit, err
 }

@@ -17,12 +17,16 @@ import (
 // v1BillingFeedbackOptionService is used to invoke /v1/billing/feedback_options APIs.
 type v1BillingFeedbackOptionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1BillingFeedbackOptionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1BillingFeedbackOptionService{...}")
+}
+
+func (c v1BillingFeedbackOptionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new feedback option.
@@ -33,7 +37,7 @@ func (c v1BillingFeedbackOptionService) Create(ctx context.Context, params *Bill
 	params.Context = ctx
 	feedbackoption := &BillingFeedbackOption{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/billing/feedback_options", c.Key, params, feedbackoption)
+		http.MethodPost, "/v1/billing/feedback_options", c.apiKey(), params, feedbackoption)
 	return feedbackoption, err
 }
 
@@ -45,7 +49,7 @@ func (c v1BillingFeedbackOptionService) Retrieve(ctx context.Context, id string,
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/feedback_options/%s", id)
 	feedbackoption := &BillingFeedbackOption{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, feedbackoption)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, feedbackoption)
 	return feedbackoption, err
 }
 
@@ -57,7 +61,7 @@ func (c v1BillingFeedbackOptionService) Update(ctx context.Context, id string, p
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/feedback_options/%s", id)
 	feedbackoption := &BillingFeedbackOption{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, feedbackoption)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, feedbackoption)
 	return feedbackoption, err
 }
 
@@ -69,7 +73,7 @@ func (c v1BillingFeedbackOptionService) Deactivate(ctx context.Context, id strin
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/feedback_options/%s/deactivate", id)
 	feedbackoption := &BillingFeedbackOption{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, feedbackoption)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, feedbackoption)
 	return feedbackoption, err
 }
 
@@ -85,7 +89,7 @@ func (c v1BillingFeedbackOptionService) List(ctx context.Context, listParams *Bi
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/billing/feedback_options", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/billing/feedback_options", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

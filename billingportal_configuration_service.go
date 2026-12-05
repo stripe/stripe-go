@@ -17,12 +17,16 @@ import (
 // v1BillingPortalConfigurationService is used to invoke /v1/billing_portal/configurations APIs.
 type v1BillingPortalConfigurationService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1BillingPortalConfigurationService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1BillingPortalConfigurationService{...}")
+}
+
+func (c v1BillingPortalConfigurationService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a configuration that describes the functionality and behavior of a PortalSession
@@ -33,7 +37,7 @@ func (c v1BillingPortalConfigurationService) Create(ctx context.Context, params 
 	params.Context = ctx
 	configuration := &BillingPortalConfiguration{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/billing_portal/configurations", c.Key, params, configuration)
+		http.MethodPost, "/v1/billing_portal/configurations", c.apiKey(), params, configuration)
 	return configuration, err
 }
 
@@ -45,7 +49,7 @@ func (c v1BillingPortalConfigurationService) Retrieve(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing_portal/configurations/%s", id)
 	configuration := &BillingPortalConfiguration{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, configuration)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, configuration)
 	return configuration, err
 }
 
@@ -57,7 +61,7 @@ func (c v1BillingPortalConfigurationService) Update(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing_portal/configurations/%s", id)
 	configuration := &BillingPortalConfiguration{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, configuration)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, configuration)
 	return configuration, err
 }
 
@@ -73,7 +77,7 @@ func (c v1BillingPortalConfigurationService) List(ctx context.Context, listParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/billing_portal/configurations", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/billing_portal/configurations", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

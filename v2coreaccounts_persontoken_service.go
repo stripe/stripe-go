@@ -15,12 +15,16 @@ import (
 // v2CoreAccountsPersonTokenService is used to invoke persontoken related APIs.
 type v2CoreAccountsPersonTokenService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2CoreAccountsPersonTokenService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2CoreAccountsPersonTokenService{...}")
+}
+
+func (c v2CoreAccountsPersonTokenService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a single-use token that represents the details for a person. Use this when you create or update persons associated with an Account v2. Learn more about [account tokens](https://docs.stripe.com/connect/account-tokens).
@@ -34,7 +38,7 @@ func (c v2CoreAccountsPersonTokenService) Create(ctx context.Context, params *V2
 	path := FormatURLPath(
 		"/v2/core/accounts/%s/person_tokens", StringValue(params.AccountID))
 	accountpersontoken := &V2CoreAccountPersonToken{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, accountpersontoken)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, accountpersontoken)
 	return accountpersontoken, err
 }
 
@@ -47,6 +51,6 @@ func (c v2CoreAccountsPersonTokenService) Retrieve(ctx context.Context, id strin
 	path := FormatURLPath(
 		"/v2/core/accounts/%s/person_tokens/%s", StringValue(params.AccountID), id)
 	accountpersontoken := &V2CoreAccountPersonToken{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, accountpersontoken)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, accountpersontoken)
 	return accountpersontoken, err
 }

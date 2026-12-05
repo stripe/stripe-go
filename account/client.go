@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "account.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // With [Connect](https://docs.stripe.com/docs/connect), you can create Stripe accounts for your users.
@@ -51,7 +67,7 @@ func New(params *stripe.AccountParams) (*stripe.Account, error) {
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 func (c Client) New(params *stripe.AccountParams) (*stripe.Account, error) {
 	account := &stripe.Account{}
-	err := c.B.Call(http.MethodPost, "/v1/accounts", c.Key, params, account)
+	err := c.B.Call(http.MethodPost, "/v1/accounts", c.apiKey(), params, account)
 	return account, err
 }
 
@@ -63,7 +79,7 @@ func Get() (*stripe.Account, error) {
 // Get retrieves the authenticating account.
 func (c Client) Get() (*stripe.Account, error) {
 	account := &stripe.Account{}
-	err := c.B.Call(http.MethodGet, "/v1/account", c.Key, nil, account)
+	err := c.B.Call(http.MethodGet, "/v1/account", c.apiKey(), nil, account)
 	return account, err
 }
 
@@ -80,7 +96,7 @@ func GetByID(id string, params *stripe.AccountParams) (*stripe.Account, error) {
 func (c Client) GetByID(id string, params *stripe.AccountParams) (*stripe.Account, error) {
 	path := stripe.FormatURLPath("/v1/accounts/%s", id)
 	account := &stripe.Account{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, account)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -121,7 +137,7 @@ func Update(id string, params *stripe.AccountParams) (*stripe.Account, error) {
 func (c Client) Update(id string, params *stripe.AccountParams) (*stripe.Account, error) {
 	path := stripe.FormatURLPath("/v1/accounts/%s", id)
 	account := &stripe.Account{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -150,7 +166,7 @@ func Del(id string, params *stripe.AccountParams) (*stripe.Account, error) {
 func (c Client) Del(id string, params *stripe.AccountParams) (*stripe.Account, error) {
 	path := stripe.FormatURLPath("/v1/accounts/%s", id)
 	account := &stripe.Account{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, account)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -171,7 +187,7 @@ func Reject(id string, params *stripe.AccountRejectParams) (*stripe.Account, err
 func (c Client) Reject(id string, params *stripe.AccountRejectParams) (*stripe.Account, error) {
 	path := stripe.FormatURLPath("/v1/accounts/%s/reject", id)
 	account := &stripe.Account{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -196,7 +212,7 @@ func Unreject(id string, params *stripe.AccountUnrejectParams) (*stripe.Account,
 func (c Client) Unreject(id string, params *stripe.AccountUnrejectParams) (*stripe.Account, error) {
 	path := stripe.FormatURLPath("/v1/accounts/%s/unreject", id)
 	account := &stripe.Account{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, account)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, account)
 	return account, err
 }
 
@@ -214,7 +230,7 @@ func (c Client) List(listParams *stripe.AccountListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.AccountList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/accounts", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/accounts", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -243,6 +259,6 @@ func (i *Iter) AccountList() *stripe.AccountList {
 	return i.List().(*stripe.AccountList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

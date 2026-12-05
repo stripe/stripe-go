@@ -11,7 +11,7 @@ import (
 // oauthService is used to invoke /oauth and related APIs.
 type oauthService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
@@ -37,10 +37,10 @@ func (c oauthService) Create(ctx context.Context, params *OAuthTokenParams) (*OA
 	}
 	params.Context = ctx
 	if params.ClientSecret == nil {
-		params.ClientSecret = String(c.Key)
+		params.ClientSecret = String(StringValue(c.key))
 	}
 	oauthToken := &OAuthToken{}
-	err := c.B.Call(http.MethodPost, "/oauth/token", c.Key, params, oauthToken)
+	err := c.B.Call(http.MethodPost, "/oauth/token", StringValue(c.key), params, oauthToken)
 	return oauthToken, err
 }
 
@@ -51,6 +51,6 @@ func (c oauthService) Delete(ctx context.Context, params *DeauthorizeParams) (*D
 	}
 	params.Context = ctx
 	deauthorization := &Deauthorize{}
-	err := c.B.Call(http.MethodPost, "/oauth/deauthorize", c.Key, params, deauthorization)
+	err := c.B.Call(http.MethodPost, "/oauth/deauthorize", StringValue(c.key), params, deauthorization)
 	return deauthorization, err
 }

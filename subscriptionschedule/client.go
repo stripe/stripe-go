@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "subscriptionschedule.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Creates a new subscription schedule object. Each customer can have up to 500 active or scheduled subscriptions.
@@ -42,7 +58,7 @@ func New(params *stripe.SubscriptionScheduleParams) (*stripe.SubscriptionSchedul
 func (c Client) New(params *stripe.SubscriptionScheduleParams) (*stripe.SubscriptionSchedule, error) {
 	subscriptionschedule := &stripe.SubscriptionSchedule{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/subscription_schedules", c.Key, params, subscriptionschedule)
+		http.MethodPost, "/v1/subscription_schedules", c.apiKey(), params, subscriptionschedule)
 	return subscriptionschedule, err
 }
 
@@ -59,7 +75,8 @@ func Get(id string, params *stripe.SubscriptionScheduleParams) (*stripe.Subscrip
 func (c Client) Get(id string, params *stripe.SubscriptionScheduleParams) (*stripe.SubscriptionSchedule, error) {
 	path := stripe.FormatURLPath("/v1/subscription_schedules/%s", id)
 	subscriptionschedule := &stripe.SubscriptionSchedule{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, subscriptionschedule)
+	err := c.B.Call(
+		http.MethodGet, path, c.apiKey(), params, subscriptionschedule)
 	return subscriptionschedule, err
 }
 
@@ -76,7 +93,8 @@ func Update(id string, params *stripe.SubscriptionScheduleParams) (*stripe.Subsc
 func (c Client) Update(id string, params *stripe.SubscriptionScheduleParams) (*stripe.SubscriptionSchedule, error) {
 	path := stripe.FormatURLPath("/v1/subscription_schedules/%s", id)
 	subscriptionschedule := &stripe.SubscriptionSchedule{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscriptionschedule)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, subscriptionschedule)
 	return subscriptionschedule, err
 }
 
@@ -93,7 +111,8 @@ func Cancel(id string, params *stripe.SubscriptionScheduleCancelParams) (*stripe
 func (c Client) Cancel(id string, params *stripe.SubscriptionScheduleCancelParams) (*stripe.SubscriptionSchedule, error) {
 	path := stripe.FormatURLPath("/v1/subscription_schedules/%s/cancel", id)
 	subscriptionschedule := &stripe.SubscriptionSchedule{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscriptionschedule)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, subscriptionschedule)
 	return subscriptionschedule, err
 }
 
@@ -110,7 +129,8 @@ func Release(id string, params *stripe.SubscriptionScheduleReleaseParams) (*stri
 func (c Client) Release(id string, params *stripe.SubscriptionScheduleReleaseParams) (*stripe.SubscriptionSchedule, error) {
 	path := stripe.FormatURLPath("/v1/subscription_schedules/%s/release", id)
 	subscriptionschedule := &stripe.SubscriptionSchedule{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscriptionschedule)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, subscriptionschedule)
 	return subscriptionschedule, err
 }
 
@@ -128,7 +148,7 @@ func (c Client) List(listParams *stripe.SubscriptionScheduleListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.SubscriptionScheduleList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/subscription_schedules", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/subscription_schedules", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -157,6 +177,6 @@ func (i *Iter) SubscriptionScheduleList() *stripe.SubscriptionScheduleList {
 	return i.List().(*stripe.SubscriptionScheduleList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

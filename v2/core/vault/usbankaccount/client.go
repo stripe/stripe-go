@@ -19,13 +19,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "usbankaccount.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Create a USBankAccount object.
@@ -36,7 +52,7 @@ func (c Client) Format(f fmt.State, verb rune) {
 func (c Client) New(params *stripe.V2CoreVaultUSBankAccountParams) (*stripe.V2CoreVaultUSBankAccount, error) {
 	usbankaccount := &stripe.V2CoreVaultUSBankAccount{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/core/vault/us_bank_accounts", c.Key, params, usbankaccount)
+		http.MethodPost, "/v2/core/vault/us_bank_accounts", c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -48,7 +64,7 @@ func (c Client) New(params *stripe.V2CoreVaultUSBankAccountParams) (*stripe.V2Co
 func (c Client) Get(id string, params *stripe.V2CoreVaultUSBankAccountParams) (*stripe.V2CoreVaultUSBankAccount, error) {
 	path := stripe.FormatURLPath("/v2/core/vault/us_bank_accounts/%s", id)
 	usbankaccount := &stripe.V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -60,7 +76,7 @@ func (c Client) Get(id string, params *stripe.V2CoreVaultUSBankAccountParams) (*
 func (c Client) Update(id string, params *stripe.V2CoreVaultUSBankAccountParams) (*stripe.V2CoreVaultUSBankAccount, error) {
 	path := stripe.FormatURLPath("/v2/core/vault/us_bank_accounts/%s", id)
 	usbankaccount := &stripe.V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -74,7 +90,7 @@ func (c Client) Update(id string, params *stripe.V2CoreVaultUSBankAccountParams)
 func (c Client) Archive(id string, params *stripe.V2CoreVaultUSBankAccountArchiveParams) (*stripe.V2CoreVaultUSBankAccount, error) {
 	path := stripe.FormatURLPath("/v2/core/vault/us_bank_accounts/%s/archive", id)
 	usbankaccount := &stripe.V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -87,7 +103,7 @@ func (c Client) ConfirmMicrodeposits(id string, params *stripe.V2CoreVaultUSBank
 	path := stripe.FormatURLPath(
 		"/v2/core/vault/us_bank_accounts/%s/confirm_microdeposits", id)
 	usbankaccount := &stripe.V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -100,7 +116,7 @@ func (c Client) SendMicrodeposits(id string, params *stripe.V2CoreVaultUSBankAcc
 	path := stripe.FormatURLPath(
 		"/v2/core/vault/us_bank_accounts/%s/send_microdeposits", id)
 	usbankaccount := &stripe.V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -113,7 +129,7 @@ func (c Client) Unarchive(id string, params *stripe.V2CoreVaultUSBankAccountUnar
 	path := stripe.FormatURLPath(
 		"/v2/core/vault/us_bank_accounts/%s/unarchive", id)
 	usbankaccount := &stripe.V2CoreVaultUSBankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, usbankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, usbankaccount)
 	return usbankaccount, err
 }
 
@@ -128,7 +144,7 @@ func (c Client) All(listParams *stripe.V2CoreVaultUSBankAccountListParams) strip
 	}
 	return stripe.NewV2List("/v2/core/vault/us_bank_accounts", listParams, func(path string, p stripe.ParamsContainer) (*stripe.V2Page[*stripe.V2CoreVaultUSBankAccount], error) {
 		page := &stripe.V2Page[*stripe.V2CoreVaultUSBankAccount]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	}).All(listParams.Context)
 }

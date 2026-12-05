@@ -15,12 +15,16 @@ import (
 // v1BillingMeterEventService is used to invoke /v1/billing/meter_events APIs.
 type v1BillingMeterEventService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1BillingMeterEventService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1BillingMeterEventService{...}")
+}
+
+func (c v1BillingMeterEventService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a billing meter event.
@@ -31,6 +35,6 @@ func (c v1BillingMeterEventService) Create(ctx context.Context, params *BillingM
 	params.Context = ctx
 	meterevent := &BillingMeterEvent{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/billing/meter_events", c.Key, params, meterevent)
+		http.MethodPost, "/v1/billing/meter_events", c.apiKey(), params, meterevent)
 	return meterevent, err
 }

@@ -17,12 +17,16 @@ import (
 // v1PromotionCodeService is used to invoke /v1/promotion_codes APIs.
 type v1PromotionCodeService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PromotionCodeService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PromotionCodeService{...}")
+}
+
+func (c v1PromotionCodeService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // A promotion code points to an underlying promotion. You can optionally restrict the code to a specific customer, redemption limit, and expiration date.
@@ -33,7 +37,7 @@ func (c v1PromotionCodeService) Create(ctx context.Context, params *PromotionCod
 	params.Context = ctx
 	promotioncode := &PromotionCode{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/promotion_codes", c.Key, params, promotioncode)
+		http.MethodPost, "/v1/promotion_codes", c.apiKey(), params, promotioncode)
 	return promotioncode, err
 }
 
@@ -45,7 +49,7 @@ func (c v1PromotionCodeService) Retrieve(ctx context.Context, id string, params 
 	params.Context = ctx
 	path := FormatURLPath("/v1/promotion_codes/%s", id)
 	promotioncode := &PromotionCode{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, promotioncode)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, promotioncode)
 	return promotioncode, err
 }
 
@@ -57,7 +61,7 @@ func (c v1PromotionCodeService) Update(ctx context.Context, id string, params *P
 	params.Context = ctx
 	path := FormatURLPath("/v1/promotion_codes/%s", id)
 	promotioncode := &PromotionCode{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, promotioncode)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, promotioncode)
 	return promotioncode, err
 }
 
@@ -73,7 +77,7 @@ func (c v1PromotionCodeService) List(ctx context.Context, listParams *PromotionC
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/promotion_codes", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/promotion_codes", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

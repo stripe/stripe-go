@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "bankaccount.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Create creates a new bank account
@@ -64,7 +80,7 @@ func (c Client) New(params *stripe.BankAccountParams) (*stripe.BankAccount, erro
 	// make an explicit call using a form and CallRaw instead of the standard
 	// Call (which takes a set of parameters).
 	bankaccount := &stripe.BankAccount{}
-	err := c.B.CallRaw(http.MethodPost, path, c.Key, []byte(body.Encode()), &params.Params, bankaccount)
+	err := c.B.CallRaw(http.MethodPost, path, c.apiKey(), []byte(body.Encode()), &params.Params, bankaccount)
 	return bankaccount, err
 }
 
@@ -93,7 +109,7 @@ func (c Client) Get(id string, params *stripe.BankAccountParams) (*stripe.BankAc
 	}
 
 	bankaccount := &stripe.BankAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, bankaccount)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, bankaccount)
 	return bankaccount, err
 }
 
@@ -136,7 +152,7 @@ func (c Client) Update(id string, params *stripe.BankAccountParams) (*stripe.Ban
 	}
 
 	bankaccount := &stripe.BankAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, bankaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, bankaccount)
 	return bankaccount, err
 }
 
@@ -165,7 +181,7 @@ func (c Client) Del(id string, params *stripe.BankAccountParams) (*stripe.BankAc
 	}
 
 	bankaccount := &stripe.BankAccount{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, bankaccount)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, bankaccount)
 	return bankaccount, err
 }
 func List(params *stripe.BankAccountListParams) *Iter {
@@ -202,7 +218,7 @@ func (c Client) List(listParams *stripe.BankAccountListParams) *Iter {
 				return nil, list, outerErr
 			}
 
-			err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -231,6 +247,6 @@ func (i *Iter) BankAccountList() *stripe.BankAccountList {
 	return i.List().(*stripe.BankAccountList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

@@ -17,12 +17,16 @@ import (
 // v1PaymentIntentAmountDetailsLineItemService is used to invoke /v1/payment_intents/{intent}/amount_details_line_items APIs.
 type v1PaymentIntentAmountDetailsLineItemService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PaymentIntentAmountDetailsLineItemService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PaymentIntentAmountDetailsLineItemService{...}")
+}
+
+func (c v1PaymentIntentAmountDetailsLineItemService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Lists all LineItems of a given PaymentIntent.
@@ -40,7 +44,7 @@ func (c v1PaymentIntentAmountDetailsLineItemService) List(ctx context.Context, l
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

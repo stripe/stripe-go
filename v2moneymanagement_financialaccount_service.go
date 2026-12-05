@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementFinancialAccountService is used to invoke financialaccount related APIs.
 type v2MoneyManagementFinancialAccountService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementFinancialAccountService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementFinancialAccountService{...}")
+}
+
+func (c v2MoneyManagementFinancialAccountService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of an existing FinancialAccount.
@@ -31,7 +35,7 @@ func (c v2MoneyManagementFinancialAccountService) Retrieve(ctx context.Context, 
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/financial_accounts/%s", id)
 	financialaccount := &V2MoneyManagementFinancialAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, financialaccount)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -43,7 +47,7 @@ func (c v2MoneyManagementFinancialAccountService) Update(ctx context.Context, id
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/financial_accounts/%s", id)
 	financialaccount := &V2MoneyManagementFinancialAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, financialaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -58,7 +62,7 @@ func (c v2MoneyManagementFinancialAccountService) List(ctx context.Context, list
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementFinancialAccount]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

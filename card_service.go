@@ -17,12 +17,16 @@ import (
 // v1CardService is used to invoke card related APIs.
 type v1CardService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1CardService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1CardService{...}")
+}
+
+func (c v1CardService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create creates a new card
@@ -53,7 +57,7 @@ func (c v1CardService) Create(ctx context.Context, params *CardCreateParams) (*C
 	// make an explicit call using a form and CallRaw instead of the standard
 	// Call (which takes a set of parameters).
 	card := &Card{}
-	err := c.B.CallRaw(http.MethodPost, path, c.Key, []byte(body.Encode()), &params.Params, card)
+	err := c.B.CallRaw(http.MethodPost, path, c.apiKey(), []byte(body.Encode()), &params.Params, card)
 	return card, err
 }
 
@@ -72,7 +76,7 @@ func (c v1CardService) Retrieve(ctx context.Context, id string, params *CardRetr
 	}
 	params.Context = ctx
 	card := &Card{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, card)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -91,7 +95,7 @@ func (c v1CardService) Update(ctx context.Context, id string, params *CardUpdate
 	}
 	params.Context = ctx
 	card := &Card{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -110,7 +114,7 @@ func (c v1CardService) Delete(ctx context.Context, id string, params *CardDelete
 	}
 	params.Context = ctx
 	card := &Card{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, card)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, card)
 	return card, err
 }
 func (c v1CardService) List(ctx context.Context, listParams *CardListParams) *V1List[*Card] {
@@ -144,7 +148,7 @@ func (c v1CardService) List(ctx context.Context, listParams *CardListParams) *V1
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

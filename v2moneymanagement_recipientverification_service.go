@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementRecipientVerificationService is used to invoke recipientverification related APIs.
 type v2MoneyManagementRecipientVerificationService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementRecipientVerificationService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementRecipientVerificationService{...}")
+}
+
+func (c v2MoneyManagementRecipientVerificationService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a RecipientVerification to verify the recipient you intend to send funds to.
@@ -31,7 +35,7 @@ func (c v2MoneyManagementRecipientVerificationService) Create(ctx context.Contex
 	params.Context = ctx
 	recipientverification := &V2MoneyManagementRecipientVerification{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/money_management/recipient_verifications", c.Key, params, recipientverification)
+		http.MethodPost, "/v2/money_management/recipient_verifications", c.apiKey(), params, recipientverification)
 	return recipientverification, err
 }
 
@@ -43,7 +47,8 @@ func (c v2MoneyManagementRecipientVerificationService) Retrieve(ctx context.Cont
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/recipient_verifications/%s", id)
 	recipientverification := &V2MoneyManagementRecipientVerification{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, recipientverification)
+	err := c.B.Call(
+		http.MethodGet, path, c.apiKey(), params, recipientverification)
 	return recipientverification, err
 }
 
@@ -56,6 +61,7 @@ func (c v2MoneyManagementRecipientVerificationService) Acknowledge(ctx context.C
 	path := FormatURLPath(
 		"/v2/money_management/recipient_verifications/%s/acknowledge", id)
 	recipientverification := &V2MoneyManagementRecipientVerification{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, recipientverification)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, recipientverification)
 	return recipientverification, err
 }

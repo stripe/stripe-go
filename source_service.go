@@ -15,12 +15,16 @@ import (
 // v1SourceService is used to invoke /v1/sources APIs.
 type v1SourceService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1SourceService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1SourceService{...}")
+}
+
+func (c v1SourceService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new source object.
@@ -30,7 +34,7 @@ func (c v1SourceService) Create(ctx context.Context, params *SourceCreateParams)
 	}
 	params.Context = ctx
 	source := &Source{}
-	err := c.B.Call(http.MethodPost, "/v1/sources", c.Key, params, source)
+	err := c.B.Call(http.MethodPost, "/v1/sources", c.apiKey(), params, source)
 	return source, err
 }
 
@@ -42,7 +46,7 @@ func (c v1SourceService) Retrieve(ctx context.Context, id string, params *Source
 	params.Context = ctx
 	path := FormatURLPath("/v1/sources/%s", id)
 	source := &Source{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, source)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, source)
 	return source, err
 }
 
@@ -56,7 +60,7 @@ func (c v1SourceService) Update(ctx context.Context, id string, params *SourceUp
 	params.Context = ctx
 	path := FormatURLPath("/v1/sources/%s", id)
 	source := &Source{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, source)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, source)
 	return source, err
 }
 
@@ -73,6 +77,6 @@ func (c v1SourceService) Detach(ctx context.Context, id string, params *SourceDe
 	path := FormatURLPath(
 		"/v1/customers/%s/sources/%s", StringValue(params.Customer), id)
 	source := &Source{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, source)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, source)
 	return source, err
 }

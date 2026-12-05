@@ -25,7 +25,7 @@ import (
 var sessionAuthToken string = ""
 var sessionAuthExpiresAt string = ""
 
-func refreshMeterEventSession(client rawrequest.Client) (err error) {
+func refreshMeterEventSession(client *rawrequest.Client) (err error) {
 	currentTime := time.Now().Format(time.RFC3339)
 	// Check if session is null or expired
 	if sessionAuthToken == "" || sessionAuthExpiresAt <= currentTime {
@@ -52,7 +52,7 @@ func refreshMeterEventSession(client rawrequest.Client) (err error) {
 	return nil
 }
 
-func sendMeterEvent(client rawrequest.Client, eventName string, stripeCustomerID string, value string) (err error) {
+func sendMeterEvent(client *rawrequest.Client, eventName string, stripeCustomerID string, value string) (err error) {
 	// Refresh the meter event session if necessary
 	if err = refreshMeterEventSession(client); err != nil {
 		return
@@ -68,7 +68,7 @@ func sendMeterEvent(client rawrequest.Client, eventName string, stripeCustomerID
 		return err
 	}
 
-	sessionClient := rawrequest.Client{B: b, Key: sessionAuthToken}
+	sessionClient := rawrequest.NewClient(sessionAuthToken, b)
 
 	params := map[string]interface{}{
 		"events": []interface{}{
@@ -103,7 +103,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	client := rawrequest.Client{B: b, Key: apiKey}
+	client := rawrequest.NewClient(apiKey, b)
 
 	err = sendMeterEvent(client, "alpaca_ai_tokens", customerID, "25")
 	if err != nil {

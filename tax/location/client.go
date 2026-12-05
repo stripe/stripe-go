@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "location.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Create a tax location to use in calculating taxes for a service, ticket, or other type of product. The resulting object contains the ID, address, type, and description of the tax location.
@@ -41,7 +57,8 @@ func New(params *stripe.TaxLocationParams) (*stripe.TaxLocation, error) {
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 func (c Client) New(params *stripe.TaxLocationParams) (*stripe.TaxLocation, error) {
 	location := &stripe.TaxLocation{}
-	err := c.B.Call(http.MethodPost, "/v1/tax/locations", c.Key, params, location)
+	err := c.B.Call(
+		http.MethodPost, "/v1/tax/locations", c.apiKey(), params, location)
 	return location, err
 }
 
@@ -58,7 +75,7 @@ func Get(id string, params *stripe.TaxLocationParams) (*stripe.TaxLocation, erro
 func (c Client) Get(id string, params *stripe.TaxLocationParams) (*stripe.TaxLocation, error) {
 	path := stripe.FormatURLPath("/v1/tax/locations/%s", id)
 	location := &stripe.TaxLocation{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, location)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, location)
 	return location, err
 }
 
@@ -84,7 +101,7 @@ func (c Client) List(listParams *stripe.TaxLocationListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.TaxLocationList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/tax/locations", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/tax/locations", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -113,6 +130,6 @@ func (i *Iter) TaxLocationList() *stripe.TaxLocationList {
 	return i.List().(*stripe.TaxLocationList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

@@ -17,12 +17,16 @@ import (
 // v1TreasuryFinancialAccountService is used to invoke /v1/treasury/financial_accounts APIs.
 type v1TreasuryFinancialAccountService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TreasuryFinancialAccountService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TreasuryFinancialAccountService{...}")
+}
+
+func (c v1TreasuryFinancialAccountService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new FinancialAccount. Each connected account can have up to three FinancialAccounts by default.
@@ -33,7 +37,7 @@ func (c v1TreasuryFinancialAccountService) Create(ctx context.Context, params *T
 	params.Context = ctx
 	financialaccount := &TreasuryFinancialAccount{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/treasury/financial_accounts", c.Key, params, financialaccount)
+		http.MethodPost, "/v1/treasury/financial_accounts", c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TreasuryFinancialAccountService) Retrieve(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v1/treasury/financial_accounts/%s", id)
 	financialaccount := &TreasuryFinancialAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, financialaccount)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -57,7 +61,7 @@ func (c v1TreasuryFinancialAccountService) Update(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v1/treasury/financial_accounts/%s", id)
 	financialaccount := &TreasuryFinancialAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, financialaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -69,7 +73,7 @@ func (c v1TreasuryFinancialAccountService) Close(ctx context.Context, id string,
 	params.Context = ctx
 	path := FormatURLPath("/v1/treasury/financial_accounts/%s/close", id)
 	financialaccount := &TreasuryFinancialAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, financialaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -81,7 +85,8 @@ func (c v1TreasuryFinancialAccountService) RetrieveFeatures(ctx context.Context,
 	params.Context = ctx
 	path := FormatURLPath("/v1/treasury/financial_accounts/%s/features", id)
 	financialaccountfeatures := &TreasuryFinancialAccountFeatures{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, financialaccountfeatures)
+	err := c.B.Call(
+		http.MethodGet, path, c.apiKey(), params, financialaccountfeatures)
 	return financialaccountfeatures, err
 }
 
@@ -94,7 +99,7 @@ func (c v1TreasuryFinancialAccountService) UpdateFeatures(ctx context.Context, i
 	path := FormatURLPath("/v1/treasury/financial_accounts/%s/features", id)
 	financialaccountfeatures := &TreasuryFinancialAccountFeatures{}
 	err := c.B.Call(
-		http.MethodPost, path, c.Key, params, financialaccountfeatures)
+		http.MethodPost, path, c.apiKey(), params, financialaccountfeatures)
 	return financialaccountfeatures, err
 }
 
@@ -110,7 +115,7 @@ func (c v1TreasuryFinancialAccountService) List(ctx context.Context, listParams 
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/financial_accounts", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/financial_accounts", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

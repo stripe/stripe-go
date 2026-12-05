@@ -17,12 +17,16 @@ import (
 // v1TreasuryReceivedDebitService is used to invoke /v1/treasury/received_debits APIs.
 type v1TreasuryReceivedDebitService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TreasuryReceivedDebitService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TreasuryReceivedDebitService{...}")
+}
+
+func (c v1TreasuryReceivedDebitService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of an existing ReceivedDebit by passing the unique ReceivedDebit ID from the ReceivedDebit list
@@ -33,7 +37,7 @@ func (c v1TreasuryReceivedDebitService) Retrieve(ctx context.Context, id string,
 	params.Context = ctx
 	path := FormatURLPath("/v1/treasury/received_debits/%s", id)
 	receiveddebit := &TreasuryReceivedDebit{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, receiveddebit)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, receiveddebit)
 	return receiveddebit, err
 }
 
@@ -49,7 +53,7 @@ func (c v1TreasuryReceivedDebitService) List(ctx context.Context, listParams *Tr
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/received_debits", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/received_debits", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

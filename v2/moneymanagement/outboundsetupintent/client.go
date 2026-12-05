@@ -19,13 +19,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "outboundsetupintent.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Create an OutboundSetupIntent object.
@@ -36,7 +52,7 @@ func (c Client) Format(f fmt.State, verb rune) {
 func (c Client) New(params *stripe.V2MoneyManagementOutboundSetupIntentParams) (*stripe.V2MoneyManagementOutboundSetupIntent, error) {
 	outboundsetupintent := &stripe.V2MoneyManagementOutboundSetupIntent{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/money_management/outbound_setup_intents", c.Key, params, outboundsetupintent)
+		http.MethodPost, "/v2/money_management/outbound_setup_intents", c.apiKey(), params, outboundsetupintent)
 	return outboundsetupintent, err
 }
 
@@ -49,7 +65,7 @@ func (c Client) Get(id string, params *stripe.V2MoneyManagementOutboundSetupInte
 	path := stripe.FormatURLPath(
 		"/v2/money_management/outbound_setup_intents/%s", id)
 	outboundsetupintent := &stripe.V2MoneyManagementOutboundSetupIntent{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, outboundsetupintent)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, outboundsetupintent)
 	return outboundsetupintent, err
 }
 
@@ -62,7 +78,8 @@ func (c Client) Update(id string, params *stripe.V2MoneyManagementOutboundSetupI
 	path := stripe.FormatURLPath(
 		"/v2/money_management/outbound_setup_intents/%s", id)
 	outboundsetupintent := &stripe.V2MoneyManagementOutboundSetupIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundsetupintent)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, outboundsetupintent)
 	return outboundsetupintent, err
 }
 
@@ -75,7 +92,8 @@ func (c Client) Cancel(id string, params *stripe.V2MoneyManagementOutboundSetupI
 	path := stripe.FormatURLPath(
 		"/v2/money_management/outbound_setup_intents/%s/cancel", id)
 	outboundsetupintent := &stripe.V2MoneyManagementOutboundSetupIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundsetupintent)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, outboundsetupintent)
 	return outboundsetupintent, err
 }
 
@@ -90,7 +108,7 @@ func (c Client) All(listParams *stripe.V2MoneyManagementOutboundSetupIntentListP
 	}
 	return stripe.NewV2List("/v2/money_management/outbound_setup_intents", listParams, func(path string, p stripe.ParamsContainer) (*stripe.V2Page[*stripe.V2MoneyManagementOutboundSetupIntent], error) {
 		page := &stripe.V2Page[*stripe.V2MoneyManagementOutboundSetupIntent]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	}).All(listParams.Context)
 }

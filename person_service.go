@@ -17,12 +17,16 @@ import (
 // v1PersonService is used to invoke /v1/accounts/{account}/persons APIs.
 type v1PersonService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PersonService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PersonService{...}")
+}
+
+func (c v1PersonService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new person.
@@ -33,7 +37,7 @@ func (c v1PersonService) Create(ctx context.Context, params *PersonCreateParams)
 	params.Context = ctx
 	path := FormatURLPath("/v1/accounts/%s/persons", StringValue(params.Account))
 	person := &Person{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, person)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, person)
 	return person, err
 }
 
@@ -46,7 +50,7 @@ func (c v1PersonService) Retrieve(ctx context.Context, id string, params *Person
 	path := FormatURLPath(
 		"/v1/accounts/%s/persons/%s", StringValue(params.Account), id)
 	person := &Person{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, person)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, person)
 	return person, err
 }
 
@@ -59,7 +63,7 @@ func (c v1PersonService) Update(ctx context.Context, id string, params *PersonUp
 	path := FormatURLPath(
 		"/v1/accounts/%s/persons/%s", StringValue(params.Account), id)
 	person := &Person{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, person)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, person)
 	return person, err
 }
 
@@ -72,7 +76,7 @@ func (c v1PersonService) Delete(ctx context.Context, id string, params *PersonDe
 	path := FormatURLPath(
 		"/v1/accounts/%s/persons/%s", StringValue(params.Account), id)
 	person := &Person{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, person)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, person)
 	return person, err
 }
 
@@ -90,7 +94,7 @@ func (c v1PersonService) List(ctx context.Context, listParams *PersonListParams)
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

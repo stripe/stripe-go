@@ -17,12 +17,16 @@ import (
 // v1CustomerBalanceTransactionService is used to invoke /v1/customers/{customer}/balance_transactions APIs.
 type v1CustomerBalanceTransactionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1CustomerBalanceTransactionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1CustomerBalanceTransactionService{...}")
+}
+
+func (c v1CustomerBalanceTransactionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates an immutable transaction that updates the customer's credit [balance](https://docs.stripe.com/docs/billing/customer/balance).
@@ -35,7 +39,7 @@ func (c v1CustomerBalanceTransactionService) Create(ctx context.Context, params 
 		"/v1/customers/%s/balance_transactions", StringValue(params.Customer))
 	customerbalancetransaction := &CustomerBalanceTransaction{}
 	err := c.B.Call(
-		http.MethodPost, path, c.Key, params, customerbalancetransaction)
+		http.MethodPost, path, c.apiKey(), params, customerbalancetransaction)
 	return customerbalancetransaction, err
 }
 
@@ -50,7 +54,7 @@ func (c v1CustomerBalanceTransactionService) Retrieve(ctx context.Context, id st
 			params.Customer), id)
 	customerbalancetransaction := &CustomerBalanceTransaction{}
 	err := c.B.Call(
-		http.MethodGet, path, c.Key, params, customerbalancetransaction)
+		http.MethodGet, path, c.apiKey(), params, customerbalancetransaction)
 	return customerbalancetransaction, err
 }
 
@@ -65,7 +69,7 @@ func (c v1CustomerBalanceTransactionService) Update(ctx context.Context, id stri
 			params.Customer), id)
 	customerbalancetransaction := &CustomerBalanceTransaction{}
 	err := c.B.Call(
-		http.MethodPost, path, c.Key, params, customerbalancetransaction)
+		http.MethodPost, path, c.apiKey(), params, customerbalancetransaction)
 	return customerbalancetransaction, err
 }
 
@@ -83,7 +87,7 @@ func (c v1CustomerBalanceTransactionService) List(ctx context.Context, listParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -17,12 +17,16 @@ import (
 // v1PlanService is used to invoke /v1/plans APIs.
 type v1PlanService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PlanService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PlanService{...}")
+}
+
+func (c v1PlanService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // You can now model subscriptions more flexibly using the [Prices API](https://docs.stripe.com/api#prices). It replaces the Plans API and is backwards compatible to simplify your migration.
@@ -32,7 +36,7 @@ func (c v1PlanService) Create(ctx context.Context, params *PlanCreateParams) (*P
 	}
 	params.Context = ctx
 	plan := &Plan{}
-	err := c.B.Call(http.MethodPost, "/v1/plans", c.Key, params, plan)
+	err := c.B.Call(http.MethodPost, "/v1/plans", c.apiKey(), params, plan)
 	return plan, err
 }
 
@@ -44,7 +48,7 @@ func (c v1PlanService) Retrieve(ctx context.Context, id string, params *PlanRetr
 	params.Context = ctx
 	path := FormatURLPath("/v1/plans/%s", id)
 	plan := &Plan{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, plan)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, plan)
 	return plan, err
 }
 
@@ -56,7 +60,7 @@ func (c v1PlanService) Update(ctx context.Context, id string, params *PlanUpdate
 	params.Context = ctx
 	path := FormatURLPath("/v1/plans/%s", id)
 	plan := &Plan{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, plan)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, plan)
 	return plan, err
 }
 
@@ -68,7 +72,7 @@ func (c v1PlanService) Delete(ctx context.Context, id string, params *PlanDelete
 	params.Context = ctx
 	path := FormatURLPath("/v1/plans/%s", id)
 	plan := &Plan{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, plan)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, plan)
 	return plan, err
 }
 
@@ -84,7 +88,7 @@ func (c v1PlanService) List(ctx context.Context, listParams *PlanListParams) *V1
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/plans", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/plans", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

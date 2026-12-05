@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "reader.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Creates a new Reader object.
@@ -42,7 +58,7 @@ func New(params *stripe.TerminalReaderParams) (*stripe.TerminalReader, error) {
 func (c Client) New(params *stripe.TerminalReaderParams) (*stripe.TerminalReader, error) {
 	reader := &stripe.TerminalReader{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/terminal/readers", c.Key, params, reader)
+		http.MethodPost, "/v1/terminal/readers", c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -59,7 +75,7 @@ func Get(id string, params *stripe.TerminalReaderParams) (*stripe.TerminalReader
 func (c Client) Get(id string, params *stripe.TerminalReaderParams) (*stripe.TerminalReader, error) {
 	path := stripe.FormatURLPath("/v1/terminal/readers/%s", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -76,7 +92,7 @@ func Update(id string, params *stripe.TerminalReaderParams) (*stripe.TerminalRea
 func (c Client) Update(id string, params *stripe.TerminalReaderParams) (*stripe.TerminalReader, error) {
 	path := stripe.FormatURLPath("/v1/terminal/readers/%s", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -93,7 +109,7 @@ func Del(id string, params *stripe.TerminalReaderParams) (*stripe.TerminalReader
 func (c Client) Del(id string, params *stripe.TerminalReaderParams) (*stripe.TerminalReader, error) {
 	path := stripe.FormatURLPath("/v1/terminal/readers/%s", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -110,7 +126,7 @@ func CancelAction(id string, params *stripe.TerminalReaderCancelActionParams) (*
 func (c Client) CancelAction(id string, params *stripe.TerminalReaderCancelActionParams) (*stripe.TerminalReader, error) {
 	path := stripe.FormatURLPath("/v1/terminal/readers/%s/cancel_action", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -127,7 +143,7 @@ func CollectInputs(id string, params *stripe.TerminalReaderCollectInputsParams) 
 func (c Client) CollectInputs(id string, params *stripe.TerminalReaderCollectInputsParams) (*stripe.TerminalReader, error) {
 	path := stripe.FormatURLPath("/v1/terminal/readers/%s/collect_inputs", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -145,7 +161,7 @@ func (c Client) CollectPaymentMethod(id string, params *stripe.TerminalReaderCol
 	path := stripe.FormatURLPath(
 		"/v1/terminal/readers/%s/collect_payment_method", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -163,7 +179,7 @@ func (c Client) ConfirmPaymentIntent(id string, params *stripe.TerminalReaderCon
 	path := stripe.FormatURLPath(
 		"/v1/terminal/readers/%s/confirm_payment_intent", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -181,7 +197,7 @@ func (c Client) ProcessPaymentIntent(id string, params *stripe.TerminalReaderPro
 	path := stripe.FormatURLPath(
 		"/v1/terminal/readers/%s/process_payment_intent", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -199,7 +215,7 @@ func (c Client) ProcessSetupIntent(id string, params *stripe.TerminalReaderProce
 	path := stripe.FormatURLPath(
 		"/v1/terminal/readers/%s/process_setup_intent", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -216,7 +232,7 @@ func RefundPayment(id string, params *stripe.TerminalReaderRefundPaymentParams) 
 func (c Client) RefundPayment(id string, params *stripe.TerminalReaderRefundPaymentParams) (*stripe.TerminalReader, error) {
 	path := stripe.FormatURLPath("/v1/terminal/readers/%s/refund_payment", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -233,7 +249,7 @@ func SetReaderDisplay(id string, params *stripe.TerminalReaderSetReaderDisplayPa
 func (c Client) SetReaderDisplay(id string, params *stripe.TerminalReaderSetReaderDisplayParams) (*stripe.TerminalReader, error) {
 	path := stripe.FormatURLPath("/v1/terminal/readers/%s/set_reader_display", id)
 	reader := &stripe.TerminalReader{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, reader)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, reader)
 	return reader, err
 }
 
@@ -251,7 +267,7 @@ func (c Client) List(listParams *stripe.TerminalReaderListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.TerminalReaderList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/terminal/readers", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/terminal/readers", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -280,6 +296,6 @@ func (i *Iter) TerminalReaderList() *stripe.TerminalReaderList {
 	return i.List().(*stripe.TerminalReaderList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

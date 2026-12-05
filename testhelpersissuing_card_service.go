@@ -15,12 +15,16 @@ import (
 // v1TestHelpersIssuingCardService is used to invoke /v1/issuing/cards APIs.
 type v1TestHelpersIssuingCardService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersIssuingCardService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersIssuingCardService{...}")
+}
+
+func (c v1TestHelpersIssuingCardService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Updates the shipping status of the specified Issuing Card object to delivered.
@@ -32,7 +36,7 @@ func (c v1TestHelpersIssuingCardService) DeliverCard(ctx context.Context, id str
 	path := FormatURLPath(
 		"/v1/test_helpers/issuing/cards/%s/shipping/deliver", id)
 	card := &IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -44,7 +48,7 @@ func (c v1TestHelpersIssuingCardService) FailCard(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/issuing/cards/%s/shipping/fail", id)
 	card := &IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -56,7 +60,7 @@ func (c v1TestHelpersIssuingCardService) ReturnCard(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/issuing/cards/%s/shipping/return", id)
 	card := &IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -68,7 +72,7 @@ func (c v1TestHelpersIssuingCardService) ShipCard(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/issuing/cards/%s/shipping/ship", id)
 	card := &IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }
 
@@ -80,6 +84,6 @@ func (c v1TestHelpersIssuingCardService) SubmitCard(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/issuing/cards/%s/shipping/submit", id)
 	card := &IssuingCard{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, card)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, card)
 	return card, err
 }

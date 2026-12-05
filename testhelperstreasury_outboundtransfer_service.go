@@ -15,12 +15,16 @@ import (
 // v1TestHelpersTreasuryOutboundTransferService is used to invoke /v1/treasury/outbound_transfers APIs.
 type v1TestHelpersTreasuryOutboundTransferService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersTreasuryOutboundTransferService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersTreasuryOutboundTransferService{...}")
+}
+
+func (c v1TestHelpersTreasuryOutboundTransferService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Updates a test OutboundTransfer with tracking details. The OutboundTransfer must not be cancelable, and can't be in the canceled or failed states.
@@ -31,7 +35,7 @@ func (c v1TestHelpersTreasuryOutboundTransferService) Update(ctx context.Context
 	params.Context = ctx
 	path := FormatURLPath("/v1/test_helpers/treasury/outbound_transfers/%s", id)
 	outboundtransfer := &TreasuryOutboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, outboundtransfer)
 	return outboundtransfer, err
 }
 
@@ -44,7 +48,7 @@ func (c v1TestHelpersTreasuryOutboundTransferService) Fail(ctx context.Context, 
 	path := FormatURLPath(
 		"/v1/test_helpers/treasury/outbound_transfers/%s/fail", id)
 	outboundtransfer := &TreasuryOutboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, outboundtransfer)
 	return outboundtransfer, err
 }
 
@@ -57,7 +61,7 @@ func (c v1TestHelpersTreasuryOutboundTransferService) Post(ctx context.Context, 
 	path := FormatURLPath(
 		"/v1/test_helpers/treasury/outbound_transfers/%s/post", id)
 	outboundtransfer := &TreasuryOutboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, outboundtransfer)
 	return outboundtransfer, err
 }
 
@@ -70,6 +74,6 @@ func (c v1TestHelpersTreasuryOutboundTransferService) ReturnOutboundTransfer(ctx
 	path := FormatURLPath(
 		"/v1/test_helpers/treasury/outbound_transfers/%s/return", id)
 	outboundtransfer := &TreasuryOutboundTransfer{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundtransfer)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, outboundtransfer)
 	return outboundtransfer, err
 }

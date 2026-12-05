@@ -17,12 +17,16 @@ import (
 // v1InvoiceRenderingTemplateService is used to invoke /v1/invoice_rendering_templates APIs.
 type v1InvoiceRenderingTemplateService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1InvoiceRenderingTemplateService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1InvoiceRenderingTemplateService{...}")
+}
+
+func (c v1InvoiceRenderingTemplateService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves an invoice rendering template with the given ID. It by default returns the latest version of the template. Optionally, specify a version to see previous versions.
@@ -33,7 +37,8 @@ func (c v1InvoiceRenderingTemplateService) Retrieve(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v1/invoice_rendering_templates/%s", id)
 	invoicerenderingtemplate := &InvoiceRenderingTemplate{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, invoicerenderingtemplate)
+	err := c.B.Call(
+		http.MethodGet, path, c.apiKey(), params, invoicerenderingtemplate)
 	return invoicerenderingtemplate, err
 }
 
@@ -46,7 +51,7 @@ func (c v1InvoiceRenderingTemplateService) Archive(ctx context.Context, id strin
 	path := FormatURLPath("/v1/invoice_rendering_templates/%s/archive", id)
 	invoicerenderingtemplate := &InvoiceRenderingTemplate{}
 	err := c.B.Call(
-		http.MethodPost, path, c.Key, params, invoicerenderingtemplate)
+		http.MethodPost, path, c.apiKey(), params, invoicerenderingtemplate)
 	return invoicerenderingtemplate, err
 }
 
@@ -59,7 +64,7 @@ func (c v1InvoiceRenderingTemplateService) Unarchive(ctx context.Context, id str
 	path := FormatURLPath("/v1/invoice_rendering_templates/%s/unarchive", id)
 	invoicerenderingtemplate := &InvoiceRenderingTemplate{}
 	err := c.B.Call(
-		http.MethodPost, path, c.Key, params, invoicerenderingtemplate)
+		http.MethodPost, path, c.apiKey(), params, invoicerenderingtemplate)
 	return invoicerenderingtemplate, err
 }
 
@@ -75,7 +80,7 @@ func (c v1InvoiceRenderingTemplateService) List(ctx context.Context, listParams 
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/invoice_rendering_templates", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/invoice_rendering_templates", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

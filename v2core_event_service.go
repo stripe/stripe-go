@@ -15,12 +15,16 @@ import (
 // v2CoreEventService is used to invoke event related APIs.
 type v2CoreEventService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2CoreEventService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2CoreEventService{...}")
+}
+
+func (c v2CoreEventService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of an event if it was created in the last 30 days. Supply the unique
@@ -32,11 +36,11 @@ func (c v2CoreEventService) Retrieve(ctx context.Context, id string, params *V2C
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/events/%s", id)
 	raw := &V2CoreRawEvent{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, raw)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, raw)
 	if err != nil {
 		return nil, err
 	}
-	return ConvertRawEvent(raw, c.B, c.Key)
+	return ConvertRawEvent(raw, c.B, c.apiKey())
 }
 
 // List events, going back up to 30 days.
@@ -50,13 +54,13 @@ func (c v2CoreEventService) List(ctx context.Context, listParams *V2CoreEventLis
 		if p.GetParams() != nil {
 			p.GetParams().Context = ctx
 		}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, raw)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, raw)
 		page := &V2Page[V2CoreEvent]{}
 		page.LastResponse = raw.LastResponse
 		page.NextPageURL = raw.NextPageURL
 		page.Data = make([]V2CoreEvent, len(raw.Data))
 		for i := range raw.Data {
-			page.Data[i], err = ConvertRawEvent(&raw.Data[i], c.B, c.Key)
+			page.Data[i], err = ConvertRawEvent(&raw.Data[i], c.B, c.apiKey())
 			if err != nil {
 				return nil, err
 			}

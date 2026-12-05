@@ -11,13 +11,29 @@ import (
 
 // Client is used to invoke /oauth and related APIs.
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
+}
+
+// NewClient creates an OAuth client with the given API key and backend.
+func NewClient(key string, b stripe.Backend) *Client {
+	return &Client{B: b, key: &key}
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "oauth.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
 }
 
 // AuthorizeURL builds an OAuth authorize URL.
@@ -54,7 +70,7 @@ func (c Client) New(params *stripe.OAuthTokenParams) (*stripe.OAuthToken, error)
 	}
 
 	oauthToken := &stripe.OAuthToken{}
-	err := c.B.Call(http.MethodPost, "/oauth/token", c.Key, params, oauthToken)
+	err := c.B.Call(http.MethodPost, "/oauth/token", c.apiKey(), params, oauthToken)
 
 	return oauthToken, err
 }
@@ -70,13 +86,13 @@ func (c Client) Del(params *stripe.DeauthorizeParams) (*stripe.Deauthorize, erro
 	err := c.B.Call(
 		http.MethodPost,
 		"/oauth/deauthorize",
-		c.Key,
+		c.apiKey(),
 		params,
 		deauthorization,
 	)
 	return deauthorization, err
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.ConnectBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.ConnectBackend))
 }

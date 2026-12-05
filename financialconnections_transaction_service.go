@@ -17,12 +17,16 @@ import (
 // v1FinancialConnectionsTransactionService is used to invoke /v1/financial_connections/transactions APIs.
 type v1FinancialConnectionsTransactionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1FinancialConnectionsTransactionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1FinancialConnectionsTransactionService{...}")
+}
+
+func (c v1FinancialConnectionsTransactionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of a Financial Connections Transaction
@@ -33,7 +37,7 @@ func (c v1FinancialConnectionsTransactionService) Retrieve(ctx context.Context, 
 	params.Context = ctx
 	path := FormatURLPath("/v1/financial_connections/transactions/%s", id)
 	transaction := &FinancialConnectionsTransaction{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -49,7 +53,7 @@ func (c v1FinancialConnectionsTransactionService) List(ctx context.Context, list
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/financial_connections/transactions", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/financial_connections/transactions", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

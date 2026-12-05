@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "secret.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Create or replace a secret in the secret store.
@@ -41,7 +57,8 @@ func New(params *stripe.AppsSecretParams) (*stripe.AppsSecret, error) {
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 func (c Client) New(params *stripe.AppsSecretParams) (*stripe.AppsSecret, error) {
 	secret := &stripe.AppsSecret{}
-	err := c.B.Call(http.MethodPost, "/v1/apps/secrets", c.Key, params, secret)
+	err := c.B.Call(
+		http.MethodPost, "/v1/apps/secrets", c.apiKey(), params, secret)
 	return secret, err
 }
 
@@ -58,7 +75,7 @@ func DeleteWhere(params *stripe.AppsSecretDeleteWhereParams) (*stripe.AppsSecret
 func (c Client) DeleteWhere(params *stripe.AppsSecretDeleteWhereParams) (*stripe.AppsSecret, error) {
 	secret := &stripe.AppsSecret{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/apps/secrets/delete", c.Key, params, secret)
+		http.MethodPost, "/v1/apps/secrets/delete", c.apiKey(), params, secret)
 	return secret, err
 }
 
@@ -75,7 +92,7 @@ func Find(params *stripe.AppsSecretFindParams) (*stripe.AppsSecret, error) {
 func (c Client) Find(params *stripe.AppsSecretFindParams) (*stripe.AppsSecret, error) {
 	secret := &stripe.AppsSecret{}
 	err := c.B.Call(
-		http.MethodGet, "/v1/apps/secrets/find", c.Key, params, secret)
+		http.MethodGet, "/v1/apps/secrets/find", c.apiKey(), params, secret)
 	return secret, err
 }
 
@@ -93,7 +110,7 @@ func (c Client) List(listParams *stripe.AppsSecretListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.AppsSecretList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/apps/secrets", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/apps/secrets", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -122,6 +139,6 @@ func (i *Iter) AppsSecretList() *stripe.AppsSecretList {
 	return i.List().(*stripe.AppsSecretList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

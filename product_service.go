@@ -17,12 +17,16 @@ import (
 // v1ProductService is used to invoke /v1/products APIs.
 type v1ProductService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ProductService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ProductService{...}")
+}
+
+func (c v1ProductService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new product object.
@@ -32,7 +36,7 @@ func (c v1ProductService) Create(ctx context.Context, params *ProductCreateParam
 	}
 	params.Context = ctx
 	product := &Product{}
-	err := c.B.Call(http.MethodPost, "/v1/products", c.Key, params, product)
+	err := c.B.Call(http.MethodPost, "/v1/products", c.apiKey(), params, product)
 	return product, err
 }
 
@@ -44,7 +48,7 @@ func (c v1ProductService) Retrieve(ctx context.Context, id string, params *Produ
 	params.Context = ctx
 	path := FormatURLPath("/v1/products/%s", id)
 	product := &Product{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, product)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, product)
 	return product, err
 }
 
@@ -56,7 +60,7 @@ func (c v1ProductService) Update(ctx context.Context, id string, params *Product
 	params.Context = ctx
 	path := FormatURLPath("/v1/products/%s", id)
 	product := &Product{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, product)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, product)
 	return product, err
 }
 
@@ -68,7 +72,7 @@ func (c v1ProductService) Delete(ctx context.Context, id string, params *Product
 	params.Context = ctx
 	path := FormatURLPath("/v1/products/%s", id)
 	product := &Product{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, product)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, product)
 	return product, err
 }
 
@@ -84,7 +88,7 @@ func (c v1ProductService) List(ctx context.Context, listParams *ProductListParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/products", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/products", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -104,7 +108,7 @@ func (c v1ProductService) Search(ctx context.Context, params *ProductSearchParam
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/products/search", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/products/search", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

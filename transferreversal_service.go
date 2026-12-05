@@ -17,12 +17,16 @@ import (
 // v1TransferReversalService is used to invoke /v1/transfers/{id}/reversals APIs.
 type v1TransferReversalService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TransferReversalService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TransferReversalService{...}")
+}
+
+func (c v1TransferReversalService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // When you create a new reversal, you must specify a transfer to create it on.
@@ -37,7 +41,7 @@ func (c v1TransferReversalService) Create(ctx context.Context, params *TransferR
 	params.Context = ctx
 	path := FormatURLPath("/v1/transfers/%s/reversals", StringValue(params.ID))
 	transferreversal := &TransferReversal{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, transferreversal)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, transferreversal)
 	return transferreversal, err
 }
 
@@ -50,7 +54,7 @@ func (c v1TransferReversalService) Retrieve(ctx context.Context, id string, para
 	path := FormatURLPath(
 		"/v1/transfers/%s/reversals/%s", StringValue(params.ID), id)
 	transferreversal := &TransferReversal{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, transferreversal)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, transferreversal)
 	return transferreversal, err
 }
 
@@ -65,7 +69,7 @@ func (c v1TransferReversalService) Update(ctx context.Context, id string, params
 	path := FormatURLPath(
 		"/v1/transfers/%s/reversals/%s", StringValue(params.ID), id)
 	transferreversal := &TransferReversal{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, transferreversal)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, transferreversal)
 	return transferreversal, err
 }
 
@@ -83,7 +87,7 @@ func (c v1TransferReversalService) List(ctx context.Context, listParams *Transfe
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

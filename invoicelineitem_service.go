@@ -15,12 +15,16 @@ import (
 // v1InvoiceLineItemService is used to invoke /v1/invoices/{invoice}/lines APIs.
 type v1InvoiceLineItemService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1InvoiceLineItemService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1InvoiceLineItemService{...}")
+}
+
+func (c v1InvoiceLineItemService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Updates an invoice's line item. Some fields, such as tax_amounts, only live on the invoice line item,
@@ -35,6 +39,6 @@ func (c v1InvoiceLineItemService) Update(ctx context.Context, id string, params 
 	path := FormatURLPath(
 		"/v1/invoices/%s/lines/%s", StringValue(params.Invoice), id)
 	invoicelineitem := &InvoiceLineItem{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, invoicelineitem)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, invoicelineitem)
 	return invoicelineitem, err
 }

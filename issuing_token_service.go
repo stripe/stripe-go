@@ -17,12 +17,16 @@ import (
 // v1IssuingTokenService is used to invoke /v1/issuing/tokens APIs.
 type v1IssuingTokenService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1IssuingTokenService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1IssuingTokenService{...}")
+}
+
+func (c v1IssuingTokenService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves an Issuing Token object.
@@ -33,7 +37,7 @@ func (c v1IssuingTokenService) Retrieve(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/tokens/%s", id)
 	token := &IssuingToken{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, token)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, token)
 	return token, err
 }
 
@@ -45,7 +49,7 @@ func (c v1IssuingTokenService) Update(ctx context.Context, id string, params *Is
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/tokens/%s", id)
 	token := &IssuingToken{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, token)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, token)
 	return token, err
 }
 
@@ -61,7 +65,7 @@ func (c v1IssuingTokenService) List(ctx context.Context, listParams *IssuingToke
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/tokens", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/tokens", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -15,12 +15,16 @@ import (
 // v1TestHelpersIssuingPersonalizationDesignService is used to invoke /v1/issuing/personalization_designs APIs.
 type v1TestHelpersIssuingPersonalizationDesignService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TestHelpersIssuingPersonalizationDesignService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersIssuingPersonalizationDesignService{...}")
+}
+
+func (c v1TestHelpersIssuingPersonalizationDesignService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Updates the status of the specified testmode personalization design object to active.
@@ -32,7 +36,8 @@ func (c v1TestHelpersIssuingPersonalizationDesignService) Activate(ctx context.C
 	path := FormatURLPath(
 		"/v1/test_helpers/issuing/personalization_designs/%s/activate", id)
 	personalizationdesign := &IssuingPersonalizationDesign{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, personalizationdesign)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, personalizationdesign)
 	return personalizationdesign, err
 }
 
@@ -45,7 +50,8 @@ func (c v1TestHelpersIssuingPersonalizationDesignService) Deactivate(ctx context
 	path := FormatURLPath(
 		"/v1/test_helpers/issuing/personalization_designs/%s/deactivate", id)
 	personalizationdesign := &IssuingPersonalizationDesign{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, personalizationdesign)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, personalizationdesign)
 	return personalizationdesign, err
 }
 
@@ -58,6 +64,7 @@ func (c v1TestHelpersIssuingPersonalizationDesignService) Reject(ctx context.Con
 	path := FormatURLPath(
 		"/v1/test_helpers/issuing/personalization_designs/%s/reject", id)
 	personalizationdesign := &IssuingPersonalizationDesign{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, personalizationdesign)
+	err := c.B.Call(
+		http.MethodPost, path, c.apiKey(), params, personalizationdesign)
 	return personalizationdesign, err
 }

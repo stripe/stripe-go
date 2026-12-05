@@ -17,12 +17,16 @@ import (
 // v1CheckoutSessionService is used to invoke /v1/checkout/sessions APIs.
 type v1CheckoutSessionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1CheckoutSessionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1CheckoutSessionService{...}")
+}
+
+func (c v1CheckoutSessionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a Checkout Session object.
@@ -35,7 +39,7 @@ func (c v1CheckoutSessionService) Create(ctx context.Context, params *CheckoutSe
 	params.Context = ctx
 	session := &CheckoutSession{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/checkout/sessions", c.Key, params, session)
+		http.MethodPost, "/v1/checkout/sessions", c.apiKey(), params, session)
 	return session, err
 }
 
@@ -47,7 +51,7 @@ func (c v1CheckoutSessionService) Retrieve(ctx context.Context, id string, param
 	params.Context = ctx
 	path := FormatURLPath("/v1/checkout/sessions/%s", id)
 	session := &CheckoutSession{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, session)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, session)
 	return session, err
 }
 
@@ -61,7 +65,7 @@ func (c v1CheckoutSessionService) Update(ctx context.Context, id string, params 
 	params.Context = ctx
 	path := FormatURLPath("/v1/checkout/sessions/%s", id)
 	session := &CheckoutSession{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, session)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, session)
 	return session, err
 }
 
@@ -75,7 +79,7 @@ func (c v1CheckoutSessionService) Expire(ctx context.Context, id string, params 
 	params.Context = ctx
 	path := FormatURLPath("/v1/checkout/sessions/%s/expire", id)
 	session := &CheckoutSession{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, session)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, session)
 	return session, err
 }
 
@@ -91,7 +95,7 @@ func (c v1CheckoutSessionService) List(ctx context.Context, listParams *Checkout
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/checkout/sessions", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/checkout/sessions", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -110,7 +114,7 @@ func (c v1CheckoutSessionService) ListLineItems(ctx context.Context, listParams 
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

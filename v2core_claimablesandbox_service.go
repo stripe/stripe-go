@@ -15,12 +15,16 @@ import (
 // v2CoreClaimableSandboxService is used to invoke claimablesandbox related APIs.
 type v2CoreClaimableSandboxService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2CoreClaimableSandboxService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2CoreClaimableSandboxService{...}")
+}
+
+func (c v2CoreClaimableSandboxService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Create a claimable sandbox with prefilled data. The response includes an onboarding link that lets
@@ -32,7 +36,7 @@ func (c v2CoreClaimableSandboxService) Create(ctx context.Context, params *V2Cor
 	params.Context = ctx
 	claimablesandbox := &V2CoreClaimableSandbox{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/core/claimable_sandboxes", c.Key, params, claimablesandbox)
+		http.MethodPost, "/v2/core/claimable_sandboxes", c.apiKey(), params, claimablesandbox)
 	return claimablesandbox, err
 }
 
@@ -46,7 +50,7 @@ func (c v2CoreClaimableSandboxService) Retrieve(ctx context.Context, id string, 
 	params.Context = ctx
 	path := FormatURLPath("/v2/core/claimable_sandboxes/%s", id)
 	claimablesandbox := &V2CoreClaimableSandbox{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, claimablesandbox)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, claimablesandbox)
 	return claimablesandbox, err
 }
 
@@ -60,6 +64,6 @@ func (c v2CoreClaimableSandboxService) RenewOnboardingLink(ctx context.Context, 
 	path := FormatURLPath(
 		"/v2/core/claimable_sandboxes/%s/renew_onboarding_link", id)
 	claimablesandbox := &V2CoreClaimableSandbox{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, claimablesandbox)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, claimablesandbox)
 	return claimablesandbox, err
 }

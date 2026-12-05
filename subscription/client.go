@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "subscription.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Creates a new subscription on an existing customer. Each customer can have up to 500 active or scheduled subscriptions.
@@ -54,7 +70,7 @@ func New(params *stripe.SubscriptionParams) (*stripe.Subscription, error) {
 func (c Client) New(params *stripe.SubscriptionParams) (*stripe.Subscription, error) {
 	subscription := &stripe.Subscription{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/subscriptions", c.Key, params, subscription)
+		http.MethodPost, "/v1/subscriptions", c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -71,7 +87,7 @@ func Get(id string, params *stripe.SubscriptionParams) (*stripe.Subscription, er
 func (c Client) Get(id string, params *stripe.SubscriptionParams) (*stripe.Subscription, error) {
 	path := stripe.FormatURLPath("/v1/subscriptions/%s", id)
 	subscription := &stripe.Subscription{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -124,7 +140,7 @@ func Update(id string, params *stripe.SubscriptionParams) (*stripe.Subscription,
 func (c Client) Update(id string, params *stripe.SubscriptionParams) (*stripe.Subscription, error) {
 	path := stripe.FormatURLPath("/v1/subscriptions/%s", id)
 	subscription := &stripe.Subscription{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -149,7 +165,7 @@ func Cancel(id string, params *stripe.SubscriptionCancelParams) (*stripe.Subscri
 func (c Client) Cancel(id string, params *stripe.SubscriptionCancelParams) (*stripe.Subscription, error) {
 	path := stripe.FormatURLPath("/v1/subscriptions/%s", id)
 	subscription := &stripe.Subscription{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -166,7 +182,7 @@ func DeleteDiscount(id string, params *stripe.SubscriptionDeleteDiscountParams) 
 func (c Client) DeleteDiscount(id string, params *stripe.SubscriptionDeleteDiscountParams) (*stripe.Subscription, error) {
 	path := stripe.FormatURLPath("/v1/subscriptions/%s/discount", id)
 	subscription := &stripe.Subscription{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -183,7 +199,7 @@ func Migrate(id string, params *stripe.SubscriptionMigrateParams) (*stripe.Subsc
 func (c Client) Migrate(id string, params *stripe.SubscriptionMigrateParams) (*stripe.Subscription, error) {
 	path := stripe.FormatURLPath("/v1/subscriptions/%s/migrate", id)
 	subscription := &stripe.Subscription{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -200,7 +216,7 @@ func Pause(id string, params *stripe.SubscriptionPauseParams) (*stripe.Subscript
 func (c Client) Pause(id string, params *stripe.SubscriptionPauseParams) (*stripe.Subscription, error) {
 	path := stripe.FormatURLPath("/v1/subscriptions/%s/pause", id)
 	subscription := &stripe.Subscription{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -217,7 +233,7 @@ func Resume(id string, params *stripe.SubscriptionResumeParams) (*stripe.Subscri
 func (c Client) Resume(id string, params *stripe.SubscriptionResumeParams) (*stripe.Subscription, error) {
 	path := stripe.FormatURLPath("/v1/subscriptions/%s/resume", id)
 	subscription := &stripe.Subscription{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, subscription)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, subscription)
 	return subscription, err
 }
 
@@ -235,7 +251,7 @@ func (c Client) List(listParams *stripe.SubscriptionListParams) *Iter {
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.SubscriptionList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/subscriptions", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/subscriptions", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -284,7 +300,7 @@ func (c Client) Search(params *stripe.SubscriptionSearchParams) *SearchIter {
 	return &SearchIter{
 		SearchIter: stripe.GetSearchIter(params, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.SearchContainer, error) {
 			list := &stripe.SubscriptionSearchResult{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/subscriptions/search", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/subscriptions/search", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -313,6 +329,6 @@ func (i *SearchIter) SubscriptionSearchResult() *stripe.SubscriptionSearchResult
 	return i.SearchResult().(*stripe.SubscriptionSearchResult)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

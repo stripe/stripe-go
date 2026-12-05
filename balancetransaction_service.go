@@ -17,12 +17,16 @@ import (
 // v1BalanceTransactionService is used to invoke /v1/balance_transactions APIs.
 type v1BalanceTransactionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1BalanceTransactionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1BalanceTransactionService{...}")
+}
+
+func (c v1BalanceTransactionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the balance transaction with the given ID.
@@ -35,7 +39,7 @@ func (c v1BalanceTransactionService) Retrieve(ctx context.Context, id string, pa
 	params.Context = ctx
 	path := FormatURLPath("/v1/balance_transactions/%s", id)
 	balancetransaction := &BalanceTransaction{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, balancetransaction)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, balancetransaction)
 	return balancetransaction, err
 }
 
@@ -53,7 +57,7 @@ func (c v1BalanceTransactionService) List(ctx context.Context, listParams *Balan
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/balance_transactions", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/balance_transactions", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

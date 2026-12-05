@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementOutboundPaymentService is used to invoke outboundpayment related APIs.
 type v2MoneyManagementOutboundPaymentService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementOutboundPaymentService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementOutboundPaymentService{...}")
+}
+
+func (c v2MoneyManagementOutboundPaymentService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates an OutboundPayment.
@@ -31,7 +35,7 @@ func (c v2MoneyManagementOutboundPaymentService) Create(ctx context.Context, par
 	params.Context = ctx
 	outboundpayment := &V2MoneyManagementOutboundPayment{}
 	err := c.B.Call(
-		http.MethodPost, "/v2/money_management/outbound_payments", c.Key, params, outboundpayment)
+		http.MethodPost, "/v2/money_management/outbound_payments", c.apiKey(), params, outboundpayment)
 	return outboundpayment, err
 }
 
@@ -43,7 +47,7 @@ func (c v2MoneyManagementOutboundPaymentService) Retrieve(ctx context.Context, i
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/outbound_payments/%s", id)
 	outboundpayment := &V2MoneyManagementOutboundPayment{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, outboundpayment)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, outboundpayment)
 	return outboundpayment, err
 }
 
@@ -55,7 +59,7 @@ func (c v2MoneyManagementOutboundPaymentService) Cancel(ctx context.Context, id 
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/outbound_payments/%s/cancel", id)
 	outboundpayment := &V2MoneyManagementOutboundPayment{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, outboundpayment)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, outboundpayment)
 	return outboundpayment, err
 }
 
@@ -70,7 +74,7 @@ func (c v2MoneyManagementOutboundPaymentService) List(ctx context.Context, listP
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementOutboundPayment]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

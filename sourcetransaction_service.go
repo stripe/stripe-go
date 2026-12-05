@@ -17,12 +17,16 @@ import (
 // v1SourceTransactionService is used to invoke sourcetransaction related APIs.
 type v1SourceTransactionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1SourceTransactionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1SourceTransactionService{...}")
+}
+
+func (c v1SourceTransactionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // List source transactions for a given source.
@@ -39,7 +43,7 @@ func (c v1SourceTransactionService) List(ctx context.Context, listParams *Source
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

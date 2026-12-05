@@ -17,12 +17,16 @@ import (
 // v1PaymentIntentService is used to invoke /v1/payment_intents APIs.
 type v1PaymentIntentService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PaymentIntentService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PaymentIntentService{...}")
+}
+
+func (c v1PaymentIntentService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a PaymentIntent object.
@@ -42,7 +46,7 @@ func (c v1PaymentIntentService) Create(ctx context.Context, params *PaymentInten
 	params.Context = ctx
 	paymentintent := &PaymentIntent{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/payment_intents", c.Key, params, paymentintent)
+		http.MethodPost, "/v1/payment_intents", c.apiKey(), params, paymentintent)
 	return paymentintent, err
 }
 
@@ -58,7 +62,7 @@ func (c v1PaymentIntentService) Retrieve(ctx context.Context, id string, params 
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_intents/%s", id)
 	paymentintent := &PaymentIntent{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, paymentintent)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, paymentintent)
 	return paymentintent, err
 }
 
@@ -76,7 +80,7 @@ func (c v1PaymentIntentService) Update(ctx context.Context, id string, params *P
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_intents/%s", id)
 	paymentintent := &PaymentIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentintent)
 	return paymentintent, err
 }
 
@@ -88,7 +92,7 @@ func (c v1PaymentIntentService) ApplyCustomerBalance(ctx context.Context, id str
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_intents/%s/apply_customer_balance", id)
 	paymentintent := &PaymentIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentintent)
 	return paymentintent, err
 }
 
@@ -104,7 +108,7 @@ func (c v1PaymentIntentService) Cancel(ctx context.Context, id string, params *P
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_intents/%s/cancel", id)
 	paymentintent := &PaymentIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentintent)
 	return paymentintent, err
 }
 
@@ -120,7 +124,7 @@ func (c v1PaymentIntentService) Capture(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_intents/%s/capture", id)
 	paymentintent := &PaymentIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentintent)
 	return paymentintent, err
 }
 
@@ -161,7 +165,7 @@ func (c v1PaymentIntentService) Confirm(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_intents/%s/confirm", id)
 	paymentintent := &PaymentIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentintent)
 	return paymentintent, err
 }
 
@@ -198,7 +202,7 @@ func (c v1PaymentIntentService) IncrementAuthorization(ctx context.Context, id s
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_intents/%s/increment_authorization", id)
 	paymentintent := &PaymentIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentintent)
 	return paymentintent, err
 }
 
@@ -210,7 +214,7 @@ func (c v1PaymentIntentService) VerifyMicrodeposits(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_intents/%s/verify_microdeposits", id)
 	paymentintent := &PaymentIntent{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, paymentintent)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, paymentintent)
 	return paymentintent, err
 }
 
@@ -226,7 +230,7 @@ func (c v1PaymentIntentService) List(ctx context.Context, listParams *PaymentInt
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/payment_intents", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/payment_intents", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -246,7 +250,7 @@ func (c v1PaymentIntentService) Search(ctx context.Context, params *PaymentInten
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/payment_intents/search", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/payment_intents/search", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

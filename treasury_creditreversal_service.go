@@ -17,12 +17,16 @@ import (
 // v1TreasuryCreditReversalService is used to invoke /v1/treasury/credit_reversals APIs.
 type v1TreasuryCreditReversalService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1TreasuryCreditReversalService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1TreasuryCreditReversalService{...}")
+}
+
+func (c v1TreasuryCreditReversalService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Reverses a ReceivedCredit and creates a CreditReversal object.
@@ -33,7 +37,7 @@ func (c v1TreasuryCreditReversalService) Create(ctx context.Context, params *Tre
 	params.Context = ctx
 	creditreversal := &TreasuryCreditReversal{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/treasury/credit_reversals", c.Key, params, creditreversal)
+		http.MethodPost, "/v1/treasury/credit_reversals", c.apiKey(), params, creditreversal)
 	return creditreversal, err
 }
 
@@ -45,7 +49,7 @@ func (c v1TreasuryCreditReversalService) Retrieve(ctx context.Context, id string
 	params.Context = ctx
 	path := FormatURLPath("/v1/treasury/credit_reversals/%s", id)
 	creditreversal := &TreasuryCreditReversal{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, creditreversal)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, creditreversal)
 	return creditreversal, err
 }
 
@@ -61,7 +65,7 @@ func (c v1TreasuryCreditReversalService) List(ctx context.Context, listParams *T
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/credit_reversals", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/treasury/credit_reversals", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

@@ -20,13 +20,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "financialaccount.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Creates a new FinancialAccount. Each connected account can have up to three FinancialAccounts by default.
@@ -42,7 +58,7 @@ func New(params *stripe.TreasuryFinancialAccountParams) (*stripe.TreasuryFinanci
 func (c Client) New(params *stripe.TreasuryFinancialAccountParams) (*stripe.TreasuryFinancialAccount, error) {
 	financialaccount := &stripe.TreasuryFinancialAccount{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/treasury/financial_accounts", c.Key, params, financialaccount)
+		http.MethodPost, "/v1/treasury/financial_accounts", c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -59,7 +75,7 @@ func Get(id string, params *stripe.TreasuryFinancialAccountParams) (*stripe.Trea
 func (c Client) Get(id string, params *stripe.TreasuryFinancialAccountParams) (*stripe.TreasuryFinancialAccount, error) {
 	path := stripe.FormatURLPath("/v1/treasury/financial_accounts/%s", id)
 	financialaccount := &stripe.TreasuryFinancialAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, financialaccount)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -76,7 +92,7 @@ func Update(id string, params *stripe.TreasuryFinancialAccountParams) (*stripe.T
 func (c Client) Update(id string, params *stripe.TreasuryFinancialAccountParams) (*stripe.TreasuryFinancialAccount, error) {
 	path := stripe.FormatURLPath("/v1/treasury/financial_accounts/%s", id)
 	financialaccount := &stripe.TreasuryFinancialAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, financialaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -93,7 +109,7 @@ func Close(id string, params *stripe.TreasuryFinancialAccountCloseParams) (*stri
 func (c Client) Close(id string, params *stripe.TreasuryFinancialAccountCloseParams) (*stripe.TreasuryFinancialAccount, error) {
 	path := stripe.FormatURLPath("/v1/treasury/financial_accounts/%s/close", id)
 	financialaccount := &stripe.TreasuryFinancialAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, financialaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -111,7 +127,8 @@ func (c Client) RetrieveFeatures(id string, params *stripe.TreasuryFinancialAcco
 	path := stripe.FormatURLPath(
 		"/v1/treasury/financial_accounts/%s/features", id)
 	financialaccountfeatures := &stripe.TreasuryFinancialAccountFeatures{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, financialaccountfeatures)
+	err := c.B.Call(
+		http.MethodGet, path, c.apiKey(), params, financialaccountfeatures)
 	return financialaccountfeatures, err
 }
 
@@ -130,7 +147,7 @@ func (c Client) UpdateFeatures(id string, params *stripe.TreasuryFinancialAccoun
 		"/v1/treasury/financial_accounts/%s/features", id)
 	financialaccountfeatures := &stripe.TreasuryFinancialAccountFeatures{}
 	err := c.B.Call(
-		http.MethodPost, path, c.Key, params, financialaccountfeatures)
+		http.MethodPost, path, c.apiKey(), params, financialaccountfeatures)
 	return financialaccountfeatures, err
 }
 
@@ -148,7 +165,7 @@ func (c Client) List(listParams *stripe.TreasuryFinancialAccountListParams) *Ite
 	return &Iter{
 		Iter: stripe.GetIter(listParams, func(p *stripe.Params, b *form.Values) ([]interface{}, stripe.ListContainer, error) {
 			list := &stripe.TreasuryFinancialAccountList{}
-			err := c.B.CallRaw(http.MethodGet, "/v1/treasury/financial_accounts", c.Key, []byte(b.Encode()), p, list)
+			err := c.B.CallRaw(http.MethodGet, "/v1/treasury/financial_accounts", c.apiKey(), []byte(b.Encode()), p, list)
 
 			ret := make([]interface{}, len(list.Data))
 			for i, v := range list.Data {
@@ -177,6 +194,6 @@ func (i *Iter) TreasuryFinancialAccountList() *stripe.TreasuryFinancialAccountLi
 	return i.List().(*stripe.TreasuryFinancialAccountList)
 }
 
-func getC() Client {
-	return Client{stripe.GetBackend(stripe.APIBackend), stripe.Key}
+func getC() *Client {
+	return NewClient(stripe.Key, stripe.GetBackend(stripe.APIBackend))
 }

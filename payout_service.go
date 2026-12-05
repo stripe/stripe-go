@@ -17,12 +17,16 @@ import (
 // v1PayoutService is used to invoke /v1/payouts APIs.
 type v1PayoutService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PayoutService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PayoutService{...}")
+}
+
+func (c v1PayoutService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // To send funds to your own bank account, create a new payout object. Your [Stripe balance](https://docs.stripe.com/api#balance) must cover the payout amount. If it doesn't, you receive an “Insufficient Funds” error.
@@ -36,7 +40,7 @@ func (c v1PayoutService) Create(ctx context.Context, params *PayoutCreateParams)
 	}
 	params.Context = ctx
 	payout := &Payout{}
-	err := c.B.Call(http.MethodPost, "/v1/payouts", c.Key, params, payout)
+	err := c.B.Call(http.MethodPost, "/v1/payouts", c.apiKey(), params, payout)
 	return payout, err
 }
 
@@ -48,7 +52,7 @@ func (c v1PayoutService) Retrieve(ctx context.Context, id string, params *Payout
 	params.Context = ctx
 	path := FormatURLPath("/v1/payouts/%s", id)
 	payout := &Payout{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, payout)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, payout)
 	return payout, err
 }
 
@@ -60,7 +64,7 @@ func (c v1PayoutService) Update(ctx context.Context, id string, params *PayoutUp
 	params.Context = ctx
 	path := FormatURLPath("/v1/payouts/%s", id)
 	payout := &Payout{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payout)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payout)
 	return payout, err
 }
 
@@ -72,7 +76,7 @@ func (c v1PayoutService) Cancel(ctx context.Context, id string, params *PayoutCa
 		params = &PayoutCancelParams{}
 	}
 	params.Context = ctx
-	err := c.B.Call(http.MethodPost, path, c.Key, params, topup)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, topup)
 	return topup, err
 }
 
@@ -86,7 +90,7 @@ func (c v1PayoutService) Reverse(ctx context.Context, id string, params *PayoutR
 	params.Context = ctx
 	path := FormatURLPath("/v1/payouts/%s/reverse", id)
 	payout := &Payout{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, payout)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, payout)
 	return payout, err
 }
 
@@ -102,7 +106,7 @@ func (c v1PayoutService) List(ctx context.Context, listParams *PayoutListParams)
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/payouts", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/payouts", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

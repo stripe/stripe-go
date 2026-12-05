@@ -17,12 +17,16 @@ import (
 // v1IssuingCardholderService is used to invoke /v1/issuing/cardholders APIs.
 type v1IssuingCardholderService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1IssuingCardholderService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1IssuingCardholderService{...}")
+}
+
+func (c v1IssuingCardholderService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new Issuing Cardholder object that can be issued cards.
@@ -33,7 +37,7 @@ func (c v1IssuingCardholderService) Create(ctx context.Context, params *IssuingC
 	params.Context = ctx
 	cardholder := &IssuingCardholder{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/issuing/cardholders", c.Key, params, cardholder)
+		http.MethodPost, "/v1/issuing/cardholders", c.apiKey(), params, cardholder)
 	return cardholder, err
 }
 
@@ -45,7 +49,7 @@ func (c v1IssuingCardholderService) Retrieve(ctx context.Context, id string, par
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/cardholders/%s", id)
 	cardholder := &IssuingCardholder{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, cardholder)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, cardholder)
 	return cardholder, err
 }
 
@@ -57,7 +61,7 @@ func (c v1IssuingCardholderService) Update(ctx context.Context, id string, param
 	params.Context = ctx
 	path := FormatURLPath("/v1/issuing/cardholders/%s", id)
 	cardholder := &IssuingCardholder{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, cardholder)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, cardholder)
 	return cardholder, err
 }
 
@@ -73,7 +77,7 @@ func (c v1IssuingCardholderService) List(ctx context.Context, listParams *Issuin
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/cardholders", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/issuing/cardholders", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

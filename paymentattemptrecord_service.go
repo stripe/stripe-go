@@ -17,12 +17,16 @@ import (
 // v1PaymentAttemptRecordService is used to invoke /v1/payment_attempt_records APIs.
 type v1PaymentAttemptRecordService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1PaymentAttemptRecordService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1PaymentAttemptRecordService{...}")
+}
+
+func (c v1PaymentAttemptRecordService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves a Payment Attempt Record with the given ID
@@ -33,7 +37,8 @@ func (c v1PaymentAttemptRecordService) Retrieve(ctx context.Context, id string, 
 	params.Context = ctx
 	path := FormatURLPath("/v1/payment_attempt_records/%s", id)
 	paymentattemptrecord := &PaymentAttemptRecord{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, paymentattemptrecord)
+	err := c.B.Call(
+		http.MethodGet, path, c.apiKey(), params, paymentattemptrecord)
 	return paymentattemptrecord, err
 }
 
@@ -49,7 +54,7 @@ func (c v1PaymentAttemptRecordService) List(ctx context.Context, listParams *Pay
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/payment_attempt_records", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/payment_attempt_records", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

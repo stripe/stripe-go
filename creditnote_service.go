@@ -17,12 +17,16 @@ import (
 // v1CreditNoteService is used to invoke /v1/credit_notes APIs.
 type v1CreditNoteService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1CreditNoteService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1CreditNoteService{...}")
+}
+
+func (c v1CreditNoteService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Issue a credit note to adjust the amount of a finalized invoice. A credit note will first reduce the invoice's amount_remaining (and amount_due), but not below zero.
@@ -45,7 +49,7 @@ func (c v1CreditNoteService) Create(ctx context.Context, params *CreditNoteCreat
 	params.Context = ctx
 	creditnote := &CreditNote{}
 	err := c.B.Call(
-		http.MethodPost, "/v1/credit_notes", c.Key, params, creditnote)
+		http.MethodPost, "/v1/credit_notes", c.apiKey(), params, creditnote)
 	return creditnote, err
 }
 
@@ -57,7 +61,7 @@ func (c v1CreditNoteService) Retrieve(ctx context.Context, id string, params *Cr
 	params.Context = ctx
 	path := FormatURLPath("/v1/credit_notes/%s", id)
 	creditnote := &CreditNote{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, creditnote)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, creditnote)
 	return creditnote, err
 }
 
@@ -69,7 +73,7 @@ func (c v1CreditNoteService) Update(ctx context.Context, id string, params *Cred
 	params.Context = ctx
 	path := FormatURLPath("/v1/credit_notes/%s", id)
 	creditnote := &CreditNote{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, creditnote)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, creditnote)
 	return creditnote, err
 }
 
@@ -81,7 +85,7 @@ func (c v1CreditNoteService) Preview(ctx context.Context, params *CreditNotePrev
 	params.Context = ctx
 	creditnote := &CreditNote{}
 	err := c.B.Call(
-		http.MethodGet, "/v1/credit_notes/preview", c.Key, params, creditnote)
+		http.MethodGet, "/v1/credit_notes/preview", c.apiKey(), params, creditnote)
 	return creditnote, err
 }
 
@@ -93,7 +97,7 @@ func (c v1CreditNoteService) VoidCreditNote(ctx context.Context, id string, para
 	params.Context = ctx
 	path := FormatURLPath("/v1/credit_notes/%s/void", id)
 	creditnote := &CreditNote{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, creditnote)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, creditnote)
 	return creditnote, err
 }
 
@@ -109,7 +113,7 @@ func (c v1CreditNoteService) List(ctx context.Context, listParams *CreditNoteLis
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/credit_notes", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/credit_notes", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -128,7 +132,7 @@ func (c v1CreditNoteService) ListLines(ctx context.Context, listParams *CreditNo
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -145,7 +149,7 @@ func (c v1CreditNoteService) PreviewLines(ctx context.Context, listParams *Credi
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/credit_notes/preview/lines", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/credit_notes/preview/lines", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

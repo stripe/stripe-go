@@ -17,12 +17,16 @@ import (
 // v1FileLinkService is used to invoke /v1/file_links APIs.
 type v1FileLinkService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1FileLinkService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1FileLinkService{...}")
+}
+
+func (c v1FileLinkService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a new file link object.
@@ -32,7 +36,8 @@ func (c v1FileLinkService) Create(ctx context.Context, params *FileLinkCreatePar
 	}
 	params.Context = ctx
 	filelink := &FileLink{}
-	err := c.B.Call(http.MethodPost, "/v1/file_links", c.Key, params, filelink)
+	err := c.B.Call(
+		http.MethodPost, "/v1/file_links", c.apiKey(), params, filelink)
 	return filelink, err
 }
 
@@ -44,7 +49,7 @@ func (c v1FileLinkService) Retrieve(ctx context.Context, id string, params *File
 	params.Context = ctx
 	path := FormatURLPath("/v1/file_links/%s", id)
 	filelink := &FileLink{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, filelink)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, filelink)
 	return filelink, err
 }
 
@@ -56,7 +61,7 @@ func (c v1FileLinkService) Update(ctx context.Context, id string, params *FileLi
 	params.Context = ctx
 	path := FormatURLPath("/v1/file_links/%s", id)
 	filelink := &FileLink{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, filelink)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, filelink)
 	return filelink, err
 }
 
@@ -72,7 +77,7 @@ func (c v1FileLinkService) List(ctx context.Context, listParams *FileLinkListPar
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/file_links", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/file_links", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

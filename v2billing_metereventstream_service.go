@@ -15,12 +15,16 @@ import (
 // v2BillingMeterEventStreamService is used to invoke metereventstream related APIs.
 type v2BillingMeterEventStreamService struct {
 	BMeterEvents Backend
-	Key          string `json:"-"`
+	key          *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2BillingMeterEventStreamService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2BillingMeterEventStreamService{...}")
+}
+
+func (c v2BillingMeterEventStreamService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates meter events. Events are processed asynchronously, including validation. Requires a meter event session for authentication. Supports up to 10,000 requests per second in livemode. For even higher rate-limits, contact sales.
@@ -31,6 +35,6 @@ func (c v2BillingMeterEventStreamService) Create(ctx context.Context, params *V2
 	params.Context = ctx
 	metereventstream := &APIResource{}
 	err := c.BMeterEvents.Call(
-		http.MethodPost, "/v2/billing/meter_event_stream", c.Key, params, metereventstream)
+		http.MethodPost, "/v2/billing/meter_event_stream", c.apiKey(), params, metereventstream)
 	return err
 }

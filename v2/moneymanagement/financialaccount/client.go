@@ -19,13 +19,29 @@ import (
 //
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
 	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c Client) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "financialaccount.Client{...}")
+}
+
+func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
+	return stripe.StringValue(c.key)
+}
+
+// NewClient creates a service client with the given API key and backends.
+func NewClient(key string, backendAPI stripe.Backend) *Client {
+	return &Client{B: backendAPI, key: &key}
 }
 
 // Retrieves the details of an existing FinancialAccount.
@@ -36,7 +52,7 @@ func (c Client) Format(f fmt.State, verb rune) {
 func (c Client) Get(id string, params *stripe.V2MoneyManagementFinancialAccountParams) (*stripe.V2MoneyManagementFinancialAccount, error) {
 	path := stripe.FormatURLPath("/v2/money_management/financial_accounts/%s", id)
 	financialaccount := &stripe.V2MoneyManagementFinancialAccount{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, financialaccount)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -48,7 +64,7 @@ func (c Client) Get(id string, params *stripe.V2MoneyManagementFinancialAccountP
 func (c Client) Update(id string, params *stripe.V2MoneyManagementFinancialAccountParams) (*stripe.V2MoneyManagementFinancialAccount, error) {
 	path := stripe.FormatURLPath("/v2/money_management/financial_accounts/%s", id)
 	financialaccount := &stripe.V2MoneyManagementFinancialAccount{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, financialaccount)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, financialaccount)
 	return financialaccount, err
 }
 
@@ -63,7 +79,7 @@ func (c Client) All(listParams *stripe.V2MoneyManagementFinancialAccountListPara
 	}
 	return stripe.NewV2List("/v2/money_management/financial_accounts", listParams, func(path string, p stripe.ParamsContainer) (*stripe.V2Page[*stripe.V2MoneyManagementFinancialAccount], error) {
 		page := &stripe.V2Page[*stripe.V2MoneyManagementFinancialAccount]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	}).All(listParams.Context)
 }

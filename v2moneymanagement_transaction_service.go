@@ -15,12 +15,16 @@ import (
 // v2MoneyManagementTransactionService is used to invoke transaction related APIs.
 type v2MoneyManagementTransactionService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v2MoneyManagementTransactionService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementTransactionService{...}")
+}
+
+func (c v2MoneyManagementTransactionService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieves the details of a Transaction by ID.
@@ -31,7 +35,7 @@ func (c v2MoneyManagementTransactionService) Retrieve(ctx context.Context, id st
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/transactions/%s", id)
 	transaction := &V2MoneyManagementTransaction{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -43,7 +47,7 @@ func (c v2MoneyManagementTransactionService) Update(ctx context.Context, id stri
 	params.Context = ctx
 	path := FormatURLPath("/v2/money_management/transactions/%s", id)
 	transaction := &V2MoneyManagementTransaction{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -56,7 +60,7 @@ func (c v2MoneyManagementTransactionService) RefreshRegulatoryReceipt(ctx contex
 	path := FormatURLPath(
 		"/v2/money_management/transactions/%s/refresh_regulatory_receipt", id)
 	transaction := &V2MoneyManagementTransaction{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, transaction)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, transaction)
 	return transaction, err
 }
 
@@ -71,7 +75,7 @@ func (c v2MoneyManagementTransactionService) List(ctx context.Context, listParam
 			p.GetParams().Context = ctx
 		}
 		page := &V2Page[*V2MoneyManagementTransaction]{}
-		err := c.B.Call(http.MethodGet, path, c.Key, p, page)
+		err := c.B.Call(http.MethodGet, path, c.apiKey(), p, page)
 		return page, err
 	})
 }

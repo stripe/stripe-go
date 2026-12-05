@@ -17,12 +17,16 @@ import (
 // v1BillingMeterService is used to invoke /v1/billing/meters APIs.
 type v1BillingMeterService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1BillingMeterService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1BillingMeterService{...}")
+}
+
+func (c v1BillingMeterService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Creates a billing meter.
@@ -32,7 +36,8 @@ func (c v1BillingMeterService) Create(ctx context.Context, params *BillingMeterC
 	}
 	params.Context = ctx
 	meter := &BillingMeter{}
-	err := c.B.Call(http.MethodPost, "/v1/billing/meters", c.Key, params, meter)
+	err := c.B.Call(
+		http.MethodPost, "/v1/billing/meters", c.apiKey(), params, meter)
 	return meter, err
 }
 
@@ -44,7 +49,7 @@ func (c v1BillingMeterService) Retrieve(ctx context.Context, id string, params *
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/meters/%s", id)
 	meter := &BillingMeter{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, meter)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, meter)
 	return meter, err
 }
 
@@ -56,7 +61,7 @@ func (c v1BillingMeterService) Update(ctx context.Context, id string, params *Bi
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/meters/%s", id)
 	meter := &BillingMeter{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, meter)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, meter)
 	return meter, err
 }
 
@@ -68,7 +73,7 @@ func (c v1BillingMeterService) Deactivate(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/meters/%s/deactivate", id)
 	meter := &BillingMeter{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, meter)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, meter)
 	return meter, err
 }
 
@@ -80,7 +85,7 @@ func (c v1BillingMeterService) Reactivate(ctx context.Context, id string, params
 	params.Context = ctx
 	path := FormatURLPath("/v1/billing/meters/%s/reactivate", id)
 	meter := &BillingMeter{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, meter)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, meter)
 	return meter, err
 }
 
@@ -96,7 +101,7 @@ func (c v1BillingMeterService) List(ctx context.Context, listParams *BillingMete
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/billing/meters", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/billing/meters", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

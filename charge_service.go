@@ -17,12 +17,16 @@ import (
 // v1ChargeService is used to invoke /v1/charges APIs.
 type v1ChargeService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1ChargeService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1ChargeService{...}")
+}
+
+func (c v1ChargeService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // This method is deprecated and will be removed soon. If your integration uses it, you need to update it to use a different payment flow, such as [the Payment Intents API](https://docs.stripe.com/docs/payments/payment-intents).
@@ -32,7 +36,7 @@ func (c v1ChargeService) Create(ctx context.Context, params *ChargeCreateParams)
 	}
 	params.Context = ctx
 	charge := &Charge{}
-	err := c.B.Call(http.MethodPost, "/v1/charges", c.Key, params, charge)
+	err := c.B.Call(http.MethodPost, "/v1/charges", c.apiKey(), params, charge)
 	return charge, err
 }
 
@@ -44,7 +48,7 @@ func (c v1ChargeService) Retrieve(ctx context.Context, id string, params *Charge
 	params.Context = ctx
 	path := FormatURLPath("/v1/charges/%s", id)
 	charge := &Charge{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, charge)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, charge)
 	return charge, err
 }
 
@@ -56,7 +60,7 @@ func (c v1ChargeService) Update(ctx context.Context, id string, params *ChargeUp
 	params.Context = ctx
 	path := FormatURLPath("/v1/charges/%s", id)
 	charge := &Charge{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, charge)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, charge)
 	return charge, err
 }
 
@@ -68,7 +72,7 @@ func (c v1ChargeService) Capture(ctx context.Context, id string, params *ChargeC
 	params.Context = ctx
 	path := FormatURLPath("/v1/charges/%s/capture", id)
 	charge := &Charge{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, charge)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, charge)
 	return charge, err
 }
 
@@ -84,7 +88,7 @@ func (c v1ChargeService) List(ctx context.Context, listParams *ChargeListParams)
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/charges", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/charges", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
@@ -104,7 +108,7 @@ func (c v1ChargeService) Search(ctx context.Context, params *ChargeSearchParams)
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/charges/search", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/charges/search", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

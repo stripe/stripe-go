@@ -17,12 +17,16 @@ import (
 // v1BillingMeterEventSummaryService is used to invoke /v1/billing/meters/{id}/event_summaries APIs.
 type v1BillingMeterEventSummaryService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1BillingMeterEventSummaryService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1BillingMeterEventSummaryService{...}")
+}
+
+func (c v1BillingMeterEventSummaryService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // Retrieve a list of billing meter event summaries.
@@ -39,7 +43,7 @@ func (c v1BillingMeterEventSummaryService) List(ctx context.Context, listParams 
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, path, c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, path, c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }

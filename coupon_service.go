@@ -17,12 +17,16 @@ import (
 // v1CouponService is used to invoke /v1/coupons APIs.
 type v1CouponService struct {
 	B   Backend
-	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
 func (c v1CouponService) Format(f fmt.State, verb rune) {
 	_, _ = fmt.Fprint(f, "stripe.v1CouponService{...}")
+}
+
+func (c v1CouponService) apiKey() string {
+	return StringValue(c.key)
 }
 
 // You can create coupons easily via the [coupon management](https://dashboard.stripe.com/coupons) page of the Stripe dashboard. Coupon creation is also accessible via the API if you need to create coupons on the fly.
@@ -34,7 +38,7 @@ func (c v1CouponService) Create(ctx context.Context, params *CouponCreateParams)
 	}
 	params.Context = ctx
 	coupon := &Coupon{}
-	err := c.B.Call(http.MethodPost, "/v1/coupons", c.Key, params, coupon)
+	err := c.B.Call(http.MethodPost, "/v1/coupons", c.apiKey(), params, coupon)
 	return coupon, err
 }
 
@@ -46,7 +50,7 @@ func (c v1CouponService) Retrieve(ctx context.Context, id string, params *Coupon
 	params.Context = ctx
 	path := FormatURLPath("/v1/coupons/%s", id)
 	coupon := &Coupon{}
-	err := c.B.Call(http.MethodGet, path, c.Key, params, coupon)
+	err := c.B.Call(http.MethodGet, path, c.apiKey(), params, coupon)
 	return coupon, err
 }
 
@@ -58,7 +62,7 @@ func (c v1CouponService) Update(ctx context.Context, id string, params *CouponUp
 	params.Context = ctx
 	path := FormatURLPath("/v1/coupons/%s", id)
 	coupon := &Coupon{}
-	err := c.B.Call(http.MethodPost, path, c.Key, params, coupon)
+	err := c.B.Call(http.MethodPost, path, c.apiKey(), params, coupon)
 	return coupon, err
 }
 
@@ -70,7 +74,7 @@ func (c v1CouponService) Delete(ctx context.Context, id string, params *CouponDe
 	params.Context = ctx
 	path := FormatURLPath("/v1/coupons/%s", id)
 	coupon := &Coupon{}
-	err := c.B.Call(http.MethodDelete, path, c.Key, params, coupon)
+	err := c.B.Call(http.MethodDelete, path, c.apiKey(), params, coupon)
 	return coupon, err
 }
 
@@ -86,7 +90,7 @@ func (c v1CouponService) List(ctx context.Context, listParams *CouponListParams)
 			p = &Params{}
 		}
 		p.Context = ctx
-		err := c.B.CallRaw(http.MethodGet, "/v1/coupons", c.Key, []byte(b.Encode()), p, list)
+		err := c.B.CallRaw(http.MethodGet, "/v1/coupons", c.apiKey(), []byte(b.Encode()), p, list)
 		return list, err
 	})
 }
