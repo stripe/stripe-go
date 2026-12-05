@@ -399,7 +399,7 @@ type PaymentPlan struct {
 	ID string `json:"id"`
 	// The list of installments derived from the schedule. Each installment tracks an individual payment obligation.
 	Installments []*PaymentPlanInstallment `json:"installments"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

@@ -6,7 +6,7 @@
 
 package stripe
 
-// Updates the status of the specified testmode personalization design object to active.
+// Updates the status of the specified personalization design object in a sandbox to active.
 type TestHelpersIssuingPersonalizationDesignActivateParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -18,7 +18,7 @@ func (p *TestHelpersIssuingPersonalizationDesignActivateParams) AddExpand(f stri
 	p.Expand = append(p.Expand, &f)
 }
 
-// Updates the status of the specified testmode personalization design object to inactive.
+// Updates the status of the specified personalization design object in a sandbox to inactive.
 type TestHelpersIssuingPersonalizationDesignDeactivateParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -38,7 +38,7 @@ type TestHelpersIssuingPersonalizationDesignRejectRejectionReasonsParams struct 
 	CarrierText []*string `form:"carrier_text" json:"carrier_text,omitempty"`
 }
 
-// Updates the status of the specified testmode personalization design object to rejected.
+// Updates the status of the specified personalization design object in a sandbox to rejected.
 type TestHelpersIssuingPersonalizationDesignRejectParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.

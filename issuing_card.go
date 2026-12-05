@@ -77,11 +77,12 @@ type IssuingCardShippingCarrier string
 
 // List of values that IssuingCardShippingCarrier can take
 const (
-	IssuingCardShippingCarrierCorreos   IssuingCardShippingCarrier = "correos"
-	IssuingCardShippingCarrierDHL       IssuingCardShippingCarrier = "dhl"
-	IssuingCardShippingCarrierFedEx     IssuingCardShippingCarrier = "fedex"
-	IssuingCardShippingCarrierRoyalMail IssuingCardShippingCarrier = "royal_mail"
-	IssuingCardShippingCarrierUSPS      IssuingCardShippingCarrier = "usps"
+	IssuingCardShippingCarrierAustraliaPost IssuingCardShippingCarrier = "australia_post"
+	IssuingCardShippingCarrierCorreos       IssuingCardShippingCarrier = "correos"
+	IssuingCardShippingCarrierDHL           IssuingCardShippingCarrier = "dhl"
+	IssuingCardShippingCarrierFedEx         IssuingCardShippingCarrier = "fedex"
+	IssuingCardShippingCarrierRoyalMail     IssuingCardShippingCarrier = "royal_mail"
+	IssuingCardShippingCarrierUSPS          IssuingCardShippingCarrier = "usps"
 )
 
 // Shipment service, such as `standard` or `express`.
@@ -794,7 +795,7 @@ type IssuingCard struct {
 	LatestFraudWarning *IssuingCardLatestFraudWarning `json:"latest_fraud_warning"`
 	// Rules that control the lifecycle of this card, such as automatic cancellation. Refer to our [documentation](https://docs.stripe.com/issuing/controls/lifecycle-controls) for more details.
 	LifecycleControls *IssuingCardLifecycleControls `json:"lifecycle_controls"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

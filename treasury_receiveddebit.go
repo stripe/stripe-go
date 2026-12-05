@@ -219,7 +219,7 @@ type TreasuryReceivedDebit struct {
 	ID                             string                                               `json:"id"`
 	InitiatingPaymentMethodDetails *TreasuryReceivedDebitInitiatingPaymentMethodDetails `json:"initiating_payment_method_details,omitempty"`
 	LinkedFlows                    *TreasuryReceivedDebitLinkedFlows                    `json:"linked_flows"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The network used for the ReceivedDebit.
 	Network TreasuryReceivedDebitNetwork `json:"network"`

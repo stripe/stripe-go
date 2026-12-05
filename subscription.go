@@ -3737,7 +3737,7 @@ type Subscription struct {
 	LastPriceMigrationError *SubscriptionLastPriceMigrationError `json:"last_price_migration_error,omitempty"`
 	// The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).
 	LatestInvoice *Invoice `json:"latest_invoice"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Settings for Managed Payments for this Subscription and resulting [Invoices](https://docs.stripe.com/api/invoices/object) and [PaymentIntents](https://docs.stripe.com/api/payment_intents/object).
 	ManagedPayments *SubscriptionManagedPayments `json:"managed_payments"`

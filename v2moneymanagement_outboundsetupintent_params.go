@@ -91,6 +91,16 @@ type V2MoneyManagementOutboundSetupIntentParams struct {
 	UsageIntent *string `form:"usage_intent" json:"usage_intent,omitempty"`
 }
 
+// Create an OutboundSetupIntent object.
+type V2MoneyManagementOutboundSetupIntentCreateFromFinancialConnectionsParams struct {
+	Params `form:"*"`
+	// Used to create a US Bank Account directly from a Financial Connections Account.
+	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
+	// Specify which type of outbound money movement this credential should be set up for (payment | transfer).
+	// If not provided, defaults to payment.
+	UsageIntent *string `form:"usage_intent" json:"usage_intent,omitempty"`
+}
+
 // Cancel an OutboundSetupIntent object.
 type V2MoneyManagementOutboundSetupIntentCancelParams struct {
 	Params `form:"*"`

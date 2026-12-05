@@ -72,11 +72,11 @@ type V2MoneyManagementOutboundTransferToPayoutMethodOptionsParams struct {
 // To which payout method to send the OutboundTransfer.
 type V2MoneyManagementOutboundTransferToParams struct {
 	// Describes the currency to send to the recipient.
-	// If included, this currency must match a currency supported by the destination.
+	// If included, this currency must match a currency supported by the payout method.
 	// Can be omitted in the following cases:
-	// - destination only supports one currency
-	// - destination supports multiple currencies and one of the currencies matches the FA currency
-	// - destination supports multiple currencies and one of the currencies matches the presentment currency
+	// - payout method only supports one currency
+	// - payout method supports multiple currencies and one of the currencies matches the FA currency
+	// - payout method supports multiple currencies and one of the currencies matches the presentment currency
 	// Note - when both FA currency and presentment currency are supported, we pick the FA currency to minimize FX.
 	Currency *string `form:"currency" json:"currency,omitempty"`
 	// The payout method which the OutboundTransfer uses to send payout.
@@ -88,17 +88,17 @@ type V2MoneyManagementOutboundTransferToParams struct {
 // Creates an OutboundTransfer.
 type V2MoneyManagementOutboundTransferParams struct {
 	Params `form:"*"`
-	// The "presentment amount" for the OutboundPayment.
+	// The "presentment amount" for the OutboundTransfer.
 	Amount *Amount `form:"amount" json:"amount,omitempty"`
 	// Delivery options to be used to send the OutboundTransfer.
 	DeliveryOptions *V2MoneyManagementOutboundTransferDeliveryOptionsParams `form:"delivery_options" json:"delivery_options,omitempty"`
-	// An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users.
+	// An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users. The description can not be longer than 100 characters and can only contain basic Latin characters and spaces. The following special characters are not allowed: <>\'"* .
 	Description *string `form:"description" json:"description,omitempty"`
 	// The FinancialAccount to pull funds from.
 	From *V2MoneyManagementOutboundTransferFromParams `form:"from" json:"from,omitempty"`
 	// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// The description that appears on the receiving end for an OutboundTransfer (for example, on a bank statement). Must be between 3 and 22 characters long for most destinations (500 for FinancialAccount destinations), and not contain profanity.
+	// The description that appears on the receiving end for an OutboundTransfer (for example, on a bank statement). Must be between 3 and 22 characters long for most payout methods (500 for FinancialAccount payout methods), and not contain profanity.
 	StatementDescriptor *string `form:"statement_descriptor" json:"statement_descriptor,omitempty"`
 	// To which payout method to send the OutboundTransfer.
 	To *V2MoneyManagementOutboundTransferToParams `form:"to" json:"to,omitempty"`
@@ -158,11 +158,11 @@ type V2MoneyManagementOutboundTransferCreateToPayoutMethodOptionsParams struct {
 // To which payout method to send the OutboundTransfer.
 type V2MoneyManagementOutboundTransferCreateToParams struct {
 	// Describes the currency to send to the recipient.
-	// If included, this currency must match a currency supported by the destination.
+	// If included, this currency must match a currency supported by the payout method.
 	// Can be omitted in the following cases:
-	// - destination only supports one currency
-	// - destination supports multiple currencies and one of the currencies matches the FA currency
-	// - destination supports multiple currencies and one of the currencies matches the presentment currency
+	// - payout method only supports one currency
+	// - payout method supports multiple currencies and one of the currencies matches the FA currency
+	// - payout method supports multiple currencies and one of the currencies matches the presentment currency
 	// Note - when both FA currency and presentment currency are supported, we pick the FA currency to minimize FX.
 	Currency *string `form:"currency" json:"currency,omitempty"`
 	// The payout method which the OutboundTransfer uses to send payout.
@@ -174,17 +174,17 @@ type V2MoneyManagementOutboundTransferCreateToParams struct {
 // Creates an OutboundTransfer.
 type V2MoneyManagementOutboundTransferCreateParams struct {
 	Params `form:"*"`
-	// The "presentment amount" for the OutboundPayment.
+	// The "presentment amount" for the OutboundTransfer.
 	Amount *Amount `form:"amount" json:"amount"`
 	// Delivery options to be used to send the OutboundTransfer.
 	DeliveryOptions *V2MoneyManagementOutboundTransferCreateDeliveryOptionsParams `form:"delivery_options" json:"delivery_options,omitempty"`
-	// An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users.
+	// An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users. The description can not be longer than 100 characters and can only contain basic Latin characters and spaces. The following special characters are not allowed: <>\'"* .
 	Description *string `form:"description" json:"description,omitempty"`
 	// The FinancialAccount to pull funds from.
 	From *V2MoneyManagementOutboundTransferCreateFromParams `form:"from" json:"from"`
 	// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// The description that appears on the receiving end for an OutboundTransfer (for example, on a bank statement). Must be between 3 and 22 characters long for most destinations (500 for FinancialAccount destinations), and not contain profanity.
+	// The description that appears on the receiving end for an OutboundTransfer (for example, on a bank statement). Must be between 3 and 22 characters long for most payout methods (500 for FinancialAccount payout methods), and not contain profanity.
 	StatementDescriptor *string `form:"statement_descriptor" json:"statement_descriptor,omitempty"`
 	// To which payout method to send the OutboundTransfer.
 	To *V2MoneyManagementOutboundTransferCreateToParams `form:"to" json:"to"`
@@ -199,7 +199,7 @@ func (p *V2MoneyManagementOutboundTransferCreateParams) AddMetadata(key string, 
 	p.Metadata[key] = value
 }
 
-// Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundPayment create or list response.
+// Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer create or list response.
 type V2MoneyManagementOutboundTransferRetrieveParams struct {
 	Params `form:"*"`
 }

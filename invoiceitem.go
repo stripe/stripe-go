@@ -593,7 +593,7 @@ type InvoiceItem struct {
 	Invoice *Invoice `json:"invoice"`
 	// The rules that control when this invoice item is eligible for invoicing. All rules must be satisfied for the item to be invoiced.
 	InvoicingRules []*InvoiceItemInvoicingRule `json:"invoicing_rules,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The margins which apply to the invoice item. When set, the `default_margins` on the invoice do not apply to this invoice item.
 	Margins []*Margin `json:"margins,omitempty"`

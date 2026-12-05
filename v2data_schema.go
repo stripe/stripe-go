@@ -24,14 +24,6 @@ const (
 	V2DataSchemaColumnTypeVarchar   V2DataSchemaColumnType = "varchar"
 )
 
-// The dataset the table belongs to.
-type V2DataSchemaDataset string
-
-// List of values that V2DataSchemaDataset can take
-const (
-	V2DataSchemaDatasetAnalytical V2DataSchemaDataset = "analytical"
-)
-
 // Columns in other schemas that reference this column as a foreign key.
 type V2DataSchemaColumnForeignKeysFrom struct {
 	// The name of the referenced column.
@@ -84,8 +76,6 @@ type V2DataSchema struct {
 	APIResource
 	// The columns of the table.
 	Columns []*V2DataSchemaColumn `json:"columns"`
-	// The dataset the table belongs to.
-	Dataset V2DataSchemaDataset `json:"dataset"`
 	// A description of the table.
 	Description string `json:"description"`
 	// An extended, LLM-friendly description of the table, useful for query generation.

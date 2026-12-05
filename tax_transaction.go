@@ -499,7 +499,7 @@ type TaxTransaction struct {
 	ID string `json:"id"`
 	// The tax collected or refunded, by line item.
 	LineItems *TaxTransactionLineItemList `json:"line_items,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`
@@ -515,7 +515,7 @@ type TaxTransaction struct {
 	ShipFromDetails *TaxTransactionShipFromDetails `json:"ship_from_details"`
 	// The shipping cost details for the transaction.
 	ShippingCost *TaxTransactionShippingCost `json:"shipping_cost"`
-	// The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
+	// The calculation uses the tax rules and rates that are in effect at this timestamp, expressed in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
 	TaxDate int64 `json:"tax_date"`
 	// If `reversal`, this transaction reverses an earlier transaction.
 	Type TaxTransactionType `json:"type"`
