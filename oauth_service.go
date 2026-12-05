@@ -11,7 +11,12 @@ import (
 // oauthService is used to invoke /oauth and related APIs.
 type oauthService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c oauthService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.oauthService{...}")
 }
 
 // AuthorizeURL builds an OAuth authorize URL.

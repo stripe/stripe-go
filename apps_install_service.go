@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1AppsInstallService is used to invoke /v1/apps/installs APIs.
 type v1AppsInstallService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1AppsInstallService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1AppsInstallService{...}")
 }
 
 // Creates an app install. An account installs its own private app with its own key; public and testing installs are made from the Dashboard. An app developer acting on a connected account through Stripe-Account installs or reinstalls its app there, and an embedding platform can do the same once the app's developer approves its request to embed the app and the platform has accepted the Embedding Platform Terms and Conditions in the Dashboard. For a private app, creating an install installs the newest completed upload; when that version is already installed with nothing pending, the existing install is returned.

@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1PaymentIntentAmountDetailsLineItemService is used to invoke /v1/payment_intents/{intent}/amount_details_line_items APIs.
 type v1PaymentIntentAmountDetailsLineItemService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1PaymentIntentAmountDetailsLineItemService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1PaymentIntentAmountDetailsLineItemService{...}")
 }
 
 // Lists all LineItems of a given PaymentIntent.

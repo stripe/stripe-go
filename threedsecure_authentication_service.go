@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1ThreeDSecureAuthenticationService is used to invoke /v1/three_d_secure/authentications APIs.
 type v1ThreeDSecureAuthenticationService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1ThreeDSecureAuthenticationService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1ThreeDSecureAuthenticationService{...}")
 }
 
 // This endpoint creates a 3DS Authentication. Refer to the [Create a 3DS Authentication object section of the Standalone 3DS guide](https://docs.stripe.com/payments/3d-secure/standalone-3d-secure#create-a-3ds-authentication-object) for more information.

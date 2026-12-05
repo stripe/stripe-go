@@ -15,6 +15,9 @@ import (
 
 	assert "github.com/stretchr/testify/require"
 	stripe "github.com/stripe/stripe-go/v87"
+	"github.com/stripe/stripe-go/v87/customer"
+	"github.com/stripe/stripe-go/v87/oauth"
+	"github.com/stripe/stripe-go/v87/rawrequest"
 	. "github.com/stripe/stripe-go/v87/testing"
 )
 
@@ -226,6 +229,75 @@ func formatsWithoutKey(t *testing.T, v interface{}, key string) {
 	var buf bytes.Buffer
 	slog.New(slog.NewTextHandler(&buf, nil)).Info("event", "value", v)
 	assert.NotContains(t, buf.String(), key, "slog.TextHandler")
+}
+
+type jsonServiceBackend struct {
+	stripe.Backend `json:"-"`
+	Label          string
+	requestKey     string
+}
+
+func (b *jsonServiceBackend) Call(_, _, key string, _ stripe.ParamsContainer, _ stripe.LastResponseSetter) error {
+	b.requestKey = key
+	return nil
+}
+
+func (b *jsonServiceBackend) RawRequest(_, _, key, _ string, _ *stripe.RawParams) (*stripe.APIResponse, error) {
+	b.requestKey = key
+	return nil, nil
+}
+
+func TestServiceClientOutputDoesNotLeakAPIKey(t *testing.T) {
+	const key = "sk_test_do_not_serialize"
+	backend := &jsonServiceBackend{Label: "custom backend"}
+	client := stripe.NewClient(key, stripe.WithBackends(&stripe.Backends{API: backend, Connect: backend}))
+	legacy := customer.Client{B: backend, Key: key}
+	legacyOAuth := oauth.Client{B: backend, Key: key}
+	rawClient := rawrequest.Client{B: backend, Key: key}
+
+	for _, v := range []struct {
+		name  string
+		value any
+	}{
+		{"service pointer", client.V1Customers},
+		{"service value", *client.V1Customers},
+		{"legacy client pointer", &legacy},
+		{"legacy client value", legacy},
+		{"OAuth service", client.OAuth},
+		{"legacy OAuth client", legacyOAuth},
+		{"raw request client", rawClient},
+		{"parent client", client},
+	} {
+		t.Run(v.name, func(t *testing.T) {
+			for _, verb := range []string{"%v", "%+v", "%#v", "%s", "%q"} {
+				assert.NotContains(t, fmt.Sprintf(verb, v.value), key, verb)
+			}
+			var buf bytes.Buffer
+			slog.New(slog.NewTextHandler(&buf, nil)).Info("service", "value", v.value)
+			assert.NotContains(t, buf.String(), key)
+
+			data, err := json.Marshal(v.value)
+			assert.NoError(t, err)
+			assert.Contains(t, string(data), backend.Label)
+			assert.NotContains(t, string(data), key)
+			assert.NotContains(t, string(data), `"Key":`)
+		})
+	}
+
+	assert.Equal(t, key, client.V1Customers.Key)
+	_, err := client.V1Customers.Retrieve(context.Background(), "cus_test", nil)
+	assert.NoError(t, err)
+	assert.Equal(t, key, backend.requestKey)
+
+	backend.requestKey = ""
+	_, err = legacy.Get("cus_test", nil) //nolint:staticcheck // Exercise the deprecated client for backward compatibility.
+	assert.NoError(t, err)
+	assert.Equal(t, key, backend.requestKey)
+
+	backend.requestKey = ""
+	_, err = rawClient.RawRequest(http.MethodGet, "/v1/customers", "", nil)
+	assert.NoError(t, err)
+	assert.Equal(t, key, backend.requestKey)
 }
 
 func TestPrintingEventNotificationDoesNotLeakAPIKey(t *testing.T) {

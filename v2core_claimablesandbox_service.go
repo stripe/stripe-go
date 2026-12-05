@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2CoreClaimableSandboxService is used to invoke claimablesandbox related APIs.
 type v2CoreClaimableSandboxService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2CoreClaimableSandboxService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2CoreClaimableSandboxService{...}")
 }
 
 // Create a claimable sandbox with prefilled data. The response includes an onboarding link that lets

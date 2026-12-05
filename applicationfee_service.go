@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1ApplicationFeeService is used to invoke /v1/application_fees APIs.
 type v1ApplicationFeeService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1ApplicationFeeService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1ApplicationFeeService{...}")
 }
 
 // Retrieves the details of an application fee that your account has collected. The same information is returned when refunding the application fee.

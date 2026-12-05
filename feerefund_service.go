@@ -17,7 +17,12 @@ import (
 // v1FeeRefundService is used to invoke /v1/application_fees/{id}/refunds APIs.
 type v1FeeRefundService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1FeeRefundService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1FeeRefundService{...}")
 }
 
 // Refunds an application fee that has previously been collected but not yet refunded.

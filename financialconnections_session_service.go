@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v1FinancialConnectionsSessionService is used to invoke /v1/financial_connections/sessions APIs.
 type v1FinancialConnectionsSessionService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1FinancialConnectionsSessionService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1FinancialConnectionsSessionService{...}")
 }
 
 // To launch the Financial Connections authorization flow, create a Session. The session's client_secret can be used to launch the flow using Stripe.js.

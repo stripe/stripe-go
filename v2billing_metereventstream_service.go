@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2BillingMeterEventStreamService is used to invoke metereventstream related APIs.
 type v2BillingMeterEventStreamService struct {
 	BMeterEvents Backend
-	Key          string
+	Key          string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2BillingMeterEventStreamService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2BillingMeterEventStreamService{...}")
 }
 
 // Creates meter events. Events are processed asynchronously, including validation. Requires a meter event session for authentication. Supports up to 10,000 requests per second in livemode. For even higher rate-limits, contact sales.

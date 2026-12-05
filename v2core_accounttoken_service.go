@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2CoreAccountTokenService is used to invoke accounttoken related APIs.
 type v2CoreAccountTokenService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2CoreAccountTokenService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2CoreAccountTokenService{...}")
 }
 
 // Create an account token with a publishable key and pass it to the Accounts v2 API to

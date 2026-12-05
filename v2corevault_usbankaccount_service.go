@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2CoreVaultUSBankAccountService is used to invoke usbankaccount related APIs.
 type v2CoreVaultUSBankAccountService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2CoreVaultUSBankAccountService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2CoreVaultUSBankAccountService{...}")
 }
 
 // Create a USBankAccount object.

@@ -17,7 +17,12 @@ import (
 // v1CardService is used to invoke card related APIs.
 type v1CardService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1CardService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1CardService{...}")
 }
 
 // Create creates a new card
