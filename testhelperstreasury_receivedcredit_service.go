@@ -14,11 +14,7 @@ import (
 
 // v1TestHelpersTreasuryReceivedCreditService is used to invoke /v1/treasury/received_credits APIs.
 type v1TestHelpersTreasuryReceivedCreditService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -28,9 +24,6 @@ func (c v1TestHelpersTreasuryReceivedCreditService) Format(f fmt.State, verb run
 }
 
 func (c v1TestHelpersTreasuryReceivedCreditService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

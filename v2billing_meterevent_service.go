@@ -14,11 +14,7 @@ import (
 
 // v2BillingMeterEventService is used to invoke meterevent related APIs.
 type v2BillingMeterEventService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -28,9 +24,6 @@ func (c v2BillingMeterEventService) Format(f fmt.State, verb rune) {
 }
 
 func (c v2BillingMeterEventService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

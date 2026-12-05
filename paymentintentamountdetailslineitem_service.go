@@ -16,11 +16,7 @@ import (
 
 // v1PaymentIntentAmountDetailsLineItemService is used to invoke /v1/payment_intents/{intent}/amount_details_line_items APIs.
 type v1PaymentIntentAmountDetailsLineItemService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -30,9 +26,6 @@ func (c v1PaymentIntentAmountDetailsLineItemService) Format(f fmt.State, verb ru
 }
 
 func (c v1PaymentIntentAmountDetailsLineItemService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

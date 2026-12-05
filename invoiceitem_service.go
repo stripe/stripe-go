@@ -16,11 +16,7 @@ import (
 
 // v1InvoiceItemService is used to invoke /v1/invoiceitems APIs.
 type v1InvoiceItemService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -30,9 +26,6 @@ func (c v1InvoiceItemService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1InvoiceItemService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

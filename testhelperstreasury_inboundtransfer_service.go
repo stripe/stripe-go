@@ -14,11 +14,7 @@ import (
 
 // v1TestHelpersTreasuryInboundTransferService is used to invoke /v1/treasury/inbound_transfers APIs.
 type v1TestHelpersTreasuryInboundTransferService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -28,9 +24,6 @@ func (c v1TestHelpersTreasuryInboundTransferService) Format(f fmt.State, verb ru
 }
 
 func (c v1TestHelpersTreasuryInboundTransferService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

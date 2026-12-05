@@ -313,43 +313,32 @@ func TestServiceClientOutputDoesNotLeakAPIKey(t *testing.T) {
 	assert.Equal(t, key, backend.requestKey)
 }
 
-func TestServiceClientKeyOverride(t *testing.T) {
+func TestModernServicesDoNotExposeKey(t *testing.T) {
+	client := stripe.NewClient("sk_test_constructor")
+	for _, service := range []any{client.V1Customers, client.OAuth} {
+		_, ok := reflect.TypeOf(service).Elem().FieldByName("Key")
+		assert.False(t, ok, "%T exposes Key", service)
+	}
+}
+
+func TestLegacyServiceClientKeyOverride(t *testing.T) {
 	const constructorKey = "sk_test_constructor"
 	const overrideKey = "sk_test_override"
 	backend := &jsonServiceBackend{Label: "custom backend"}
-	client := stripe.NewClient(constructorKey, stripe.WithBackends(&stripe.Backends{API: backend, Connect: backend}))
-	legacy := customer.Client{B: backend, Key: overrideKey} //nolint:staticcheck // Verify existing literals still work.
+	legacy := customer.Client{B: backend, Key: overrideKey}   //nolint:staticcheck // Verify existing literals still work.
+	legacyOAuth := oauth.Client{B: backend, Key: overrideKey} //nolint:staticcheck // Verify existing literals still work.
 	raw := rawrequest.NewClient(constructorKey, backend)
-	serviceKey := &client.V1Customers.Key //nolint:staticcheck // Verify the deprecated override remains usable.
-	oauthKey := &client.OAuth.Key         //nolint:staticcheck // Verify the deprecated override remains usable.
-	rawKey := &raw.Key                    //nolint:staticcheck // Verify the deprecated override remains usable.
-
-	assert.Empty(t, *serviceKey)
-	assert.Empty(t, *oauthKey)
+	rawKey := &raw.Key //nolint:staticcheck // Verify the deprecated override remains usable.
 	assert.Empty(t, *rawKey)
 
-	*serviceKey = overrideKey
-	_, err := client.V1Customers.Retrieve(context.Background(), "cus_test", nil)
-	assert.NoError(t, err)
-	assert.Equal(t, overrideKey, backend.requestKey)
-
-	*serviceKey = ""
-	_, err = client.V1Customers.Retrieve(context.Background(), "cus_test", nil)
-	assert.NoError(t, err)
-	assert.Equal(t, constructorKey, backend.requestKey)
-
-	backend.requestKey = ""
-	_, err = legacy.Get("cus_test", nil) //nolint:staticcheck // Verify the legacy client still sends the literal's key.
+	_, err := legacy.Get("cus_test", nil) //nolint:staticcheck // Verify the legacy client still sends the literal's key.
 	assert.NoError(t, err)
 	assert.Equal(t, overrideKey, backend.requestKey)
 
 	backend.requestKey = ""
-	*oauthKey = overrideKey
-	params := &stripe.OAuthTokenParams{}
-	_, err = client.OAuth.Create(context.Background(), params)
+	_, err = legacyOAuth.Del(&stripe.DeauthorizeParams{})
 	assert.NoError(t, err)
 	assert.Equal(t, overrideKey, backend.requestKey)
-	assert.Equal(t, overrideKey, stripe.StringValue(params.ClientSecret))
 
 	backend.requestKey = ""
 	*rawKey = overrideKey
@@ -357,7 +346,13 @@ func TestServiceClientKeyOverride(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, overrideKey, backend.requestKey)
 
-	for _, service := range []any{legacy, raw, client.OAuth} {
+	*rawKey = ""
+	_, err = raw.RawRequest(http.MethodGet, "/v1/customers", "", nil)
+	assert.NoError(t, err)
+	assert.Equal(t, constructorKey, backend.requestKey)
+
+	*rawKey = overrideKey
+	for _, service := range []any{legacy, legacyOAuth, raw} {
 		data, err := json.Marshal(service)
 		assert.NoError(t, err)
 		assert.Contains(t, string(data), backend.Label)

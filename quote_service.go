@@ -18,11 +18,7 @@ import (
 type v1QuoteService struct {
 	B        Backend
 	BUploads Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
-	key *string
+	key      *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
@@ -31,9 +27,6 @@ func (c v1QuoteService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1QuoteService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

@@ -16,11 +16,7 @@ import (
 
 // v1AppsSecretService is used to invoke /v1/apps/secrets APIs.
 type v1AppsSecretService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -30,9 +26,6 @@ func (c v1AppsSecretService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1AppsSecretService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

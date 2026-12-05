@@ -14,11 +14,7 @@ import (
 
 // v1TerminalConnectionTokenService is used to invoke /v1/terminal/connection_tokens APIs.
 type v1TerminalConnectionTokenService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -28,9 +24,6 @@ func (c v1TerminalConnectionTokenService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1TerminalConnectionTokenService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

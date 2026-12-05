@@ -14,11 +14,7 @@ import (
 
 // v2MoneyManagementTestHelpersFinancialAddressService is used to invoke financialaddress related APIs.
 type v2MoneyManagementTestHelpersFinancialAddressService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -28,9 +24,6 @@ func (c v2MoneyManagementTestHelpersFinancialAddressService) Format(f fmt.State,
 }
 
 func (c v2MoneyManagementTestHelpersFinancialAddressService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

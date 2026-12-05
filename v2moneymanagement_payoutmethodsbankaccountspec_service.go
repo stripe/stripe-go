@@ -14,11 +14,7 @@ import (
 
 // v2MoneyManagementPayoutMethodsBankAccountSpecService is used to invoke payoutmethodsbankaccountspec related APIs.
 type v2MoneyManagementPayoutMethodsBankAccountSpecService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -28,9 +24,6 @@ func (c v2MoneyManagementPayoutMethodsBankAccountSpecService) Format(f fmt.State
 }
 
 func (c v2MoneyManagementPayoutMethodsBankAccountSpecService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

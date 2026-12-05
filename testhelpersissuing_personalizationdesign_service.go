@@ -14,11 +14,7 @@ import (
 
 // v1TestHelpersIssuingPersonalizationDesignService is used to invoke /v1/issuing/personalization_designs APIs.
 type v1TestHelpersIssuingPersonalizationDesignService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -28,9 +24,6 @@ func (c v1TestHelpersIssuingPersonalizationDesignService) Format(f fmt.State, ve
 }
 
 func (c v1TestHelpersIssuingPersonalizationDesignService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

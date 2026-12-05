@@ -14,11 +14,7 @@ import (
 
 // v2MoneyManagementRecipientVerificationService is used to invoke recipientverification related APIs.
 type v2MoneyManagementRecipientVerificationService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -28,9 +24,6 @@ func (c v2MoneyManagementRecipientVerificationService) Format(f fmt.State, verb 
 }
 
 func (c v2MoneyManagementRecipientVerificationService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

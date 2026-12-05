@@ -16,11 +16,7 @@ import (
 
 // v1PaymentAttemptRecordService is used to invoke /v1/payment_attempt_records APIs.
 type v1PaymentAttemptRecordService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -30,9 +26,6 @@ func (c v1PaymentAttemptRecordService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1PaymentAttemptRecordService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 

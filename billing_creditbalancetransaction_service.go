@@ -16,11 +16,7 @@ import (
 
 // v1BillingCreditBalanceTransactionService is used to invoke /v1/billing/credit_balance_transactions APIs.
 type v1BillingCreditBalanceTransactionService struct {
-	B Backend
-	// Key overrides the API key supplied at construction when nonempty.
-	//
-	// Deprecated: Pass the API key to [stripe.NewClient] instead.
-	Key string `json:"-"`
+	B   Backend
 	key *string
 }
 
@@ -30,9 +26,6 @@ func (c v1BillingCreditBalanceTransactionService) Format(f fmt.State, verb rune)
 }
 
 func (c v1BillingCreditBalanceTransactionService) apiKey() string {
-	if c.Key != "" {
-		return c.Key
-	}
 	return StringValue(c.key)
 }
 
