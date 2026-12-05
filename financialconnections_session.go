@@ -6,7 +6,7 @@
 
 package stripe
 
-// Type of account holder that this account belongs to.
+// Type of account holder.
 type FinancialConnectionsSessionAccountHolderType string
 
 // List of values that FinancialConnectionsSessionAccountHolderType can take
@@ -334,12 +334,12 @@ func (p *FinancialConnectionsSessionCreateParams) AddExpand(f string) {
 
 // The account holder for whom accounts are collected in this session.
 type FinancialConnectionsSessionAccountHolder struct {
-	// The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+	// The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
 	Account *Account `json:"account,omitempty"`
-	// The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+	// The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
 	Customer        *Customer `json:"customer,omitempty"`
 	CustomerAccount string    `json:"customer_account,omitempty"`
-	// Type of account holder that this account belongs to.
+	// Type of account holder.
 	Type FinancialConnectionsSessionAccountHolderType `json:"type"`
 }
 type FinancialConnectionsSessionFilters struct {
@@ -430,7 +430,7 @@ type FinancialConnectionsSession struct {
 	// Unique identifier for the object.
 	ID     string                             `json:"id"`
 	Limits *FinancialConnectionsSessionLimits `json:"limits,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode    bool                                    `json:"livemode"`
 	ManualEntry *FinancialConnectionsSessionManualEntry `json:"manual_entry,omitempty"`
 	// String representing the object's type. Objects of the same type share the same value.

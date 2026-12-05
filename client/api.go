@@ -130,6 +130,7 @@ import (
 	"github.com/stripe/stripe-go/v87/person"
 	"github.com/stripe/stripe-go/v87/plan"
 	"github.com/stripe/stripe-go/v87/price"
+	"github.com/stripe/stripe-go/v87/pricingexperiment"
 	privacyredactionjob "github.com/stripe/stripe-go/v87/privacy/redactionjob"
 	privacyredactionjobvalidationerror "github.com/stripe/stripe-go/v87/privacy/redactionjobvalidationerror"
 	"github.com/stripe/stripe-go/v87/product"
@@ -588,6 +589,8 @@ type API struct {
 	Plans *plan.Client
 	// Prices is the client used to invoke /v1/prices APIs.
 	Prices *price.Client
+	// PricingExperiments is the client used to invoke /v1/pricing_experiments APIs.
+	PricingExperiments *pricingexperiment.Client
 	// PrivacyRedactionJobs is the client used to invoke /v1/privacy/redaction_jobs APIs.
 	PrivacyRedactionJobs *privacyredactionjob.Client
 	// PrivacyRedactionJobValidationErrors is the client used to invoke /v1/privacy/redaction_jobs/{job}/validation_errors APIs.
@@ -1153,6 +1156,7 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.Persons = &person.Client{B: backends.API, Key: key}
 	a.Plans = &plan.Client{B: backends.API, Key: key}
 	a.Prices = &price.Client{B: backends.API, Key: key}
+	a.PricingExperiments = &pricingexperiment.Client{B: backends.API, Key: key}
 	a.PrivacyRedactionJobs = &privacyredactionjob.Client{B: backends.API, Key: key}
 	a.PrivacyRedactionJobValidationErrors = &privacyredactionjobvalidationerror.Client{B: backends.API, Key: key}
 	a.ProductCatalogTrialOffers = &productcatalogtrialoffer.Client{B: backends.API, Key: key}

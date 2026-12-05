@@ -6,6 +6,18 @@
 
 package stripe
 
+// The name verification result.
+type RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome string
+
+// List of values that RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome can take
+const (
+	RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcomeFail         RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome = "fail"
+	RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcomeNotProvided  RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome = "not_provided"
+	RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcomePartialMatch RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome = "partial_match"
+	RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcomePass         RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome = "pass"
+	RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcomeUnavailable  RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome = "unavailable"
+)
+
 // Pasted fields from the checkout flow.
 type RadarPaymentEvaluationClientDeviceMetadataDetailsDataPastedField string
 
@@ -696,6 +708,14 @@ func (p *RadarPaymentEvaluationCreateParams) AddMetadata(key string, value strin
 	p.Metadata[key] = value
 }
 
+type RadarPaymentEvaluationAdditionalDetailsNameVerification struct {
+	// The name verification result.
+	Outcome RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome `json:"outcome"`
+}
+type RadarPaymentEvaluationAdditionalDetails struct {
+	NameVerification *RadarPaymentEvaluationAdditionalDetailsNameVerification `json:"name_verification,omitempty"`
+}
+
 // Direct client device attributes such as IP address and user agent. Use this as an alternative to radar_session when a Radar Session isn't available.
 type RadarPaymentEvaluationClientDeviceMetadataDetailsData struct {
 	// The IP address of the client device.
@@ -1029,6 +1049,7 @@ type RadarPaymentEvaluationSignals struct {
 // Payment Evaluations represent the risk lifecycle of an externally processed payment. It includes the Radar risk score from Stripe, payment outcome taken by the merchant or processor, and any post transaction events, such as refunds or disputes. See the [Radar API guide](https://docs.stripe.com/radar/multiprocessor) for integration steps.
 type RadarPaymentEvaluation struct {
 	APIResource
+	AdditionalDetails *RadarPaymentEvaluationAdditionalDetails `json:"additional_details,omitempty"`
 	// Client device metadata attached to this payment evaluation.
 	ClientDeviceMetadataDetails *RadarPaymentEvaluationClientDeviceMetadataDetails `json:"client_device_metadata_details,omitempty"`
 	// Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -1039,7 +1060,7 @@ type RadarPaymentEvaluation struct {
 	Events []*RadarPaymentEvaluationEvent `json:"events,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

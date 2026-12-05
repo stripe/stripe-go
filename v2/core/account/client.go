@@ -93,6 +93,21 @@ func (c Client) Unreject(id string, params *stripe.V2CoreAccountUnrejectParams) 
 	return account, err
 }
 
+// Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+// Requesting collection is not supported for Accounts with a merchant configuration.
+//
+// Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
+//
+// [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
+func (c Client) UpdateTaxInformationRequirements(id string, params *stripe.V2CoreAccountUpdateTaxInformationRequirementsParams) (*stripe.V2CoreAccountTaxInformationRequirementsUpdateResult, error) {
+	path := stripe.FormatURLPath(
+		"/v2/core/accounts/%s/update_tax_information_requirements", id)
+	accounttaxinformationrequirementsupdateresult := &stripe.V2CoreAccountTaxInformationRequirementsUpdateResult{}
+	err := c.B.Call(
+		http.MethodPost, path, c.Key, params, accounttaxinformationrequirementsupdateresult)
+	return accounttaxinformationrequirementsupdateresult, err
+}
+
 // Returns a list of Accounts.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.

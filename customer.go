@@ -90,7 +90,7 @@ type CustomerParams struct {
 	InvoicePrefix *string `form:"invoice_prefix" json:"invoice_prefix,omitempty"`
 	// Default invoice settings for this customer.
 	InvoiceSettings *CustomerInvoiceSettingsParams `form:"invoice_settings" json:"invoice_settings,omitempty"`
-	// Advertising attribution information for this customer. Only one attribution is supported, and it can only be set once.
+	// Advertising attribution information for this customer. Up to 10 attributions are supported, and they can only be set once.
 	MarketingAttributions []*CustomerMarketingAttributionParams `form:"marketing_attributions" json:"marketing_attributions,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -228,7 +228,7 @@ type CustomerMarketingAttributionAdConversionParams struct {
 	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
 }
 
-// Advertising attribution information for this customer. Only one attribution is supported, and it can only be set once.
+// Advertising attribution information for this customer. Up to 10 attributions are supported, and they can only be set once.
 type CustomerMarketingAttributionParams struct {
 	// Information used when sending conversions to an advertising platform.
 	AdConversion *CustomerMarketingAttributionAdConversionParams `form:"ad_conversion" json:"ad_conversion,omitempty"`
@@ -496,7 +496,7 @@ type CustomerUpdateMarketingAttributionAdConversionParams struct {
 	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
 }
 
-// Advertising attribution information for this customer. Only one attribution is supported, and it can only be set once.
+// Advertising attribution information for this customer. Up to 10 attributions are supported, and they can only be set once.
 type CustomerUpdateMarketingAttributionParams struct {
 	// Information used when sending conversions to an advertising platform.
 	AdConversion *CustomerUpdateMarketingAttributionAdConversionParams `form:"ad_conversion" json:"ad_conversion,omitempty"`
@@ -580,7 +580,7 @@ type CustomerUpdateParams struct {
 	InvoicePrefix *string `form:"invoice_prefix" json:"invoice_prefix,omitempty"`
 	// Default invoice settings for this customer.
 	InvoiceSettings *CustomerUpdateInvoiceSettingsParams `form:"invoice_settings" json:"invoice_settings,omitempty"`
-	// Advertising attribution information for this customer. Only one attribution is supported, and it can only be set once.
+	// Advertising attribution information for this customer. Up to 10 attributions are supported, and they can only be set once.
 	MarketingAttributions []*CustomerUpdateMarketingAttributionParams `form:"marketing_attributions" json:"marketing_attributions,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -713,7 +713,7 @@ type CustomerCreateMarketingAttributionAdConversionParams struct {
 	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
 }
 
-// Advertising attribution information for this customer. Only one attribution is supported.
+// Advertising attribution information for this customer. Up to 10 attributions are supported.
 type CustomerCreateMarketingAttributionParams struct {
 	// Information used when sending conversions to an advertising platform.
 	AdConversion *CustomerCreateMarketingAttributionAdConversionParams `form:"ad_conversion" json:"ad_conversion,omitempty"`
@@ -797,7 +797,7 @@ type CustomerCreateParams struct {
 	InvoicePrefix *string `form:"invoice_prefix" json:"invoice_prefix,omitempty"`
 	// Default invoice settings for this customer.
 	InvoiceSettings *CustomerCreateInvoiceSettingsParams `form:"invoice_settings" json:"invoice_settings,omitempty"`
-	// Advertising attribution information for this customer. Only one attribution is supported.
+	// Advertising attribution information for this customer. Up to 10 attributions are supported.
 	MarketingAttributions []*CustomerCreateMarketingAttributionParams `form:"marketing_attributions" json:"marketing_attributions,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -981,7 +981,7 @@ type Customer struct {
 	// The prefix for the customer used to generate unique invoice numbers.
 	InvoicePrefix   string                   `json:"invoice_prefix,omitempty"`
 	InvoiceSettings *CustomerInvoiceSettings `json:"invoice_settings,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Advertising attribution information for this customer.
 	MarketingAttributions []*CustomerMarketingAttribution `json:"marketing_attributions,omitempty"`

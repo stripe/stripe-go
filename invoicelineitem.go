@@ -754,7 +754,7 @@ type InvoiceLineItem struct {
 	ID string `json:"id"`
 	// The ID of the invoice that contains this line item.
 	Invoice string `json:"invoice"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The amount of margin calculated per margin for this line item.
 	MarginAmounts []*InvoiceLineItemMarginAmount `json:"margin_amounts,omitempty"`

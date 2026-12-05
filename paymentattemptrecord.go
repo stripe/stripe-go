@@ -573,6 +573,168 @@ const (
 	PaymentAttemptRecordPaymentMethodDetailsKrCardBrandWoori       PaymentAttemptRecordPaymentMethodDetailsKrCardBrand = "woori"
 )
 
+// Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandAmex            PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "amex"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandCartesBancaires PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "cartes_bancaires"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandDiners          PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "diners"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandDiscover        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "discover"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandEFTPOSAU        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "eftpos_au"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandInterac         PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "interac"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandJCB             PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "jcb"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandLink            PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "link"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandMastercard      PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "mastercard"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandUnionpay        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "unionpay"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandUnknown         PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "unknown"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrandVisa            PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand = "visa"
+)
+
+// If you provide a value for `address.line1`, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1Check string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1Check can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1CheckFail        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1Check = "fail"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1CheckPass        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1Check = "pass"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1CheckUnavailable PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1Check = "unavailable"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1CheckUnchecked   PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1Check = "unchecked"
+)
+
+// If you provide an address postal code, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheck string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheck can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheckFail        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheck = "fail"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheckPass        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheck = "pass"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheckUnavailable PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheck = "unavailable"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheckUnchecked   PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheck = "unchecked"
+)
+
+// If you provide a CVC, the check results is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheck string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheck can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheckFail        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheck = "fail"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheckPass        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheck = "pass"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheckUnavailable PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheck = "unavailable"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheckUnchecked   PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheck = "unchecked"
+)
+
+// Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFunding string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFunding can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFundingCredit  PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFunding = "credit"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFundingDebit   PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFunding = "debit"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFundingPrepaid PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFunding = "prepaid"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFundingUnknown PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFunding = "unknown"
+)
+
+// Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkAmex            PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "amex"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkCartesBancaires PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "cartes_bancaires"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkDiners          PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "diners"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkDiscover        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "discover"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkEFTPOSAU        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "eftpos_au"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkInterac         PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "interac"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkJCB             PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "jcb"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkLink            PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "link"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkMastercard      PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "mastercard"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkUnionpay        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "unionpay"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkUnknown         PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "unknown"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkVisa            PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork = "visa"
+)
+
+// For authenticated transactions: Indicates how the issuing bank authenticated the customer.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureAuthenticationFlow string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureAuthenticationFlow can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureAuthenticationFlowChallenge    PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureAuthenticationFlow = "challenge"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureAuthenticationFlowFrictionless PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureAuthenticationFlow = "frictionless"
+)
+
+// The Electronic Commerce Indicator (ECI). A protocol-level field indicating what degree of authentication was performed.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator01 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator = "01"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator02 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator = "02"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator03 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator = "03"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator04 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator = "04"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator05 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator = "05"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator06 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator = "06"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator07 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator = "07"
+)
+
+// The exemption requested via 3DS and accepted by the issuer at authentication time.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureExemptionIndicator string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureExemptionIndicator can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureExemptionIndicatorLowRisk PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureExemptionIndicator = "low_risk"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureExemptionIndicatorNone    PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureExemptionIndicator = "none"
+)
+
+// Indicates the outcome of 3D Secure authentication.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResult string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResult can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultAttemptAcknowledged PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResult = "attempt_acknowledged"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultAuthenticated       PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResult = "authenticated"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultDataShareOnly       PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResult = "data_share_only"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultExempted            PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResult = "exempted"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultFailed              PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResult = "failed"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultNotSupported        PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResult = "not_supported"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultProcessingError     PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResult = "processing_error"
+)
+
+// Additional information about why 3D Secure succeeded or failed, based on the `result`.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReason string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReason can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReasonAbandoned           PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReason = "abandoned"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReasonBypassed            PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReason = "bypassed"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReasonCanceled            PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReason = "canceled"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReasonCardNotEnrolled     PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReason = "card_not_enrolled"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReasonNetworkNotSupported PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReason = "network_not_supported"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReasonProtocolError       PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReason = "protocol_error"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReasonRejected            PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReason = "rejected"
+)
+
+// The version of 3D Secure that was used.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion102 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion = "1.0.2"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion210 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion = "2.1.0"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion220 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion = "2.2.0"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion230 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion = "2.3.0"
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion231 PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion = "2.3.1"
+)
+
+// The type of the underlying funding source.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceType string
+
+// List of values that PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceType can take
+const (
+	PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceTypeCard PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceType = "card"
+)
+
 // The customer's bank. Can be one of `ing`, `citi_handlowy`, `tmobile_usbugi_bankowe`, `plus_bank`, `etransfer_pocztowy24`, `banki_spbdzielcze`, `bank_nowy_bfg_sa`, `getin_bank`, `velobank`, `blik`, `noble_pay`, `ideabank`, `envelobank`, `santander_przelew24`, `nest_przelew`, `mbank_mtransfer`, `inteligo`, `pbac_z_ipko`, `bnp_paribas`, `credit_agricole`, `toyota_bank`, `bank_pekao_sa`, `volkswagen_bank`, `bank_millennium`, `alior_bank`, or `boz`.
 type PaymentAttemptRecordPaymentMethodDetailsP24Bank string
 
@@ -1661,7 +1823,10 @@ type PaymentAttemptRecordPaymentMethodDetailsCardWalletApplePay struct {
 	Type string `json:"type"`
 }
 type PaymentAttemptRecordPaymentMethodDetailsCardWalletGooglePay struct{}
-type PaymentAttemptRecordPaymentMethodDetailsCardWalletLink struct{}
+type PaymentAttemptRecordPaymentMethodDetailsCardWalletLink struct {
+	// The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.
+	FundingSourceGroup string `json:"funding_source_group"`
+}
 
 // If this Card is part of a card wallet, this contains the details of the card wallet.
 type PaymentAttemptRecordPaymentMethodDetailsCardWallet struct {
@@ -2107,11 +2272,94 @@ type PaymentAttemptRecordPaymentMethodDetailsKrCard struct {
 	// The Korean Card transaction ID associated with this payment.
 	TransactionID string `json:"transaction_id"`
 }
+
+// Check results by Card networks on Card address and CVC at time of payment.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecks struct {
+	// If you provide a value for `address.line1`, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+	AddressLine1Check PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressLine1Check `json:"address_line1_check"`
+	// If you provide an address postal code, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+	AddressPostalCodeCheck PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksAddressPostalCodeCheck `json:"address_postal_code_check"`
+	// If you provide a CVC, the check results is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+	CVCCheck PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecksCVCCheck `json:"cvc_check"`
+}
+
+// If this card has network token credentials, this contains the details of the network token credentials.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkToken struct {
+	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+	Used bool `json:"used"`
+}
+
+// Populated if this transaction used 3D Secure authentication.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecure struct {
+	// For authenticated transactions: Indicates how the issuing bank authenticated the customer.
+	AuthenticationFlow PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureAuthenticationFlow `json:"authentication_flow"`
+	// The Electronic Commerce Indicator (ECI). A protocol-level field indicating what degree of authentication was performed.
+	ElectronicCommerceIndicator PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureElectronicCommerceIndicator `json:"electronic_commerce_indicator"`
+	// The exemption requested via 3DS and accepted by the issuer at authentication time.
+	ExemptionIndicator PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureExemptionIndicator `json:"exemption_indicator"`
+	// Whether Stripe requested the value of `exemption_indicator` in the transaction. This will depend on the outcome of Stripe's internal risk assessment.
+	ExemptionIndicatorApplied bool `json:"exemption_indicator_applied"`
+	// Indicates the outcome of 3D Secure authentication.
+	Result PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResult `json:"result"`
+	// Additional information about why 3D Secure succeeded or failed, based on the `result`.
+	ResultReason PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureResultReason `json:"result_reason"`
+	// The version of 3D Secure that was used.
+	Version PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecureVersion `json:"version"`
+}
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCard struct {
+	// The authorization code of the payment.
+	AuthorizationCode string `json:"authorization_code"`
+	// Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+	Brand PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardBrand `json:"brand"`
+	// Check results by Card networks on Card address and CVC at time of payment.
+	Checks *PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardChecks `json:"checks"`
+	// Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected.
+	Country string `json:"country"`
+	// A high-level description of the type of cards issued in this range.
+	Description string `json:"description,omitempty"`
+	// Two-digit number representing the card's expiration month.
+	ExpMonth int64 `json:"exp_month"`
+	// Four-digit number representing the card's expiration year.
+	ExpYear int64 `json:"exp_year"`
+	// Uniquely identifies this particular card number. You can use this attribute to check whether two customers who've signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
+	//
+	// *As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.*
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.
+	Funding PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardFunding `json:"funding"`
+	// Issuer identification number of the card.
+	IIN string `json:"iin,omitempty"`
+	// The name of the card's issuing bank.
+	Issuer string `json:"issuer,omitempty"`
+	// The last four digits of the card.
+	Last4 string `json:"last4"`
+	// Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+	Network PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetwork `json:"network"`
+	// Advice code from the card network for the failed payment.
+	NetworkAdviceCode string `json:"network_advice_code"`
+	// Decline code from the card network for the failed payment.
+	NetworkDeclineCode string `json:"network_decline_code"`
+	// If this card has network token credentials, this contains the details of the network token credentials.
+	NetworkToken *PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardNetworkToken `json:"network_token,omitempty"`
+	// This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.
+	NetworkTransactionID string `json:"network_transaction_id"`
+	// Populated if this transaction used 3D Secure authentication.
+	ThreeDSecure *PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCardThreeDSecure `json:"three_d_secure"`
+}
+
+// The underlying funding sources used to fund the Link payment.
+type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSource struct {
+	Card *PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceCard `json:"card,omitempty"`
+	// The type of the underlying funding source.
+	Type PaymentAttemptRecordPaymentMethodDetailsLinkFundingSourceType `json:"type"`
+}
 type PaymentAttemptRecordPaymentMethodDetailsLink struct {
 	// Two-letter ISO code representing the funding source country beneath the Link payment. You could use this attribute to get a sense of international fees.
 	Country string `json:"country"`
 	// The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.
 	FundingSourceGroup string `json:"funding_source_group,omitempty"`
+	// The underlying funding sources used to fund the Link payment.
+	FundingSources []*PaymentAttemptRecordPaymentMethodDetailsLinkFundingSource `json:"funding_sources,omitempty"`
 }
 type PaymentAttemptRecordPaymentMethodDetailsMbWay struct{}
 type PaymentAttemptRecordPaymentMethodDetailsMerpay struct{}
@@ -2250,7 +2498,7 @@ type PaymentAttemptRecordPaymentMethodDetailsPayto struct {
 }
 type PaymentAttemptRecordPaymentMethodDetailsPix struct {
 	// Unique transaction id generated by BCB
-	BankTransactionID string `json:"bank_transaction_id,omitempty"`
+	BankTransactionID string `json:"bank_transaction_id"`
 	// ID of the multi use Mandate generated by the PaymentIntent or SetupIntent.
 	Mandate string `json:"mandate,omitempty"`
 }
@@ -2618,7 +2866,7 @@ type PaymentAttemptRecord struct {
 	DisputeDetails *PaymentAttemptRecordDisputeDetails `json:"dispute_details,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

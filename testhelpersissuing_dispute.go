@@ -6,7 +6,7 @@
 
 package stripe
 
-// Test helper: closes a test-mode Issuing dispute as won or lost.
+// Test helper: closes an Issuing dispute in a sandbox as won or lost.
 type TestHelpersIssuingDisputeCloseParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -20,7 +20,7 @@ func (p *TestHelpersIssuingDisputeCloseParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+// Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
 type TestHelpersIssuingDisputeProvisionalCreditParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -42,7 +42,7 @@ type TestHelpersIssuingDisputeSimulateNetworkLifecycleDisputeResponseMerchantEvi
 	NumberToGenerate *int64 `form:"number_to_generate" json:"number_to_generate"`
 }
 
-// Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+// Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
 type TestHelpersIssuingDisputeSimulateNetworkLifecycleDisputeResponseParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -62,7 +62,7 @@ type TestHelpersIssuingDisputeSimulateNetworkLifecyclePreArbitrationResponseMerc
 	NumberToGenerate *int64 `form:"number_to_generate" json:"number_to_generate"`
 }
 
-// Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+// Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
 type TestHelpersIssuingDisputeSimulateNetworkLifecyclePreArbitrationResponseParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -82,7 +82,7 @@ type TestHelpersIssuingDisputeSimulateNetworkLifecyclePreArbitrationSubmissionMe
 	NumberToGenerate *int64 `form:"number_to_generate" json:"number_to_generate"`
 }
 
-// Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+// Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
 type TestHelpersIssuingDisputeSimulateNetworkLifecyclePreArbitrationSubmissionParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.

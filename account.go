@@ -323,7 +323,7 @@ const (
 
 // With [Connect](https://docs.stripe.com/connect), you can delete accounts you manage.
 //
-// Test-mode accounts can be deleted at any time.
+// Sandbox accounts can be deleted at any time.
 //
 // Live-mode accounts that have access to the standard dashboard and Stripe is responsible for negative account balances cannot be deleted, which includes Standard accounts. All other Live-mode accounts, can be deleted when all [balances](https://docs.stripe.com/api/balance/balance_object) are zero.
 //
@@ -1928,7 +1928,7 @@ func (p *AccountUnrejectParams) AddExpand(f string) {
 
 // With [Connect](https://docs.stripe.com/connect), you can delete accounts you manage.
 //
-// Test-mode accounts can be deleted at any time.
+// Sandbox accounts can be deleted at any time.
 //
 // Live-mode accounts that have access to the standard dashboard and Stripe is responsible for negative account balances cannot be deleted, which includes Standard accounts. All other Live-mode accounts, can be deleted when all [balances](https://docs.stripe.com/api/balance/balance_object) are zero.
 //
@@ -5650,8 +5650,9 @@ type AccountTOSAcceptance struct {
 // For new integrations, we recommend using the [Accounts v2 API](https://docs.stripe.com/api/v2/core/accounts), in place of /v1/accounts and /v1/customers to represent a user.
 //
 // This is an object representing a Stripe account. You can retrieve it to see
-// properties on the account like its current requirements or if the account is
-// enabled to make live charges or receive payouts.
+// properties on the account like whether the account is enabled to make live charges
+// or receive payouts. Connect platforms can also retrieve a connected account to see
+// its current requirements.
 //
 // For accounts where [controller.requirement_collection](https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection)
 // is `application`, which includes Custom accounts, the properties below are always

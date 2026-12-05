@@ -2836,6 +2836,8 @@ type CheckoutSessionItemSubscriptionItemParams struct {
 	PriceData *CheckoutSessionItemSubscriptionItemPriceDataParams `form:"price_data" json:"price_data,omitempty"`
 	// Quantity for this item.
 	Quantity *int64 `form:"quantity" json:"quantity,omitempty"`
+	// The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+	TaxRates []*string `form:"tax_rates" json:"tax_rates,omitempty"`
 }
 
 // Specifies an interval for how often to bill for any pending invoice items.
@@ -3052,7 +3054,7 @@ type CheckoutSessionMarketingAttributionAdConversionParams struct {
 	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
 }
 
-// Advertising attribution information for this Checkout Session. Only one attribution is supported.
+// Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
 type CheckoutSessionMarketingAttributionParams struct {
 	// Information used when sending conversions to an advertising platform.
 	AdConversion *CheckoutSessionMarketingAttributionAdConversionParams `form:"ad_conversion" json:"ad_conversion,omitempty"`
@@ -4931,7 +4933,7 @@ type CheckoutSessionParams struct {
 	Locale *string `form:"locale" json:"locale,omitempty"`
 	// Settings for Managed Payments for this Checkout Session and resulting [PaymentIntents](https://docs.stripe.com/api/payment_intents/object), [Invoices](https://docs.stripe.com/api/invoices/object), and [Subscriptions](https://docs.stripe.com/api/subscriptions/object).
 	ManagedPayments *CheckoutSessionManagedPaymentsParams `form:"managed_payments" json:"managed_payments,omitempty"`
-	// Advertising attribution information for this Checkout Session. Only one attribution is supported.
+	// Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
 	MarketingAttributions []*CheckoutSessionMarketingAttributionParams `form:"marketing_attributions" json:"marketing_attributions,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -5926,6 +5928,8 @@ type CheckoutSessionCreateItemSubscriptionItemParams struct {
 	PriceData *CheckoutSessionCreateItemSubscriptionItemPriceDataParams `form:"price_data" json:"price_data,omitempty"`
 	// Quantity for this item.
 	Quantity *int64 `form:"quantity" json:"quantity,omitempty"`
+	// The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+	TaxRates []*string `form:"tax_rates" json:"tax_rates,omitempty"`
 }
 
 // Specifies an interval for how often to bill for any pending invoice items.
@@ -6126,7 +6130,7 @@ type CheckoutSessionCreateMarketingAttributionAdConversionParams struct {
 	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
 }
 
-// Advertising attribution information for this Checkout Session. Only one attribution is supported.
+// Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
 type CheckoutSessionCreateMarketingAttributionParams struct {
 	// Information used when sending conversions to an advertising platform.
 	AdConversion *CheckoutSessionCreateMarketingAttributionAdConversionParams `form:"ad_conversion" json:"ad_conversion,omitempty"`
@@ -7953,7 +7957,7 @@ type CheckoutSessionCreateParams struct {
 	Locale *string `form:"locale" json:"locale,omitempty"`
 	// Settings for Managed Payments for this Checkout Session and resulting [PaymentIntents](https://docs.stripe.com/api/payment_intents/object), [Invoices](https://docs.stripe.com/api/invoices/object), and [Subscriptions](https://docs.stripe.com/api/subscriptions/object).
 	ManagedPayments *CheckoutSessionCreateManagedPaymentsParams `form:"managed_payments" json:"managed_payments,omitempty"`
-	// Advertising attribution information for this Checkout Session. Only one attribution is supported.
+	// Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
 	MarketingAttributions []*CheckoutSessionCreateMarketingAttributionParams `form:"marketing_attributions" json:"marketing_attributions,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -9230,6 +9234,8 @@ type CheckoutSessionItemSubscriptionItem struct {
 	Price *Price `json:"price"`
 	// The quantity for this subscription item.
 	Quantity int64 `json:"quantity"`
+	// The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+	TaxRates []string `json:"tax_rates,omitempty"`
 }
 
 // Specifies an interval for how often to bill for any pending invoice items.
@@ -10464,7 +10470,7 @@ type CheckoutSession struct {
 	Items []*CheckoutSessionItem `json:"items,omitempty"`
 	// The line items purchased by the customer.
 	LineItems *LineItemList `json:"line_items,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
 	Locale string `json:"locale"`

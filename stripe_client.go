@@ -243,6 +243,8 @@ type Client struct {
 	V1Plans *v1PlanService
 	// V1Prices is the service used to invoke /v1/prices APIs.
 	V1Prices *v1PriceService
+	// V1PricingExperiments is the service used to invoke /v1/pricing_experiments APIs.
+	V1PricingExperiments *v1PricingExperimentService
 	// V1PrivacyRedactionJobs is the service used to invoke /v1/privacy/redaction_jobs APIs.
 	V1PrivacyRedactionJobs *v1PrivacyRedactionJobService
 	// V1PrivacyRedactionJobValidationErrors is the service used to invoke /v1/privacy/redaction_jobs/{job}/validation_errors APIs.
@@ -834,6 +836,7 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V1Persons = &v1PersonService{B: backends.API, Key: key}
 	client.V1Plans = &v1PlanService{B: backends.API, Key: key}
 	client.V1Prices = &v1PriceService{B: backends.API, Key: key}
+	client.V1PricingExperiments = &v1PricingExperimentService{B: backends.API, Key: key}
 	client.V1PrivacyRedactionJobs = &v1PrivacyRedactionJobService{B: backends.API, Key: key}
 	client.V1PrivacyRedactionJobValidationErrors = &v1PrivacyRedactionJobValidationErrorService{B: backends.API, Key: key}
 	client.V1ProductCatalogTrialOffers = &v1ProductCatalogTrialOfferService{B: backends.API, Key: key}

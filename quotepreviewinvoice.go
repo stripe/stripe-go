@@ -527,6 +527,7 @@ const (
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeSofort             QuotePreviewInvoicePaymentSettingsPaymentMethodType = "sofort"
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeStripeBalance      QuotePreviewInvoicePaymentSettingsPaymentMethodType = "stripe_balance"
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeSwish              QuotePreviewInvoicePaymentSettingsPaymentMethodType = "swish"
+	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeTossPay            QuotePreviewInvoicePaymentSettingsPaymentMethodType = "toss_pay"
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeTouchNGo           QuotePreviewInvoicePaymentSettingsPaymentMethodType = "touch_n_go"
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeTruemoney          QuotePreviewInvoicePaymentSettingsPaymentMethodType = "truemoney"
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeTWINT              QuotePreviewInvoicePaymentSettingsPaymentMethodType = "twint"
@@ -1255,7 +1256,7 @@ type QuotePreviewInvoice struct {
 	LatestRevision *Invoice `json:"latest_revision"`
 	// The individual line items that make up the invoice. `lines` is sorted as follows: (1) pending invoice items (including prorations) in reverse chronological order, (2) subscription items in reverse chronological order, and (3) invoice items added after invoice creation in chronological order.
 	Lines *InvoiceLineItemList `json:"lines"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode        bool                                `json:"livemode"`
 	ManagedPayments *QuotePreviewInvoiceManagedPayments `json:"managed_payments,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

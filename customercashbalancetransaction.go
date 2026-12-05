@@ -75,7 +75,8 @@ func (p *CustomerCashBalanceTransactionListParams) AddExpand(f string) {
 
 // Retrieves a specific cash balance transaction, which updated the customer's [cash balance](https://docs.stripe.com/docs/payments/customer-balance).
 type CustomerCashBalanceTransactionParams struct {
-	Params   `form:"*"`
+	Params `form:"*"`
+	// The ID of the customer.
 	Customer *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -88,7 +89,8 @@ func (p *CustomerCashBalanceTransactionParams) AddExpand(f string) {
 
 // Retrieves a specific cash balance transaction, which updated the customer's [cash balance](https://docs.stripe.com/docs/payments/customer-balance).
 type CustomerCashBalanceTransactionRetrieveParams struct {
-	Params   `form:"*"`
+	Params `form:"*"`
+	// The ID of the customer.
 	Customer *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -192,7 +194,7 @@ type CustomerCashBalanceTransaction struct {
 	Funded        *CustomerCashBalanceTransactionFunded `json:"funded,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The amount by which the cash balance changed, represented in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). A positive value represents funds being added to the cash balance, a negative value represents funds being removed from the cash balance.
 	NetAmount int64 `json:"net_amount"`

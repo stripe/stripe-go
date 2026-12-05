@@ -16712,6 +16712,34 @@ func TestV2CoreAccountPost5Client(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestV2CoreAccountPost6Service(t *testing.T) {
+	params := &stripe.V2CoreAccountUpdateTaxInformationRequirementsParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/update_tax_information_requirements", params, "{\"object\":\"v2.core.account_tax_information_requirements_update_result\",\"livemode\":true,\"success\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreAccounts.UpdateTaxInformationRequirements(
+		"id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountPost6Client(t *testing.T) {
+	params := &stripe.V2CoreAccountUpdateTaxInformationRequirementsParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/update_tax_information_requirements", params, "{\"object\":\"v2.core.account_tax_information_requirements_update_result\",\"livemode\":true,\"success\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreAccounts.UpdateTaxInformationRequirements(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
 func TestV2CoreAccountsPersonGetService(t *testing.T) {
 	params := &stripe.V2CoreAccountsPersonListParams{
 		AccountID: stripe.String("account_id_123"),

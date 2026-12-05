@@ -184,7 +184,7 @@ type FundingInstructions struct {
 	Currency Currency `json:"currency"`
 	// The `funding_type` of the returned instructions
 	FundingType FundingInstructionsFundingType `json:"funding_type"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

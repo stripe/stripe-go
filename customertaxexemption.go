@@ -39,7 +39,7 @@ const (
 // Delete a location specific tax exemption for a customer.
 type CustomerTaxExemptionParams struct {
 	Params `form:"*"`
-	// Unique identifier for the object.
+	// ID of the customer this tax exemption belongs to.
 	Customer *string `form:"-"` // Included in URL
 	// Canada-specific exemption details. Required when country is CA; must be absent otherwise.
 	Ca *CustomerTaxExemptionCaParams `form:"ca" json:"ca,omitempty"`
@@ -118,13 +118,15 @@ type CustomerTaxExemptionUSParams struct {
 
 // Delete a location specific tax exemption for a customer.
 type CustomerTaxExemptionDeleteParams struct {
-	Params   `form:"*"`
+	Params `form:"*"`
+	// ID of the customer this tax exemption belongs to.
 	Customer *string `form:"-"` // Included in URL
 }
 
 // Retrieve a location specific tax exemption for a customer.
 type CustomerTaxExemptionRetrieveParams struct {
-	Params   `form:"*"`
+	Params `form:"*"`
+	// ID of the customer this tax exemption belongs to.
 	Customer *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -246,7 +248,7 @@ type CustomerTaxExemption struct {
 	ExpirationDate string `json:"expiration_date"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

@@ -119,7 +119,7 @@ type TestHelpersTestClock struct {
 	FrozenTime int64 `json:"frozen_time"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The custom name supplied at creation.
 	Name string `json:"name"`

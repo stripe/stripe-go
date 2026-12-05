@@ -220,7 +220,12 @@ type RadarCustomerEvaluationEvent struct {
 	// The type of event that occurred.
 	Type string `json:"type"`
 }
+type RadarCustomerEvaluationSignalsAccountSharingAdditionalDetails struct {
+	// Whether the email address is disposable.
+	IsDisposableEmail bool `json:"is_disposable_email"`
+}
 type RadarCustomerEvaluationSignalsAccountSharing struct {
+	AdditionalDetails *RadarCustomerEvaluationSignalsAccountSharingAdditionalDetails `json:"additional_details,omitempty"`
 	// Time at which the signal was evaluated. Measured in seconds since the Unix epoch.
 	EvaluatedAt int64 `json:"evaluated_at"`
 	// The risk level for this signal.
@@ -228,7 +233,18 @@ type RadarCustomerEvaluationSignalsAccountSharing struct {
 	// Score for this signal (between 0.0 and 100.0).
 	Score float64 `json:"score"`
 }
+type RadarCustomerEvaluationSignalsMultiAccountingAdditionalDetails struct {
+	// Whether the device fingerprint is reused.
+	IsDeviceFingerprintReuse bool `json:"is_device_fingerprint_reuse"`
+	// Whether the email address is disposable.
+	IsDisposableEmail bool `json:"is_disposable_email"`
+	// Whether the email address is reused.
+	IsEmailReuse bool `json:"is_email_reuse"`
+	// Whether the IP address is reused.
+	IsIPReuse bool `json:"is_ip_reuse"`
+}
 type RadarCustomerEvaluationSignalsMultiAccounting struct {
+	AdditionalDetails *RadarCustomerEvaluationSignalsMultiAccountingAdditionalDetails `json:"additional_details,omitempty"`
 	// Time at which the signal was evaluated. Measured in seconds since the Unix epoch.
 	EvaluatedAt int64 `json:"evaluated_at"`
 	// The risk level for this signal.
@@ -256,7 +272,7 @@ type RadarCustomerEvaluation struct {
 	EventType RadarCustomerEvaluationEventType `json:"event_type"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

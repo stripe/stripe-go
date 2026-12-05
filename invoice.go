@@ -347,6 +347,7 @@ const (
 	InvoicePaymentSettingsPaymentMethodTypeSofort             InvoicePaymentSettingsPaymentMethodType = "sofort"
 	InvoicePaymentSettingsPaymentMethodTypeStripeBalance      InvoicePaymentSettingsPaymentMethodType = "stripe_balance"
 	InvoicePaymentSettingsPaymentMethodTypeSwish              InvoicePaymentSettingsPaymentMethodType = "swish"
+	InvoicePaymentSettingsPaymentMethodTypeTossPay            InvoicePaymentSettingsPaymentMethodType = "toss_pay"
 	InvoicePaymentSettingsPaymentMethodTypeTouchNGo           InvoicePaymentSettingsPaymentMethodType = "touch_n_go"
 	InvoicePaymentSettingsPaymentMethodTypeTruemoney          InvoicePaymentSettingsPaymentMethodType = "truemoney"
 	InvoicePaymentSettingsPaymentMethodTypeTWINT              InvoicePaymentSettingsPaymentMethodType = "twint"
@@ -1603,7 +1604,7 @@ func (p *InvoiceRemoveLinesParams) AddExpand(f string) {
 
 // Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
 //
-// Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+// Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
 type InvoiceSendInvoiceParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -3344,7 +3345,7 @@ func (p *InvoiceCreatePreviewScheduleDetailsParams) AddUnsetField(field InvoiceC
 
 // For new subscriptions, a future timestamp to anchor the subscription's [billing cycle](https://docs.stripe.com/subscriptions/billing-cycle). This is used to determine the date of the first full invoice, and, for plans with `month` or `year` intervals, the day of the month for subsequent invoices. For existing subscriptions, the value can only be set to `now` or `unchanged`.
 type InvoiceCreatePreviewSubscriptionDetailsBillingCycleAnchorParams struct {
-	// A timestamp to use as the subscription's billing cycle anchor. Only valid when `type` is `timestamp`.
+	// A Unix timestamp to use as the subscription's billing cycle anchor in the preview. For a new subscription, the timestamp must be in the future. For an existing subscription, the timestamp must be within one price interval of the current time. If the existing subscription has multiple items, Stripe considers the smallest interval among the recurring prices in the preview. Only valid when `type` is `timestamp`.
 	Timestamp *int64 `form:"timestamp" json:"timestamp,omitempty"`
 	// Determines how the subscription's billing cycle anchor behaves for the invoice preview.
 	Type *string `form:"type" json:"type"`
@@ -5729,7 +5730,7 @@ type Invoice struct {
 	LatestRevision *Invoice `json:"latest_revision"`
 	// The individual line items that make up the invoice. `lines` is sorted as follows: (1) pending invoice items (including prorations) in reverse chronological order, (2) subscription items in reverse chronological order, and (3) invoice items added after invoice creation in chronological order.
 	Lines *InvoiceLineItemList `json:"lines"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode        bool                    `json:"livemode"`
 	ManagedPayments *InvoiceManagedPayments `json:"managed_payments,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

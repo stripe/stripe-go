@@ -204,7 +204,7 @@ type TestHelpersIssuingAuthorizationVerificationDataParams struct {
 	ThreeDSecure *TestHelpersIssuingAuthorizationVerificationDataThreeDSecureParams `form:"three_d_secure" json:"three_d_secure,omitempty"`
 }
 
-// Create a test-mode authorization.
+// Create an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationParams struct {
 	Params `form:"*"`
 	// The total amount to attempt to authorize. This amount is in the provided currency, or defaults to the card's currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
@@ -258,7 +258,7 @@ func (p *TestHelpersIssuingAuthorizationParams) AddExpand(f string) {
 
 // Details about the transaction, such as processing dates, set by the card network.
 type TestHelpersIssuingAuthorizationCaptureNetworkDataParams struct {
-	// Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in testmode and does not need to correspond to a real network-assigned acquirer reference number.
+	// Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in a sandbox and doesn't need to correspond to a real network-assigned acquirer reference number.
 	AcquirerReferenceNumber *string `form:"acquirer_reference_number" json:"acquirer_reference_number,omitempty"`
 }
 
@@ -404,7 +404,7 @@ type TestHelpersIssuingAuthorizationCaptureSettlementDetailsParams struct {
 	ExchangeRate *float64 `form:"exchange_rate" json:"exchange_rate"`
 }
 
-// Capture a test-mode authorization.
+// Capture an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationCaptureParams struct {
 	Params `form:"*"`
 	// The amount to capture from the authorization. If not provided, the full amount of the authorization will be captured. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
@@ -428,7 +428,7 @@ func (p *TestHelpersIssuingAuthorizationCaptureParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Expire a test-mode Authorization.
+// Expire an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationExpireParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -528,7 +528,7 @@ func (p *TestHelpersIssuingAuthorizationFinalizeAmountParams) AddExpand(f string
 	p.Expand = append(p.Expand, &f)
 }
 
-// Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+// Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
 type TestHelpersIssuingAuthorizationRespondParams struct {
 	Params `form:"*"`
 	// Whether to simulate the user confirming that the transaction was legitimate (true) or telling Stripe that it was fraudulent (false).
@@ -542,7 +542,7 @@ func (p *TestHelpersIssuingAuthorizationRespondParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Increment a test-mode Authorization.
+// Increment an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationIncrementParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -558,7 +558,7 @@ func (p *TestHelpersIssuingAuthorizationIncrementParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Reverse a test-mode Authorization.
+// Reverse an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationReverseParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -768,7 +768,7 @@ type TestHelpersIssuingAuthorizationCreateVerificationDataParams struct {
 	ThreeDSecure *TestHelpersIssuingAuthorizationCreateVerificationDataThreeDSecureParams `form:"three_d_secure" json:"three_d_secure,omitempty"`
 }
 
-// Create a test-mode authorization.
+// Create an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationCreateParams struct {
 	Params `form:"*"`
 	// The total amount to attempt to authorize. This amount is in the provided currency, or defaults to the card's currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
