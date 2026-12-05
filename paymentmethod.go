@@ -739,6 +739,8 @@ type PaymentMethodUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
 
 // If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
@@ -1279,6 +1281,8 @@ type PaymentMethodCreateUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
 
 // If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
@@ -2189,7 +2193,7 @@ type PaymentMethod struct {
 	Konbini        *PaymentMethodKonbini        `json:"konbini,omitempty"`
 	KrCard         *PaymentMethodKrCard         `json:"kr_card,omitempty"`
 	Link           *PaymentMethodLink           `json:"link,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool                `json:"livemode"`
 	MbWay    *PaymentMethodMbWay `json:"mb_way,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

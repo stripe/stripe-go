@@ -904,9 +904,11 @@ type TerminalReader struct {
 	IPAddress string `json:"ip_address"`
 	// Custom label given to the reader for easier identification.
 	Label string `json:"label"`
+	// The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+	LastReportedAt int64 `json:"last_reported_at"`
 	// The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
 	LastSeenAt int64 `json:"last_seen_at"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The location identifier of the reader.
 	Location *TerminalLocation `json:"location"`

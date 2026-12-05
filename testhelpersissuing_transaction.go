@@ -8,7 +8,7 @@ package stripe
 
 import "github.com/shopspring/decimal"
 
-// Refund a test-mode Transaction.
+// Refund a Transaction in a sandbox.
 type TestHelpersIssuingTransactionRefundParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.

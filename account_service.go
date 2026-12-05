@@ -84,7 +84,7 @@ func (c v1AccountService) Update(ctx context.Context, id string, params *Account
 
 // With [Connect](https://docs.stripe.com/connect), you can delete accounts you manage.
 //
-// Test-mode accounts can be deleted at any time.
+// Sandbox accounts can be deleted at any time.
 //
 // Live-mode accounts that have access to the standard dashboard and Stripe is responsible for negative account balances cannot be deleted, which includes Standard accounts. All other Live-mode accounts, can be deleted when all [balances](https://docs.stripe.com/api/balance/balance_object) are zero.
 //
