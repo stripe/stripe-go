@@ -31,7 +31,7 @@ func TestAPIUsesConfiguredKey(t *testing.T) {
 			backend := &keyCapturingBackend{}
 			api := factory(key, &stripe.Backends{API: backend})
 
-			_, err := api.Charges.Get("ch_test", nil)
+			_, err := api.Charges.Get("ch_test", nil) //nolint:staticcheck // Verify authentication through the deprecated API.
 			assert.NoError(t, err)
 			assert.Equal(t, key, backend.key)
 		})
