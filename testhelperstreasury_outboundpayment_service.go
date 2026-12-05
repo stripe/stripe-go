@@ -14,7 +14,11 @@ import (
 
 // v1TestHelpersTreasuryOutboundPaymentService is used to invoke /v1/treasury/outbound_payments APIs.
 type v1TestHelpersTreasuryOutboundPaymentService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -24,6 +28,9 @@ func (c v1TestHelpersTreasuryOutboundPaymentService) Format(f fmt.State, verb ru
 }
 
 func (c v1TestHelpersTreasuryOutboundPaymentService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

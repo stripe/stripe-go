@@ -16,7 +16,11 @@ import (
 
 // v1TreasuryCreditReversalService is used to invoke /v1/treasury/credit_reversals APIs.
 type v1TreasuryCreditReversalService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -26,6 +30,9 @@ func (c v1TreasuryCreditReversalService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1TreasuryCreditReversalService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

@@ -14,7 +14,11 @@ import (
 
 // v1BillingMeterEventService is used to invoke /v1/billing/meter_events APIs.
 type v1BillingMeterEventService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -24,6 +28,9 @@ func (c v1BillingMeterEventService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1BillingMeterEventService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

@@ -22,7 +22,11 @@ import (
 type Client struct {
 	B        stripe.Backend
 	BUploads stripe.Backend
-	key      *string
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
+	Key string `json:"-"`
+	key *string
 }
 
 // Format implements [fmt.Formatter] to keep the API key out of formatted output.
@@ -31,6 +35,9 @@ func (c Client) Format(f fmt.State, verb rune) {
 }
 
 func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return stripe.StringValue(c.key)
 }
 

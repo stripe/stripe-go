@@ -16,7 +16,11 @@ import (
 
 // v1PaymentIntentService is used to invoke /v1/payment_intents APIs.
 type v1PaymentIntentService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -26,6 +30,9 @@ func (c v1PaymentIntentService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1PaymentIntentService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

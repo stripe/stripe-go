@@ -14,7 +14,11 @@ import (
 
 // v2MoneyManagementOutboundSetupIntentService is used to invoke outboundsetupintent related APIs.
 type v2MoneyManagementOutboundSetupIntentService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -24,6 +28,9 @@ func (c v2MoneyManagementOutboundSetupIntentService) Format(f fmt.State, verb ru
 }
 
 func (c v2MoneyManagementOutboundSetupIntentService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

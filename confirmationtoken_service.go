@@ -14,7 +14,11 @@ import (
 
 // v1ConfirmationTokenService is used to invoke /v1/confirmation_tokens APIs.
 type v1ConfirmationTokenService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -24,6 +28,9 @@ func (c v1ConfirmationTokenService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1ConfirmationTokenService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

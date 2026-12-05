@@ -14,7 +14,11 @@ import (
 
 // v1CashBalanceService is used to invoke /v1/customers/{customer}/cash_balance APIs.
 type v1CashBalanceService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -24,6 +28,9 @@ func (c v1CashBalanceService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1CashBalanceService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

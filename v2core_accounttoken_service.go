@@ -14,7 +14,11 @@ import (
 
 // v2CoreAccountTokenService is used to invoke accounttoken related APIs.
 type v2CoreAccountTokenService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -24,6 +28,9 @@ func (c v2CoreAccountTokenService) Format(f fmt.State, verb rune) {
 }
 
 func (c v2CoreAccountTokenService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

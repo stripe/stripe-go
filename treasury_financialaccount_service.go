@@ -16,7 +16,11 @@ import (
 
 // v1TreasuryFinancialAccountService is used to invoke /v1/treasury/financial_accounts APIs.
 type v1TreasuryFinancialAccountService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -26,6 +30,9 @@ func (c v1TreasuryFinancialAccountService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1TreasuryFinancialAccountService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

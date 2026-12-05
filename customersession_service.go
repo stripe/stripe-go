@@ -14,7 +14,11 @@ import (
 
 // v1CustomerSessionService is used to invoke /v1/customer_sessions APIs.
 type v1CustomerSessionService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -24,6 +28,9 @@ func (c v1CustomerSessionService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1CustomerSessionService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

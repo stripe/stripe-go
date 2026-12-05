@@ -16,7 +16,11 @@ import (
 
 // v1TreasuryDebitReversalService is used to invoke /v1/treasury/debit_reversals APIs.
 type v1TreasuryDebitReversalService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -26,6 +30,9 @@ func (c v1TreasuryDebitReversalService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1TreasuryDebitReversalService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

@@ -16,7 +16,11 @@ import (
 
 // v1TransferReversalService is used to invoke /v1/transfers/{id}/reversals APIs.
 type v1TransferReversalService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -26,6 +30,9 @@ func (c v1TransferReversalService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1TransferReversalService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

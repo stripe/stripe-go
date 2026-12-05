@@ -313,6 +313,58 @@ func TestServiceClientOutputDoesNotLeakAPIKey(t *testing.T) {
 	assert.Equal(t, key, backend.requestKey)
 }
 
+func TestServiceClientKeyOverride(t *testing.T) {
+	const constructorKey = "sk_test_constructor"
+	const overrideKey = "sk_test_override"
+	backend := &jsonServiceBackend{Label: "custom backend"}
+	client := stripe.NewClient(constructorKey, stripe.WithBackends(&stripe.Backends{API: backend, Connect: backend}))
+	legacy := customer.Client{B: backend, Key: overrideKey} //nolint:staticcheck // Verify existing literals still work.
+	raw := rawrequest.NewClient(constructorKey, backend)
+	serviceKey := &client.V1Customers.Key //nolint:staticcheck // Verify the deprecated override remains usable.
+	oauthKey := &client.OAuth.Key         //nolint:staticcheck // Verify the deprecated override remains usable.
+	rawKey := &raw.Key                    //nolint:staticcheck // Verify the deprecated override remains usable.
+
+	assert.Empty(t, *serviceKey)
+	assert.Empty(t, *oauthKey)
+	assert.Empty(t, *rawKey)
+
+	*serviceKey = overrideKey
+	_, err := client.V1Customers.Retrieve(context.Background(), "cus_test", nil)
+	assert.NoError(t, err)
+	assert.Equal(t, overrideKey, backend.requestKey)
+
+	*serviceKey = ""
+	_, err = client.V1Customers.Retrieve(context.Background(), "cus_test", nil)
+	assert.NoError(t, err)
+	assert.Equal(t, constructorKey, backend.requestKey)
+
+	backend.requestKey = ""
+	_, err = legacy.Get("cus_test", nil) //nolint:staticcheck // Verify the legacy client still sends the literal's key.
+	assert.NoError(t, err)
+	assert.Equal(t, overrideKey, backend.requestKey)
+
+	backend.requestKey = ""
+	*oauthKey = overrideKey
+	params := &stripe.OAuthTokenParams{}
+	_, err = client.OAuth.Create(context.Background(), params)
+	assert.NoError(t, err)
+	assert.Equal(t, overrideKey, backend.requestKey)
+	assert.Equal(t, overrideKey, stripe.StringValue(params.ClientSecret))
+
+	backend.requestKey = ""
+	*rawKey = overrideKey
+	_, err = raw.RawRequest(http.MethodGet, "/v1/customers", "", nil)
+	assert.NoError(t, err)
+	assert.Equal(t, overrideKey, backend.requestKey)
+
+	for _, service := range []any{legacy, raw, client.OAuth} {
+		data, err := json.Marshal(service)
+		assert.NoError(t, err)
+		assert.Contains(t, string(data), backend.Label)
+		assert.NotContains(t, string(data), overrideKey)
+	}
+}
+
 func TestPrintingEventNotificationDoesNotLeakAPIKey(t *testing.T) {
 	key := "sk_test_do_not_print"
 	client := stripe.NewClient(key)

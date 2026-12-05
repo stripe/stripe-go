@@ -16,7 +16,11 @@ import (
 
 // v1PaymentSourceService is used to invoke /v1/customers/{customer}/sources APIs.
 type v1PaymentSourceService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -26,6 +30,9 @@ func (c v1PaymentSourceService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1PaymentSourceService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

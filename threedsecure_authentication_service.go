@@ -16,7 +16,11 @@ import (
 
 // v1ThreeDSecureAuthenticationService is used to invoke /v1/three_d_secure/authentications APIs.
 type v1ThreeDSecureAuthenticationService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -26,6 +30,9 @@ func (c v1ThreeDSecureAuthenticationService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1ThreeDSecureAuthenticationService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

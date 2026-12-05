@@ -16,7 +16,11 @@ import (
 
 // v1EntitlementsActiveEntitlementService is used to invoke /v1/entitlements/active_entitlements APIs.
 type v1EntitlementsActiveEntitlementService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -26,6 +30,9 @@ func (c v1EntitlementsActiveEntitlementService) Format(f fmt.State, verb rune) {
 }
 
 func (c v1EntitlementsActiveEntitlementService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

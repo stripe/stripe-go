@@ -14,7 +14,11 @@ import (
 
 // v1TestHelpersTreasuryReceivedDebitService is used to invoke /v1/treasury/received_debits APIs.
 type v1TestHelpersTreasuryReceivedDebitService struct {
-	B   Backend
+	B Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [stripe.NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -24,6 +28,9 @@ func (c v1TestHelpersTreasuryReceivedDebitService) Format(f fmt.State, verb rune
 }
 
 func (c v1TestHelpersTreasuryReceivedDebitService) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return StringValue(c.key)
 }
 

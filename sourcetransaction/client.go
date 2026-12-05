@@ -17,7 +17,11 @@ import (
 
 // Client is used to invoke /sources/:source_id/transactions APIs.
 type Client struct {
-	B   stripe.Backend
+	B stripe.Backend
+	// Key overrides the API key supplied at construction when nonempty.
+	//
+	// Deprecated: Pass the API key to [NewClient] instead.
+	Key string `json:"-"`
 	key *string
 }
 
@@ -27,6 +31,9 @@ func (c Client) Format(f fmt.State, verb rune) {
 }
 
 func (c Client) apiKey() string {
+	if c.Key != "" {
+		return c.Key
+	}
 	return stripe.StringValue(c.key)
 }
 
