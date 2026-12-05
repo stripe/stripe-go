@@ -285,7 +285,7 @@ func TestServiceClientOutputDoesNotLeakAPIKey(t *testing.T) {
 	assert.Equal(t, key, backend.requestKey)
 
 	backend.requestKey = ""
-	_, err = legacy.Get("cus_test", nil)
+	_, err = legacy.Get("cus_test", nil) //nolint:staticcheck // Exercise the deprecated client for backward compatibility.
 	assert.NoError(t, err)
 	assert.Equal(t, key, backend.requestKey)
 
