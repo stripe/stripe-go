@@ -781,19 +781,20 @@ func (s *BackendImplementation) RawRequest(method, path, key, content string, pa
 
 	buf := bytes.NewBufferString(content)
 	req = withTelemetryUsage(req, []string{"raw_request"})
-	resp, result, requestDuration, outcome, err := s.requestWithRetriesAndTelemetry(req, buf, handleResponse)
+	var apiResp *APIResponse
+	err = s.requestWithRetriesAndTelemetry(req, buf, handleResponse,
+		func(resp *http.Response, result interface{}, requestDuration *time.Duration) (string, error) {
+			body, err := io.ReadAll(result.(io.ReadCloser))
+			if err != nil {
+				return classifyConnectionError(err), err
+			}
+			apiResp = newAPIResponse(resp, body, requestDuration)
+			return "", nil
+		})
 	if err != nil {
 		return nil, err
 	}
-	body, err := io.ReadAll(result.(io.ReadCloser))
-	if err != nil {
-		outcome.err = classifyConnectionError(err)
-	}
-	s.recordRequestMetrics(req, outcome)
-	if err != nil {
-		return nil, err
-	}
-	return newAPIResponse(resp, body, requestDuration), nil
+	return apiResp, nil
 }
 
 // CallRaw is the implementation for invoking Stripe APIs internally without a backend.
@@ -989,14 +990,16 @@ func resetBodyReader(body *bytes.Buffer, req *http.Request) {
 // response/error into the appropriate type of error or an appropriate result
 // type.
 //
-// Telemetry for a failed request is recorded here. For a successful request
-// the outcome is returned so that the caller can record it once it has
-// finished processing the response.
+// For a successful response, "process" is run to do the caller's own work on
+// the response (e.g. unmarshaling). If it fails it returns the telemetry error
+// category along with the error. Telemetry is recorded here exactly once,
+// after "process" has run, so that its failures are reflected in the outcome.
 func (s *BackendImplementation) requestWithRetriesAndTelemetry(
 	req *http.Request,
 	body *bytes.Buffer,
 	handleResponse func(*http.Response, error) (interface{}, error),
-) (*http.Response, interface{}, *time.Duration, *requestOutcome, error) {
+	process func(resp *http.Response, result interface{}, requestDuration *time.Duration) (string, error),
+) error {
 	s.logInfof(req.Context(), "Requesting %v %v%v", req.Method, req.URL.Host, req.URL.Path)
 	s.maybeSetTelemetryHeader(req)
 	var resp *http.Response
@@ -1066,7 +1069,7 @@ func (s *BackendImplementation) requestWithRetriesAndTelemetry(
 			}
 		}
 		s.recordRequestMetrics(req, outcome)
-		return nil, nil, nil, nil, err
+		return err
 	}
 
 	if notice := resp.Header.Get("Stripe-Notice"); notice != "" {
@@ -1075,7 +1078,12 @@ func (s *BackendImplementation) requestWithRetriesAndTelemetry(
 		}
 	}
 
-	return resp, result, &requestDuration, outcome, nil
+	errKind, err := process(resp, result, &requestDuration)
+	if err != nil {
+		outcome.err = errKind
+	}
+	s.recordRequestMetrics(req, outcome)
+	return err
 }
 
 func (s *BackendImplementation) logError(ctx context.Context, statusCode int, err error) {
@@ -1150,13 +1158,11 @@ func (s *BackendImplementation) DoStreaming(req *http.Request, body *bytes.Buffe
 		return s.handleResponseBufferingErrors(res, err)
 	}
 
-	resp, result, requestDuration, outcome, err := s.requestWithRetriesAndTelemetry(req, body, handleResponse)
-	if err != nil {
-		return err
-	}
-	s.recordRequestMetrics(req, outcome)
-	v.SetLastResponse(newStreamingAPIResponse(resp, result.(io.ReadCloser), requestDuration))
-	return nil
+	return s.requestWithRetriesAndTelemetry(req, body, handleResponse,
+		func(resp *http.Response, result interface{}, requestDuration *time.Duration) (string, error) {
+			v.SetLastResponse(newStreamingAPIResponse(resp, result.(io.ReadCloser), requestDuration))
+			return "", nil
+		})
 }
 
 // Do is used by Call to execute an API request and parse the response. It uses
@@ -1197,20 +1203,18 @@ func (s *BackendImplementation) Do(req *http.Request, body *bytes.Buffer, v Last
 		return resBody, err
 	}
 
-	res, result, requestDuration, outcome, err := s.requestWithRetriesAndTelemetry(req, body, handleResponse)
-	if err != nil {
-		return err
-	}
-	resBody := result.([]byte)
-	s.logDebugf(req.Context(), "Response: %s", string(resBody))
+	return s.requestWithRetriesAndTelemetry(req, body, handleResponse,
+		func(res *http.Response, result interface{}, requestDuration *time.Duration) (string, error) {
+			resBody := result.([]byte)
+			s.logDebugf(req.Context(), "Response: %s", string(resBody))
 
-	err = s.unmarshalJSONVerbose(req.Context(), res.StatusCode, resBody, v)
-	if err != nil {
-		outcome.err = requestErrorInvalidResponse
-	}
-	s.recordRequestMetrics(req, outcome)
-	v.SetLastResponse(newAPIResponse(res, resBody, requestDuration))
-	return err
+			err := s.unmarshalJSONVerbose(req.Context(), res.StatusCode, resBody, v)
+			v.SetLastResponse(newAPIResponse(res, resBody, requestDuration))
+			if err != nil {
+				return requestErrorInvalidResponse, err
+			}
+			return "", nil
+		})
 }
 
 // ResponseToError converts a stripe response to an Error.
