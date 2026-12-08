@@ -63,6 +63,8 @@ type SharedPaymentIssuedTokenParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
+	// The ID of an Issuing card (`ic_...`) associated with this SharedPaymentToken.
+	IssuingCard *string `form:"issuing_card" json:"issuing_card,omitempty"`
 	// The PaymentMethod that is going to be shared by the SharedPaymentIssuedToken.
 	PaymentMethod *string `form:"payment_method" json:"payment_method,omitempty"`
 	// Referral fee details for this SharedPaymentToken.
@@ -195,8 +197,10 @@ type SharedPaymentIssuedTokenCreateParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
+	// The ID of an Issuing card (`ic_...`) associated with this SharedPaymentToken.
+	IssuingCard *string `form:"issuing_card" json:"issuing_card,omitempty"`
 	// The PaymentMethod that is going to be shared by the SharedPaymentIssuedToken.
-	PaymentMethod *string `form:"payment_method" json:"payment_method"`
+	PaymentMethod *string `form:"payment_method" json:"payment_method,omitempty"`
 	// Referral fee details for this SharedPaymentToken.
 	ReferralFeeDetails *SharedPaymentIssuedTokenCreateReferralFeeDetailsParams `form:"referral_fee_details" json:"referral_fee_details,omitempty"`
 	// If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
@@ -367,7 +371,7 @@ type SharedPaymentIssuedToken struct {
 	DeactivatedReason SharedPaymentIssuedTokenDeactivatedReason `json:"deactivated_reason"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// If present, describes the action required to make this `SharedPaymentIssuedToken` usable for payments. Present when the token is in `requires_action` state.
 	NextAction *SharedPaymentIssuedTokenNextAction `json:"next_action"`

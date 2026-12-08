@@ -30,7 +30,7 @@ type BillingAlertRecovered struct {
 	CustomPricingUnit string `json:"custom_pricing_unit,omitempty"`
 	// External customer ID for the customer for which the alert recovered
 	ExternalCustomerID string `json:"external_customer_id,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

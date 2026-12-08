@@ -130,6 +130,7 @@ import (
 	"github.com/stripe/stripe-go/v87/person"
 	"github.com/stripe/stripe-go/v87/plan"
 	"github.com/stripe/stripe-go/v87/price"
+	"github.com/stripe/stripe-go/v87/pricingexperiment"
 	privacyredactionjob "github.com/stripe/stripe-go/v87/privacy/redactionjob"
 	privacyredactionjobvalidationerror "github.com/stripe/stripe-go/v87/privacy/redactionjobvalidationerror"
 	"github.com/stripe/stripe-go/v87/product"
@@ -253,6 +254,7 @@ import (
 	v2coreaccount "github.com/stripe/stripe-go/v87/v2/core/account"
 	v2coreaccountevaluation "github.com/stripe/stripe-go/v87/v2/core/accountevaluation"
 	v2coreaccountlink "github.com/stripe/stripe-go/v87/v2/core/accountlink"
+	v2coreaccountsmerge "github.com/stripe/stripe-go/v87/v2/core/accounts/merge"
 	v2coreaccountsperson "github.com/stripe/stripe-go/v87/v2/core/accounts/person"
 	v2coreaccountspersontoken "github.com/stripe/stripe-go/v87/v2/core/accounts/persontoken"
 	v2coreaccountsession "github.com/stripe/stripe-go/v87/v2/core/accountsession"
@@ -269,6 +271,7 @@ import (
 	v2corehealthalertshistory "github.com/stripe/stripe-go/v87/v2/core/health/alerts/history"
 	v2corevaultgbbankaccount "github.com/stripe/stripe-go/v87/v2/core/vault/gbbankaccount"
 	v2corevaultnetworktoken "github.com/stripe/stripe-go/v87/v2/core/vault/networktoken"
+	v2corevaultoutboundroute "github.com/stripe/stripe-go/v87/v2/core/vault/outboundroute"
 	v2corevaultusbankaccount "github.com/stripe/stripe-go/v87/v2/core/vault/usbankaccount"
 	v2dataanalyticsmetricquery "github.com/stripe/stripe-go/v87/v2/data/analytics/metricquery"
 	v2dataoperation "github.com/stripe/stripe-go/v87/v2/data/operation"
@@ -588,6 +591,8 @@ type API struct {
 	Plans *plan.Client
 	// Prices is the client used to invoke /v1/prices APIs.
 	Prices *price.Client
+	// PricingExperiments is the client used to invoke /v1/pricing_experiments APIs.
+	PricingExperiments *pricingexperiment.Client
 	// PrivacyRedactionJobs is the client used to invoke /v1/privacy/redaction_jobs APIs.
 	PrivacyRedactionJobs *privacyredactionjob.Client
 	// PrivacyRedactionJobValidationErrors is the client used to invoke /v1/privacy/redaction_jobs/{job}/validation_errors APIs.
@@ -836,6 +841,8 @@ type API struct {
 	V2CoreAccounts *v2coreaccount.Client
 	// V2CoreAccountSessions is the client used to invoke /v2/core/account_sessions APIs.
 	V2CoreAccountSessions *v2coreaccountsession.Client
+	// V2CoreAccountsMerges is the client used to invoke /v2/core/accounts/{account_id}/merges APIs.
+	V2CoreAccountsMerges *v2coreaccountsmerge.Client
 	// V2CoreAccountsPersons is the client used to invoke /v2/core/accounts/{account_id}/persons APIs.
 	V2CoreAccountsPersons *v2coreaccountsperson.Client
 	// V2CoreAccountsPersonTokens is the client used to invoke /v2/core/accounts/{account_id}/person_tokens APIs.
@@ -866,6 +873,8 @@ type API struct {
 	V2CoreVaultGBBankAccounts *v2corevaultgbbankaccount.Client
 	// V2CoreVaultNetworkTokens is the client used to invoke /v2/core/vault/network_tokens APIs.
 	V2CoreVaultNetworkTokens *v2corevaultnetworktoken.Client
+	// V2CoreVaultOutboundRoutes is the client used to invoke /v2/core/vault/outbound_routes APIs.
+	V2CoreVaultOutboundRoutes *v2corevaultoutboundroute.Client
 	// V2CoreVaultUSBankAccounts is the client used to invoke /v2/core/vault/us_bank_accounts APIs.
 	V2CoreVaultUSBankAccounts *v2corevaultusbankaccount.Client
 	// V2DataAnalyticsMetricQueries is the client used to invoke /v2/data/analytics/metric_query APIs.
@@ -1153,6 +1162,7 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.Persons = &person.Client{B: backends.API, Key: key}
 	a.Plans = &plan.Client{B: backends.API, Key: key}
 	a.Prices = &price.Client{B: backends.API, Key: key}
+	a.PricingExperiments = &pricingexperiment.Client{B: backends.API, Key: key}
 	a.PrivacyRedactionJobs = &privacyredactionjob.Client{B: backends.API, Key: key}
 	a.PrivacyRedactionJobValidationErrors = &privacyredactionjobvalidationerror.Client{B: backends.API, Key: key}
 	a.ProductCatalogTrialOffers = &productcatalogtrialoffer.Client{B: backends.API, Key: key}
@@ -1277,6 +1287,7 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.V2CoreAccountLinks = &v2coreaccountlink.Client{B: backends.API, Key: key}
 	a.V2CoreAccounts = &v2coreaccount.Client{B: backends.API, Key: key}
 	a.V2CoreAccountSessions = &v2coreaccountsession.Client{B: backends.API, Key: key}
+	a.V2CoreAccountsMerges = &v2coreaccountsmerge.Client{B: backends.API, Key: key}
 	a.V2CoreAccountsPersons = &v2coreaccountsperson.Client{B: backends.API, Key: key}
 	a.V2CoreAccountsPersonTokens = &v2coreaccountspersontoken.Client{B: backends.API, Key: key}
 	a.V2CoreAccountTokens = &v2coreaccounttoken.Client{B: backends.API, Key: key}
@@ -1292,6 +1303,7 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.V2CoreHealthAlertsHistories = &v2corehealthalertshistory.Client{B: backends.API, Key: key}
 	a.V2CoreVaultGBBankAccounts = &v2corevaultgbbankaccount.Client{B: backends.API, Key: key}
 	a.V2CoreVaultNetworkTokens = &v2corevaultnetworktoken.Client{B: backends.API, Key: key}
+	a.V2CoreVaultOutboundRoutes = &v2corevaultoutboundroute.Client{B: backends.API, Key: key}
 	a.V2CoreVaultUSBankAccounts = &v2corevaultusbankaccount.Client{B: backends.API, Key: key}
 	a.V2DataAnalyticsMetricQueries = &v2dataanalyticsmetricquery.Client{B: backends.API, Key: key}
 	a.V2DataOperations = &v2dataoperation.Client{B: backends.API, Key: key}

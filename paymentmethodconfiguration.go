@@ -2214,7 +2214,7 @@ type PaymentMethodConfigurationShopeepayDisplayPreferenceParams struct {
 	Preference *string `form:"preference" json:"preference,omitempty"`
 }
 
-// ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
+// The payment method displayed as ShopeePay / SPayLater supports [single use](https://docs.stripe.com/payments/payment-methods#usage) payments through the ShopeePay digital wallet popular in Indonesia. When paying with this payment method, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
 type PaymentMethodConfigurationShopeepayParams struct {
 	// Whether or not the payment method should be displayed.
 	DisplayPreference *PaymentMethodConfigurationShopeepayDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
@@ -2481,7 +2481,7 @@ type PaymentMethodConfigurationParams struct {
 	Sequra *PaymentMethodConfigurationSequraParams `form:"sequra" json:"sequra,omitempty"`
 	// Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
 	Sezzle *PaymentMethodConfigurationSezzleParams `form:"sezzle" json:"sezzle,omitempty"`
-	// ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
+	// The payment method displayed as ShopeePay / SPayLater supports [single use](https://docs.stripe.com/payments/payment-methods#usage) payments through the ShopeePay digital wallet popular in Indonesia. When paying with this payment method, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
 	Shopeepay *PaymentMethodConfigurationShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// Stripe users in Europe and the United States can use the [Payment Intents API](https://stripe.com/docs/payments/payment-intents)—a single integration path for creating payments using any supported method—to accept [Sofort](https://www.sofort.com/) payments from customers. Check this [page](https://docs.stripe.com/payments/sofort) for more details.
 	Sofort *PaymentMethodConfigurationSofortParams `form:"sofort" json:"sofort,omitempty"`
@@ -3296,7 +3296,7 @@ type PaymentMethodConfigurationCreateShopeepayDisplayPreferenceParams struct {
 	Preference *string `form:"preference" json:"preference,omitempty"`
 }
 
-// ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
+// The payment method displayed as ShopeePay / SPayLater supports [single use](https://docs.stripe.com/payments/payment-methods#usage) payments through the ShopeePay digital wallet popular in Indonesia. When paying with this payment method, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
 type PaymentMethodConfigurationCreateShopeepayParams struct {
 	// Whether or not the payment method should be displayed.
 	DisplayPreference *PaymentMethodConfigurationCreateShopeepayDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
@@ -3561,7 +3561,7 @@ type PaymentMethodConfigurationCreateParams struct {
 	Sequra *PaymentMethodConfigurationCreateSequraParams `form:"sequra" json:"sequra,omitempty"`
 	// Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
 	Sezzle *PaymentMethodConfigurationCreateSezzleParams `form:"sezzle" json:"sezzle,omitempty"`
-	// ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
+	// The payment method displayed as ShopeePay / SPayLater supports [single use](https://docs.stripe.com/payments/payment-methods#usage) payments through the ShopeePay digital wallet popular in Indonesia. When paying with this payment method, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
 	Shopeepay *PaymentMethodConfigurationCreateShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// Stripe users in Europe and the United States can use the [Payment Intents API](https://stripe.com/docs/payments/payment-intents)—a single integration path for creating payments using any supported method—to accept [Sofort](https://www.sofort.com/) payments from customers. Check this [page](https://docs.stripe.com/payments/sofort) for more details.
 	Sofort *PaymentMethodConfigurationCreateSofortParams `form:"sofort" json:"sofort,omitempty"`
@@ -4388,7 +4388,7 @@ type PaymentMethodConfigurationUpdateShopeepayDisplayPreferenceParams struct {
 	Preference *string `form:"preference" json:"preference,omitempty"`
 }
 
-// ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
+// The payment method displayed as ShopeePay / SPayLater supports [single use](https://docs.stripe.com/payments/payment-methods#usage) payments through the ShopeePay digital wallet popular in Indonesia. When paying with this payment method, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
 type PaymentMethodConfigurationUpdateShopeepayParams struct {
 	// Whether or not the payment method should be displayed.
 	DisplayPreference *PaymentMethodConfigurationUpdateShopeepayDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
@@ -4653,7 +4653,7 @@ type PaymentMethodConfigurationUpdateParams struct {
 	Sequra *PaymentMethodConfigurationUpdateSequraParams `form:"sequra" json:"sequra,omitempty"`
 	// Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
 	Sezzle *PaymentMethodConfigurationUpdateSezzleParams `form:"sezzle" json:"sezzle,omitempty"`
-	// ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
+	// The payment method displayed as ShopeePay / SPayLater supports [single use](https://docs.stripe.com/payments/payment-methods#usage) payments through the ShopeePay digital wallet popular in Indonesia. When paying with this payment method, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
 	Shopeepay *PaymentMethodConfigurationUpdateShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// Stripe users in Europe and the United States can use the [Payment Intents API](https://stripe.com/docs/payments/payment-intents)—a single integration path for creating payments using any supported method—to accept [Sofort](https://www.sofort.com/) payments from customers. Check this [page](https://docs.stripe.com/payments/sofort) for more details.
 	Sofort *PaymentMethodConfigurationUpdateSofortParams `form:"sofort" json:"sofort,omitempty"`
@@ -5707,7 +5707,7 @@ type PaymentMethodConfiguration struct {
 	Konbini   *PaymentMethodConfigurationKonbini  `json:"konbini,omitempty"`
 	KrCard    *PaymentMethodConfigurationKrCard   `json:"kr_card,omitempty"`
 	Link      *PaymentMethodConfigurationLink     `json:"link,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode   bool                                  `json:"livemode"`
 	MbWay      *PaymentMethodConfigurationMbWay      `json:"mb_way,omitempty"`
 	Merpay     *PaymentMethodConfigurationMerpay     `json:"merpay,omitempty"`

@@ -6,7 +6,7 @@
 
 package stripe
 
-// Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+// Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
 type TestHelpersPaymentIntentSimulateCryptoDepositParams struct {
 	Params `form:"*"`
 	// The buyer's wallet address from which the crypto deposit is originating.
@@ -17,7 +17,7 @@ type TestHelpersPaymentIntentSimulateCryptoDepositParams struct {
 	Network *string `form:"network" json:"network"`
 	// The token currency of the simulated crypto deposit.
 	TokenCurrency *string `form:"token_currency" json:"token_currency"`
-	// A testmode transaction hash that determines the outcome of the simulated deposit.
+	// A sandbox transaction hash that determines the outcome of the simulated deposit.
 	TransactionHash *string `form:"transaction_hash" json:"transaction_hash"`
 }
 

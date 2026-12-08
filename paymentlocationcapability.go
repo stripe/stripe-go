@@ -132,7 +132,7 @@ type PaymentLocationCapability struct {
 	Account string `json:"account"`
 	// The identifier for the capability.
 	Capability PaymentLocationCapabilityCapability `json:"capability"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The payment location that the capability enables functionality for.
 	Location string `json:"location"`

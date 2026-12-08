@@ -6,7 +6,7 @@
 
 package stripe
 
-// Type of account holder that this account belongs to.
+// Type of account holder.
 type FinancialConnectionsConsentAccountHolderType string
 
 // List of values that FinancialConnectionsConsentAccountHolderType can take
@@ -84,12 +84,12 @@ func (p *FinancialConnectionsConsentCreateParams) AddExpand(f string) {
 }
 
 type FinancialConnectionsConsentAccountHolder struct {
-	// The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+	// The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
 	Account *Account `json:"account,omitempty"`
-	// The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+	// The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
 	Customer        *Customer `json:"customer,omitempty"`
 	CustomerAccount string    `json:"customer_account,omitempty"`
-	// Type of account holder that this account belongs to.
+	// Type of account holder.
 	Type FinancialConnectionsConsentAccountHolderType `json:"type"`
 }
 
@@ -105,7 +105,7 @@ type FinancialConnectionsConsent struct {
 	ExpiresAt int64 `json:"expires_at"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The BCP 47 locale used to render `consent_text`.
 	Locale string `json:"locale"`

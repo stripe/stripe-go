@@ -8,7 +8,7 @@ package stripe
 
 import "github.com/shopspring/decimal"
 
-// Refund a test-mode Transaction.
+// Refund a Transaction in a sandbox.
 type TestHelpersIssuingTransactionRefundParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -50,7 +50,7 @@ type TestHelpersIssuingTransactionCreateForceCaptureMerchantDataParams struct {
 
 // Details about the transaction, such as processing dates, set by the card network.
 type TestHelpersIssuingTransactionCreateForceCaptureNetworkDataParams struct {
-	// Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in testmode and does not need to correspond to a real network-assigned acquirer reference number.
+	// Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in a sandbox and doesn't need to correspond to a real network-assigned acquirer reference number.
 	AcquirerReferenceNumber *string `form:"acquirer_reference_number" json:"acquirer_reference_number,omitempty"`
 }
 

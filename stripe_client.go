@@ -243,6 +243,8 @@ type Client struct {
 	V1Plans *v1PlanService
 	// V1Prices is the service used to invoke /v1/prices APIs.
 	V1Prices *v1PriceService
+	// V1PricingExperiments is the service used to invoke /v1/pricing_experiments APIs.
+	V1PricingExperiments *v1PricingExperimentService
 	// V1PrivacyRedactionJobs is the service used to invoke /v1/privacy/redaction_jobs APIs.
 	V1PrivacyRedactionJobs *v1PrivacyRedactionJobService
 	// V1PrivacyRedactionJobValidationErrors is the service used to invoke /v1/privacy/redaction_jobs/{job}/validation_errors APIs.
@@ -495,6 +497,8 @@ type Client struct {
 	V2CoreAccounts *v2CoreAccountService
 	// V2CoreAccountSessions is the service used to invoke /v2/core/account_sessions APIs.
 	V2CoreAccountSessions *v2CoreAccountSessionService
+	// V2CoreAccountsMerges is the service used to invoke /v2/core/accounts/{account_id}/merges APIs.
+	V2CoreAccountsMerges *v2CoreAccountsMergeService
 	// V2CoreAccountsPersons is the service used to invoke /v2/core/accounts/{account_id}/persons APIs.
 	V2CoreAccountsPersons *v2CoreAccountsPersonService
 	// V2CoreAccountsPersonTokens is the service used to invoke /v2/core/accounts/{account_id}/person_tokens APIs.
@@ -525,6 +529,8 @@ type Client struct {
 	V2CoreVaultGBBankAccounts *v2CoreVaultGBBankAccountService
 	// V2CoreVaultNetworkTokens is the service used to invoke /v2/core/vault/network_tokens APIs.
 	V2CoreVaultNetworkTokens *v2CoreVaultNetworkTokenService
+	// V2CoreVaultOutboundRoutes is the service used to invoke /v2/core/vault/outbound_routes APIs.
+	V2CoreVaultOutboundRoutes *v2CoreVaultOutboundRouteService
 	// V2CoreVaultUSBankAccounts is the service used to invoke /v2/core/vault/us_bank_accounts APIs.
 	V2CoreVaultUSBankAccounts *v2CoreVaultUSBankAccountService
 	// V2DataAnalyticsMetricQueries is the service used to invoke /v2/data/analytics/metric_query APIs.
@@ -834,6 +840,7 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V1Persons = &v1PersonService{B: backends.API, Key: key}
 	client.V1Plans = &v1PlanService{B: backends.API, Key: key}
 	client.V1Prices = &v1PriceService{B: backends.API, Key: key}
+	client.V1PricingExperiments = &v1PricingExperimentService{B: backends.API, Key: key}
 	client.V1PrivacyRedactionJobs = &v1PrivacyRedactionJobService{B: backends.API, Key: key}
 	client.V1PrivacyRedactionJobValidationErrors = &v1PrivacyRedactionJobValidationErrorService{B: backends.API, Key: key}
 	client.V1ProductCatalogTrialOffers = &v1ProductCatalogTrialOfferService{B: backends.API, Key: key}
@@ -960,6 +967,7 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2CoreAccountLinks = &v2CoreAccountLinkService{B: backends.API, Key: key}
 	client.V2CoreAccounts = &v2CoreAccountService{B: backends.API, Key: key}
 	client.V2CoreAccountSessions = &v2CoreAccountSessionService{B: backends.API, Key: key}
+	client.V2CoreAccountsMerges = &v2CoreAccountsMergeService{B: backends.API, Key: key}
 	client.V2CoreAccountsPersons = &v2CoreAccountsPersonService{B: backends.API, Key: key}
 	client.V2CoreAccountsPersonTokens = &v2CoreAccountsPersonTokenService{B: backends.API, Key: key}
 	client.V2CoreAccountTokens = &v2CoreAccountTokenService{B: backends.API, Key: key}
@@ -975,6 +983,7 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2CoreHealthAlertsHistories = &v2CoreHealthAlertsHistoryService{B: backends.API, Key: key}
 	client.V2CoreVaultGBBankAccounts = &v2CoreVaultGBBankAccountService{B: backends.API, Key: key}
 	client.V2CoreVaultNetworkTokens = &v2CoreVaultNetworkTokenService{B: backends.API, Key: key}
+	client.V2CoreVaultOutboundRoutes = &v2CoreVaultOutboundRouteService{B: backends.API, Key: key}
 	client.V2CoreVaultUSBankAccounts = &v2CoreVaultUSBankAccountService{B: backends.API, Key: key}
 	client.V2DataAnalyticsMetricQueries = &v2DataAnalyticsMetricQueryService{B: backends.API, Key: key}
 	client.V2DataOperations = &v2DataOperationService{B: backends.API, Key: key}

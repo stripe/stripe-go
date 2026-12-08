@@ -48,6 +48,12 @@ type EventNotificationHandler struct {
 	webhookSecret string
 }
 
+// Format implements [fmt.Formatter] for values and pointers so printing the
+// handler with fmt or slog's TextHandler doesn't write out its signing secret.
+func (h EventNotificationHandler) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.EventNotificationHandler{...}")
+}
+
 func NewEventNotificationHandler(client *Client, webhookSecret string, fallbackCallback FallbackCallbackFunc) *EventNotificationHandler {
 	if strings.Trim(webhookSecret, " \t\r\n\f\v") == "" {
 		panic("webhookSecret must be a non-empty string")
@@ -1974,6 +1980,36 @@ func (h *eventNotificationHandlerBase) OnV2CoreAccountLinkReturned(callback func
 	return registerTypedHandler(h, "v2.core.account_link.returned", callback)
 }
 
+// OnV2CoreAccountMergeCreated registers a callback to handle notifications about the "v2.core.account_merge.created" event.
+func (h *eventNotificationHandlerBase) OnV2CoreAccountMergeCreated(callback func(ctx context.Context, notif *V2CoreAccountMergeCreatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v2.core.account_merge.created", callback)
+}
+
+// OnV2CoreAccountMergeFailed registers a callback to handle notifications about the "v2.core.account_merge.failed" event.
+func (h *eventNotificationHandlerBase) OnV2CoreAccountMergeFailed(callback func(ctx context.Context, notif *V2CoreAccountMergeFailedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v2.core.account_merge.failed", callback)
+}
+
+// OnV2CoreAccountMergePending registers a callback to handle notifications about the "v2.core.account_merge.pending" event.
+func (h *eventNotificationHandlerBase) OnV2CoreAccountMergePending(callback func(ctx context.Context, notif *V2CoreAccountMergePendingEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v2.core.account_merge.pending", callback)
+}
+
+// OnV2CoreAccountMergeReverted registers a callback to handle notifications about the "v2.core.account_merge.reverted" event.
+func (h *eventNotificationHandlerBase) OnV2CoreAccountMergeReverted(callback func(ctx context.Context, notif *V2CoreAccountMergeRevertedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v2.core.account_merge.reverted", callback)
+}
+
+// OnV2CoreAccountMergeSucceeded registers a callback to handle notifications about the "v2.core.account_merge.succeeded" event.
+func (h *eventNotificationHandlerBase) OnV2CoreAccountMergeSucceeded(callback func(ctx context.Context, notif *V2CoreAccountMergeSucceededEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v2.core.account_merge.succeeded", callback)
+}
+
+// OnV2CoreAccountMergeUpdated registers a callback to handle notifications about the "v2.core.account_merge.updated" event.
+func (h *eventNotificationHandlerBase) OnV2CoreAccountMergeUpdated(callback func(ctx context.Context, notif *V2CoreAccountMergeUpdatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v2.core.account_merge.updated", callback)
+}
+
 // OnV2CoreAccountPersonCreated registers a callback to handle notifications about the "v2.core.account_person.created" event.
 func (h *eventNotificationHandlerBase) OnV2CoreAccountPersonCreated(callback func(ctx context.Context, notif *V2CoreAccountPersonCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v2.core.account_person.created", callback)
@@ -2316,6 +2352,24 @@ func (h *eventNotificationHandlerBase) OnV2CoreVaultNetworkTokenDetailsUpdated(c
 func (h *eventNotificationHandlerBase) OnV2CoreVaultNetworkTokenSuspended(callback func(ctx context.Context, notif *V2CoreVaultNetworkTokenSuspendedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
 		h, "v2.core.vault.network_token.suspended", callback)
+}
+
+// OnV2CoreVaultOutboundRouteCreated registers a callback to handle notifications about the "v2.core.vault.outbound_route.created" event.
+func (h *eventNotificationHandlerBase) OnV2CoreVaultOutboundRouteCreated(callback func(ctx context.Context, notif *V2CoreVaultOutboundRouteCreatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.core.vault.outbound_route.created", callback)
+}
+
+// OnV2CoreVaultOutboundRouteDeleted registers a callback to handle notifications about the "v2.core.vault.outbound_route.deleted" event.
+func (h *eventNotificationHandlerBase) OnV2CoreVaultOutboundRouteDeleted(callback func(ctx context.Context, notif *V2CoreVaultOutboundRouteDeletedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.core.vault.outbound_route.deleted", callback)
+}
+
+// OnV2CoreVaultOutboundRouteUpdated registers a callback to handle notifications about the "v2.core.vault.outbound_route.updated" event.
+func (h *eventNotificationHandlerBase) OnV2CoreVaultOutboundRouteUpdated(callback func(ctx context.Context, notif *V2CoreVaultOutboundRouteUpdatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.core.vault.outbound_route.updated", callback)
 }
 
 // OnV2DataQueryRunCreated registers a callback to handle notifications about the "v2.data.query_run.created" event.

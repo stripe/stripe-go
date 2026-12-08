@@ -16712,6 +16712,103 @@ func TestV2CoreAccountPost5Client(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestV2CoreAccountPost6Service(t *testing.T) {
+	params := &stripe.V2CoreAccountUpdateTaxInformationRequirementsParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/update_tax_information_requirements", params, "{\"object\":\"v2.core.account_tax_information_requirements_update_result\",\"livemode\":true,\"success\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreAccounts.UpdateTaxInformationRequirements(
+		"id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountPost6Client(t *testing.T) {
+	params := &stripe.V2CoreAccountUpdateTaxInformationRequirementsParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/update_tax_information_requirements", params, "{\"object\":\"v2.core.account_tax_information_requirements_update_result\",\"livemode\":true,\"success\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreAccounts.UpdateTaxInformationRequirements(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountsMergePostService(t *testing.T) {
+	params := &stripe.V2CoreAccountsMergeParams{
+		Source: &stripe.V2CoreAccountsMergeSourceParams{
+			Customer: stripe.String("customer"),
+			Type:     stripe.String("customer"),
+		},
+		AccountID: stripe.String("account_id_123"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/account_id_123/merges", params, "{\"object\":\"v2.core.account_merge\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"populate_null_target_fields_from_source\":true,\"source\":{\"customer\":\"customer\",\"type\":\"customer\"},\"status\":\"reverted\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreAccountsMerges.New(params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountsMergePostClient(t *testing.T) {
+	params := &stripe.V2CoreAccountsMergeCreateParams{
+		Source: &stripe.V2CoreAccountsMergeCreateSourceParams{
+			Customer: stripe.String("customer"),
+			Type:     stripe.String("customer"),
+		},
+		AccountID: stripe.String("account_id_123"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/account_id_123/merges", params, "{\"object\":\"v2.core.account_merge\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"populate_null_target_fields_from_source\":true,\"source\":{\"customer\":\"customer\",\"type\":\"customer\"},\"status\":\"reverted\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreAccountsMerges.Create(context.TODO(), params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountsMergeGetService(t *testing.T) {
+	params := &stripe.V2CoreAccountsMergeParams{
+		AccountID: stripe.String("account_id_123"),
+	}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/core/accounts/account_id_123/merges/id_123", params, "{\"object\":\"v2.core.account_merge\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"populate_null_target_fields_from_source\":true,\"source\":{\"customer\":\"customer\",\"type\":\"customer\"},\"status\":\"reverted\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreAccountsMerges.Get("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountsMergeGetClient(t *testing.T) {
+	params := &stripe.V2CoreAccountsMergeRetrieveParams{
+		AccountID: stripe.String("account_id_123"),
+	}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/core/accounts/account_id_123/merges/id_123", params, "{\"object\":\"v2.core.account_merge\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"populate_null_target_fields_from_source\":true,\"source\":{\"customer\":\"customer\",\"type\":\"customer\"},\"status\":\"reverted\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreAccountsMerges.Retrieve(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
 func TestV2CoreAccountsPersonGetService(t *testing.T) {
 	params := &stripe.V2CoreAccountsPersonListParams{
 		AccountID: stripe.String("account_id_123"),
@@ -18437,6 +18534,151 @@ func TestV2CoreVaultNetworkTokenPost3Client(t *testing.T) {
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
 	result, err := sc.V2CoreVaultNetworkTokens.GenerateCryptogram(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreVaultOutboundRouteGetService(t *testing.T) {
+	params := &stripe.V2CoreVaultOutboundRouteListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/core/vault/outbound_routes", params, "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result := sc.V2CoreVaultOutboundRoutes.All(params)
+	assert.NotNil(t, result)
+}
+
+func TestV2CoreVaultOutboundRouteGetClient(t *testing.T) {
+	params := &stripe.V2CoreVaultOutboundRouteListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/core/vault/outbound_routes", params, "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result := sc.V2CoreVaultOutboundRoutes.List(context.TODO(), params)
+	assert.NotNil(t, result)
+}
+
+func TestV2CoreVaultOutboundRoutePostService(t *testing.T) {
+	params := &stripe.V2CoreVaultOutboundRouteParams{
+		ContentType: stripe.String("FORM_URLENCODED"),
+		Host:        stripe.String("host"),
+		Name:        stripe.String("name"),
+		Operation: &stripe.V2CoreVaultOutboundRouteOperationParams{
+			Type: stripe.String("POST"),
+		},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/vault/outbound_routes", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreVaultOutboundRoutes.New(params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreVaultOutboundRoutePostClient(t *testing.T) {
+	params := &stripe.V2CoreVaultOutboundRouteCreateParams{
+		ContentType: stripe.String("FORM_URLENCODED"),
+		Host:        stripe.String("host"),
+		Name:        stripe.String("name"),
+		Operation: &stripe.V2CoreVaultOutboundRouteCreateOperationParams{
+			Type: stripe.String("POST"),
+		},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/vault/outbound_routes", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreVaultOutboundRoutes.Create(context.TODO(), params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreVaultOutboundRouteDeleteService(t *testing.T) {
+	params := &stripe.V2CoreVaultOutboundRouteParams{}
+	testServer := MockServer(
+		t, http.MethodDelete, "/v2/core/vault/outbound_routes/id_123", params, "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreVaultOutboundRoutes.Del("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreVaultOutboundRouteDeleteClient(t *testing.T) {
+	params := &stripe.V2CoreVaultOutboundRouteDeleteParams{}
+	testServer := MockServer(
+		t, http.MethodDelete, "/v2/core/vault/outbound_routes/id_123", params, "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreVaultOutboundRoutes.Delete(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreVaultOutboundRouteGet2Service(t *testing.T) {
+	params := &stripe.V2CoreVaultOutboundRouteParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreVaultOutboundRoutes.Get("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreVaultOutboundRouteGet2Client(t *testing.T) {
+	params := &stripe.V2CoreVaultOutboundRouteRetrieveParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreVaultOutboundRoutes.Retrieve(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreVaultOutboundRoutePost2Service(t *testing.T) {
+	params := &stripe.V2CoreVaultOutboundRouteParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreVaultOutboundRoutes.Update("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreVaultOutboundRoutePost2Client(t *testing.T) {
+	params := &stripe.V2CoreVaultOutboundRouteUpdateParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreVaultOutboundRoutes.Update(
 		context.TODO(), "id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)

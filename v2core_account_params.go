@@ -1341,6 +1341,26 @@ type V2CoreAccountConfigurationMerchantCapabilitiesPaycoPaymentsParams struct {
 }
 
 // Parameter to request psp_migration protection.
+type V2CoreAccountConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountConfigurationMerchantCapabilitiesPaymentInstructionProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Allows an eligible account to perform Billing operations that facilitate money movement.
+type V2CoreAccountConfigurationMerchantCapabilitiesPaymentInstructionParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountConfigurationMerchantCapabilitiesPaymentInstructionProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
 type V2CoreAccountConfigurationMerchantCapabilitiesPayNowPaymentsProtectionsPspMigrationParams struct {
 	// To request a protection, pass true.
 	Requested *bool `form:"requested" json:"requested"`
@@ -1880,6 +1900,8 @@ type V2CoreAccountConfigurationMerchantCapabilitiesParams struct {
 	PayByBankPayments *V2CoreAccountConfigurationMerchantCapabilitiesPayByBankPaymentsParams `form:"pay_by_bank_payments" json:"pay_by_bank_payments,omitempty"`
 	// Allow the merchant to process PAYCO payments.
 	PaycoPayments *V2CoreAccountConfigurationMerchantCapabilitiesPaycoPaymentsParams `form:"payco_payments" json:"payco_payments,omitempty"`
+	// Allows an eligible account to perform Billing operations that facilitate money movement.
+	PaymentInstruction *V2CoreAccountConfigurationMerchantCapabilitiesPaymentInstructionParams `form:"payment_instruction" json:"payment_instruction,omitempty"`
 	// Allow the merchant to process PayNow payments.
 	PayNowPayments *V2CoreAccountConfigurationMerchantCapabilitiesPayNowPaymentsParams `form:"paynow_payments" json:"paynow_payments,omitempty"`
 	// Allow the merchant to process PayPay payments.
@@ -3056,6 +3078,46 @@ type V2CoreAccountConfigurationMoneyManagerCapabilitiesBusinessStorageParams str
 }
 
 // Parameter to request psp_migration protection.
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can receive consumer storage-type funds on Stripe in EUR.
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can receive consumer storage-type funds on Stripe in GBP.
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
 type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUSDProtectionsPspMigrationParams struct {
 	// To request a protection, pass true.
 	Requested *bool `form:"requested" json:"requested"`
@@ -3097,10 +3159,54 @@ type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsd
 
 // Can receive consumer storage-type funds on Stripe.
 type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundParams struct {
+	// Can receive consumer storage-type funds on Stripe in EUR.
+	EUR *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURParams `form:"eur" json:"eur,omitempty"`
+	// Can receive consumer storage-type funds on Stripe in GBP.
+	GBP *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPParams `form:"gbp" json:"gbp,omitempty"`
 	// Can receive consumer storage-type funds on Stripe in USD.
 	USD *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUSDParams `form:"usd" json:"usd,omitempty"`
 	// Can receive consumer storage-type funds on Stripe in USDC.
 	Usdc *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcParams `form:"usdc" json:"usdc,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can send consumer storage-type funds on Stripe in EUR.
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can send consumer storage-type funds on Stripe in GBP.
+type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
 }
 
 // Parameter to request psp_migration protection.
@@ -3145,6 +3251,10 @@ type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUs
 
 // Can send consumer storage-type funds on Stripe.
 type V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundParams struct {
+	// Can send consumer storage-type funds on Stripe in EUR.
+	EUR *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURParams `form:"eur" json:"eur,omitempty"`
+	// Can send consumer storage-type funds on Stripe in GBP.
+	GBP *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPParams `form:"gbp" json:"gbp,omitempty"`
 	// Can send consumer storage-type funds on Stripe in USD.
 	USD *V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUSDParams `form:"usd" json:"usd,omitempty"`
 	// Can send consumer storage-type funds on Stripe in USDC.
@@ -4891,11 +5001,11 @@ type V2CoreAccountIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -6274,6 +6384,25 @@ type V2CoreAccountUnrejectParams struct {
 	Include []*string `form:"include" json:"include,omitempty"`
 }
 
+// W-8/W-9 collection options. Requires a recipient configuration when provided.
+// Omitting these options leaves enrollment and tax information requests unchanged.
+type V2CoreAccountUpdateTaxInformationRequirementsUSW8OrW9Params struct {
+	// Whether to block payouts until collection is complete. Defaults to false; currently has no effect.
+	BlockPayouts *bool `form:"block_payouts" json:"block_payouts,omitempty"`
+	// Whether to enroll in W-8/W-9 collection. Setting this to true creates or reuses a tax information request.
+	// Setting this to false disables enrollment and discards a pending request, preserving completed requests.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+// Requesting collection is not supported for Accounts with a merchant configuration.
+type V2CoreAccountUpdateTaxInformationRequirementsParams struct {
+	Params `form:"*"`
+	// W-8/W-9 collection options. Requires a recipient configuration when provided.
+	// Omitting these options leaves enrollment and tax information requests unchanged.
+	USW8OrW9 *V2CoreAccountUpdateTaxInformationRequirementsUSW8OrW9Params `form:"us_w8_or_w9" json:"us_w8_or_w9,omitempty"`
+}
+
 // Parameter to request psp_migration protection.
 type V2CoreAccountCreateConfigurationCardCreatorCapabilitiesCommercialCelticChargeCardProtectionsPspMigrationParams struct {
 	// To request a protection, pass true.
@@ -7579,6 +7708,26 @@ type V2CoreAccountCreateConfigurationMerchantCapabilitiesPaycoPaymentsParams str
 }
 
 // Parameter to request psp_migration protection.
+type V2CoreAccountCreateConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountCreateConfigurationMerchantCapabilitiesPaymentInstructionProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountCreateConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Allows an eligible account to perform Billing operations that facilitate money movement.
+type V2CoreAccountCreateConfigurationMerchantCapabilitiesPaymentInstructionParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountCreateConfigurationMerchantCapabilitiesPaymentInstructionProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Parameter to request psp_migration protection.
 type V2CoreAccountCreateConfigurationMerchantCapabilitiesPayNowPaymentsProtectionsPspMigrationParams struct {
 	// To request a protection, pass true.
 	Requested *bool `form:"requested" json:"requested"`
@@ -8118,6 +8267,8 @@ type V2CoreAccountCreateConfigurationMerchantCapabilitiesParams struct {
 	PayByBankPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesPayByBankPaymentsParams `form:"pay_by_bank_payments" json:"pay_by_bank_payments,omitempty"`
 	// Allow the merchant to process PAYCO payments.
 	PaycoPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesPaycoPaymentsParams `form:"payco_payments" json:"payco_payments,omitempty"`
+	// Allows an eligible account to perform Billing operations that facilitate money movement.
+	PaymentInstruction *V2CoreAccountCreateConfigurationMerchantCapabilitiesPaymentInstructionParams `form:"payment_instruction" json:"payment_instruction,omitempty"`
 	// Allow the merchant to process PayNow payments.
 	PayNowPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesPayNowPaymentsParams `form:"paynow_payments" json:"paynow_payments,omitempty"`
 	// Allow the merchant to process PayPay payments.
@@ -9292,6 +9443,46 @@ type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesBusinessStoragePara
 }
 
 // Parameter to request psp_migration protection.
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can receive consumer storage-type funds on Stripe in EUR.
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Parameter to request psp_migration protection.
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can receive consumer storage-type funds on Stripe in GBP.
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Parameter to request psp_migration protection.
 type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUSDProtectionsPspMigrationParams struct {
 	// To request a protection, pass true.
 	Requested *bool `form:"requested" json:"requested"`
@@ -9333,10 +9524,54 @@ type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInbo
 
 // Can receive consumer storage-type funds on Stripe.
 type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundParams struct {
+	// Can receive consumer storage-type funds on Stripe in EUR.
+	EUR *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURParams `form:"eur" json:"eur,omitempty"`
+	// Can receive consumer storage-type funds on Stripe in GBP.
+	GBP *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPParams `form:"gbp" json:"gbp,omitempty"`
 	// Can receive consumer storage-type funds on Stripe in USD.
 	USD *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUSDParams `form:"usd" json:"usd,omitempty"`
 	// Can receive consumer storage-type funds on Stripe in USDC.
 	Usdc *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcParams `form:"usdc" json:"usdc,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can send consumer storage-type funds on Stripe in EUR.
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Parameter to request psp_migration protection.
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can send consumer storage-type funds on Stripe in GBP.
+type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested"`
 }
 
 // Parameter to request psp_migration protection.
@@ -9381,6 +9616,10 @@ type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutb
 
 // Can send consumer storage-type funds on Stripe.
 type V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundParams struct {
+	// Can send consumer storage-type funds on Stripe in EUR.
+	EUR *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURParams `form:"eur" json:"eur,omitempty"`
+	// Can send consumer storage-type funds on Stripe in GBP.
+	GBP *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPParams `form:"gbp" json:"gbp,omitempty"`
 	// Can send consumer storage-type funds on Stripe in USD.
 	USD *V2CoreAccountCreateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUSDParams `form:"usd" json:"usd,omitempty"`
 	// Can send consumer storage-type funds on Stripe in USDC.
@@ -11121,11 +11360,11 @@ type V2CoreAccountCreateIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountCreateIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -13786,6 +14025,26 @@ type V2CoreAccountUpdateConfigurationMerchantCapabilitiesPaycoPaymentsParams str
 }
 
 // Parameter to request psp_migration protection.
+type V2CoreAccountUpdateConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountUpdateConfigurationMerchantCapabilitiesPaymentInstructionProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountUpdateConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Allows an eligible account to perform Billing operations that facilitate money movement.
+type V2CoreAccountUpdateConfigurationMerchantCapabilitiesPaymentInstructionParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountUpdateConfigurationMerchantCapabilitiesPaymentInstructionProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
 type V2CoreAccountUpdateConfigurationMerchantCapabilitiesPayNowPaymentsProtectionsPspMigrationParams struct {
 	// To request a protection, pass true.
 	Requested *bool `form:"requested" json:"requested"`
@@ -14325,6 +14584,8 @@ type V2CoreAccountUpdateConfigurationMerchantCapabilitiesParams struct {
 	PayByBankPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesPayByBankPaymentsParams `form:"pay_by_bank_payments" json:"pay_by_bank_payments,omitempty"`
 	// Allow the merchant to process PAYCO payments.
 	PaycoPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesPaycoPaymentsParams `form:"payco_payments" json:"payco_payments,omitempty"`
+	// Allows an eligible account to perform Billing operations that facilitate money movement.
+	PaymentInstruction *V2CoreAccountUpdateConfigurationMerchantCapabilitiesPaymentInstructionParams `form:"payment_instruction" json:"payment_instruction,omitempty"`
 	// Allow the merchant to process PayNow payments.
 	PayNowPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesPayNowPaymentsParams `form:"paynow_payments" json:"paynow_payments,omitempty"`
 	// Allow the merchant to process PayPay payments.
@@ -15501,6 +15762,46 @@ type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesBusinessStoragePara
 }
 
 // Parameter to request psp_migration protection.
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can receive consumer storage-type funds on Stripe in EUR.
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can receive consumer storage-type funds on Stripe in GBP.
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
 type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUSDProtectionsPspMigrationParams struct {
 	// To request a protection, pass true.
 	Requested *bool `form:"requested" json:"requested"`
@@ -15542,10 +15843,54 @@ type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInbo
 
 // Can receive consumer storage-type funds on Stripe.
 type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundParams struct {
+	// Can receive consumer storage-type funds on Stripe in EUR.
+	EUR *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEURParams `form:"eur" json:"eur,omitempty"`
+	// Can receive consumer storage-type funds on Stripe in GBP.
+	GBP *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGBPParams `form:"gbp" json:"gbp,omitempty"`
 	// Can receive consumer storage-type funds on Stripe in USD.
 	USD *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUSDParams `form:"usd" json:"usd,omitempty"`
 	// Can receive consumer storage-type funds on Stripe in USDC.
 	Usdc *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcParams `form:"usdc" json:"usdc,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can send consumer storage-type funds on Stripe in EUR.
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Can send consumer storage-type funds on Stripe in GBP.
+type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
 }
 
 // Parameter to request psp_migration protection.
@@ -15590,6 +15935,10 @@ type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutb
 
 // Can send consumer storage-type funds on Stripe.
 type V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundParams struct {
+	// Can send consumer storage-type funds on Stripe in EUR.
+	EUR *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEURParams `form:"eur" json:"eur,omitempty"`
+	// Can send consumer storage-type funds on Stripe in GBP.
+	GBP *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGBPParams `form:"gbp" json:"gbp,omitempty"`
 	// Can send consumer storage-type funds on Stripe in USD.
 	USD *V2CoreAccountUpdateConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUSDParams `form:"usd" json:"usd,omitempty"`
 	// Can send consumer storage-type funds on Stripe in USDC.
@@ -17336,11 +17685,11 @@ type V2CoreAccountUpdateIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountUpdateIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`

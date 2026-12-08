@@ -153,7 +153,7 @@ type EntitlementsFeature struct {
 	Active bool `json:"active"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// A unique key you provide as your own system identifier. This may be up to 80 characters.
 	LookupKey string `json:"lookup_key"`

@@ -105,11 +105,25 @@ type IssuingCardShippingCarrier string
 
 // List of values that IssuingCardShippingCarrier can take
 const (
-	IssuingCardShippingCarrierCorreos   IssuingCardShippingCarrier = "correos"
-	IssuingCardShippingCarrierDHL       IssuingCardShippingCarrier = "dhl"
-	IssuingCardShippingCarrierFedEx     IssuingCardShippingCarrier = "fedex"
-	IssuingCardShippingCarrierRoyalMail IssuingCardShippingCarrier = "royal_mail"
-	IssuingCardShippingCarrierUSPS      IssuingCardShippingCarrier = "usps"
+	IssuingCardShippingCarrierAustraliaPost IssuingCardShippingCarrier = "australia_post"
+	IssuingCardShippingCarrierCorreos       IssuingCardShippingCarrier = "correos"
+	IssuingCardShippingCarrierDHL           IssuingCardShippingCarrier = "dhl"
+	IssuingCardShippingCarrierFedEx         IssuingCardShippingCarrier = "fedex"
+	IssuingCardShippingCarrierRoyalMail     IssuingCardShippingCarrier = "royal_mail"
+	IssuingCardShippingCarrierUSPS          IssuingCardShippingCarrier = "usps"
+)
+
+// What the carrier reported.
+type IssuingCardShippingLatestTrackingEventEventType string
+
+// List of values that IssuingCardShippingLatestTrackingEventEventType can take
+const (
+	IssuingCardShippingLatestTrackingEventEventTypeArrivedAtFacility IssuingCardShippingLatestTrackingEventEventType = "arrived_at_facility"
+	IssuingCardShippingLatestTrackingEventEventTypeDeliveryInferred  IssuingCardShippingLatestTrackingEventEventType = "delivery_inferred"
+	IssuingCardShippingLatestTrackingEventEventTypeDepartedFacility  IssuingCardShippingLatestTrackingEventEventType = "departed_facility"
+	IssuingCardShippingLatestTrackingEventEventTypeOutForDelivery    IssuingCardShippingLatestTrackingEventEventType = "out_for_delivery"
+	IssuingCardShippingLatestTrackingEventEventTypeProcessing        IssuingCardShippingLatestTrackingEventEventType = "processing"
+	IssuingCardShippingLatestTrackingEventEventTypeReceived          IssuingCardShippingLatestTrackingEventEventType = "received"
 )
 
 // Shipment service, such as `standard` or `express`.
@@ -803,6 +817,28 @@ type IssuingCardShippingCustoms struct {
 	EORINumber string `json:"eori_number"`
 }
 
+// Where the carrier reports the event occurred, when known.
+type IssuingCardShippingLatestTrackingEventLocation struct {
+	// City of the carrier facility, when the carrier reports one.
+	City string `json:"city"`
+	// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+	Country string `json:"country"`
+	// ZIP or postal code of the carrier facility. For `delivery_inferred`, the destination postal code.
+	PostalCode string `json:"postal_code"`
+	// State, county, province, or region of the carrier facility, when the carrier reports one.
+	State string `json:"state"`
+}
+
+// The most recent tracking event the carrier reported for the current shipment. Tracking events are observations reported by the carrier and do not change `status`.
+type IssuingCardShippingLatestTrackingEvent struct {
+	// What the carrier reported.
+	EventType IssuingCardShippingLatestTrackingEventEventType `json:"event_type"`
+	// Where the carrier reports the event occurred, when known.
+	Location *IssuingCardShippingLatestTrackingEventLocation `json:"location"`
+	// Time at which the carrier reports the event occurred.
+	OccurredAt int64 `json:"occurred_at"`
+}
+
 // Where and how the card will be shipped.
 type IssuingCardShipping struct {
 	Address *Address `json:"address"`
@@ -818,6 +854,8 @@ type IssuingCardShipping struct {
 	DeliveredAt int64 `json:"delivered_at"`
 	// A unix timestamp representing a best estimate of when the card will be delivered.
 	ETA int64 `json:"eta"`
+	// The most recent tracking event the carrier reported for the current shipment. Tracking events are observations reported by the carrier and do not change `status`.
+	LatestTrackingEvent *IssuingCardShippingLatestTrackingEvent `json:"latest_tracking_event,omitempty"`
 	// Recipient name.
 	Name string `json:"name"`
 	// The phone number of the receiver of the shipment. Our courier partners will use this number to contact you in the event of card delivery issues. For individual shipments to the EU/UK, if this field is empty, we will provide them with the phone number provided when the cardholder was initially created.
@@ -924,7 +962,7 @@ type IssuingCard struct {
 	LatestFraudWarning *IssuingCardLatestFraudWarning `json:"latest_fraud_warning"`
 	// Rules that control the lifecycle of this card, such as automatic cancellation. Refer to our [documentation](https://docs.stripe.com/issuing/controls/lifecycle-controls) for more details.
 	LifecycleControls *IssuingCardLifecycleControls `json:"lifecycle_controls"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

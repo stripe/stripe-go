@@ -8,11 +8,21 @@ package stripe
 
 import "github.com/shopspring/decimal"
 
+// Whether the term supplies the source price or an applied override.
+type InvoiceLineItemParentContractDetailsTermRole string
+
+// List of values that InvoiceLineItemParentContractDetailsTermRole can take
+const (
+	InvoiceLineItemParentContractDetailsTermRoleOverride InvoiceLineItemParentContractDetailsTermRole = "override"
+	InvoiceLineItemParentContractDetailsTermRoleSource   InvoiceLineItemParentContractDetailsTermRole = "source"
+)
+
 // The type of parent that generated this line item
 type InvoiceLineItemParentType string
 
 // List of values that InvoiceLineItemParentType can take
 const (
+	InvoiceLineItemParentTypeContractDetails                InvoiceLineItemParentType = "contract_details"
 	InvoiceLineItemParentTypeInvoiceItemDetails             InvoiceLineItemParentType = "invoice_item_details"
 	InvoiceLineItemParentTypePricingPlanSubscriptionDetails InvoiceLineItemParentType = "pricing_plan_subscription_details"
 	InvoiceLineItemParentTypeRateCardSubscriptionDetails    InvoiceLineItemParentType = "rate_card_subscription_details"
@@ -527,6 +537,24 @@ type InvoiceLineItemMarginAmount struct {
 	Margin *Margin `json:"margin"`
 }
 
+// The saved source term followed by applied override terms, or null when references were not recorded.
+type InvoiceLineItemParentContractDetailsTerm struct {
+	// Whether the term supplies the source price or an applied override.
+	Role InvoiceLineItemParentContractDetailsTermRole `json:"role"`
+	// The contract term applied to this item.
+	Term string `json:"term"`
+}
+
+// Details about the contract that generated this line item
+type InvoiceLineItemParentContractDetails struct {
+	// The contract that generated this line item
+	Contract string `json:"contract"`
+	// The invoice item that generated this line item
+	InvoiceItem string `json:"invoice_item"`
+	// The saved source term followed by applied override terms, or null when references were not recorded.
+	Terms []*InvoiceLineItemParentContractDetailsTerm `json:"terms"`
+}
+
 // For a credit proration `line_item`, the original debit line_items to which the credit proration applies.
 type InvoiceLineItemParentInvoiceItemDetailsProrationDetailsCreditedItems struct {
 	// Invoice containing the credited invoice line items
@@ -631,6 +659,8 @@ type InvoiceLineItemParentSubscriptionItemDetails struct {
 
 // The parent that generated this line item.
 type InvoiceLineItemParent struct {
+	// Details about the contract that generated this line item
+	ContractDetails *InvoiceLineItemParentContractDetails `json:"contract_details,omitempty"`
 	// Details about the invoice item that generated this line item
 	InvoiceItemDetails *InvoiceLineItemParentInvoiceItemDetails `json:"invoice_item_details"`
 	// Details about the pricing plan subscription that generated this line item
@@ -754,7 +784,7 @@ type InvoiceLineItem struct {
 	ID string `json:"id"`
 	// The ID of the invoice that contains this line item.
 	Invoice string `json:"invoice"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The amount of margin calculated per margin for this line item.
 	MarginAmounts []*InvoiceLineItemMarginAmount `json:"margin_amounts,omitempty"`

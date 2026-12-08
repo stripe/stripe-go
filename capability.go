@@ -78,7 +78,8 @@ func (p *CapabilityListParams) AddExpand(f string) {
 
 // Retrieves information about the specified Account Capability.
 type CapabilityParams struct {
-	Params  `form:"*"`
+	Params `form:"*"`
+	// Unique identifier for the object.
 	Account *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -95,7 +96,8 @@ func (p *CapabilityParams) AddExpand(f string) {
 
 // Retrieves information about the specified Account Capability.
 type CapabilityRetrieveParams struct {
-	Params  `form:"*"`
+	Params `form:"*"`
+	// Unique identifier for the object.
 	Account *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -108,7 +110,8 @@ func (p *CapabilityRetrieveParams) AddExpand(f string) {
 
 // Updates an existing Account Capability. Request or remove a capability by updating its requested parameter.
 type CapabilityUpdateParams struct {
-	Params  `form:"*"`
+	Params `form:"*"`
+	// Unique identifier for the object.
 	Account *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`

@@ -608,6 +608,8 @@ type IdentityVerificationReportEmail struct {
 	ObservedDomainTenureDays float64 `json:"observed_domain_tenure_days,omitempty"`
 	// The observed number of days the email address has existed.
 	ObservedEmailTenureDays float64 `json:"observed_email_tenure_days,omitempty"`
+	// Whether ownership of the email address has been verified.
+	OwnershipVerified bool `json:"ownership_verified,omitempty"`
 	// Confidence that the provided phone matches the email records.
 	PhoneMatchConfidence IdentityVerificationReportEmailPhoneMatchConfidence `json:"phone_match_confidence,omitempty"`
 	// Status of this `email` check.
@@ -687,6 +689,8 @@ type IdentityVerificationReportPhone struct {
 	NameMatchConfidence IdentityVerificationReportPhoneNameMatchConfidence `json:"name_match_confidence,omitempty"`
 	// The observed number of days the person has owned the phone number.
 	ObservedPhoneTenureDays float64 `json:"observed_phone_tenure_days,omitempty"`
+	// Whether ownership of the phone number has been verified.
+	OwnershipVerified bool `json:"ownership_verified,omitempty"`
 	// Phone to be verified.
 	Phone string `json:"phone"`
 	// Status of this `phone` check.
@@ -844,7 +848,7 @@ type IdentityVerificationReport struct {
 	ID string `json:"id"`
 	// Result from an id_number check
 	IDNumber *IdentityVerificationReportIDNumber `json:"id_number,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object  string                             `json:"object"`

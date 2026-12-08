@@ -104,6 +104,17 @@ const (
 	InvoiceIssuerTypeSelf        InvoiceIssuerType = "self"
 )
 
+// The reason the contract generated this invoice.
+type InvoiceParentContractDetailsBillingReason string
+
+// List of values that InvoiceParentContractDetailsBillingReason can take
+const (
+	InvoiceParentContractDetailsBillingReasonActivate InvoiceParentContractDetailsBillingReason = "activate"
+	InvoiceParentContractDetailsBillingReasonCancel   InvoiceParentContractDetailsBillingReason = "cancel"
+	InvoiceParentContractDetailsBillingReasonCycle    InvoiceParentContractDetailsBillingReason = "cycle"
+	InvoiceParentContractDetailsBillingReasonUpdate   InvoiceParentContractDetailsBillingReason = "update"
+)
+
 // The payment collection behavior for this subscription while paused.
 type InvoiceParentSubscriptionDetailsPauseCollectionBehavior string
 
@@ -120,6 +131,7 @@ type InvoiceParentType string
 // List of values that InvoiceParentType can take
 const (
 	InvoiceParentTypeBillingGroupDetails InvoiceParentType = "billing_group_details"
+	InvoiceParentTypeContractDetails     InvoiceParentType = "contract_details"
 	InvoiceParentTypeQuoteDetails        InvoiceParentType = "quote_details"
 	InvoiceParentTypeScheduleDetails     InvoiceParentType = "schedule_details"
 	InvoiceParentTypeSubscriptionDetails InvoiceParentType = "subscription_details"
@@ -347,6 +359,7 @@ const (
 	InvoicePaymentSettingsPaymentMethodTypeSofort             InvoicePaymentSettingsPaymentMethodType = "sofort"
 	InvoicePaymentSettingsPaymentMethodTypeStripeBalance      InvoicePaymentSettingsPaymentMethodType = "stripe_balance"
 	InvoicePaymentSettingsPaymentMethodTypeSwish              InvoicePaymentSettingsPaymentMethodType = "swish"
+	InvoicePaymentSettingsPaymentMethodTypeTossPay            InvoicePaymentSettingsPaymentMethodType = "toss_pay"
 	InvoicePaymentSettingsPaymentMethodTypeTouchNGo           InvoicePaymentSettingsPaymentMethodType = "touch_n_go"
 	InvoicePaymentSettingsPaymentMethodTypeTruemoney          InvoicePaymentSettingsPaymentMethodType = "truemoney"
 	InvoicePaymentSettingsPaymentMethodTypeTWINT              InvoicePaymentSettingsPaymentMethodType = "twint"
@@ -1131,6 +1144,8 @@ type InvoiceListParams struct {
 	BillingGroup *string `form:"billing_group" json:"billing_group,omitempty"`
 	// The collection method of the invoice to retrieve. Either `charge_automatically` or `send_invoice`.
 	CollectionMethod *string `form:"collection_method" json:"collection_method,omitempty"`
+	// Only return invoices for the contract specified by this contract ID.
+	Contract *string `form:"contract" json:"contract,omitempty"`
 	// Only return invoices that were created during the given date interval.
 	Created *int64 `form:"created" json:"created,omitempty"`
 	// Only return invoices that were created during the given date interval.
@@ -1603,7 +1618,7 @@ func (p *InvoiceRemoveLinesParams) AddExpand(f string) {
 
 // Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
 //
-// Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+// Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
 type InvoiceSendInvoiceParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -3344,7 +3359,7 @@ func (p *InvoiceCreatePreviewScheduleDetailsParams) AddUnsetField(field InvoiceC
 
 // For new subscriptions, a future timestamp to anchor the subscription's [billing cycle](https://docs.stripe.com/subscriptions/billing-cycle). This is used to determine the date of the first full invoice, and, for plans with `month` or `year` intervals, the day of the month for subsequent invoices. For existing subscriptions, the value can only be set to `now` or `unchanged`.
 type InvoiceCreatePreviewSubscriptionDetailsBillingCycleAnchorParams struct {
-	// A timestamp to use as the subscription's billing cycle anchor. Only valid when `type` is `timestamp`.
+	// A Unix timestamp to use as the subscription's billing cycle anchor in the preview. For a new subscription, the timestamp must be in the future. For an existing subscription, the timestamp must be within one price interval of the current time. If the existing subscription has multiple items, Stripe considers the smallest interval among the recurring prices in the preview. Only valid when `type` is `timestamp`.
 	Timestamp *int64 `form:"timestamp" json:"timestamp,omitempty"`
 	// Determines how the subscription's billing cycle anchor behaves for the invoice preview.
 	Type *string `form:"type" json:"type"`
@@ -5210,6 +5225,14 @@ type InvoiceParentBillingGroupDetails struct {
 	BillingGroup string `json:"billing_group"`
 }
 
+// Details about the contract that generated this invoice
+type InvoiceParentContractDetails struct {
+	// The reason the contract generated this invoice.
+	BillingReason InvoiceParentContractDetailsBillingReason `json:"billing_reason"`
+	// The contract that generated this invoice
+	Contract string `json:"contract"`
+}
+
 // Details about the quote that generated this invoice
 type InvoiceParentQuoteDetails struct {
 	// The quote that generated this invoice
@@ -5249,6 +5272,8 @@ type InvoiceParentSubscriptionDetails struct {
 type InvoiceParent struct {
 	// Details about the billing group that generated this invoice
 	BillingGroupDetails *InvoiceParentBillingGroupDetails `json:"billing_group_details,omitempty"`
+	// Details about the contract that generated this invoice
+	ContractDetails *InvoiceParentContractDetails `json:"contract_details,omitempty"`
 	// Details about the quote that generated this invoice
 	QuoteDetails *InvoiceParentQuoteDetails `json:"quote_details"`
 	// Details about the schedule that generated this invoice
@@ -5729,7 +5754,7 @@ type Invoice struct {
 	LatestRevision *Invoice `json:"latest_revision"`
 	// The individual line items that make up the invoice. `lines` is sorted as follows: (1) pending invoice items (including prorations) in reverse chronological order, (2) subscription items in reverse chronological order, and (3) invoice items added after invoice creation in chronological order.
 	Lines *InvoiceLineItemList `json:"lines"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode        bool                    `json:"livemode"`
 	ManagedPayments *InvoiceManagedPayments `json:"managed_payments,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
