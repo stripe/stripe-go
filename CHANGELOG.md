@@ -7,6 +7,45 @@ Instead, edit a corresponding `.change.md` file and run `hark build`.
 
 > This changelog only covers the **private preview** releases. Each release builds on the most recent GA release; see those notes in [the GA changelog](https://github.com/stripe/stripe-go/blob/master/CHANGELOG.md).
 
+## <a id="87-3-0-alpha-3"></a>87.3.0-alpha.3 - 2026-12-09
+* [#2507](https://github.com/stripe/stripe-go/pull/2507) Update generated code
+  * Add support for new resources `PricingExperimentAssignment`, `PricingExperiment`, `V2CoreAccountMerge`, `V2CoreAccountTaxInformationRequirementsUpdateResult`, and `V2CoreVaultOutboundRoute`
+  * Add support for `Get` and `Resolve` methods on resource `PricingExperiment`
+  * Add support for `Del`, `Get`, `List`, `New`, and `Update` methods on resource `V2CoreVaultOutboundRoute`
+  * Add support for `Get` and `New` methods on resource `V2CoreAccountMerge`
+  * Add support for `UpdateTaxInformationRequirements` method on resource `V2CoreAccount`
+  * Add support for `Country` on `CapitalFinancingOffer`
+  * Add support for `PricingExperimentAssignment` on `CheckoutSessionParams` and `CheckoutSession`
+  * Add support for `TaxRates` on `CheckoutSessionItemSubscriptionItemParams` and `CheckoutSessionItemSubscriptionItem`
+  * Add support for `PaymentRecord` on `Dispute` and `Review`
+  * Add support for `OwnershipVerified` on `IdentityVerificationReportEmail` and `IdentityVerificationReportPhone`
+  * Add support for `ContractDetails` on `InvoiceItemParent`, `InvoiceLineItemParent`, `InvoiceParent`, and `QuotePreviewInvoiceParent`
+  * Add support for new value `contract_details` on enum `InvoiceItemParent.Type`
+  * Add support for `Contract` on `InvoiceListParams`
+  * Add support for new value `contract_details` on enums `InvoiceParent.Type` and `QuotePreviewInvoiceParent.Type`
+  * Add support for new value `toss_pay` on enums `InvoicePaymentSettings.PaymentMethodTypes`, `QuotePreviewInvoicePaymentSettings.PaymentMethodTypes`, and `SubscriptionPaymentSettings.PaymentMethodTypes`
+  * Add support for new value `contract_details` on enum `InvoiceLineItemParent.Type`
+  * Add support for `AtmData` on `IssuingAuthorizationParams`
+  * Add support for `LatestTrackingEvent` on `IssuingCardShipping`
+  * Add support for new value `australia_post` on enum `IssuingCardShipping.Carrier`
+  * Add support for `FundingSourceGroup` on `PaymentAttemptRecordPaymentMethodDetailsCardWalletLink` and `PaymentRecordPaymentMethodDetailsCardWalletLink`
+  * Add support for `FundingSources` on `PaymentAttemptRecordPaymentMethodDetailsLink` and `PaymentRecordPaymentMethodDetailsLink`
+  * Add support for `DerivedTransfers` on `PaymentAttemptRecordProcessorDetailsStripe` and `PaymentRecordProcessorDetailsStripe`
+  * Add support for new values `carecredit`, `getflex`, and `sezzle` on enum `PaymentLink.PaymentMethodTypes`
+  * Add support for `AdditionalDetails` on `RadarCustomerEvaluationSignalsAccountSharing`, `RadarCustomerEvaluationSignalsMultiAccounting`, and `RadarPaymentEvaluation`
+  * Add support for new value `bot` on enum `RadarPaymentEvaluation.RequestedSignals`
+  * Add support for `Bot` on `RadarPaymentEvaluationSignals`
+  * Add support for `IssuingCard` on `SharedPaymentIssuedTokenParams`
+  * Add support for `PaymentInstruction` on `V2CoreAccountConfigurationMerchantCapabilitiesParams` and `V2CoreAccountConfigurationMerchantCapabilities`
+  * Add support for `EUR` and `GBP` on `V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInboundParams`, `V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageInbound`, `V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundParams`, and `V2CoreAccountConfigurationMoneyManagerCapabilitiesConsumerStorageOutbound`
+  * Add support for new values `consumer_storage.inbound.eur`, `consumer_storage.inbound.gbp`, `consumer_storage.outbound.eur`, `consumer_storage.outbound.gbp`, and `payment_instruction` on enums `V2CoreAccountFutureRequirementsEntryImpactRestrictsCapability.Capability` and `V2CoreAccountRequirementsEntryImpactRestrictsCapability.Capability`
+  * Add support for `Metadata` on `V2MoneyManagementInboundTransferParams` and `V2MoneyManagementInboundTransfer`
+  * Add support for new value `payment_instruction` on enum `EventsV2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent.UpdatedCapability`
+  * Add support for new values `consumer_storage.inbound.eur`, `consumer_storage.inbound.gbp`, `consumer_storage.outbound.eur`, and `consumer_storage.outbound.gbp` on enum `EventsV2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEvent.UpdatedCapability`
+  * Add support for event notifications `V2CoreAccountMergeCreatedEvent`, `V2CoreAccountMergeFailedEvent`, `V2CoreAccountMergePendingEvent`, `V2CoreAccountMergeRevertedEvent`, `V2CoreAccountMergeSucceededEvent`, and `V2CoreAccountMergeUpdatedEvent` with related object `V2CoreAccountMerge`
+  * Add support for event notifications `V2CoreVaultOutboundRouteCreatedEvent`, `V2CoreVaultOutboundRouteDeletedEvent`, and `V2CoreVaultOutboundRouteUpdatedEvent` with related object `V2CoreVaultOutboundRoute`
+  * Add support for error codes `tokenization_in_progress` and `unsupported_card_reference` on `CannotProceedError`
+
 ## <a id="87-3-0-alpha-2"></a>87.3.0-alpha.2 - 2026-12-02
 This release changes the pinned API version to `2026-12-02.preview`.
 
