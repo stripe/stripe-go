@@ -1830,7 +1830,7 @@ type IssuingAuthorization struct {
 	Healthcare *IssuingAuthorizationHealthcare `json:"healthcare,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The total amount that was authorized or rejected. This amount is in the `merchant_currency` and in the [smallest currency unit](https://stripe.com/docs/currencies#zero-decimal). `merchant_amount` should be the same as `amount`, unless `merchant_currency` and `currency` are different.
 	MerchantAmount int64 `json:"merchant_amount"`

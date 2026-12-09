@@ -22,11 +22,11 @@ type V2CoreAccountTokenIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountTokenIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -851,11 +851,11 @@ type V2CoreAccountTokenCreateIdentityAttestationsOwnershipDeclarationParams stru
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountTokenCreateIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`

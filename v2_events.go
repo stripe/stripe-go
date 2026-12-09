@@ -163,6 +163,7 @@ const (
 	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityOXXOPayments                   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "oxxo_payments"
 	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityP24Payments                    V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "p24_payments"
 	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPaycoPayments                  V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "payco_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPaymentInstruction             V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "payment_instruction"
 	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPayNowPayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "paynow_payments"
 	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityStripeBalancePayouts           V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "stripe_balance.payouts"
 	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPaypayPayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "paypay_payments"
@@ -233,8 +234,12 @@ const (
 	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityBusinessStorageOutboundUSD                               V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "business_storage.outbound.usd"
 	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityBusinessStorageOutboundUsdc                              V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "business_storage.outbound.usdc"
 	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityBusinessStorageOutboundZar                               V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "business_storage.outbound.zar"
+	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityConsumerStorageInboundEUR                                V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "consumer_storage.inbound.eur"
+	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityConsumerStorageInboundGBP                                V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "consumer_storage.inbound.gbp"
 	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityConsumerStorageInboundUSD                                V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "consumer_storage.inbound.usd"
 	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityConsumerStorageInboundUsdc                               V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "consumer_storage.inbound.usdc"
+	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityConsumerStorageOutboundEUR                               V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "consumer_storage.outbound.eur"
+	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityConsumerStorageOutboundGBP                               V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "consumer_storage.outbound.gbp"
 	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityConsumerStorageOutboundUSD                               V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "consumer_storage.outbound.usd"
 	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityConsumerStorageOutboundUsdc                              V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "consumer_storage.outbound.usdc"
 	V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapabilityInboundFundingsPaperChecks                               V2CoreAccountIncludingConfigurationMoneyManagerCapabilityStatusUpdatedEventDataUpdatedCapability = "inbound_fundings.paper_checks"
@@ -19601,6 +19606,344 @@ func (n V2CoreAccountLinkReturnedEventNotification) Format(f fmt.State, verb run
 		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
 }
 
+// V2CoreAccountMergeCreatedEvent is the Go struct for the "v2.core.account_merge.created" event.
+// Occurs when an Account Merge record is first created.
+type V2CoreAccountMergeCreatedEvent struct {
+	V2BaseEvent
+	Data               V2CoreAccountMergeCreatedEventData `json:"data"`
+	RelatedObject      V2CoreEventRelatedObject           `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreAccountMerge, error)
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (e *V2CoreAccountMergeCreatedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreAccountMergeCreatedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.account_merge.created"
+// Occurs when an Account Merge record is first created.
+type V2CoreAccountMergeCreatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreAccountMergeCreatedEvent that created this Notification
+func (n *V2CoreAccountMergeCreatedEventNotification) FetchEvent(ctx context.Context) (*V2CoreAccountMergeCreatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreAccountMergeCreatedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (n *V2CoreAccountMergeCreatedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreAccountMerge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountMergeCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreAccountMergeFailedEvent is the Go struct for the "v2.core.account_merge.failed" event.
+// Occurs when an Account Merge transitions to failed.
+type V2CoreAccountMergeFailedEvent struct {
+	V2BaseEvent
+	Data               V2CoreAccountMergeFailedEventData `json:"data"`
+	RelatedObject      V2CoreEventRelatedObject          `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreAccountMerge, error)
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (e *V2CoreAccountMergeFailedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreAccountMergeFailedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.account_merge.failed"
+// Occurs when an Account Merge transitions to failed.
+type V2CoreAccountMergeFailedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreAccountMergeFailedEvent that created this Notification
+func (n *V2CoreAccountMergeFailedEventNotification) FetchEvent(ctx context.Context) (*V2CoreAccountMergeFailedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreAccountMergeFailedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (n *V2CoreAccountMergeFailedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreAccountMerge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountMergeFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreAccountMergePendingEvent is the Go struct for the "v2.core.account_merge.pending" event.
+// Occurs when an Account Merge transitions to pending.
+type V2CoreAccountMergePendingEvent struct {
+	V2BaseEvent
+	Data               V2CoreAccountMergePendingEventData `json:"data"`
+	RelatedObject      V2CoreEventRelatedObject           `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreAccountMerge, error)
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (e *V2CoreAccountMergePendingEvent) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreAccountMergePendingEventNotification is the webhook payload you'll get when handling an event with type "v2.core.account_merge.pending"
+// Occurs when an Account Merge transitions to pending.
+type V2CoreAccountMergePendingEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreAccountMergePendingEvent that created this Notification
+func (n *V2CoreAccountMergePendingEventNotification) FetchEvent(ctx context.Context) (*V2CoreAccountMergePendingEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreAccountMergePendingEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (n *V2CoreAccountMergePendingEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreAccountMerge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountMergePendingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreAccountMergeRevertedEvent is the Go struct for the "v2.core.account_merge.reverted" event.
+// Occurs when an Account Merge transitions to reverted.
+type V2CoreAccountMergeRevertedEvent struct {
+	V2BaseEvent
+	Data               V2CoreAccountMergeRevertedEventData `json:"data"`
+	RelatedObject      V2CoreEventRelatedObject            `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreAccountMerge, error)
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (e *V2CoreAccountMergeRevertedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreAccountMergeRevertedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.account_merge.reverted"
+// Occurs when an Account Merge transitions to reverted.
+type V2CoreAccountMergeRevertedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreAccountMergeRevertedEvent that created this Notification
+func (n *V2CoreAccountMergeRevertedEventNotification) FetchEvent(ctx context.Context) (*V2CoreAccountMergeRevertedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreAccountMergeRevertedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (n *V2CoreAccountMergeRevertedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreAccountMerge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountMergeRevertedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreAccountMergeSucceededEvent is the Go struct for the "v2.core.account_merge.succeeded" event.
+// Occurs when an Account Merge transitions to succeeded.
+type V2CoreAccountMergeSucceededEvent struct {
+	V2BaseEvent
+	Data               V2CoreAccountMergeSucceededEventData `json:"data"`
+	RelatedObject      V2CoreEventRelatedObject             `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreAccountMerge, error)
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (e *V2CoreAccountMergeSucceededEvent) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreAccountMergeSucceededEventNotification is the webhook payload you'll get when handling an event with type "v2.core.account_merge.succeeded"
+// Occurs when an Account Merge transitions to succeeded.
+type V2CoreAccountMergeSucceededEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreAccountMergeSucceededEvent that created this Notification
+func (n *V2CoreAccountMergeSucceededEventNotification) FetchEvent(ctx context.Context) (*V2CoreAccountMergeSucceededEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreAccountMergeSucceededEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (n *V2CoreAccountMergeSucceededEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreAccountMerge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountMergeSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreAccountMergeUpdatedEvent is the Go struct for the "v2.core.account_merge.updated" event.
+// Occurs when an Account Merge changes without a status transition, for example when its errors or parameters change.
+// Status transitions use the dedicated succeeded, failed, pending, and reverted events instead.
+type V2CoreAccountMergeUpdatedEvent struct {
+	V2BaseEvent
+	Data               V2CoreAccountMergeUpdatedEventData `json:"data"`
+	RelatedObject      V2CoreEventRelatedObject           `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreAccountMerge, error)
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (e *V2CoreAccountMergeUpdatedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreAccountMergeUpdatedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.account_merge.updated"
+// Occurs when an Account Merge changes without a status transition, for example when its errors or parameters change.
+// Status transitions use the dedicated succeeded, failed, pending, and reverted events instead.
+type V2CoreAccountMergeUpdatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreAccountMergeUpdatedEvent that created this Notification
+func (n *V2CoreAccountMergeUpdatedEventNotification) FetchEvent(ctx context.Context) (*V2CoreAccountMergeUpdatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreAccountMergeUpdatedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreAccountMerge related to the event.
+func (n *V2CoreAccountMergeUpdatedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreAccountMerge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreAccountMerge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountMergeUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
 // V2CoreAccountPersonCreatedEvent is the Go struct for the "v2.core.account_person.created" event.
 // Occurs when a Person is created.
 type V2CoreAccountPersonCreatedEvent struct {
@@ -22295,6 +22638,171 @@ func (n *V2CoreVaultNetworkTokenSuspendedEventNotification) FetchRelatedObject(c
 
 // Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
 func (n V2CoreVaultNetworkTokenSuspendedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreVaultOutboundRouteCreatedEvent is the Go struct for the "v2.core.vault.outbound_route.created" event.
+// Occurs when an outbound route is created.
+type V2CoreVaultOutboundRouteCreatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreVaultOutboundRoute, error)
+}
+
+// FetchRelatedObject fetches the V2CoreVaultOutboundRoute related to the event.
+func (e *V2CoreVaultOutboundRouteCreatedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreVaultOutboundRoute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreVaultOutboundRouteCreatedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.vault.outbound_route.created"
+// Occurs when an outbound route is created.
+type V2CoreVaultOutboundRouteCreatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreVaultOutboundRouteCreatedEvent that created this Notification
+func (n *V2CoreVaultOutboundRouteCreatedEventNotification) FetchEvent(ctx context.Context) (*V2CoreVaultOutboundRouteCreatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreVaultOutboundRouteCreatedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreVaultOutboundRoute related to the event.
+func (n *V2CoreVaultOutboundRouteCreatedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreVaultOutboundRoute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreVaultOutboundRoute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreVaultOutboundRouteCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreVaultOutboundRouteDeletedEvent is the Go struct for the "v2.core.vault.outbound_route.deleted" event.
+// Occurs when an outbound route is deleted.
+type V2CoreVaultOutboundRouteDeletedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreVaultOutboundRoute, error)
+}
+
+// FetchRelatedObject fetches the V2CoreVaultOutboundRoute related to the event.
+func (e *V2CoreVaultOutboundRouteDeletedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreVaultOutboundRoute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreVaultOutboundRouteDeletedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.vault.outbound_route.deleted"
+// Occurs when an outbound route is deleted.
+type V2CoreVaultOutboundRouteDeletedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreVaultOutboundRouteDeletedEvent that created this Notification
+func (n *V2CoreVaultOutboundRouteDeletedEventNotification) FetchEvent(ctx context.Context) (*V2CoreVaultOutboundRouteDeletedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreVaultOutboundRouteDeletedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreVaultOutboundRoute related to the event.
+func (n *V2CoreVaultOutboundRouteDeletedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreVaultOutboundRoute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreVaultOutboundRoute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreVaultOutboundRouteDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreVaultOutboundRouteUpdatedEvent is the Go struct for the "v2.core.vault.outbound_route.updated" event.
+// Occurs when an outbound route is updated.
+type V2CoreVaultOutboundRouteUpdatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreVaultOutboundRoute, error)
+}
+
+// FetchRelatedObject fetches the V2CoreVaultOutboundRoute related to the event.
+func (e *V2CoreVaultOutboundRouteUpdatedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreVaultOutboundRoute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreVaultOutboundRouteUpdatedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.vault.outbound_route.updated"
+// Occurs when an outbound route is updated.
+type V2CoreVaultOutboundRouteUpdatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreVaultOutboundRouteUpdatedEvent that created this Notification
+func (n *V2CoreVaultOutboundRouteUpdatedEventNotification) FetchEvent(ctx context.Context) (*V2CoreVaultOutboundRouteUpdatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreVaultOutboundRouteUpdatedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreVaultOutboundRoute related to the event.
+func (n *V2CoreVaultOutboundRouteUpdatedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreVaultOutboundRoute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreVaultOutboundRoute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreVaultOutboundRouteUpdatedEventNotification) Format(f fmt.State, verb rune) {
 	type base V2CoreEventNotification
 	type notification struct {
 		V2CoreEventNotification base
@@ -31415,6 +31923,43 @@ type V2CoreAccountLinkReturnedEventData struct {
 	UseCase V2CoreAccountLinkReturnedEventDataUseCase `json:"use_case"`
 }
 
+// Occurs when an Account Merge record is first created.
+type V2CoreAccountMergeCreatedEventData struct {
+	// The ID of the target Account.
+	AccountID string `json:"account_id"`
+}
+
+// Occurs when an Account Merge transitions to failed.
+type V2CoreAccountMergeFailedEventData struct {
+	// The ID of the target Account.
+	AccountID string `json:"account_id"`
+}
+
+// Occurs when an Account Merge transitions to pending.
+type V2CoreAccountMergePendingEventData struct {
+	// The ID of the target Account.
+	AccountID string `json:"account_id"`
+}
+
+// Occurs when an Account Merge transitions to reverted.
+type V2CoreAccountMergeRevertedEventData struct {
+	// The ID of the target Account.
+	AccountID string `json:"account_id"`
+}
+
+// Occurs when an Account Merge transitions to succeeded.
+type V2CoreAccountMergeSucceededEventData struct {
+	// The ID of the target Account.
+	AccountID string `json:"account_id"`
+}
+
+// Occurs when an Account Merge changes without a status transition, for example when its errors or parameters change.
+// Status transitions use the dedicated succeeded, failed, pending, and reverted events instead.
+type V2CoreAccountMergeUpdatedEventData struct {
+	// The ID of the target Account.
+	AccountID string `json:"account_id"`
+}
+
 // Occurs when a Person is created.
 type V2CoreAccountPersonCreatedEventData struct {
 	// The ID of the v2 account.
@@ -38213,6 +38758,120 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return nil, err
 		}
 		return result, nil
+	case "v2.core.account_merge.created":
+		result := &V2CoreAccountMergeCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreAccountMerge, error) {
+			v := &V2CoreAccountMerge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		if err := json.Unmarshal(*event.Data, &result.Data); err != nil {
+			return nil, err
+		}
+		return result, nil
+	case "v2.core.account_merge.failed":
+		result := &V2CoreAccountMergeFailedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreAccountMerge, error) {
+			v := &V2CoreAccountMerge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		if err := json.Unmarshal(*event.Data, &result.Data); err != nil {
+			return nil, err
+		}
+		return result, nil
+	case "v2.core.account_merge.pending":
+		result := &V2CoreAccountMergePendingEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreAccountMerge, error) {
+			v := &V2CoreAccountMerge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		if err := json.Unmarshal(*event.Data, &result.Data); err != nil {
+			return nil, err
+		}
+		return result, nil
+	case "v2.core.account_merge.reverted":
+		result := &V2CoreAccountMergeRevertedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreAccountMerge, error) {
+			v := &V2CoreAccountMerge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		if err := json.Unmarshal(*event.Data, &result.Data); err != nil {
+			return nil, err
+		}
+		return result, nil
+	case "v2.core.account_merge.succeeded":
+		result := &V2CoreAccountMergeSucceededEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreAccountMerge, error) {
+			v := &V2CoreAccountMerge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		if err := json.Unmarshal(*event.Data, &result.Data); err != nil {
+			return nil, err
+		}
+		return result, nil
+	case "v2.core.account_merge.updated":
+		result := &V2CoreAccountMergeUpdatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreAccountMerge, error) {
+			v := &V2CoreAccountMerge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		if err := json.Unmarshal(*event.Data, &result.Data); err != nil {
+			return nil, err
+		}
+		return result, nil
 	case "v2.core.account_person.created":
 		result := &V2CoreAccountPersonCreatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -38925,6 +39584,54 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*V2CoreVaultNetworkToken, error) {
 			v := &V2CoreVaultNetworkToken{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v2.core.vault.outbound_route.created":
+		result := &V2CoreVaultOutboundRouteCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreVaultOutboundRoute, error) {
+			v := &V2CoreVaultOutboundRoute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v2.core.vault.outbound_route.deleted":
+		result := &V2CoreVaultOutboundRouteDeletedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreVaultOutboundRoute, error) {
+			v := &V2CoreVaultOutboundRoute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v2.core.vault.outbound_route.updated":
+		result := &V2CoreVaultOutboundRouteUpdatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreVaultOutboundRoute, error) {
+			v := &V2CoreVaultOutboundRoute{}
 			params := &Params{}
 			params.SetStripeContext(event.Context)
 			params.Headers = make(http.Header)
@@ -43955,6 +44662,48 @@ func EventNotificationFromJSON(payload []byte, client Client) (EventNotification
 		}
 		evt.client = &client
 		return &evt, nil
+	case "v2.core.account_merge.created":
+		evt := V2CoreAccountMergeCreatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.account_merge.failed":
+		evt := V2CoreAccountMergeFailedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.account_merge.pending":
+		evt := V2CoreAccountMergePendingEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.account_merge.reverted":
+		evt := V2CoreAccountMergeRevertedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.account_merge.succeeded":
+		evt := V2CoreAccountMergeSucceededEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.account_merge.updated":
+		evt := V2CoreAccountMergeUpdatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
 	case "v2.core.account_person.created":
 		evt := V2CoreAccountPersonCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
@@ -44384,6 +45133,27 @@ func EventNotificationFromJSON(payload []byte, client Client) (EventNotification
 		return &evt, nil
 	case "v2.core.vault.network_token.suspended":
 		evt := V2CoreVaultNetworkTokenSuspendedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.vault.outbound_route.created":
+		evt := V2CoreVaultOutboundRouteCreatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.vault.outbound_route.deleted":
+		evt := V2CoreVaultOutboundRouteDeletedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.vault.outbound_route.updated":
+		evt := V2CoreVaultOutboundRouteUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}

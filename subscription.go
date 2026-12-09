@@ -420,6 +420,7 @@ const (
 	SubscriptionPaymentSettingsPaymentMethodTypeSofort             SubscriptionPaymentSettingsPaymentMethodType = "sofort"
 	SubscriptionPaymentSettingsPaymentMethodTypeStripeBalance      SubscriptionPaymentSettingsPaymentMethodType = "stripe_balance"
 	SubscriptionPaymentSettingsPaymentMethodTypeSwish              SubscriptionPaymentSettingsPaymentMethodType = "swish"
+	SubscriptionPaymentSettingsPaymentMethodTypeTossPay            SubscriptionPaymentSettingsPaymentMethodType = "toss_pay"
 	SubscriptionPaymentSettingsPaymentMethodTypeTouchNGo           SubscriptionPaymentSettingsPaymentMethodType = "touch_n_go"
 	SubscriptionPaymentSettingsPaymentMethodTypeTruemoney          SubscriptionPaymentSettingsPaymentMethodType = "truemoney"
 	SubscriptionPaymentSettingsPaymentMethodTypeTWINT              SubscriptionPaymentSettingsPaymentMethodType = "twint"
@@ -1621,7 +1622,7 @@ func (p *SubscriptionPauseParams) AddExpand(f string) {
 
 // The billing cycle anchor that applies when the subscription is resumed. Either `now` or `unchanged`. The default is `now`. For more information, see the billing cycle [documentation](https://docs.stripe.com/billing/subscriptions/billing-cycle).
 type SubscriptionResumeBillingCycleAnchorParams struct {
-	// A Unix timestamp within the inclusive bounds of the subscription's current billing period. For subscriptions with multiple items, it must fall within the intersection of their current billing periods. Only valid when `type` is `timestamp`.
+	// A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
 	Timestamp *int64 `form:"timestamp" json:"timestamp,omitempty"`
 	// Determines how the billing cycle anchor changes when the subscription resumes.
 	Type *string `form:"type" json:"type"`
@@ -4194,7 +4195,7 @@ type Subscription struct {
 	LastPriceMigrationError *SubscriptionLastPriceMigrationError `json:"last_price_migration_error,omitempty"`
 	// The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).
 	LatestInvoice *Invoice `json:"latest_invoice"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Settings for Managed Payments for this Subscription and resulting [Invoices](https://docs.stripe.com/api/invoices/object) and [PaymentIntents](https://docs.stripe.com/api/payment_intents/object).
 	ManagedPayments *SubscriptionManagedPayments `json:"managed_payments"`

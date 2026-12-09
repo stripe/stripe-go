@@ -260,6 +260,17 @@ const (
 	QuotePreviewInvoiceIssuerTypeSelf        QuotePreviewInvoiceIssuerType = "self"
 )
 
+// The reason the contract generated this invoice.
+type QuotePreviewInvoiceParentContractDetailsBillingReason string
+
+// List of values that QuotePreviewInvoiceParentContractDetailsBillingReason can take
+const (
+	QuotePreviewInvoiceParentContractDetailsBillingReasonActivate QuotePreviewInvoiceParentContractDetailsBillingReason = "activate"
+	QuotePreviewInvoiceParentContractDetailsBillingReasonCancel   QuotePreviewInvoiceParentContractDetailsBillingReason = "cancel"
+	QuotePreviewInvoiceParentContractDetailsBillingReasonCycle    QuotePreviewInvoiceParentContractDetailsBillingReason = "cycle"
+	QuotePreviewInvoiceParentContractDetailsBillingReasonUpdate   QuotePreviewInvoiceParentContractDetailsBillingReason = "update"
+)
+
 // The payment collection behavior for this subscription while paused.
 type QuotePreviewInvoiceParentSubscriptionDetailsPauseCollectionBehavior string
 
@@ -276,6 +287,7 @@ type QuotePreviewInvoiceParentType string
 // List of values that QuotePreviewInvoiceParentType can take
 const (
 	QuotePreviewInvoiceParentTypeBillingGroupDetails QuotePreviewInvoiceParentType = "billing_group_details"
+	QuotePreviewInvoiceParentTypeContractDetails     QuotePreviewInvoiceParentType = "contract_details"
 	QuotePreviewInvoiceParentTypeQuoteDetails        QuotePreviewInvoiceParentType = "quote_details"
 	QuotePreviewInvoiceParentTypeScheduleDetails     QuotePreviewInvoiceParentType = "schedule_details"
 	QuotePreviewInvoiceParentTypeSubscriptionDetails QuotePreviewInvoiceParentType = "subscription_details"
@@ -527,6 +539,7 @@ const (
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeSofort             QuotePreviewInvoicePaymentSettingsPaymentMethodType = "sofort"
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeStripeBalance      QuotePreviewInvoicePaymentSettingsPaymentMethodType = "stripe_balance"
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeSwish              QuotePreviewInvoicePaymentSettingsPaymentMethodType = "swish"
+	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeTossPay            QuotePreviewInvoicePaymentSettingsPaymentMethodType = "toss_pay"
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeTouchNGo           QuotePreviewInvoicePaymentSettingsPaymentMethodType = "touch_n_go"
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeTruemoney          QuotePreviewInvoicePaymentSettingsPaymentMethodType = "truemoney"
 	QuotePreviewInvoicePaymentSettingsPaymentMethodTypeTWINT              QuotePreviewInvoicePaymentSettingsPaymentMethodType = "twint"
@@ -778,6 +791,14 @@ type QuotePreviewInvoiceParentBillingGroupDetails struct {
 	BillingGroup string `json:"billing_group"`
 }
 
+// Details about the contract that generated this invoice
+type QuotePreviewInvoiceParentContractDetails struct {
+	// The reason the contract generated this invoice.
+	BillingReason QuotePreviewInvoiceParentContractDetailsBillingReason `json:"billing_reason"`
+	// The contract that generated this invoice
+	Contract string `json:"contract"`
+}
+
 // Details about the quote that generated this invoice
 type QuotePreviewInvoiceParentQuoteDetails struct {
 	// The quote that generated this invoice
@@ -817,6 +838,8 @@ type QuotePreviewInvoiceParentSubscriptionDetails struct {
 type QuotePreviewInvoiceParent struct {
 	// Details about the billing group that generated this invoice
 	BillingGroupDetails *QuotePreviewInvoiceParentBillingGroupDetails `json:"billing_group_details,omitempty"`
+	// Details about the contract that generated this invoice
+	ContractDetails *QuotePreviewInvoiceParentContractDetails `json:"contract_details,omitempty"`
 	// Details about the quote that generated this invoice
 	QuoteDetails *QuotePreviewInvoiceParentQuoteDetails `json:"quote_details"`
 	// Details about the schedule that generated this invoice
@@ -1255,7 +1278,7 @@ type QuotePreviewInvoice struct {
 	LatestRevision *Invoice `json:"latest_revision"`
 	// The individual line items that make up the invoice. `lines` is sorted as follows: (1) pending invoice items (including prorations) in reverse chronological order, (2) subscription items in reverse chronological order, and (3) invoice items added after invoice creation in chronological order.
 	Lines *InvoiceLineItemList `json:"lines"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode        bool                                `json:"livemode"`
 	ManagedPayments *QuotePreviewInvoiceManagedPayments `json:"managed_payments,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

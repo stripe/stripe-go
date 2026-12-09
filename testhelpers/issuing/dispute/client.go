@@ -22,12 +22,12 @@ type Client struct {
 	Key string
 }
 
-// Test helper: closes a test-mode Issuing dispute as won or lost.
+// Test helper: closes an Issuing dispute in a sandbox as won or lost.
 func Close(id string, params *stripe.TestHelpersIssuingDisputeCloseParams) (*stripe.IssuingDispute, error) {
 	return getC().Close(id, params)
 }
 
-// Test helper: closes a test-mode Issuing dispute as won or lost.
+// Test helper: closes an Issuing dispute in a sandbox as won or lost.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -39,12 +39,12 @@ func (c Client) Close(id string, params *stripe.TestHelpersIssuingDisputeClosePa
 	return dispute, err
 }
 
-// Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+// Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
 func ProvisionalCredit(id string, params *stripe.TestHelpersIssuingDisputeProvisionalCreditParams) (*stripe.IssuingDispute, error) {
 	return getC().ProvisionalCredit(id, params)
 }
 
-// Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+// Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -57,12 +57,12 @@ func (c Client) ProvisionalCredit(id string, params *stripe.TestHelpersIssuingDi
 	return dispute, err
 }
 
-// Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+// Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
 func SimulateNetworkLifecycleDisputeResponse(id string, params *stripe.TestHelpersIssuingDisputeSimulateNetworkLifecycleDisputeResponseParams) (*stripe.IssuingDispute, error) {
 	return getC().SimulateNetworkLifecycleDisputeResponse(id, params)
 }
 
-// Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+// Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -75,12 +75,12 @@ func (c Client) SimulateNetworkLifecycleDisputeResponse(id string, params *strip
 	return dispute, err
 }
 
-// Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+// Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
 func SimulateNetworkLifecyclePreArbitrationResponse(id string, params *stripe.TestHelpersIssuingDisputeSimulateNetworkLifecyclePreArbitrationResponseParams) (*stripe.IssuingDispute, error) {
 	return getC().SimulateNetworkLifecyclePreArbitrationResponse(id, params)
 }
 
-// Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+// Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -93,12 +93,12 @@ func (c Client) SimulateNetworkLifecyclePreArbitrationResponse(id string, params
 	return dispute, err
 }
 
-// Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+// Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
 func SimulateNetworkLifecyclePreArbitrationSubmission(id string, params *stripe.TestHelpersIssuingDisputeSimulateNetworkLifecyclePreArbitrationSubmissionParams) (*stripe.IssuingDispute, error) {
 	return getC().SimulateNetworkLifecyclePreArbitrationSubmission(id, params)
 }
 
-// Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+// Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

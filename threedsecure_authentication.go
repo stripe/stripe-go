@@ -1045,7 +1045,7 @@ type ThreeDSecureAuthentication struct {
 	FutureUsage *ThreeDSecureAuthenticationFutureUsage `json:"future_usage,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Indicates whether this 3DS Authentication is being performed for a payment or non-payment use case.
 	MessageCategory ThreeDSecureAuthenticationMessageCategory `json:"message_category"`

@@ -2836,6 +2836,8 @@ type CheckoutSessionItemSubscriptionItemParams struct {
 	PriceData *CheckoutSessionItemSubscriptionItemPriceDataParams `form:"price_data" json:"price_data,omitempty"`
 	// Quantity for this item.
 	Quantity *int64 `form:"quantity" json:"quantity,omitempty"`
+	// The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+	TaxRates []*string `form:"tax_rates" json:"tax_rates,omitempty"`
 }
 
 // Specifies an interval for how often to bill for any pending invoice items.
@@ -3052,7 +3054,7 @@ type CheckoutSessionMarketingAttributionAdConversionParams struct {
 	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
 }
 
-// Advertising attribution information for this Checkout Session. Only one attribution is supported.
+// Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
 type CheckoutSessionMarketingAttributionParams struct {
 	// Information used when sending conversions to an advertising platform.
 	AdConversion *CheckoutSessionMarketingAttributionAdConversionParams `form:"ad_conversion" json:"ad_conversion,omitempty"`
@@ -4931,7 +4933,7 @@ type CheckoutSessionParams struct {
 	Locale *string `form:"locale" json:"locale,omitempty"`
 	// Settings for Managed Payments for this Checkout Session and resulting [PaymentIntents](https://docs.stripe.com/api/payment_intents/object), [Invoices](https://docs.stripe.com/api/invoices/object), and [Subscriptions](https://docs.stripe.com/api/subscriptions/object).
 	ManagedPayments *CheckoutSessionManagedPaymentsParams `form:"managed_payments" json:"managed_payments,omitempty"`
-	// Advertising attribution information for this Checkout Session. Only one attribution is supported.
+	// Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
 	MarketingAttributions []*CheckoutSessionMarketingAttributionParams `form:"marketing_attributions" json:"marketing_attributions,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -4985,6 +4987,8 @@ type CheckoutSessionParams struct {
 	// We recommend that you review your privacy policy and check with your legal contacts
 	// before using this feature. Learn more about [collecting phone numbers with Checkout](https://docs.stripe.com/payments/checkout/phone-numbers).
 	PhoneNumberCollection *CheckoutSessionPhoneNumberCollectionParams `form:"phone_number_collection" json:"phone_number_collection,omitempty"`
+	// The ID of a pricing experiment assignment from resolve. The line item for the experiment's Product must use its `resolved_price`.
+	PricingExperimentAssignment *string `form:"pricing_experiment_assignment" json:"pricing_experiment_assignment,omitempty"`
 	// This parameter applies to `ui_mode: embedded_page`. Learn more about the [redirect behavior](https://docs.stripe.com/payments/checkout/custom-success-page?payment-ui=embedded-form) of embedded sessions. Defaults to `always`.
 	RedirectOnCompletion *string `form:"redirect_on_completion" json:"redirect_on_completion,omitempty"`
 	// The URL to redirect your customer back to after they authenticate or cancel their payment on the
@@ -5926,6 +5930,8 @@ type CheckoutSessionCreateItemSubscriptionItemParams struct {
 	PriceData *CheckoutSessionCreateItemSubscriptionItemPriceDataParams `form:"price_data" json:"price_data,omitempty"`
 	// Quantity for this item.
 	Quantity *int64 `form:"quantity" json:"quantity,omitempty"`
+	// The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+	TaxRates []*string `form:"tax_rates" json:"tax_rates,omitempty"`
 }
 
 // Specifies an interval for how often to bill for any pending invoice items.
@@ -6126,7 +6132,7 @@ type CheckoutSessionCreateMarketingAttributionAdConversionParams struct {
 	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
 }
 
-// Advertising attribution information for this Checkout Session. Only one attribution is supported.
+// Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
 type CheckoutSessionCreateMarketingAttributionParams struct {
 	// Information used when sending conversions to an advertising platform.
 	AdConversion *CheckoutSessionCreateMarketingAttributionAdConversionParams `form:"ad_conversion" json:"ad_conversion,omitempty"`
@@ -7953,7 +7959,7 @@ type CheckoutSessionCreateParams struct {
 	Locale *string `form:"locale" json:"locale,omitempty"`
 	// Settings for Managed Payments for this Checkout Session and resulting [PaymentIntents](https://docs.stripe.com/api/payment_intents/object), [Invoices](https://docs.stripe.com/api/invoices/object), and [Subscriptions](https://docs.stripe.com/api/subscriptions/object).
 	ManagedPayments *CheckoutSessionCreateManagedPaymentsParams `form:"managed_payments" json:"managed_payments,omitempty"`
-	// Advertising attribution information for this Checkout Session. Only one attribution is supported.
+	// Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
 	MarketingAttributions []*CheckoutSessionCreateMarketingAttributionParams `form:"marketing_attributions" json:"marketing_attributions,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -8005,6 +8011,8 @@ type CheckoutSessionCreateParams struct {
 	// We recommend that you review your privacy policy and check with your legal contacts
 	// before using this feature. Learn more about [collecting phone numbers with Checkout](https://docs.stripe.com/payments/checkout/phone-numbers).
 	PhoneNumberCollection *CheckoutSessionCreatePhoneNumberCollectionParams `form:"phone_number_collection" json:"phone_number_collection,omitempty"`
+	// The ID of a pricing experiment assignment from resolve. The line item for the experiment's Product must use its `resolved_price`.
+	PricingExperimentAssignment *string `form:"pricing_experiment_assignment" json:"pricing_experiment_assignment,omitempty"`
 	// This parameter applies to `ui_mode: embedded_page`. Learn more about the [redirect behavior](https://docs.stripe.com/payments/checkout/custom-success-page?payment-ui=embedded-form) of embedded sessions. Defaults to `always`.
 	RedirectOnCompletion *string `form:"redirect_on_completion" json:"redirect_on_completion,omitempty"`
 	// The URL to redirect your customer back to after they authenticate or cancel their payment on the
@@ -9230,6 +9238,8 @@ type CheckoutSessionItemSubscriptionItem struct {
 	Price *Price `json:"price"`
 	// The quantity for this subscription item.
 	Quantity int64 `json:"quantity"`
+	// The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+	TaxRates []string `json:"tax_rates,omitempty"`
 }
 
 // Specifies an interval for how often to bill for any pending invoice items.
@@ -10464,7 +10474,7 @@ type CheckoutSession struct {
 	Items []*CheckoutSessionItem `json:"items,omitempty"`
 	// The line items purchased by the customer.
 	LineItems *LineItemList `json:"line_items,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
 	Locale string `json:"locale"`
@@ -10513,6 +10523,8 @@ type CheckoutSession struct {
 	Permissions           *CheckoutSessionPermissions           `json:"permissions"`
 	PhoneNumberCollection *CheckoutSessionPhoneNumberCollection `json:"phone_number_collection,omitempty"`
 	PresentmentDetails    *CheckoutSessionPresentmentDetails    `json:"presentment_details,omitempty"`
+	// The ID of the pricing experiment assignment used to create this Checkout Session.
+	PricingExperimentAssignment string `json:"pricing_experiment_assignment,omitempty"`
 	// The ID of the original expired Checkout Session that triggered the recovery flow.
 	RecoveredFrom string `json:"recovered_from"`
 	// The redaction status of the Checkout Session. If the Session is not redacted, this field is null.

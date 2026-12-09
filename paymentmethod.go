@@ -2724,7 +2724,7 @@ type PaymentMethod struct {
 	// The Mandate object of the most recently created Mandate associated with this payment method
 	LatestActiveMandate *Mandate           `json:"latest_active_mandate,omitempty"`
 	Link                *PaymentMethodLink `json:"link,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool                 `json:"livemode"`
 	MbWay    *PaymentMethodMbWay  `json:"mb_way,omitempty"`
 	Merpay   *PaymentMethodMerpay `json:"merpay,omitempty"`

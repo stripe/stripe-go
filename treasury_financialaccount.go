@@ -696,13 +696,13 @@ type TreasuryFinancialAccountBalance struct {
 type TreasuryFinancialAccountFinancialAddressABA struct {
 	// The name of the person or business that owns the bank account.
 	AccountHolderName string `json:"account_holder_name"`
-	// The account number.
+	// The account number. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the account number on read requests.
 	AccountNumber string `json:"account_number,omitempty"`
 	// The last four characters of the account number.
 	AccountNumberLast4 string `json:"account_number_last4"`
 	// Name of the bank.
 	BankName string `json:"bank_name"`
-	// Routing number for the account.
+	// The routing number for the account. If your request doesn't have permission to read full FinancialAccount credentials, we will redact the routing number on read requests.
 	RoutingNumber string `json:"routing_number"`
 }
 
@@ -758,7 +758,7 @@ type TreasuryFinancialAccount struct {
 	// Unique identifier for the object.
 	ID        string `json:"id"`
 	IsDefault bool   `json:"is_default,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

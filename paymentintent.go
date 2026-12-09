@@ -6861,7 +6861,7 @@ func (p *PaymentIntentPaymentMethodOptionsSezzleParams) AddUnsetField(field Paym
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
-// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 type PaymentIntentPaymentMethodOptionsShopeepayParams struct {
 	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
 	//
@@ -7381,7 +7381,7 @@ type PaymentIntentPaymentMethodOptionsParams struct {
 	Sequra *PaymentIntentPaymentMethodOptionsSequraParams `form:"sequra" json:"sequra,omitempty"`
 	// If this is a `sezzle` PaymentMethod, this sub-hash contains details about the Sezzle payment method options.
 	Sezzle *PaymentIntentPaymentMethodOptionsSezzleParams `form:"sezzle" json:"sezzle,omitempty"`
-	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 	Shopeepay *PaymentIntentPaymentMethodOptionsShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// If this is a `sofort` PaymentMethod, this sub-hash contains details about the SOFORT payment method options.
 	Sofort *PaymentIntentPaymentMethodOptionsSofortParams `form:"sofort" json:"sofort,omitempty"`
@@ -15604,7 +15604,7 @@ func (p *PaymentIntentCreatePaymentMethodOptionsSezzleParams) AddUnsetField(fiel
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
-// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 type PaymentIntentCreatePaymentMethodOptionsShopeepayParams struct {
 	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
 	//
@@ -16124,7 +16124,7 @@ type PaymentIntentCreatePaymentMethodOptionsParams struct {
 	Sequra *PaymentIntentCreatePaymentMethodOptionsSequraParams `form:"sequra" json:"sequra,omitempty"`
 	// If this is a `sezzle` PaymentMethod, this sub-hash contains details about the Sezzle payment method options.
 	Sezzle *PaymentIntentCreatePaymentMethodOptionsSezzleParams `form:"sezzle" json:"sezzle,omitempty"`
-	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 	Shopeepay *PaymentIntentCreatePaymentMethodOptionsShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// If this is a `sofort` PaymentMethod, this sub-hash contains details about the SOFORT payment method options.
 	Sofort *PaymentIntentCreatePaymentMethodOptionsSofortParams `form:"sofort" json:"sofort,omitempty"`
@@ -20738,7 +20738,7 @@ func (p *PaymentIntentUpdatePaymentMethodOptionsSezzleParams) AddUnsetField(fiel
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
-// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 type PaymentIntentUpdatePaymentMethodOptionsShopeepayParams struct {
 	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
 	//
@@ -21258,7 +21258,7 @@ type PaymentIntentUpdatePaymentMethodOptionsParams struct {
 	Sequra *PaymentIntentUpdatePaymentMethodOptionsSequraParams `form:"sequra" json:"sequra,omitempty"`
 	// If this is a `sezzle` PaymentMethod, this sub-hash contains details about the Sezzle payment method options.
 	Sezzle *PaymentIntentUpdatePaymentMethodOptionsSezzleParams `form:"sezzle" json:"sezzle,omitempty"`
-	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 	Shopeepay *PaymentIntentUpdatePaymentMethodOptionsShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// If this is a `sofort` PaymentMethod, this sub-hash contains details about the SOFORT payment method options.
 	Sofort *PaymentIntentUpdatePaymentMethodOptionsSofortParams `form:"sofort" json:"sofort,omitempty"`
@@ -21992,15 +21992,15 @@ type PaymentIntentNextActionPayNowDisplayQRCode struct {
 }
 type PaymentIntentNextActionPixDisplayQRCode struct {
 	// The raw data string used to generate QR code, it should be used together with QR code library.
-	Data string `json:"data,omitempty"`
+	Data string `json:"data"`
 	// The date (unix timestamp) when the PIX expires.
-	ExpiresAt int64 `json:"expires_at,omitempty"`
+	ExpiresAt int64 `json:"expires_at"`
 	// The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
-	HostedInstructionsURL string `json:"hosted_instructions_url,omitempty"`
+	HostedInstructionsURL string `json:"hosted_instructions_url"`
 	// The image_url_png string used to render png QR code
-	ImageURLPNG string `json:"image_url_png,omitempty"`
+	ImageURLPNG string `json:"image_url_png"`
 	// The image_url_svg string used to render svg QR code
-	ImageURLSVG string `json:"image_url_svg,omitempty"`
+	ImageURLSVG string `json:"image_url_svg"`
 }
 type PaymentIntentNextActionPromptPayDisplayQRCode struct {
 	// The raw data string used to generate QR code, it should be used together with QR code library.
@@ -24189,7 +24189,7 @@ type PaymentIntent struct {
 	LatestCharge *Charge `json:"latest_charge"`
 	// ID of the latest [Payment Attempt Record object](https://docs.stripe.com/api/payment-attempt-record) created by this PaymentIntent. This property is `null` until PaymentIntent confirmation is attempted.
 	LatestPaymentAttemptRecord string `json:"latest_payment_attempt_record,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Settings for Managed Payments.
 	ManagedPayments *PaymentIntentManagedPayments `json:"managed_payments"`

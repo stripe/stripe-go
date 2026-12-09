@@ -29,8 +29,9 @@ const (
 	V2MoneyManagementFinancialAccountCreditFundedByTypeStripe   V2MoneyManagementFinancialAccountCreditFundedByType = "stripe"
 )
 
-// Controls whether ACH debits without a matching active SpendingMandate are allowed or rejected
-// Defaults to `optional`. Other restrictions still apply.
+// Whether ACH debits need a matching active SpendingMandate.
+// If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+// If `optional`, ACH debits are allowed with or without one. Defaults to `optional`.
 type V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACHMandateBehavior string
 
 // List of values that V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACHMandateBehavior can take
@@ -177,10 +178,11 @@ type V2MoneyManagementFinancialAccountCredit struct {
 
 // Settings for ACH received debits.
 type V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACH struct {
-	// Whether ACH received debits are enabled. Defaults to true. Other restrictions still apply.
+	// Whether ACH received debits are enabled. Defaults to true.
 	Enabled bool `json:"enabled"`
-	// Controls whether ACH debits without a matching active SpendingMandate are allowed or rejected
-	// Defaults to `optional`. Other restrictions still apply.
+	// Whether ACH debits need a matching active SpendingMandate.
+	// If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+	// If `optional`, ACH debits are allowed with or without one. Defaults to `optional`.
 	MandateBehavior V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACHMandateBehavior `json:"mandate_behavior"`
 	// Account-level per-debit limit. Set to null to clear the limit.
 	TransactionLimit Amount `json:"transaction_limit,omitempty"`

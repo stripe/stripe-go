@@ -126,7 +126,7 @@ type PayoutPayoutMethodOptionsParams struct {
 
 // To send funds to your own bank account, create a new payout object. Your [Stripe balance](https://docs.stripe.com/api#balance) must cover the payout amount. If it doesn't, you receive an “Insufficient Funds” error.
 //
-// If your API key is in test mode, money won't actually be sent, though every other action occurs as if you're in live mode.
+// If you use a sandbox API key, Stripe doesn't send money, though every other action occurs as if you're in live mode.
 //
 // If you create a manual payout on a Stripe account that uses multiple payment source types, you need to specify the source type balance that the payout draws from. The [balance object](https://docs.stripe.com/api/balances/object) details available and pending amounts by source type.
 type PayoutParams struct {
@@ -221,7 +221,7 @@ type PayoutCreatePayoutMethodOptionsParams struct {
 
 // To send funds to your own bank account, create a new payout object. Your [Stripe balance](https://docs.stripe.com/api#balance) must cover the payout amount. If it doesn't, you receive an “Insufficient Funds” error.
 //
-// If your API key is in test mode, money won't actually be sent, though every other action occurs as if you're in live mode.
+// If you use a sandbox API key, Stripe doesn't send money, though every other action occurs as if you're in live mode.
 //
 // If you create a manual payout on a Stripe account that uses multiple payment source types, you need to specify the source type balance that the payout draws from. The [balance object](https://docs.stripe.com/api/balances/object) details available and pending amounts by source type.
 type PayoutCreateParams struct {
@@ -378,7 +378,7 @@ type Payout struct {
 	FailureMessage string `json:"failure_message"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

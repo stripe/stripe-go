@@ -22,7 +22,7 @@ func (p *TaxCertificateParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Lists a tax exemption's certificates, ordered from newest to oldest. The list excludes deleted certificates.
+// Lists a tax exemption's certificates, ordered from newest to oldest. The list excludes deleted certificates. The paginated list contains zero or one certificate.
 type TaxCertificateListParams struct {
 	ListParams `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -53,7 +53,7 @@ func (p *TaxCertificateRetrieveParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, [upload a file](https://docs.stripe.com/api/files/create) with purpose tax_certificate.
+// Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, [upload a file](https://docs.stripe.com/api/files/create) with purpose tax_certificate. A tax exemption can have at most one certificate with deleted set to false. Creating another certificate returns a tax_exemption_already_has_certificate error. To replace a certificate, upload the new file, delete the existing certificate, then create a new certificate. If creation fails after deletion, the exemption has no certificate until a create succeeds. Removing or replacing a certificate doesn't change the exemption or its tax treatment.
 type TaxCertificateCreateParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -69,7 +69,7 @@ func (p *TaxCertificateCreateParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// A Tax Certificate associates an uploaded exemption or resale certificate file with a customer's tax exemption. A tax exemption can have multiple certificates. Deleting a tax exemption also deletes its certificates, but retains their uploaded files.
+// A Tax Certificate associates an uploaded exemption or resale certificate file with a customer's tax exemption. A tax exemption can have at most one certificate with `deleted` set to `false`. Deleting a tax exemption also deletes its certificates, but retains their uploaded files.
 type TaxCertificate struct {
 	APIResource
 	// Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -80,7 +80,7 @@ type TaxCertificate struct {
 	File *File `json:"file"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

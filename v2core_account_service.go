@@ -88,6 +88,21 @@ func (c v2CoreAccountService) Unreject(ctx context.Context, id string, params *V
 	return account, err
 }
 
+// Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+// Requesting collection is not supported for Accounts with a merchant configuration.
+func (c v2CoreAccountService) UpdateTaxInformationRequirements(ctx context.Context, id string, params *V2CoreAccountUpdateTaxInformationRequirementsParams) (*V2CoreAccountTaxInformationRequirementsUpdateResult, error) {
+	if params == nil {
+		params = &V2CoreAccountUpdateTaxInformationRequirementsParams{}
+	}
+	params.Context = ctx
+	path := FormatURLPath(
+		"/v2/core/accounts/%s/update_tax_information_requirements", id)
+	accounttaxinformationrequirementsupdateresult := &V2CoreAccountTaxInformationRequirementsUpdateResult{}
+	err := c.B.Call(
+		http.MethodPost, path, c.Key, params, accounttaxinformationrequirementsupdateresult)
+	return accounttaxinformationrequirementsupdateresult, err
+}
+
 // Returns a list of Accounts.
 func (c v2CoreAccountService) List(ctx context.Context, listParams *V2CoreAccountListParams) *V2List[*V2CoreAccount] {
 	if listParams == nil {
