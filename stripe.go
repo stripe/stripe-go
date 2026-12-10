@@ -781,7 +781,7 @@ func (s *BackendImplementation) RawRequest(method, path, key, content string, pa
 
 	buf := bytes.NewBufferString(content)
 	req = withTelemetryUsage(req, []string{"raw_request"})
-	resp, result, requestDuration, outcome, err := s.requestWithRetriesAndTelemetry(req, buf, handleResponse)
+	resp, result, requestDuration, outcome, err := s.requestWithRetries(req, buf, handleResponse)
 	if err != nil {
 		// Record metrics when returning a request error.  Connection errors are reported below
 		s.recordRequestMetrics(req, outcome)
@@ -983,18 +983,17 @@ func resetBodyReader(body *bytes.Buffer, req *http.Request) {
 	}
 }
 
-// requestWithRetriesAndTelemetry uses s.HTTPClient to make an HTTP request,
-// and handles retries, telemetry, and emitting log statements.  It attempts to
-// avoid processing the *result* of the HTTP request. It receives a
-// "handleResponse" func from the caller, and it defers to that to determine
-// whether the request was a failure or success, and to convert the
-// response/error into the appropriate type of error or an appropriate result
-// type.
+// requestWithRetries uses s.HTTPClient to make an HTTP request, and handles
+// retries and emitting log statements.  It attempts to avoid processing the
+// *result* of the HTTP request. It receives a "handleResponse" func from the
+// caller, and it defers to that to determine whether the request was a failure
+// or success, and to convert the response/error into the appropriate type of
+// error or an appropriate result type.
 //
-// Telemetry for a failed request is recorded here. For a successful request
-// the outcome is returned so that the caller can record it once it has
-// finished processing the response.
-func (s *BackendImplementation) requestWithRetriesAndTelemetry(
+// It does not record telemetry. The returned outcome is always non-nil, and
+// callers MUST pass it to recordRequestMetrics on every return path, after
+// updating it with any failure found while processing the response.
+func (s *BackendImplementation) requestWithRetries(
 	req *http.Request,
 	body *bytes.Buffer,
 	handleResponse func(*http.Response, error) (interface{}, error),
@@ -1151,7 +1150,7 @@ func (s *BackendImplementation) DoStreaming(req *http.Request, body *bytes.Buffe
 		return s.handleResponseBufferingErrors(res, err)
 	}
 
-	resp, result, requestDuration, outcome, err := s.requestWithRetriesAndTelemetry(req, body, handleResponse)
+	resp, result, requestDuration, outcome, err := s.requestWithRetries(req, body, handleResponse)
 	// Record metrics for success or error
 	s.recordRequestMetrics(req, outcome)
 	if err != nil {
@@ -1199,7 +1198,7 @@ func (s *BackendImplementation) Do(req *http.Request, body *bytes.Buffer, v Last
 		return resBody, err
 	}
 
-	res, result, requestDuration, outcome, err := s.requestWithRetriesAndTelemetry(req, body, handleResponse)
+	res, result, requestDuration, outcome, err := s.requestWithRetries(req, body, handleResponse)
 	if err != nil {
 		// Record metrics for error'd request before returning
 		s.recordRequestMetrics(req, outcome)

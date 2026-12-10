@@ -279,7 +279,7 @@ func TestCallStreaming_TelemetryRecordsStatusWithoutRequestID(t *testing.T) {
 
 	var stream APIStream
 	assert.NoError(t, backend.CallStreaming(http.MethodGet, "/v1/hello", "sk_test_xyz", nil, &stream))
-	defer stream.LastResponse.Body.Close()
+	defer func() { assert.NoError(t, stream.LastResponse.Body.Close()) }()
 
 	metrics := popRequestMetrics(t, backend)
 	assert.Equal(t, 200, metrics.HTTPStatus)
