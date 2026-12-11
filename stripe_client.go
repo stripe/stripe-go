@@ -286,6 +286,14 @@ type Client struct {
 	V1TerminalConfigurations *v1TerminalConfigurationService
 	// V1TerminalConnectionTokens is the service used to invoke /v1/terminal/connection_tokens APIs.
 	V1TerminalConnectionTokens *v1TerminalConnectionTokenService
+	// V1TerminalDeployPlans is the service used to invoke /v1/terminal/deploy_plans APIs.
+	V1TerminalDeployPlans *v1TerminalDeployPlanService
+	// V1TerminalDeviceAssets is the service used to invoke /v1/terminal/device_assets APIs.
+	V1TerminalDeviceAssets *v1TerminalDeviceAssetService
+	// V1TerminalDeviceAssetVersions is the service used to invoke /v1/terminal/device_asset_versions APIs.
+	V1TerminalDeviceAssetVersions *v1TerminalDeviceAssetVersionService
+	// V1TerminalDeviceDeployGroups is the service used to invoke /v1/terminal/device_deploy_groups APIs.
+	V1TerminalDeviceDeployGroups *v1TerminalDeviceDeployGroupService
 	// V1TerminalLocations is the service used to invoke /v1/terminal/locations APIs.
 	V1TerminalLocations *v1TerminalLocationService
 	// V1TerminalOnboardingLinks is the service used to invoke /v1/terminal/onboarding_links APIs.
@@ -358,14 +366,12 @@ type Client struct {
 	V1TreasuryTransactions *v1TreasuryTransactionService
 	// V1WebhookEndpoints is the service used to invoke /v1/webhook_endpoints APIs.
 	V1WebhookEndpoints *v1WebhookEndpointService
-	// V2BillingBillSettings is the service used to invoke /v2/billing/bill_settings APIs.
-	V2BillingBillSettings *v2BillingBillSettingService
-	// V2BillingBillSettingsVersions is the service used to invoke /v2/billing/bill_settings/{bill_setting_id}/versions APIs.
-	V2BillingBillSettingsVersions *v2BillingBillSettingsVersionService
-	// V2BillingCollectionSettings is the service used to invoke /v2/billing/collection_settings APIs.
-	V2BillingCollectionSettings *v2BillingCollectionSettingService
-	// V2BillingCollectionSettingsVersions is the service used to invoke /v2/billing/collection_settings/{collection_setting_id}/versions APIs.
-	V2BillingCollectionSettingsVersions *v2BillingCollectionSettingsVersionService
+	// V2BillingContracts is the service used to invoke /v2/billing/contracts APIs.
+	V2BillingContracts *v2BillingContractService
+	// V2BillingContractsTerms is the service used to invoke term related APIs.
+	V2BillingContractsTerms *v2BillingContractsTermService
+	// V2BillingContractsTermsQuantityChanges is the service used to invoke quantitychange related APIs.
+	V2BillingContractsTermsQuantityChanges *v2BillingContractsTermsQuantityChangeService
 	// V2BillingMeterEventAdjustments is the service used to invoke /v2/billing/meter_event_adjustments APIs.
 	V2BillingMeterEventAdjustments *v2BillingMeterEventAdjustmentService
 	// V2BillingMeterEvents is the service used to invoke /v2/billing/meter_events APIs.
@@ -374,8 +380,6 @@ type Client struct {
 	V2BillingMeterEventSessions *v2BillingMeterEventSessionService
 	// V2BillingMeterEventStreams is the service used to invoke /v2/billing/meter_event_stream APIs.
 	V2BillingMeterEventStreams *v2BillingMeterEventStreamService
-	// V2BillingProfiles is the service used to invoke /v2/billing/profiles APIs.
-	V2BillingProfiles *v2BillingProfileService
 	// V2CommerceProductCatalogImports is the service used to invoke /v2/commerce/product_catalog/imports APIs.
 	V2CommerceProductCatalogImports *v2CommerceProductCatalogImportService
 	// V2CoreAccountLinks is the service used to invoke /v2/core/account_links APIs.
@@ -420,6 +424,8 @@ type Client struct {
 	V2IamActivityLogs *v2IamActivityLogService
 	// V2MoneyManagementAdjustments is the service used to invoke /v2/money_management/adjustments APIs.
 	V2MoneyManagementAdjustments *v2MoneyManagementAdjustmentService
+	// V2MoneyManagementCurrencyConversions is the service used to invoke /v2/money_management/currency_conversions APIs.
+	V2MoneyManagementCurrencyConversions *v2MoneyManagementCurrencyConversionService
 	// V2MoneyManagementFinancialAccounts is the service used to invoke /v2/money_management/financial_accounts APIs.
 	V2MoneyManagementFinancialAccounts *v2MoneyManagementFinancialAccountService
 	// V2MoneyManagementFinancialAddresses is the service used to invoke /v2/money_management/financial_addresses APIs.
@@ -446,6 +452,8 @@ type Client struct {
 	V2MoneyManagementReceivedDebits *v2MoneyManagementReceivedDebitService
 	// V2MoneyManagementRecipientVerifications is the service used to invoke /v2/money_management/recipient_verifications APIs.
 	V2MoneyManagementRecipientVerifications *v2MoneyManagementRecipientVerificationService
+	// V2MoneyManagementSpendingMandates is the service used to invoke /v2/money_management/spending_mandates APIs.
+	V2MoneyManagementSpendingMandates *v2MoneyManagementSpendingMandateService
 	// V2MoneyManagementTestHelpersFinancialAddresses is the service used to invoke financialaddress related APIs.
 	V2MoneyManagementTestHelpersFinancialAddresses *v2MoneyManagementTestHelpersFinancialAddressService
 	// V2MoneyManagementTransactionEntries is the service used to invoke /v2/money_management/transaction_entries APIs.
@@ -456,6 +464,8 @@ type Client struct {
 	V2NetworkBusinessProfiles *v2NetworkBusinessProfileService
 	// V2OrchestratedCommerceAgreements is the service used to invoke /v2/orchestrated_commerce/agreements APIs.
 	V2OrchestratedCommerceAgreements *v2OrchestratedCommerceAgreementService
+	// V2PaymentsOffSessionPayments is the service used to invoke /v2/payments/off_session_payments APIs.
+	V2PaymentsOffSessionPayments *v2PaymentsOffSessionPaymentService
 	// V2SignalsAccountActivities is the service used to invoke /v2/signals/account_activities APIs.
 	V2SignalsAccountActivities *v2SignalsAccountActivityService
 	// V2SignalsAccountEvaluations is the service used to invoke /v2/signals/account_evaluations APIs.
@@ -642,6 +652,10 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V1TaxTransactions = &v1TaxTransactionService{B: backends.API, Key: key}
 	client.V1TerminalConfigurations = &v1TerminalConfigurationService{B: backends.API, Key: key}
 	client.V1TerminalConnectionTokens = &v1TerminalConnectionTokenService{B: backends.API, Key: key}
+	client.V1TerminalDeployPlans = &v1TerminalDeployPlanService{B: backends.API, Key: key}
+	client.V1TerminalDeviceAssets = &v1TerminalDeviceAssetService{B: backends.API, Key: key}
+	client.V1TerminalDeviceAssetVersions = &v1TerminalDeviceAssetVersionService{B: backends.API, Key: key}
+	client.V1TerminalDeviceDeployGroups = &v1TerminalDeviceDeployGroupService{B: backends.API, Key: key}
 	client.V1TerminalLocations = &v1TerminalLocationService{B: backends.API, Key: key}
 	client.V1TerminalOnboardingLinks = &v1TerminalOnboardingLinkService{B: backends.API, Key: key}
 	client.V1TerminalReaderCollectedData = &v1TerminalReaderCollectedDataService{B: backends.API, Key: key}
@@ -678,15 +692,13 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V1TreasuryTransactionEntries = &v1TreasuryTransactionEntryService{B: backends.API, Key: key}
 	client.V1TreasuryTransactions = &v1TreasuryTransactionService{B: backends.API, Key: key}
 	client.V1WebhookEndpoints = &v1WebhookEndpointService{B: backends.API, Key: key}
-	client.V2BillingBillSettings = &v2BillingBillSettingService{B: backends.API, Key: key}
-	client.V2BillingBillSettingsVersions = &v2BillingBillSettingsVersionService{B: backends.API, Key: key}
-	client.V2BillingCollectionSettings = &v2BillingCollectionSettingService{B: backends.API, Key: key}
-	client.V2BillingCollectionSettingsVersions = &v2BillingCollectionSettingsVersionService{B: backends.API, Key: key}
+	client.V2BillingContracts = &v2BillingContractService{B: backends.API, Key: key}
+	client.V2BillingContractsTerms = &v2BillingContractsTermService{B: backends.API, Key: key}
+	client.V2BillingContractsTermsQuantityChanges = &v2BillingContractsTermsQuantityChangeService{B: backends.API, Key: key}
 	client.V2BillingMeterEventAdjustments = &v2BillingMeterEventAdjustmentService{B: backends.API, Key: key}
 	client.V2BillingMeterEvents = &v2BillingMeterEventService{B: backends.API, Key: key}
 	client.V2BillingMeterEventSessions = &v2BillingMeterEventSessionService{B: backends.API, Key: key}
 	client.V2BillingMeterEventStreams = &v2BillingMeterEventStreamService{BMeterEvents: backends.MeterEvents, Key: key}
-	client.V2BillingProfiles = &v2BillingProfileService{B: backends.API, Key: key}
 	client.V2CommerceProductCatalogImports = &v2CommerceProductCatalogImportService{B: backends.API, Key: key}
 	client.V2CoreAccountLinks = &v2CoreAccountLinkService{B: backends.API, Key: key}
 	client.V2CoreAccounts = &v2CoreAccountService{B: backends.API, Key: key}
@@ -709,6 +721,7 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2ExtendWorkflows = &v2ExtendWorkflowService{B: backends.API, Key: key}
 	client.V2IamActivityLogs = &v2IamActivityLogService{B: backends.API, Key: key}
 	client.V2MoneyManagementAdjustments = &v2MoneyManagementAdjustmentService{B: backends.API, Key: key}
+	client.V2MoneyManagementCurrencyConversions = &v2MoneyManagementCurrencyConversionService{B: backends.API, Key: key}
 	client.V2MoneyManagementFinancialAccounts = &v2MoneyManagementFinancialAccountService{B: backends.API, Key: key}
 	client.V2MoneyManagementFinancialAddresses = &v2MoneyManagementFinancialAddressService{B: backends.API, Key: key}
 	client.V2MoneyManagementInboundTransfers = &v2MoneyManagementInboundTransferService{B: backends.API, Key: key}
@@ -722,11 +735,13 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2MoneyManagementReceivedCredits = &v2MoneyManagementReceivedCreditService{B: backends.API, Key: key}
 	client.V2MoneyManagementReceivedDebits = &v2MoneyManagementReceivedDebitService{B: backends.API, Key: key}
 	client.V2MoneyManagementRecipientVerifications = &v2MoneyManagementRecipientVerificationService{B: backends.API, Key: key}
+	client.V2MoneyManagementSpendingMandates = &v2MoneyManagementSpendingMandateService{B: backends.API, Key: key}
 	client.V2MoneyManagementTestHelpersFinancialAddresses = &v2MoneyManagementTestHelpersFinancialAddressService{B: backends.API, Key: key}
 	client.V2MoneyManagementTransactionEntries = &v2MoneyManagementTransactionEntryService{B: backends.API, Key: key}
 	client.V2MoneyManagementTransactions = &v2MoneyManagementTransactionService{B: backends.API, Key: key}
 	client.V2NetworkBusinessProfiles = &v2NetworkBusinessProfileService{B: backends.API, Key: key}
 	client.V2OrchestratedCommerceAgreements = &v2OrchestratedCommerceAgreementService{B: backends.API, Key: key}
+	client.V2PaymentsOffSessionPayments = &v2PaymentsOffSessionPaymentService{B: backends.API, Key: key}
 	client.V2SignalsAccountActivities = &v2SignalsAccountActivityService{B: backends.API, Key: key}
 	client.V2SignalsAccountEvaluations = &v2SignalsAccountEvaluationService{B: backends.API, Key: key}
 	client.V2SignalsAccountSignals = &v2SignalsAccountSignalService{B: backends.API, Key: key}

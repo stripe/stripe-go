@@ -8,14 +8,6 @@ package stripe
 
 import "time"
 
-// The dataset that was queried.
-type V2DataQueryRunDataset string
-
-// List of values that V2DataQueryRunDataset can take
-const (
-	V2DataQueryRunDatasetAnalytical V2DataQueryRunDataset = "analytical"
-)
-
 // The file format of the result. Only applicable when the result is a file.
 type V2DataQueryRunFormat string
 
@@ -198,8 +190,18 @@ type V2DataQueryRunStatusDetails struct {
 	QueryErrors []*V2DataQueryRunStatusDetailsQueryError `json:"query_errors"`
 }
 
-// The `QueryRun` resource represents an execution of ad-hoc SQL against a dataset. Once
-// created, Stripe processes the query. When the query has finished running, the object
+// Timestamps of when the `QueryRun` entered each terminal status.
+type V2DataQueryRunStatusTransitions struct {
+	// Time at which the run was canceled.
+	CanceledAt time.Time `json:"canceled_at,omitempty"`
+	// Time at which the run failed.
+	FailedAt time.Time `json:"failed_at,omitempty"`
+	// Time at which the run succeeded.
+	SucceededAt time.Time `json:"succeeded_at,omitempty"`
+}
+
+// The `QueryRun` resource represents an execution of ad-hoc SQL. Once created, Stripe
+// processes the query. When the query has finished running, the object
 // provides a reference to the results. A `QueryRun` and its results are retained for 90 days
 // after the run completes. After that, Stripe deletes them and retrieving the `QueryRun`
 // returns a `404` error.
@@ -207,8 +209,6 @@ type V2DataQueryRun struct {
 	APIResource
 	// Time at which the `QueryRun` was created.
 	Created time.Time `json:"created"`
-	// The dataset that was queried.
-	Dataset V2DataQueryRunDataset `json:"dataset"`
 	// The file format of the result. Only applicable when the result is a file.
 	Format V2DataQueryRunFormat `json:"format"`
 	// The unique identifier of the `QueryRun`.
@@ -229,4 +229,6 @@ type V2DataQueryRun struct {
 	Status V2DataQueryRunStatus `json:"status"`
 	// Additional details about the current state of the `QueryRun`.
 	StatusDetails *V2DataQueryRunStatusDetails `json:"status_details,omitempty"`
+	// Timestamps of when the `QueryRun` entered each terminal status.
+	StatusTransitions *V2DataQueryRunStatusTransitions `json:"status_transitions"`
 }

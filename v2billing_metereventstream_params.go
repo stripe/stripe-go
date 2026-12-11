@@ -20,7 +20,7 @@ type V2BillingMeterEventStreamEventParams struct {
 	// `customer_mapping.event_payload_key` (default is `stripe_customer_id`) and
 	// `value_settings.event_payload_key` (default is `value`). Read more about
 	// the
-	// [payload](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#payload-key-overrides).
+	// [payload](https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes).
 	Payload map[string]string `form:"payload" json:"payload"`
 	// The time of the event. Must be within the past 35 calendar days or up to
 	// 5 minutes in the future. Defaults to current timestamp if not specified.
@@ -46,7 +46,7 @@ type V2BillingMeterEventStreamCreateEventParams struct {
 	// `customer_mapping.event_payload_key` (default is `stripe_customer_id`) and
 	// `value_settings.event_payload_key` (default is `value`). Read more about
 	// the
-	// [payload](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#payload-key-overrides).
+	// [payload](https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes).
 	Payload map[string]string `form:"payload" json:"payload"`
 	// The time of the event. Must be within the past 35 calendar days or up to
 	// 5 minutes in the future. Defaults to current timestamp if not specified.

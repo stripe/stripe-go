@@ -41,7 +41,7 @@ func (c v1TestHelpersIssuingTransactionService) CreateUnlinkedRefund(ctx context
 	return transaction, err
 }
 
-// Refund a test-mode Transaction.
+// Refund a Transaction in a sandbox.
 func (c v1TestHelpersIssuingTransactionService) Refund(ctx context.Context, id string, params *TestHelpersIssuingTransactionRefundParams) (*IssuingTransaction, error) {
 	if params == nil {
 		params = &TestHelpersIssuingTransactionRefundParams{}

@@ -13147,330 +13147,286 @@ func TestCoreEventsGetClient(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2BillingBillSettingGetService(t *testing.T) {
-	params := &stripe.V2BillingBillSettingListParams{}
+func TestV2BillingContractGetService(t *testing.T) {
+	params := &stripe.V2BillingContractListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/bill_settings", params, "{\"data\":[{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/billing/contracts", params, "{\"data\":[{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := client.New(TestAPIKey, backends)
-	result := sc.V2BillingBillSettings.All(params)
+	result := sc.V2BillingContracts.All(params)
 	assert.NotNil(t, result)
 }
 
-func TestV2BillingBillSettingGetClient(t *testing.T) {
-	params := &stripe.V2BillingBillSettingListParams{}
+func TestV2BillingContractGetClient(t *testing.T) {
+	params := &stripe.V2BillingContractListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/bill_settings", params, "{\"data\":[{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/billing/contracts", params, "{\"data\":[{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result := sc.V2BillingBillSettings.List(context.TODO(), params)
+	result := sc.V2BillingContracts.List(context.TODO(), params)
 	assert.NotNil(t, result)
 }
 
-func TestV2BillingBillSettingPostService(t *testing.T) {
-	params := &stripe.V2BillingBillSettingParams{}
+func TestV2BillingContractPostService(t *testing.T) {
+	params := &stripe.V2BillingContractParams{
+		ContractNumber: stripe.String("contract_number"),
+		Currency:       stripe.String(stripe.CurrencyUSD),
+		Customer:       stripe.String("customer"),
+	}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/bill_settings", params, "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
+		t, http.MethodPost, "/v2/billing/contracts", params, "{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingBillSettings.New(params)
+	result, err := sc.V2BillingContracts.New(params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
 
-func TestV2BillingBillSettingPostClient(t *testing.T) {
-	params := &stripe.V2BillingBillSettingCreateParams{}
+func TestV2BillingContractPostClient(t *testing.T) {
+	params := &stripe.V2BillingContractCreateParams{
+		ContractNumber: stripe.String("contract_number"),
+		Currency:       stripe.String(stripe.CurrencyUSD),
+		Customer:       stripe.String("customer"),
+	}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/bill_settings", params, "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
+		t, http.MethodPost, "/v2/billing/contracts", params, "{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingBillSettings.Create(context.TODO(), params)
+	result, err := sc.V2BillingContracts.Create(context.TODO(), params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
 
-func TestV2BillingBillSettingGet2Service(t *testing.T) {
-	params := &stripe.V2BillingBillSettingParams{}
+func TestV2BillingContractDeleteService(t *testing.T) {
+	params := &stripe.V2BillingContractParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/bill_settings/id_123", params, "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
+		t, http.MethodDelete, "/v2/billing/contracts/id_123", params, "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingBillSettings.Get("id_123", params)
+	result, err := sc.V2BillingContracts.Del("id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
 
-func TestV2BillingBillSettingGet2Client(t *testing.T) {
-	params := &stripe.V2BillingBillSettingRetrieveParams{}
+func TestV2BillingContractDeleteClient(t *testing.T) {
+	params := &stripe.V2BillingContractDeleteParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/bill_settings/id_123", params, "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
+		t, http.MethodDelete, "/v2/billing/contracts/id_123", params, "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingBillSettings.Retrieve(
+	result, err := sc.V2BillingContracts.Delete(context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2BillingContractGet2Service(t *testing.T) {
+	params := &stripe.V2BillingContractParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/billing/contracts/id_123", params, "{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2BillingContracts.Get("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2BillingContractGet2Client(t *testing.T) {
+	params := &stripe.V2BillingContractRetrieveParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/billing/contracts/id_123", params, "{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2BillingContracts.Retrieve(
 		context.TODO(), "id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
 
-func TestV2BillingBillSettingPost2Service(t *testing.T) {
-	params := &stripe.V2BillingBillSettingParams{}
+func TestV2BillingContractPost2Service(t *testing.T) {
+	params := &stripe.V2BillingContractParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/bill_settings/id_123", params, "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
+		t, http.MethodPost, "/v2/billing/contracts/id_123", params, "{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingBillSettings.Update("id_123", params)
+	result, err := sc.V2BillingContracts.Update("id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
 
-func TestV2BillingBillSettingPost2Client(t *testing.T) {
-	params := &stripe.V2BillingBillSettingUpdateParams{}
+func TestV2BillingContractPost2Client(t *testing.T) {
+	params := &stripe.V2BillingContractUpdateParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/bill_settings/id_123", params, "{\"object\":\"v2.billing.bill_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
+		t, http.MethodPost, "/v2/billing/contracts/id_123", params, "{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingBillSettings.Update(
+	result, err := sc.V2BillingContracts.Update(context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2BillingContractPost3Service(t *testing.T) {
+	params := &stripe.V2BillingContractActivateParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/billing/contracts/id_123/activate", params, "{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2BillingContracts.Activate("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2BillingContractPost3Client(t *testing.T) {
+	params := &stripe.V2BillingContractActivateParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/billing/contracts/id_123/activate", params, "{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2BillingContracts.Activate(
 		context.TODO(), "id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
 
-func TestV2BillingBillSettingsVersionGetService(t *testing.T) {
-	params := &stripe.V2BillingBillSettingsVersionListParams{
-		BillSettingID: stripe.String("bill_setting_id_123"),
-	}
+func TestV2BillingContractPost4Service(t *testing.T) {
+	params := &stripe.V2BillingContractCancelParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/bill_settings/bill_setting_id_123/versions", params, "{\"data\":[{\"object\":\"v2.billing.bill_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodPost, "/v2/billing/contracts/id_123/cancel", params, "{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := client.New(TestAPIKey, backends)
-	result := sc.V2BillingBillSettingsVersions.All(params)
-	assert.NotNil(t, result)
-}
-
-func TestV2BillingBillSettingsVersionGetClient(t *testing.T) {
-	params := &stripe.V2BillingBillSettingsVersionListParams{
-		BillSettingID: stripe.String("bill_setting_id_123"),
-	}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/bill_settings/bill_setting_id_123/versions", params, "{\"data\":[{\"object\":\"v2.billing.bill_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result := sc.V2BillingBillSettingsVersions.List(context.TODO(), params)
-	assert.NotNil(t, result)
-}
-
-func TestV2BillingBillSettingsVersionGet2Service(t *testing.T) {
-	params := &stripe.V2BillingBillSettingsVersionParams{
-		BillSettingID: stripe.String("bill_setting_id_123"),
-	}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/bill_settings/bill_setting_id_123/versions/id_123", params, "{\"object\":\"v2.billing.bill_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingBillSettingsVersions.Get("id_123", params)
+	result, err := sc.V2BillingContracts.Cancel("id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
 
-func TestV2BillingBillSettingsVersionGet2Client(t *testing.T) {
-	params := &stripe.V2BillingBillSettingsVersionRetrieveParams{
-		BillSettingID: stripe.String("bill_setting_id_123"),
-	}
+func TestV2BillingContractPost4Client(t *testing.T) {
+	params := &stripe.V2BillingContractCancelParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/bill_settings/bill_setting_id_123/versions/id_123", params, "{\"object\":\"v2.billing.bill_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
+		t, http.MethodPost, "/v2/billing/contracts/id_123/cancel", params, "{\"object\":\"v2.billing.contract\",\"cancellation\":{},\"collection_status\":\"unpaid\",\"collection_status_transitions\":{},\"contract_number\":\"contract_number\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"customer\":\"customer\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"draft\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingBillSettingsVersions.Retrieve(
+	result, err := sc.V2BillingContracts.Cancel(context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2BillingContractsTermGetService(t *testing.T) {
+	params := &stripe.V2BillingContractsTermListContractTermsParams{
+		ContractID: stripe.String("contract_id_123"),
+	}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/billing/contracts/contract_id_123/terms", params, "{\"data\":[{\"object\":\"v2.billing.contract_term\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"scheduled_fee\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result := sc.V2BillingContractsTerms.ListContractTerms(params)
+	assert.NotNil(t, result)
+}
+
+func TestV2BillingContractsTermGetClient(t *testing.T) {
+	params := &stripe.V2BillingContractsTermListContractTermsParams{
+		ContractID: stripe.String("contract_id_123"),
+	}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/billing/contracts/contract_id_123/terms", params, "{\"data\":[{\"object\":\"v2.billing.contract_term\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"scheduled_fee\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result := sc.V2BillingContractsTerms.ListContractTerms(context.TODO(), params)
+	assert.NotNil(t, result)
+}
+
+func TestV2BillingContractsTermGet2Service(t *testing.T) {
+	params := &stripe.V2BillingContractsTermRetrieveContractTermParams{
+		ContractID: stripe.String("contract_id_123"),
+	}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/billing/contracts/contract_id_123/terms/id_123", params, "{\"object\":\"v2.billing.contract_term\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"scheduled_fee\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2BillingContractsTerms.RetrieveContractTerm(
+		"id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2BillingContractsTermGet2Client(t *testing.T) {
+	params := &stripe.V2BillingContractsTermRetrieveContractTermParams{
+		ContractID: stripe.String("contract_id_123"),
+	}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/billing/contracts/contract_id_123/terms/id_123", params, "{\"object\":\"v2.billing.contract_term\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"scheduled_fee\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2BillingContractsTerms.RetrieveContractTerm(
 		context.TODO(), "id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
 
-func TestV2BillingCollectionSettingGetService(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingListParams{}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/collection_settings", params, "{\"data\":[{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := client.New(TestAPIKey, backends)
-	result := sc.V2BillingCollectionSettings.All(params)
-	assert.NotNil(t, result)
-}
-
-func TestV2BillingCollectionSettingGetClient(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingListParams{}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/collection_settings", params, "{\"data\":[{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result := sc.V2BillingCollectionSettings.List(context.TODO(), params)
-	assert.NotNil(t, result)
-}
-
-func TestV2BillingCollectionSettingPostService(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingParams{}
-	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/collection_settings", params, "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingCollectionSettings.New(params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingCollectionSettingPostClient(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingCreateParams{}
-	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/collection_settings", params, "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingCollectionSettings.Create(context.TODO(), params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingCollectionSettingGet2Service(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingParams{}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/collection_settings/id_123", params, "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingCollectionSettings.Get("id_123", params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingCollectionSettingGet2Client(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingRetrieveParams{}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/collection_settings/id_123", params, "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingCollectionSettings.Retrieve(
-		context.TODO(), "id_123", params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingCollectionSettingPost2Service(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingParams{}
-	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/collection_settings/id_123", params, "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingCollectionSettings.Update("id_123", params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingCollectionSettingPost2Client(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingUpdateParams{}
-	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/collection_settings/id_123", params, "{\"object\":\"v2.billing.collection_setting\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"latest_version\":\"latest_version\",\"live_version\":\"live_version\",\"livemode\":true}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingCollectionSettings.Update(
-		context.TODO(), "id_123", params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingCollectionSettingsVersionGetService(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingsVersionListParams{
-		CollectionSettingID: stripe.String("collection_setting_id_123"),
+func TestV2BillingContractsTermsQuantityChangeGetService(t *testing.T) {
+	params := &stripe.V2BillingContractsTermsQuantityChangeListContractTermQuantityChangesParams{
+		ContractID: stripe.String("contract_id_123"),
+		Term:       stripe.String("term_123"),
 	}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/collection_settings/collection_setting_id_123/versions", params, "{\"data\":[{\"object\":\"v2.billing.collection_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/billing/contracts/contract_id_123/terms/term_123/quantity_changes", params, "{\"data\":[{\"object\":\"v2.billing.contract_term_quantity_change\",\"contract\":\"contract\",\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"quantity\":\"856669432.6666666\",\"term\":\"term\"}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := client.New(TestAPIKey, backends)
-	result := sc.V2BillingCollectionSettingsVersions.All(params)
+	result := sc.V2BillingContractsTermsQuantityChanges.ListContractTermQuantityChanges(
+		params)
 	assert.NotNil(t, result)
 }
 
-func TestV2BillingCollectionSettingsVersionGetClient(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingsVersionListParams{
-		CollectionSettingID: stripe.String("collection_setting_id_123"),
+func TestV2BillingContractsTermsQuantityChangeGetClient(t *testing.T) {
+	params := &stripe.V2BillingContractsTermsQuantityChangeListContractTermQuantityChangesParams{
+		ContractID: stripe.String("contract_id_123"),
+		Term:       stripe.String("term_123"),
 	}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/collection_settings/collection_setting_id_123/versions", params, "{\"data\":[{\"object\":\"v2.billing.collection_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/billing/contracts/contract_id_123/terms/term_123/quantity_changes", params, "{\"data\":[{\"object\":\"v2.billing.contract_term_quantity_change\",\"contract\":\"contract\",\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"quantity\":\"856669432.6666666\",\"term\":\"term\"}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result := sc.V2BillingCollectionSettingsVersions.List(context.TODO(), params)
+	result := sc.V2BillingContractsTermsQuantityChanges.ListContractTermQuantityChanges(
+		context.TODO(), params)
 	assert.NotNil(t, result)
-}
-
-func TestV2BillingCollectionSettingsVersionGet2Service(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingsVersionParams{
-		CollectionSettingID: stripe.String("collection_setting_id_123"),
-	}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/collection_settings/collection_setting_id_123/versions/id_123", params, "{\"object\":\"v2.billing.collection_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingCollectionSettingsVersions.Get("id_123", params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingCollectionSettingsVersionGet2Client(t *testing.T) {
-	params := &stripe.V2BillingCollectionSettingsVersionRetrieveParams{
-		CollectionSettingID: stripe.String("collection_setting_id_123"),
-	}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/collection_settings/collection_setting_id_123/versions/id_123", params, "{\"object\":\"v2.billing.collection_setting_version\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingCollectionSettingsVersions.Retrieve(
-		context.TODO(), "id_123", params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
 }
 
 func TestV2BillingMeterEventPostService(t *testing.T) {
@@ -13612,114 +13568,6 @@ func TestV2BillingMeterEventStreamPostClient(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2BillingProfileGetService(t *testing.T) {
-	params := &stripe.V2BillingProfileListParams{
-		LookupKeys: []*string{stripe.String("lookup_keys")},
-	}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/profiles", params, "{\"data\":[{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}],\"next_page_url\":null,\"previous_page_url\":null}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := client.New(TestAPIKey, backends)
-	result := sc.V2BillingProfiles.All(params)
-	assert.NotNil(t, result)
-}
-
-func TestV2BillingProfileGetClient(t *testing.T) {
-	params := &stripe.V2BillingProfileListParams{
-		LookupKeys: []*string{stripe.String("lookup_keys")},
-	}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/profiles", params, "{\"data\":[{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}],\"next_page_url\":null,\"previous_page_url\":null}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result := sc.V2BillingProfiles.List(context.TODO(), params)
-	assert.NotNil(t, result)
-}
-
-func TestV2BillingProfilePostService(t *testing.T) {
-	params := &stripe.V2BillingProfileParams{Customer: stripe.String("customer")}
-	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/profiles", params, "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingProfiles.New(params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingProfilePostClient(t *testing.T) {
-	params := &stripe.V2BillingProfileCreateParams{
-		Customer: stripe.String("customer"),
-	}
-	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/profiles", params, "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingProfiles.Create(context.TODO(), params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingProfileGet2Service(t *testing.T) {
-	params := &stripe.V2BillingProfileParams{}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/profiles/id_123", params, "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingProfiles.Get("id_123", params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingProfileGet2Client(t *testing.T) {
-	params := &stripe.V2BillingProfileRetrieveParams{}
-	testServer := MockServer(
-		t, http.MethodGet, "/v2/billing/profiles/id_123", params, "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingProfiles.Retrieve(context.TODO(), "id_123", params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingProfilePost2Service(t *testing.T) {
-	params := &stripe.V2BillingProfileParams{}
-	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/profiles/id_123", params, "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2BillingProfiles.Update("id_123", params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
-func TestV2BillingProfilePost2Client(t *testing.T) {
-	params := &stripe.V2BillingProfileUpdateParams{}
-	testServer := MockServer(
-		t, http.MethodPost, "/v2/billing/profiles/id_123", params, "{\"object\":\"v2.billing.profile\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\"}")
-	defer testServer.Close()
-	backends := stripe.NewBackendsWithConfig(
-		&stripe.BackendConfig{URL: &testServer.URL})
-	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2BillingProfiles.Update(context.TODO(), "id_123", params)
-	assert.NotNil(t, result)
-	assert.NoError(t, err)
-}
-
 func TestV2CoreAccountGetService(t *testing.T) {
 	params := &stripe.V2CoreAccountListParams{}
 	testServer := MockServer(
@@ -13844,6 +13692,62 @@ func TestV2CoreAccountPost3Client(t *testing.T) {
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
 	result, err := sc.V2CoreAccounts.Close(context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountPost4Service(t *testing.T) {
+	params := &stripe.V2CoreAccountRejectParams{
+		Reason: stripe.String("fraud_no_intent_to_fulfill"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/reject", params, "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"money_manager\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreAccounts.Reject("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountPost4Client(t *testing.T) {
+	params := &stripe.V2CoreAccountRejectParams{
+		Reason: stripe.String("fraud_no_intent_to_fulfill"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/reject", params, "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"money_manager\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreAccounts.Reject(context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountPost5Service(t *testing.T) {
+	params := &stripe.V2CoreAccountUnrejectParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/unreject", params, "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"money_manager\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreAccounts.Unreject("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountPost5Client(t *testing.T) {
+	params := &stripe.V2CoreAccountUnrejectParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/unreject", params, "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"money_manager\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreAccounts.Unreject(context.TODO(), "id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
@@ -14190,7 +14094,7 @@ func TestV2CoreAccountTokenGetClient(t *testing.T) {
 func TestV2CoreApprovalRequestGetService(t *testing.T) {
 	params := &stripe.V2CoreApprovalRequestListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/core/approval_requests", params, "{\"data\":[{\"object\":\"v2.core.approval_request\",\"action\":\"refund.create\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/core/approval_requests", params, "{\"data\":[{\"object\":\"v2.core.approval_request\",\"action\":\"tax.registration_application.submit\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -14202,7 +14106,7 @@ func TestV2CoreApprovalRequestGetService(t *testing.T) {
 func TestV2CoreApprovalRequestGetClient(t *testing.T) {
 	params := &stripe.V2CoreApprovalRequestListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/core/approval_requests", params, "{\"data\":[{\"object\":\"v2.core.approval_request\",\"action\":\"refund.create\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/core/approval_requests", params, "{\"data\":[{\"object\":\"v2.core.approval_request\",\"action\":\"tax.registration_application.submit\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -14214,7 +14118,7 @@ func TestV2CoreApprovalRequestGetClient(t *testing.T) {
 func TestV2CoreApprovalRequestGet2Service(t *testing.T) {
 	params := &stripe.V2CoreApprovalRequestParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/core/approval_requests/id_123", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"refund.create\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
+		t, http.MethodGet, "/v2/core/approval_requests/id_123", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"tax.registration_application.submit\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -14227,7 +14131,7 @@ func TestV2CoreApprovalRequestGet2Service(t *testing.T) {
 func TestV2CoreApprovalRequestGet2Client(t *testing.T) {
 	params := &stripe.V2CoreApprovalRequestRetrieveParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/core/approval_requests/id_123", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"refund.create\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
+		t, http.MethodGet, "/v2/core/approval_requests/id_123", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"tax.registration_application.submit\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -14241,7 +14145,7 @@ func TestV2CoreApprovalRequestGet2Client(t *testing.T) {
 func TestV2CoreApprovalRequestPostService(t *testing.T) {
 	params := &stripe.V2CoreApprovalRequestParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/approval_requests/id_123", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"refund.create\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
+		t, http.MethodPost, "/v2/core/approval_requests/id_123", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"tax.registration_application.submit\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -14254,7 +14158,7 @@ func TestV2CoreApprovalRequestPostService(t *testing.T) {
 func TestV2CoreApprovalRequestPostClient(t *testing.T) {
 	params := &stripe.V2CoreApprovalRequestUpdateParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/approval_requests/id_123", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"refund.create\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
+		t, http.MethodPost, "/v2/core/approval_requests/id_123", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"tax.registration_application.submit\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -14268,7 +14172,7 @@ func TestV2CoreApprovalRequestPostClient(t *testing.T) {
 func TestV2CoreApprovalRequestPost2Service(t *testing.T) {
 	params := &stripe.V2CoreApprovalRequestCancelParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/approval_requests/id_123/cancel", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"refund.create\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
+		t, http.MethodPost, "/v2/core/approval_requests/id_123/cancel", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"tax.registration_application.submit\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -14281,7 +14185,7 @@ func TestV2CoreApprovalRequestPost2Service(t *testing.T) {
 func TestV2CoreApprovalRequestPost2Client(t *testing.T) {
 	params := &stripe.V2CoreApprovalRequestCancelParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/approval_requests/id_123/cancel", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"refund.create\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
+		t, http.MethodPost, "/v2/core/approval_requests/id_123/cancel", params, "{\"object\":\"v2.core.approval_request\",\"action\":\"tax.registration_application.submit\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"id\":\"obj_123\",\"livemode\":true,\"requested_by\":{\"type\":\"api_key\"},\"status\":\"failed\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15112,13 +15016,34 @@ func TestV2CoreVaultUsBankAccountPost6Client(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2DataQueryRunPostService(t *testing.T) {
-	params := &stripe.V2DataQueryRunParams{
-		Dataset: stripe.String("analytical"),
-		Format:  stripe.String("csv"),
-	}
+func TestV2DataQueryRunGetService(t *testing.T) {
+	params := &stripe.V2DataQueryRunListParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/data/query_runs", params, "{\"object\":\"v2.data.query_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"dataset\":\"analytical\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"query\":{},\"status\":\"running\"}")
+		t, http.MethodGet, "/v2/data/query_runs", params, "{\"data\":[{\"object\":\"v2.data.query_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"query\":{},\"status\":\"running\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result := sc.V2DataQueryRuns.All(params)
+	assert.NotNil(t, result)
+}
+
+func TestV2DataQueryRunGetClient(t *testing.T) {
+	params := &stripe.V2DataQueryRunListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/data/query_runs", params, "{\"data\":[{\"object\":\"v2.data.query_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"query\":{},\"status\":\"running\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result := sc.V2DataQueryRuns.List(context.TODO(), params)
+	assert.NotNil(t, result)
+}
+
+func TestV2DataQueryRunPostService(t *testing.T) {
+	params := &stripe.V2DataQueryRunParams{Format: stripe.String("csv")}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/data/query_runs", params, "{\"object\":\"v2.data.query_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"query\":{},\"status\":\"running\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15129,12 +15054,9 @@ func TestV2DataQueryRunPostService(t *testing.T) {
 }
 
 func TestV2DataQueryRunPostClient(t *testing.T) {
-	params := &stripe.V2DataQueryRunCreateParams{
-		Dataset: stripe.String("analytical"),
-		Format:  stripe.String("csv"),
-	}
+	params := &stripe.V2DataQueryRunCreateParams{Format: stripe.String("csv")}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/data/query_runs", params, "{\"object\":\"v2.data.query_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"dataset\":\"analytical\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"query\":{},\"status\":\"running\"}")
+		t, http.MethodPost, "/v2/data/query_runs", params, "{\"object\":\"v2.data.query_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"query\":{},\"status\":\"running\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15144,10 +15066,10 @@ func TestV2DataQueryRunPostClient(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2DataQueryRunGetService(t *testing.T) {
+func TestV2DataQueryRunGet2Service(t *testing.T) {
 	params := &stripe.V2DataQueryRunParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/data/query_runs/id_123", params, "{\"object\":\"v2.data.query_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"dataset\":\"analytical\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"query\":{},\"status\":\"running\"}")
+		t, http.MethodGet, "/v2/data/query_runs/id_123", params, "{\"object\":\"v2.data.query_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"query\":{},\"status\":\"running\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15157,10 +15079,10 @@ func TestV2DataQueryRunGetService(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2DataQueryRunGetClient(t *testing.T) {
+func TestV2DataQueryRunGet2Client(t *testing.T) {
 	params := &stripe.V2DataQueryRunRetrieveParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/data/query_runs/id_123", params, "{\"object\":\"v2.data.query_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"dataset\":\"analytical\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"query\":{},\"status\":\"running\"}")
+		t, http.MethodGet, "/v2/data/query_runs/id_123", params, "{\"object\":\"v2.data.query_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"query\":{},\"status\":\"running\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15220,6 +15142,30 @@ func TestV2DataReportGet2Client(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestV2DataReportRunGetService(t *testing.T) {
+	params := &stripe.V2DataReportRunListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/data/report_runs", params, "{\"data\":[{\"object\":\"v2.data.report_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"parameters\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"report\":\"report\",\"status\":\"running\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result := sc.V2DataReportRuns.All(params)
+	assert.NotNil(t, result)
+}
+
+func TestV2DataReportRunGetClient(t *testing.T) {
+	params := &stripe.V2DataReportRunListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/data/report_runs", params, "{\"data\":[{\"object\":\"v2.data.report_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"parameters\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"report\":\"report\",\"status\":\"running\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result := sc.V2DataReportRuns.List(context.TODO(), params)
+	assert.NotNil(t, result)
+}
+
 func TestV2DataReportRunPostService(t *testing.T) {
 	params := &stripe.V2DataReportRunParams{
 		Format: stripe.String("csv"),
@@ -15240,7 +15186,7 @@ func TestV2DataReportRunPostService(t *testing.T) {
 		},
 	}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/data/report_runs", params, "{\"object\":\"v2.data.report_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"parameters\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"report\":\"report\",\"status\":\"running\"}")
+		t, http.MethodPost, "/v2/data/report_runs", params, "{\"object\":\"v2.data.report_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"parameters\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"report\":\"report\",\"status\":\"running\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15270,7 +15216,7 @@ func TestV2DataReportRunPostClient(t *testing.T) {
 		},
 	}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/data/report_runs", params, "{\"object\":\"v2.data.report_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"parameters\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"report\":\"report\",\"status\":\"running\"}")
+		t, http.MethodPost, "/v2/data/report_runs", params, "{\"object\":\"v2.data.report_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"parameters\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"report\":\"report\",\"status\":\"running\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15280,10 +15226,10 @@ func TestV2DataReportRunPostClient(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2DataReportRunGetService(t *testing.T) {
+func TestV2DataReportRunGet2Service(t *testing.T) {
 	params := &stripe.V2DataReportRunParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/data/report_runs/id_123", params, "{\"object\":\"v2.data.report_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"parameters\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"report\":\"report\",\"status\":\"running\"}")
+		t, http.MethodGet, "/v2/data/report_runs/id_123", params, "{\"object\":\"v2.data.report_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"parameters\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"report\":\"report\",\"status\":\"running\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15293,10 +15239,10 @@ func TestV2DataReportRunGetService(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2DataReportRunGetClient(t *testing.T) {
+func TestV2DataReportRunGet2Client(t *testing.T) {
 	params := &stripe.V2DataReportRunRetrieveParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/data/report_runs/id_123", params, "{\"object\":\"v2.data.report_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"parameters\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"report\":\"report\",\"status\":\"running\"}")
+		t, http.MethodGet, "/v2/data/report_runs/id_123", params, "{\"object\":\"v2.data.report_run\",\"created\":\"1970-01-12T21:42:34.472Z\",\"format\":\"csv\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"parameters\":{\"int_key\":123,\"string_key\":\"value\",\"boolean_key\":true,\"object_key\":{\"object_int_key\":123,\"object_string_key\":\"value\",\"object_boolean_key\":true},\"array_key\":[1,2,3]},\"report\":\"report\",\"status\":\"running\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15364,7 +15310,7 @@ func TestV2DataReportingQueryRunGetClient(t *testing.T) {
 func TestV2DataSchemaGetService(t *testing.T) {
 	params := &stripe.V2DataSchemaListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/data/schemas", params, "{\"data\":[{\"object\":\"v2.data.schema\",\"columns\":[{\"description\":\"description\",\"foreign_keys_from\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"foreign_keys_to\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"is_primary_key\":true,\"name\":\"name\",\"type\":\"bigint\"}],\"dataset\":\"analytical\",\"description\":\"description\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"refreshed_at\":\"1970-01-01T11:25:45.896Z\",\"relevant_reports\":[{\"description\":\"description\",\"id\":\"obj_123\",\"name\":\"name\"}]}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/data/schemas", params, "{\"data\":[{\"object\":\"v2.data.schema\",\"columns\":[{\"description\":\"description\",\"foreign_keys_from\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"foreign_keys_to\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"is_primary_key\":true,\"name\":\"name\",\"type\":\"bigint\"}],\"description\":\"description\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"refreshed_at\":\"1970-01-01T11:25:45.896Z\",\"relevant_reports\":[{\"description\":\"description\",\"id\":\"obj_123\",\"name\":\"name\"}]}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15376,7 +15322,7 @@ func TestV2DataSchemaGetService(t *testing.T) {
 func TestV2DataSchemaGetClient(t *testing.T) {
 	params := &stripe.V2DataSchemaListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/data/schemas", params, "{\"data\":[{\"object\":\"v2.data.schema\",\"columns\":[{\"description\":\"description\",\"foreign_keys_from\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"foreign_keys_to\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"is_primary_key\":true,\"name\":\"name\",\"type\":\"bigint\"}],\"dataset\":\"analytical\",\"description\":\"description\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"refreshed_at\":\"1970-01-01T11:25:45.896Z\",\"relevant_reports\":[{\"description\":\"description\",\"id\":\"obj_123\",\"name\":\"name\"}]}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/data/schemas", params, "{\"data\":[{\"object\":\"v2.data.schema\",\"columns\":[{\"description\":\"description\",\"foreign_keys_from\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"foreign_keys_to\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"is_primary_key\":true,\"name\":\"name\",\"type\":\"bigint\"}],\"description\":\"description\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"refreshed_at\":\"1970-01-01T11:25:45.896Z\",\"relevant_reports\":[{\"description\":\"description\",\"id\":\"obj_123\",\"name\":\"name\"}]}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15388,7 +15334,7 @@ func TestV2DataSchemaGetClient(t *testing.T) {
 func TestV2DataSchemaGet2Service(t *testing.T) {
 	params := &stripe.V2DataSchemaParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/data/schemas/id_123", params, "{\"object\":\"v2.data.schema\",\"columns\":[{\"description\":\"description\",\"foreign_keys_from\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"foreign_keys_to\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"is_primary_key\":true,\"name\":\"name\",\"type\":\"bigint\"}],\"dataset\":\"analytical\",\"description\":\"description\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"refreshed_at\":\"1970-01-01T11:25:45.896Z\",\"relevant_reports\":[{\"description\":\"description\",\"id\":\"obj_123\",\"name\":\"name\"}]}")
+		t, http.MethodGet, "/v2/data/schemas/id_123", params, "{\"object\":\"v2.data.schema\",\"columns\":[{\"description\":\"description\",\"foreign_keys_from\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"foreign_keys_to\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"is_primary_key\":true,\"name\":\"name\",\"type\":\"bigint\"}],\"description\":\"description\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"refreshed_at\":\"1970-01-01T11:25:45.896Z\",\"relevant_reports\":[{\"description\":\"description\",\"id\":\"obj_123\",\"name\":\"name\"}]}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15401,7 +15347,7 @@ func TestV2DataSchemaGet2Service(t *testing.T) {
 func TestV2DataSchemaGet2Client(t *testing.T) {
 	params := &stripe.V2DataSchemaRetrieveParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/data/schemas/id_123", params, "{\"object\":\"v2.data.schema\",\"columns\":[{\"description\":\"description\",\"foreign_keys_from\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"foreign_keys_to\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"is_primary_key\":true,\"name\":\"name\",\"type\":\"bigint\"}],\"dataset\":\"analytical\",\"description\":\"description\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"refreshed_at\":\"1970-01-01T11:25:45.896Z\",\"relevant_reports\":[{\"description\":\"description\",\"id\":\"obj_123\",\"name\":\"name\"}]}")
+		t, http.MethodGet, "/v2/data/schemas/id_123", params, "{\"object\":\"v2.data.schema\",\"columns\":[{\"description\":\"description\",\"foreign_keys_from\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"foreign_keys_to\":[{\"column\":\"column\",\"schema\":\"schema\",\"schema_name\":\"schema_name\"}],\"is_primary_key\":true,\"name\":\"name\",\"type\":\"bigint\"}],\"description\":\"description\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"refreshed_at\":\"1970-01-01T11:25:45.896Z\",\"relevant_reports\":[{\"description\":\"description\",\"id\":\"obj_123\",\"name\":\"name\"}]}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15565,7 +15511,7 @@ func TestV2ExtendWorkflowRunGet2Client(t *testing.T) {
 func TestV2IamActivityLogGetService(t *testing.T) {
 	params := &stripe.V2IamActivityLogListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/iam/activity_logs", params, "{\"data\":[{\"object\":\"v2.iam.activity_log\",\"actor\":{\"type\":\"api_key\"},\"context\":\"context\",\"created\":\"1970-01-12T21:42:34.472Z\",\"details\":{\"type\":\"scim\"},\"id\":\"obj_123\",\"livemode\":true,\"type\":\"anomaly_detection_settings_updated\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/iam/activity_logs", params, "{\"data\":[{\"object\":\"v2.iam.activity_log\",\"actor\":{\"type\":\"api_key\"},\"context\":\"context\",\"created\":\"1970-01-12T21:42:34.472Z\",\"details\":{\"type\":\"account_security\"},\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_two_step_authentication_backup_code_used\"}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15577,7 +15523,7 @@ func TestV2IamActivityLogGetService(t *testing.T) {
 func TestV2IamActivityLogGetClient(t *testing.T) {
 	params := &stripe.V2IamActivityLogListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/iam/activity_logs", params, "{\"data\":[{\"object\":\"v2.iam.activity_log\",\"actor\":{\"type\":\"api_key\"},\"context\":\"context\",\"created\":\"1970-01-12T21:42:34.472Z\",\"details\":{\"type\":\"scim\"},\"id\":\"obj_123\",\"livemode\":true,\"type\":\"anomaly_detection_settings_updated\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/iam/activity_logs", params, "{\"data\":[{\"object\":\"v2.iam.activity_log\",\"actor\":{\"type\":\"api_key\"},\"context\":\"context\",\"created\":\"1970-01-12T21:42:34.472Z\",\"details\":{\"type\":\"account_security\"},\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_two_step_authentication_backup_code_used\"}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15589,7 +15535,7 @@ func TestV2IamActivityLogGetClient(t *testing.T) {
 func TestV2IamActivityLogGet2Service(t *testing.T) {
 	params := &stripe.V2IamActivityLogParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/iam/activity_logs/id_123", params, "{\"object\":\"v2.iam.activity_log\",\"actor\":{\"type\":\"api_key\"},\"context\":\"context\",\"created\":\"1970-01-12T21:42:34.472Z\",\"details\":{\"type\":\"scim\"},\"id\":\"obj_123\",\"livemode\":true,\"type\":\"anomaly_detection_settings_updated\"}")
+		t, http.MethodGet, "/v2/iam/activity_logs/id_123", params, "{\"object\":\"v2.iam.activity_log\",\"actor\":{\"type\":\"api_key\"},\"context\":\"context\",\"created\":\"1970-01-12T21:42:34.472Z\",\"details\":{\"type\":\"account_security\"},\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_two_step_authentication_backup_code_used\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15602,7 +15548,7 @@ func TestV2IamActivityLogGet2Service(t *testing.T) {
 func TestV2IamActivityLogGet2Client(t *testing.T) {
 	params := &stripe.V2IamActivityLogRetrieveParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/iam/activity_logs/id_123", params, "{\"object\":\"v2.iam.activity_log\",\"actor\":{\"type\":\"api_key\"},\"context\":\"context\",\"created\":\"1970-01-12T21:42:34.472Z\",\"details\":{\"type\":\"scim\"},\"id\":\"obj_123\",\"livemode\":true,\"type\":\"anomaly_detection_settings_updated\"}")
+		t, http.MethodGet, "/v2/iam/activity_logs/id_123", params, "{\"object\":\"v2.iam.activity_log\",\"actor\":{\"type\":\"api_key\"},\"context\":\"context\",\"created\":\"1970-01-12T21:42:34.472Z\",\"details\":{\"type\":\"account_security\"},\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_two_step_authentication_backup_code_used\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -15658,6 +15604,102 @@ func TestV2MoneyManagementAdjustmentGet2Client(t *testing.T) {
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
 	result, err := sc.V2MoneyManagementAdjustments.Retrieve(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementCurrencyConversionGetService(t *testing.T) {
+	params := &stripe.V2MoneyManagementCurrencyConversionListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/money_management/currency_conversions", params, "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result := sc.V2MoneyManagementCurrencyConversions.All(params)
+	assert.NotNil(t, result)
+}
+
+func TestV2MoneyManagementCurrencyConversionGetClient(t *testing.T) {
+	params := &stripe.V2MoneyManagementCurrencyConversionListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/money_management/currency_conversions", params, "{\"data\":[{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result := sc.V2MoneyManagementCurrencyConversions.List(context.TODO(), params)
+	assert.NotNil(t, result)
+}
+
+func TestV2MoneyManagementCurrencyConversionPostService(t *testing.T) {
+	params := &stripe.V2MoneyManagementCurrencyConversionParams{
+		From: &stripe.V2MoneyManagementCurrencyConversionFromParams{
+			Amount:   &stripe.Amount{Value: 96, Currency: stripe.CurrencyUSD},
+			Currency: stripe.String(stripe.CurrencyUSD),
+		},
+		To: &stripe.V2MoneyManagementCurrencyConversionToParams{
+			Amount:   &stripe.Amount{Value: 96, Currency: stripe.CurrencyUSD},
+			Currency: stripe.String(stripe.CurrencyUSD),
+		},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/currency_conversions", params, "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2MoneyManagementCurrencyConversions.New(params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementCurrencyConversionPostClient(t *testing.T) {
+	params := &stripe.V2MoneyManagementCurrencyConversionCreateParams{
+		From: &stripe.V2MoneyManagementCurrencyConversionCreateFromParams{
+			Amount:   &stripe.Amount{Value: 96, Currency: stripe.CurrencyUSD},
+			Currency: stripe.String(stripe.CurrencyUSD),
+		},
+		To: &stripe.V2MoneyManagementCurrencyConversionCreateToParams{
+			Amount:   &stripe.Amount{Value: 96, Currency: stripe.CurrencyUSD},
+			Currency: stripe.String(stripe.CurrencyUSD),
+		},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/currency_conversions", params, "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2MoneyManagementCurrencyConversions.Create(
+		context.TODO(), params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementCurrencyConversionGet2Service(t *testing.T) {
+	params := &stripe.V2MoneyManagementCurrencyConversionParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/money_management/currency_conversions/id_123", params, "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2MoneyManagementCurrencyConversions.Get("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementCurrencyConversionGet2Client(t *testing.T) {
+	params := &stripe.V2MoneyManagementCurrencyConversionRetrieveParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/money_management/currency_conversions/id_123", params, "{\"object\":\"v2.money_management.currency_conversion\",\"balance_type\":\"payments\",\"base_rate\":\"base_rate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"from\":{\"amount\":{\"currency\":\"USD\",\"value\":96}},\"id\":\"obj_123\",\"livemode\":true,\"to\":{\"amount\":{\"currency\":\"USD\",\"value\":96}}}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2MoneyManagementCurrencyConversions.Retrieve(
 		context.TODO(), "id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
@@ -16023,7 +16065,7 @@ func TestV2MoneyManagementOutboundPaymentPostService(t *testing.T) {
 							TransactionPurpose: stripe.String("payroll"),
 						},
 					},
-					PreferredNetworks: []*string{stripe.String("rtp")},
+					PreferredNetworks: []*string{stripe.String("swift")},
 				},
 			},
 			Recipient: stripe.String("recipient"),
@@ -16058,7 +16100,7 @@ func TestV2MoneyManagementOutboundPaymentPostClient(t *testing.T) {
 							TransactionPurpose: stripe.String("payroll"),
 						},
 					},
-					PreferredNetworks: []*string{stripe.String("rtp")},
+					PreferredNetworks: []*string{stripe.String("swift")},
 				},
 			},
 			Recipient: stripe.String("recipient"),
@@ -16148,7 +16190,7 @@ func TestV2MoneyManagementOutboundPaymentQuotePostService(t *testing.T) {
 							TransactionPurpose: stripe.String("payroll"),
 						},
 					},
-					PreferredNetworks: []*string{stripe.String("rtp")},
+					PreferredNetworks: []*string{stripe.String("swift")},
 				},
 			},
 			Recipient: stripe.String("recipient"),
@@ -16183,7 +16225,7 @@ func TestV2MoneyManagementOutboundPaymentQuotePostClient(t *testing.T) {
 							TransactionPurpose: stripe.String("payroll"),
 						},
 					},
-					PreferredNetworks: []*string{stripe.String("rtp")},
+					PreferredNetworks: []*string{stripe.String("swift")},
 				},
 			},
 			Recipient: stripe.String("recipient"),
@@ -16280,6 +16322,34 @@ func TestV2MoneyManagementOutboundSetupIntentPostClient(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestV2MoneyManagementOutboundSetupIntentPost2Service(t *testing.T) {
+	params := &stripe.V2MoneyManagementOutboundSetupIntentCreateFromFinancialConnectionsParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/outbound_setup_intents/create_from_financial_connections", params, "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2MoneyManagementOutboundSetupIntents.CreateFromFinancialConnections(
+		params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementOutboundSetupIntentPost2Client(t *testing.T) {
+	params := &stripe.V2MoneyManagementOutboundSetupIntentCreateFromFinancialConnectionsParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/outbound_setup_intents/create_from_financial_connections", params, "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2MoneyManagementOutboundSetupIntents.CreateFromFinancialConnections(
+		context.TODO(), params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
 func TestV2MoneyManagementOutboundSetupIntentGet2Service(t *testing.T) {
 	params := &stripe.V2MoneyManagementOutboundSetupIntentParams{}
 	testServer := MockServer(
@@ -16307,7 +16377,7 @@ func TestV2MoneyManagementOutboundSetupIntentGet2Client(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2MoneyManagementOutboundSetupIntentPost2Service(t *testing.T) {
+func TestV2MoneyManagementOutboundSetupIntentPost3Service(t *testing.T) {
 	params := &stripe.V2MoneyManagementOutboundSetupIntentParams{}
 	testServer := MockServer(
 		t, http.MethodPost, "/v2/money_management/outbound_setup_intents/id_123", params, "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}")
@@ -16321,7 +16391,7 @@ func TestV2MoneyManagementOutboundSetupIntentPost2Service(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2MoneyManagementOutboundSetupIntentPost2Client(t *testing.T) {
+func TestV2MoneyManagementOutboundSetupIntentPost3Client(t *testing.T) {
 	params := &stripe.V2MoneyManagementOutboundSetupIntentUpdateParams{}
 	testServer := MockServer(
 		t, http.MethodPost, "/v2/money_management/outbound_setup_intents/id_123", params, "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}")
@@ -16335,7 +16405,7 @@ func TestV2MoneyManagementOutboundSetupIntentPost2Client(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2MoneyManagementOutboundSetupIntentPost3Service(t *testing.T) {
+func TestV2MoneyManagementOutboundSetupIntentPost4Service(t *testing.T) {
 	params := &stripe.V2MoneyManagementOutboundSetupIntentCancelParams{}
 	testServer := MockServer(
 		t, http.MethodPost, "/v2/money_management/outbound_setup_intents/id_123/cancel", params, "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}")
@@ -16349,7 +16419,7 @@ func TestV2MoneyManagementOutboundSetupIntentPost3Service(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-func TestV2MoneyManagementOutboundSetupIntentPost3Client(t *testing.T) {
+func TestV2MoneyManagementOutboundSetupIntentPost4Client(t *testing.T) {
 	params := &stripe.V2MoneyManagementOutboundSetupIntentCancelParams{}
 	testServer := MockServer(
 		t, http.MethodPost, "/v2/money_management/outbound_setup_intents/id_123/cancel", params, "{\"object\":\"v2.money_management.outbound_setup_intent\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"requires_payout_method\",\"usage_intent\":\"payment\"}")
@@ -16402,7 +16472,7 @@ func TestV2MoneyManagementOutboundTransferPostService(t *testing.T) {
 					PreferredNetworkOptions: &stripe.V2MoneyManagementOutboundTransferToPayoutMethodOptionsBankAccountPreferredNetworkOptionsParams{
 						ACH: &stripe.V2MoneyManagementOutboundTransferToPayoutMethodOptionsBankAccountPreferredNetworkOptionsACHParams{},
 					},
-					PreferredNetworks: []*string{stripe.String("fps")},
+					PreferredNetworks: []*string{stripe.String("sepa")},
 				},
 			},
 		},
@@ -16433,7 +16503,7 @@ func TestV2MoneyManagementOutboundTransferPostClient(t *testing.T) {
 					PreferredNetworkOptions: &stripe.V2MoneyManagementOutboundTransferCreateToPayoutMethodOptionsBankAccountPreferredNetworkOptionsParams{
 						ACH: &stripe.V2MoneyManagementOutboundTransferCreateToPayoutMethodOptionsBankAccountPreferredNetworkOptionsACHParams{},
 					},
-					PreferredNetworks: []*string{stripe.String("fps")},
+					PreferredNetworks: []*string{stripe.String("sepa")},
 				},
 			},
 		},
@@ -16546,7 +16616,7 @@ func TestV2MoneyManagementPayoutIntentPostService(t *testing.T) {
 							TransactionPurpose: stripe.String("payroll"),
 						},
 					},
-					PreferredNetworks: []*string{stripe.String("rtp")},
+					PreferredNetworks: []*string{stripe.String("swift")},
 				},
 			},
 			Recipient: stripe.String("recipient"),
@@ -16581,7 +16651,7 @@ func TestV2MoneyManagementPayoutIntentPostClient(t *testing.T) {
 							TransactionPurpose: stripe.String("payroll"),
 						},
 					},
-					PreferredNetworks: []*string{stripe.String("rtp")},
+					PreferredNetworks: []*string{stripe.String("swift")},
 				},
 			},
 			Recipient: stripe.String("recipient"),
@@ -17111,6 +17181,144 @@ func TestV2MoneyManagementRecipientVerificationPost2Client(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestV2MoneyManagementSpendingMandateGetService(t *testing.T) {
+	params := &stripe.V2MoneyManagementSpendingMandateListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/money_management/spending_mandates", params, "{\"data\":[{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result := sc.V2MoneyManagementSpendingMandates.All(params)
+	assert.NotNil(t, result)
+}
+
+func TestV2MoneyManagementSpendingMandateGetClient(t *testing.T) {
+	params := &stripe.V2MoneyManagementSpendingMandateListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/money_management/spending_mandates", params, "{\"data\":[{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result := sc.V2MoneyManagementSpendingMandates.List(context.TODO(), params)
+	assert.NotNil(t, result)
+}
+
+func TestV2MoneyManagementSpendingMandatePostService(t *testing.T) {
+	params := &stripe.V2MoneyManagementSpendingMandateParams{
+		FinancialAccount: stripe.String("financial_account"),
+		Type:             stripe.String("bank_transfer"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/spending_mandates", params, "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2MoneyManagementSpendingMandates.New(params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementSpendingMandatePostClient(t *testing.T) {
+	params := &stripe.V2MoneyManagementSpendingMandateCreateParams{
+		FinancialAccount: stripe.String("financial_account"),
+		Type:             stripe.String("bank_transfer"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/spending_mandates", params, "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2MoneyManagementSpendingMandates.Create(
+		context.TODO(), params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementSpendingMandateGet2Service(t *testing.T) {
+	params := &stripe.V2MoneyManagementSpendingMandateParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/money_management/spending_mandates/id_123", params, "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2MoneyManagementSpendingMandates.Get("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementSpendingMandateGet2Client(t *testing.T) {
+	params := &stripe.V2MoneyManagementSpendingMandateRetrieveParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/money_management/spending_mandates/id_123", params, "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2MoneyManagementSpendingMandates.Retrieve(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementSpendingMandatePost2Service(t *testing.T) {
+	params := &stripe.V2MoneyManagementSpendingMandateParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/spending_mandates/id_123", params, "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2MoneyManagementSpendingMandates.Update("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementSpendingMandatePost2Client(t *testing.T) {
+	params := &stripe.V2MoneyManagementSpendingMandateUpdateParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/spending_mandates/id_123", params, "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2MoneyManagementSpendingMandates.Update(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementSpendingMandatePost3Service(t *testing.T) {
+	params := &stripe.V2MoneyManagementSpendingMandateCancelParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/spending_mandates/id_123/cancel", params, "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2MoneyManagementSpendingMandates.Cancel("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementSpendingMandatePost3Client(t *testing.T) {
+	params := &stripe.V2MoneyManagementSpendingMandateCancelParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/spending_mandates/id_123/cancel", params, "{\"object\":\"v2.money_management.spending_mandate\",\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"status\":\"active\",\"type\":\"bank_transfer\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2MoneyManagementSpendingMandates.Cancel(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
 func TestV2MoneyManagementTestHelpersFinancialAddressPostService(t *testing.T) {
 	params := &stripe.V2MoneyManagementTestHelpersFinancialAddressCreditParams{
 		Amount:  &stripe.Amount{Value: 96, Currency: stripe.CurrencyUSD},
@@ -17148,6 +17356,42 @@ func TestV2MoneyManagementTestHelpersFinancialAddressPostClient(t *testing.T) {
 func TestV2MoneyManagementTestHelpersFinancialAddressPost2Service(
 	t *testing.T,
 ) {
+	params := &stripe.V2MoneyManagementTestHelpersFinancialAddressDebitParams{
+		Amount:  &stripe.Amount{Value: 96, Currency: stripe.CurrencyUSD},
+		Network: stripe.String("ach"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/test_helpers/financial_addresses/id_123/debit", params, "{\"object\":\"v2.money_management.financial_address_debit_simulation\",\"livemode\":true,\"status\":\"status\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2MoneyManagementTestHelpersFinancialAddresses.Debit(
+		"id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementTestHelpersFinancialAddressPost2Client(t *testing.T) {
+	params := &stripe.V2MoneyManagementTestHelpersFinancialAddressDebitParams{
+		Amount:  &stripe.Amount{Value: 96, Currency: stripe.CurrencyUSD},
+		Network: stripe.String("ach"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/test_helpers/financial_addresses/id_123/debit", params, "{\"object\":\"v2.money_management.financial_address_debit_simulation\",\"livemode\":true,\"status\":\"status\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2MoneyManagementTestHelpersFinancialAddresses.Debit(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2MoneyManagementTestHelpersFinancialAddressPost3Service(
+	t *testing.T,
+) {
 	params := &stripe.V2MoneyManagementTestHelpersFinancialAddressGenerateMicrodepositsParams{}
 	testServer := MockServer(
 		t, http.MethodPost, "/v2/money_management/test_helpers/financial_addresses/id_123/generate_microdeposits", params, "{\"object\":\"v2.money_management.financial_address_generated_microdeposits\",\"amounts\":[{\"currency\":\"USD\",\"value\":1}],\"livemode\":true,\"status\":\"accepted\"}")
@@ -17161,7 +17405,7 @@ func TestV2MoneyManagementTestHelpersFinancialAddressPost2Service(
 	assert.NoError(t, err)
 }
 
-func TestV2MoneyManagementTestHelpersFinancialAddressPost2Client(t *testing.T) {
+func TestV2MoneyManagementTestHelpersFinancialAddressPost3Client(t *testing.T) {
 	params := &stripe.V2MoneyManagementTestHelpersFinancialAddressGenerateMicrodepositsParams{}
 	testServer := MockServer(
 		t, http.MethodPost, "/v2/money_management/test_helpers/financial_addresses/id_123/generate_microdeposits", params, "{\"object\":\"v2.money_management.financial_address_generated_microdeposits\",\"amounts\":[{\"currency\":\"USD\",\"value\":1}],\"livemode\":true,\"status\":\"accepted\"}")
@@ -17178,7 +17422,7 @@ func TestV2MoneyManagementTestHelpersFinancialAddressPost2Client(t *testing.T) {
 func TestV2MoneyManagementTransactionGetService(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/money_management/transactions", params, "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/money_management/transactions", params, "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17190,7 +17434,7 @@ func TestV2MoneyManagementTransactionGetService(t *testing.T) {
 func TestV2MoneyManagementTransactionGetClient(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/money_management/transactions", params, "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/money_management/transactions", params, "{\"data\":[{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17202,7 +17446,7 @@ func TestV2MoneyManagementTransactionGetClient(t *testing.T) {
 func TestV2MoneyManagementTransactionGet2Service(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/money_management/transactions/id_123", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
+		t, http.MethodGet, "/v2/money_management/transactions/id_123", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17215,7 +17459,7 @@ func TestV2MoneyManagementTransactionGet2Service(t *testing.T) {
 func TestV2MoneyManagementTransactionGet2Client(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionRetrieveParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/money_management/transactions/id_123", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
+		t, http.MethodGet, "/v2/money_management/transactions/id_123", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17229,7 +17473,7 @@ func TestV2MoneyManagementTransactionGet2Client(t *testing.T) {
 func TestV2MoneyManagementTransactionPostService(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/money_management/transactions/id_123", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
+		t, http.MethodPost, "/v2/money_management/transactions/id_123", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17242,7 +17486,7 @@ func TestV2MoneyManagementTransactionPostService(t *testing.T) {
 func TestV2MoneyManagementTransactionPostClient(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionUpdateParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/money_management/transactions/id_123", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
+		t, http.MethodPost, "/v2/money_management/transactions/id_123", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17256,7 +17500,7 @@ func TestV2MoneyManagementTransactionPostClient(t *testing.T) {
 func TestV2MoneyManagementTransactionPost2Service(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionRefreshRegulatoryReceiptParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/money_management/transactions/id_123/refresh_regulatory_receipt", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
+		t, http.MethodPost, "/v2/money_management/transactions/id_123/refresh_regulatory_receipt", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17270,7 +17514,7 @@ func TestV2MoneyManagementTransactionPost2Service(t *testing.T) {
 func TestV2MoneyManagementTransactionPost2Client(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionRefreshRegulatoryReceiptParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/money_management/transactions/id_123/refresh_regulatory_receipt", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"stripe_fee\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
+		t, http.MethodPost, "/v2/money_management/transactions/id_123/refresh_regulatory_receipt", params, "{\"object\":\"v2.money_management.transaction\",\"amount\":{\"currency\":\"USD\",\"value\":96},\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"category\":\"received_debit_reversal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"financial_account\":\"financial_account\",\"id\":\"obj_123\",\"livemode\":true,\"regulatory_receipt\":{\"status\":\"pending\"},\"status\":\"pending\",\"status_transitions\":{}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17284,7 +17528,7 @@ func TestV2MoneyManagementTransactionPost2Client(t *testing.T) {
 func TestV2MoneyManagementTransactionEntryGetService(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionEntryListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/money_management/transaction_entries", params, "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"stripe_fee\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/money_management/transaction_entries", params, "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"received_debit_reversal\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17296,7 +17540,7 @@ func TestV2MoneyManagementTransactionEntryGetService(t *testing.T) {
 func TestV2MoneyManagementTransactionEntryGetClient(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionEntryListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/money_management/transaction_entries", params, "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"stripe_fee\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/money_management/transaction_entries", params, "{\"data\":[{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"received_debit_reversal\",\"financial_account\":\"financial_account\"}}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17308,7 +17552,7 @@ func TestV2MoneyManagementTransactionEntryGetClient(t *testing.T) {
 func TestV2MoneyManagementTransactionEntryGet2Service(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionEntryParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/money_management/transaction_entries/id_123", params, "{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"stripe_fee\",\"financial_account\":\"financial_account\"}}")
+		t, http.MethodGet, "/v2/money_management/transaction_entries/id_123", params, "{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"received_debit_reversal\",\"financial_account\":\"financial_account\"}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17321,7 +17565,7 @@ func TestV2MoneyManagementTransactionEntryGet2Service(t *testing.T) {
 func TestV2MoneyManagementTransactionEntryGet2Client(t *testing.T) {
 	params := &stripe.V2MoneyManagementTransactionEntryRetrieveParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/money_management/transaction_entries/id_123", params, "{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"stripe_fee\",\"financial_account\":\"financial_account\"}}")
+		t, http.MethodGet, "/v2/money_management/transaction_entries/id_123", params, "{\"object\":\"v2.money_management.transaction_entry\",\"balance_impact\":{\"available\":{\"currency\":\"USD\",\"value\":35},\"inbound_pending\":{\"currency\":\"USD\",\"value\":11},\"outbound_pending\":{\"currency\":\"USD\",\"value\":60}},\"created\":\"1970-01-12T21:42:34.472Z\",\"effective_at\":\"1970-01-03T20:38:28.043Z\",\"id\":\"obj_123\",\"livemode\":true,\"transaction\":\"transaction\",\"transaction_details\":{\"category\":\"received_debit_reversal\",\"financial_account\":\"financial_account\"}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -17521,6 +17765,199 @@ func TestV2OrchestratedCommerceAgreementPost3Client(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestV2PaymentsOffSessionPaymentGetService(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/payments/off_session_payments", params, "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result := sc.V2PaymentsOffSessionPayments.All(params)
+	assert.NotNil(t, result)
+}
+
+func TestV2PaymentsOffSessionPaymentGetClient(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentListParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/payments/off_session_payments", params, "{\"data\":[{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result := sc.V2PaymentsOffSessionPayments.List(context.TODO(), params)
+	assert.NotNil(t, result)
+}
+
+func TestV2PaymentsOffSessionPaymentPostService(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentParams{
+		Retries: &stripe.V2PaymentsOffSessionPaymentRetriesParams{
+			Enabled: stripe.Bool(true),
+		},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/payments/off_session_payments", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2PaymentsOffSessionPayments.New(params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentPostClient(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentCreateParams{
+		Retries: &stripe.V2PaymentsOffSessionPaymentCreateRetriesParams{
+			Enabled: stripe.Bool(true),
+		},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/payments/off_session_payments", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2PaymentsOffSessionPayments.Create(context.TODO(), params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentGet2Service(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/payments/off_session_payments/id_123", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2PaymentsOffSessionPayments.Get("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentGet2Client(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentRetrieveParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/payments/off_session_payments/id_123", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2PaymentsOffSessionPayments.Retrieve(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentPost2Service(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/payments/off_session_payments/id_123", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2PaymentsOffSessionPayments.Update("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentPost2Client(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentUpdateParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/payments/off_session_payments/id_123", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2PaymentsOffSessionPayments.Update(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentPost3Service(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentCancelParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/payments/off_session_payments/id_123/cancel", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2PaymentsOffSessionPayments.Cancel("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentPost3Client(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentCancelParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/payments/off_session_payments/id_123/cancel", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2PaymentsOffSessionPayments.Cancel(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentPost4Service(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentPauseParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/payments/off_session_payments/id_123/pause", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2PaymentsOffSessionPayments.Pause("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentPost4Client(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentPauseParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/payments/off_session_payments/id_123/pause", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2PaymentsOffSessionPayments.Pause(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentPost5Service(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentResumeParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/payments/off_session_payments/id_123/resume", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2PaymentsOffSessionPayments.Resume("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2PaymentsOffSessionPaymentPost5Client(t *testing.T) {
+	params := &stripe.V2PaymentsOffSessionPaymentResumeParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/payments/off_session_payments/id_123/resume", params, "{\"object\":\"v2.payments.off_session_payment\",\"amount_total\":{\"currency\":\"USD\",\"value\":93},\"created\":\"1970-01-12T21:42:34.472Z\",\"currency\":\"usd\",\"id\":\"obj_123\",\"livemode\":true,\"metadata\":{\"key\":\"metadata\"},\"payment_method\":\"payment_method\",\"retries\":{\"attempts\":542738246,\"enabled\":true},\"status\":\"paused\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2PaymentsOffSessionPayments.Resume(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
 func TestV2SignalsAccountActivityPostService(t *testing.T) {
 	params := &stripe.V2SignalsAccountActivityParams{
 		Type: stripe.String("registration_attempt"),
@@ -17702,6 +18139,10 @@ func TestV2SignalsAccountEvaluationGetClient(t *testing.T) {
 
 func TestV2SignalsAccountSignalGetService(t *testing.T) {
 	params := &stripe.V2SignalsAccountSignalListParams{
+		AccountDetails: &stripe.V2SignalsAccountSignalListAccountDetailsParams{
+			Account:  stripe.String("account"),
+			Customer: stripe.String("customer"),
+		},
 		Type: []*string{stripe.String("user_account_sharing")},
 	}
 	testServer := MockServer(
@@ -17716,6 +18157,10 @@ func TestV2SignalsAccountSignalGetService(t *testing.T) {
 
 func TestV2SignalsAccountSignalGetClient(t *testing.T) {
 	params := &stripe.V2SignalsAccountSignalListParams{
+		AccountDetails: &stripe.V2SignalsAccountSignalListAccountDetailsParams{
+			Account:  stripe.String("account"),
+			Customer: stripe.String("customer"),
+		},
 		Type: []*string{stripe.String("user_account_sharing")},
 	}
 	testServer := MockServer(
@@ -17816,32 +18261,35 @@ func TestAlreadyCanceledErrorClient(t *testing.T) {
 }
 
 func TestAlreadyExistsErrorService(t *testing.T) {
-	params := &stripe.V2MoneyManagementFinancialAccountParams{
-		Type: stripe.String("storage"),
+	params := &stripe.V2BillingContractParams{
+		ContractNumber: stripe.String("contract_number"),
+		Currency:       stripe.String(stripe.CurrencyUSD),
+		Customer:       stripe.String("customer"),
 	}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/money_management/financial_accounts", params, "{\"error\":{\"type\":\"already_exists\",\"code\":\"already_exists\"}}")
+		t, http.MethodPost, "/v2/billing/contracts", params, "{\"error\":{\"type\":\"already_exists\",\"code\":\"already_exists\"}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2MoneyManagementFinancialAccounts.New(params)
+	result, err := sc.V2BillingContracts.New(params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
 
 func TestAlreadyExistsErrorClient(t *testing.T) {
-	params := &stripe.V2MoneyManagementFinancialAccountCreateParams{
-		Type: stripe.String("storage"),
+	params := &stripe.V2BillingContractCreateParams{
+		ContractNumber: stripe.String("contract_number"),
+		Currency:       stripe.String(stripe.CurrencyUSD),
+		Customer:       stripe.String("customer"),
 	}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/money_management/financial_accounts", params, "{\"error\":{\"type\":\"already_exists\",\"code\":\"already_exists\"}}")
+		t, http.MethodPost, "/v2/billing/contracts", params, "{\"error\":{\"type\":\"already_exists\",\"code\":\"already_exists\"}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2MoneyManagementFinancialAccounts.Create(
-		context.TODO(), params)
+	result, err := sc.V2BillingContracts.Create(context.TODO(), params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
@@ -17877,31 +18325,27 @@ func TestBlockedByStripeErrorClient(t *testing.T) {
 }
 
 func TestCannotProceedErrorService(t *testing.T) {
-	params := &stripe.V2CoreVaultGBBankAccountParams{
-		Currency: stripe.String(stripe.CurrencyUSD),
-	}
+	params := &stripe.V2BillingContractParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/vault/gb_bank_accounts", params, "{\"error\":{\"type\":\"cannot_proceed\",\"code\":\"default_gb_bank_account_cannot_be_archived\"}}")
+		t, http.MethodDelete, "/v2/billing/contracts/id_123", params, "{\"error\":{\"type\":\"cannot_proceed\",\"code\":\"contract_test_clock_advancing\"}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := client.New(TestAPIKey, backends)
-	result, err := sc.V2CoreVaultGBBankAccounts.New(params)
+	result, err := sc.V2BillingContracts.Del("id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
 
 func TestCannotProceedErrorClient(t *testing.T) {
-	params := &stripe.V2CoreVaultGBBankAccountCreateParams{
-		Currency: stripe.String(stripe.CurrencyUSD),
-	}
+	params := &stripe.V2BillingContractDeleteParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/vault/gb_bank_accounts", params, "{\"error\":{\"type\":\"cannot_proceed\",\"code\":\"default_gb_bank_account_cannot_be_archived\"}}")
+		t, http.MethodDelete, "/v2/billing/contracts/id_123", params, "{\"error\":{\"type\":\"cannot_proceed\",\"code\":\"contract_test_clock_advancing\"}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result, err := sc.V2CoreVaultGBBankAccounts.Create(context.TODO(), params)
+	result, err := sc.V2BillingContracts.Delete(context.TODO(), "id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
@@ -18042,6 +18486,39 @@ func TestFinancialAccountNotOpenErrorClient(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestFxQuoteExpiredErrorService(t *testing.T) {
+	params := &stripe.V2MoneyManagementCurrencyConversionParams{
+		From: &stripe.V2MoneyManagementCurrencyConversionFromParams{},
+		To:   &stripe.V2MoneyManagementCurrencyConversionToParams{},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/currency_conversions", params, "{\"error\":{\"type\":\"fx_quote_expired\",\"code\":\"currency_conversion_fx_quote_expired\"}}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2MoneyManagementCurrencyConversions.New(params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestFxQuoteExpiredErrorClient(t *testing.T) {
+	params := &stripe.V2MoneyManagementCurrencyConversionCreateParams{
+		From: &stripe.V2MoneyManagementCurrencyConversionCreateFromParams{},
+		To:   &stripe.V2MoneyManagementCurrencyConversionCreateToParams{},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/money_management/currency_conversions", params, "{\"error\":{\"type\":\"fx_quote_expired\",\"code\":\"currency_conversion_fx_quote_expired\"}}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2MoneyManagementCurrencyConversions.Create(
+		context.TODO(), params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
 func TestFxQuoteNeedsRefreshErrorService(t *testing.T) {
 	params := &stripe.V2MoneyManagementPayoutIntentConfirmParams{}
 	testServer := MockServer(
@@ -18065,6 +18542,32 @@ func TestFxQuoteNeedsRefreshErrorClient(t *testing.T) {
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
 	result, err := sc.V2MoneyManagementPayoutIntents.Confirm(
 		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestInactiveApiOperationConfirmationRequiredErrorService(t *testing.T) {
+	params := &stripe.V2CoreAccountParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts", params, "{\"error\":{\"type\":\"inactive_api_operation_confirmation_required\",\"code\":\"inactive_api_operation_confirmation_required\"}}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreAccounts.New(params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestInactiveApiOperationConfirmationRequiredErrorClient(t *testing.T) {
+	params := &stripe.V2CoreAccountCreateParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts", params, "{\"error\":{\"type\":\"inactive_api_operation_confirmation_required\",\"code\":\"inactive_api_operation_confirmation_required\"}}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreAccounts.Create(context.TODO(), params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
 }
@@ -18288,27 +18791,29 @@ func TestQuotaExceededErrorClient(t *testing.T) {
 }
 
 func TestRateLimitErrorService(t *testing.T) {
-	params := &stripe.V2CoreAccountListParams{}
+	params := &stripe.V2BillingContractParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/core/accounts", params, "{\"error\":{\"type\":\"rate_limit\",\"code\":\"account_rate_limit_exceeded\"}}")
+		t, http.MethodDelete, "/v2/billing/contracts/id_123", params, "{\"error\":{\"type\":\"rate_limit\",\"code\":\"account_rate_limit_exceeded\"}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := client.New(TestAPIKey, backends)
-	result := sc.V2CoreAccounts.All(params)
+	result, err := sc.V2BillingContracts.Del("id_123", params)
 	assert.NotNil(t, result)
+	assert.NoError(t, err)
 }
 
 func TestRateLimitErrorClient(t *testing.T) {
-	params := &stripe.V2CoreAccountListParams{}
+	params := &stripe.V2BillingContractDeleteParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/core/accounts", params, "{\"error\":{\"type\":\"rate_limit\",\"code\":\"account_rate_limit_exceeded\"}}")
+		t, http.MethodDelete, "/v2/billing/contracts/id_123", params, "{\"error\":{\"type\":\"rate_limit\",\"code\":\"account_rate_limit_exceeded\"}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
-	result := sc.V2CoreAccounts.List(context.TODO(), params)
+	result, err := sc.V2BillingContracts.Delete(context.TODO(), "id_123", params)
 	assert.NotNil(t, result)
+	assert.NoError(t, err)
 }
 
 func TestRecipientNotNotifiableErrorService(t *testing.T) {

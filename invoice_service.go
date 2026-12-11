@@ -187,7 +187,7 @@ func (c v1InvoiceService) RemoveLines(ctx context.Context, id string, params *In
 
 // Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
 //
-// Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+// Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
 func (c v1InvoiceService) SendInvoice(ctx context.Context, id string, params *InvoiceSendInvoiceParams) (*Invoice, error) {
 	if params == nil {
 		params = &InvoiceSendInvoiceParams{}

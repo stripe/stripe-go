@@ -323,7 +323,7 @@ const (
 
 // With [Connect](https://docs.stripe.com/connect), you can delete accounts you manage.
 //
-// Test-mode accounts can be deleted at any time.
+// Sandbox accounts can be deleted at any time.
 //
 // Live-mode accounts that have access to the standard dashboard and Stripe is responsible for negative account balances cannot be deleted, which includes Standard accounts. All other Live-mode accounts, can be deleted when all [balances](https://docs.stripe.com/api/balance/balance_object) are zero.
 //
@@ -1606,20 +1606,20 @@ type AccountSettingsPaymentsParams struct {
 	StatementDescriptorKanji *string `form:"statement_descriptor_kanji" json:"statement_descriptor_kanji,omitempty"`
 }
 
-// Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 type AccountSettingsPayoutsScheduleParams struct {
 	// The number of days charge funds are held before being paid out. May also be set to `minimum`, representing the lowest available value for the account country. Default is `minimum`. The `delay_days` parameter remains at the last configured value if `interval` is `manual`. [Learn more about controlling payout delay days](https://docs.stripe.com/connect/manage-payout-schedule).
 	DelayDays        *int64 `form:"delay_days" json:"delay_days,omitempty"`
 	DelayDaysMinimum *bool  `form:"-"` // See custom AppendTo
 	// How frequently available funds are paid out. One of: `daily`, `manual`, `weekly`, or `monthly`. Default is `daily`.
 	Interval *string `form:"interval" json:"interval,omitempty"`
-	// The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+	// The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
 	MonthlyAnchor *int64 `form:"monthly_anchor" json:"monthly_anchor,omitempty"`
 	// The days of the month when available funds are paid out, specified as an array of numbers between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_anchor` is not set.
 	MonthlyPayoutDays []*int64 `form:"monthly_payout_days" json:"monthly_payout_days,omitempty"`
-	// The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+	// The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
 	WeeklyAnchor *string `form:"weekly_anchor" json:"weekly_anchor,omitempty"`
-	// The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+	// The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
 	WeeklyPayoutDays []*string `form:"weekly_payout_days" json:"weekly_payout_days,omitempty"`
 }
 
@@ -1634,7 +1634,7 @@ func (p *AccountSettingsPayoutsScheduleParams) AppendTo(body *form.Values, keyPa
 type AccountSettingsPayoutsParams struct {
 	// A Boolean indicating whether Stripe should try to reclaim negative balances from an attached bank account. For details, see [Understanding Connect Account Balances](https://docs.stripe.com/connect/account-balances).
 	DebitNegativeBalances *bool `form:"debit_negative_balances" json:"debit_negative_balances,omitempty"`
-	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 	Schedule *AccountSettingsPayoutsScheduleParams `form:"schedule" json:"schedule,omitempty"`
 	// The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
 	StatementDescriptor *string `form:"statement_descriptor" json:"statement_descriptor,omitempty"`
@@ -1878,7 +1878,7 @@ func (p *AccountUnrejectParams) AddExpand(f string) {
 
 // With [Connect](https://docs.stripe.com/connect), you can delete accounts you manage.
 //
-// Test-mode accounts can be deleted at any time.
+// Sandbox accounts can be deleted at any time.
 //
 // Live-mode accounts that have access to the standard dashboard and Stripe is responsible for negative account balances cannot be deleted, which includes Standard accounts. All other Live-mode accounts, can be deleted when all [balances](https://docs.stripe.com/api/balance/balance_object) are zero.
 //
@@ -3102,20 +3102,20 @@ type AccountUpdateSettingsPaymentsParams struct {
 	StatementDescriptorKanji *string `form:"statement_descriptor_kanji" json:"statement_descriptor_kanji,omitempty"`
 }
 
-// Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 type AccountUpdateSettingsPayoutsScheduleParams struct {
 	// The number of days charge funds are held before being paid out. May also be set to `minimum`, representing the lowest available value for the account country. Default is `minimum`. The `delay_days` parameter remains at the last configured value if `interval` is `manual`. [Learn more about controlling payout delay days](https://docs.stripe.com/connect/manage-payout-schedule).
 	DelayDays        *int64 `form:"delay_days" json:"delay_days,omitempty"`
 	DelayDaysMinimum *bool  `form:"-"` // See custom AppendTo
 	// How frequently available funds are paid out. One of: `daily`, `manual`, `weekly`, or `monthly`. Default is `daily`.
 	Interval *string `form:"interval" json:"interval,omitempty"`
-	// The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+	// The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
 	MonthlyAnchor *int64 `form:"monthly_anchor" json:"monthly_anchor,omitempty"`
 	// The days of the month when available funds are paid out, specified as an array of numbers between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_anchor` is not set.
 	MonthlyPayoutDays []*int64 `form:"monthly_payout_days" json:"monthly_payout_days,omitempty"`
-	// The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+	// The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
 	WeeklyAnchor *string `form:"weekly_anchor" json:"weekly_anchor,omitempty"`
-	// The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+	// The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
 	WeeklyPayoutDays []*string `form:"weekly_payout_days" json:"weekly_payout_days,omitempty"`
 }
 
@@ -3130,7 +3130,7 @@ func (p *AccountUpdateSettingsPayoutsScheduleParams) AppendTo(body *form.Values,
 type AccountUpdateSettingsPayoutsParams struct {
 	// A Boolean indicating whether Stripe should try to reclaim negative balances from an attached bank account. For details, see [Understanding Connect Account Balances](https://docs.stripe.com/connect/account-balances).
 	DebitNegativeBalances *bool `form:"debit_negative_balances" json:"debit_negative_balances,omitempty"`
-	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 	Schedule *AccountUpdateSettingsPayoutsScheduleParams `form:"schedule" json:"schedule,omitempty"`
 	// The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
 	StatementDescriptor *string `form:"statement_descriptor" json:"statement_descriptor,omitempty"`
@@ -4350,6 +4350,20 @@ type AccountCreateDocumentsProofOfBusinessPresenceParams struct {
 }
 
 // Information regarding the person signing the document if applicable.
+type AccountCreateDocumentsProofOfRegistrationSignerParams struct {
+	// The token of the person signing the document, if applicable.
+	Person *string `form:"person" json:"person,omitempty"`
+}
+
+// One or more documents showing the company's proof of registration with the national business registry.
+type AccountCreateDocumentsProofOfRegistrationParams struct {
+	// One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+	Files []*string `form:"files" json:"files,omitempty"`
+	// Information regarding the person signing the document if applicable.
+	Signer *AccountCreateDocumentsProofOfRegistrationSignerParams `form:"signer" json:"signer,omitempty"`
+}
+
+// Information regarding the person signing the document if applicable.
 type AccountCreateDocumentsProofOfUltimateBeneficialOwnershipSignerParams struct {
 	// The token of the person signing the document, if applicable.
 	Person *string `form:"person" json:"person,omitempty"`
@@ -4381,6 +4395,8 @@ type AccountCreateDocumentsParams struct {
 	ProofOfAddress *AccountCreateDocumentsProofOfAddressParams `form:"proof_of_address" json:"proof_of_address,omitempty"`
 	// One or more documents that demonstrate proof of business presence.
 	ProofOfBusinessPresence *AccountCreateDocumentsProofOfBusinessPresenceParams `form:"proof_of_business_presence" json:"proof_of_business_presence,omitempty"`
+	// One or more documents showing the company's proof of registration with the national business registry.
+	ProofOfRegistration *AccountCreateDocumentsProofOfRegistrationParams `form:"proof_of_registration" json:"proof_of_registration,omitempty"`
 	// One or more documents that demonstrate proof of ultimate beneficial ownership.
 	ProofOfUltimateBeneficialOwnership *AccountCreateDocumentsProofOfUltimateBeneficialOwnershipParams `form:"proof_of_ultimate_beneficial_ownership" json:"proof_of_ultimate_beneficial_ownership,omitempty"`
 }
@@ -4584,20 +4600,20 @@ type AccountCreateSettingsPaymentsParams struct {
 	StatementDescriptorKanji *string `form:"statement_descriptor_kanji" json:"statement_descriptor_kanji,omitempty"`
 }
 
-// Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 type AccountCreateSettingsPayoutsScheduleParams struct {
 	// The number of days charge funds are held before being paid out. May also be set to `minimum`, representing the lowest available value for the account country. Default is `minimum`. The `delay_days` parameter remains at the last configured value if `interval` is `manual`. [Learn more about controlling payout delay days](https://docs.stripe.com/connect/manage-payout-schedule).
 	DelayDays        *int64 `form:"delay_days" json:"delay_days,omitempty"`
 	DelayDaysMinimum *bool  `form:"-"` // See custom AppendTo
 	// How frequently available funds are paid out. One of: `daily`, `manual`, `weekly`, or `monthly`. Default is `daily`.
 	Interval *string `form:"interval" json:"interval,omitempty"`
-	// The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+	// The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
 	MonthlyAnchor *int64 `form:"monthly_anchor" json:"monthly_anchor,omitempty"`
 	// The days of the month when available funds are paid out, specified as an array of numbers between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_anchor` is not set.
 	MonthlyPayoutDays []*int64 `form:"monthly_payout_days" json:"monthly_payout_days,omitempty"`
-	// The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+	// The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
 	WeeklyAnchor *string `form:"weekly_anchor" json:"weekly_anchor,omitempty"`
-	// The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+	// The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
 	WeeklyPayoutDays []*string `form:"weekly_payout_days" json:"weekly_payout_days,omitempty"`
 }
 
@@ -4612,7 +4628,7 @@ func (p *AccountCreateSettingsPayoutsScheduleParams) AppendTo(body *form.Values,
 type AccountCreateSettingsPayoutsParams struct {
 	// A Boolean indicating whether Stripe should try to reclaim negative balances from an attached bank account. For details, see [Understanding Connect Account Balances](https://docs.stripe.com/connect/account-balances).
 	DebitNegativeBalances *bool `form:"debit_negative_balances" json:"debit_negative_balances,omitempty"`
-	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 	Schedule *AccountCreateSettingsPayoutsScheduleParams `form:"schedule" json:"schedule,omitempty"`
 	// The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
 	StatementDescriptor *string `form:"statement_descriptor" json:"statement_descriptor,omitempty"`
@@ -5011,7 +5027,7 @@ type AccountCapabilities struct {
 	SEPADebitPayments AccountCapabilityStatus `json:"sepa_debit_payments,omitempty"`
 	// The status of the SeQura capability of the account, or whether the account can directly process SeQura payments.
 	SequraPayments AccountCapabilityStatus `json:"sequra_payments,omitempty"`
-	// The status of the ShopeePay capability of the account, or whether the account can directly process ShopeePay payments.
+	// The status of the ShopeePay / SPayLater capability of the account, or whether the account can directly process payments with this payment method.
 	ShopeepayPayments AccountCapabilityStatus `json:"shopeepay_payments,omitempty"`
 	// The status of the Sofort payments capability of the account, or whether the account can directly process Sofort charges.
 	SofortPayments AccountCapabilityStatus `json:"sofort_payments,omitempty"`
@@ -5493,8 +5509,9 @@ type AccountTOSAcceptance struct {
 // For new integrations, we recommend using the [Accounts v2 API](https://docs.stripe.com/api/v2/core/accounts), in place of /v1/accounts and /v1/customers to represent a user.
 //
 // This is an object representing a Stripe account. You can retrieve it to see
-// properties on the account like its current requirements or if the account is
-// enabled to make live charges or receive payouts.
+// properties on the account like whether the account is enabled to make live charges
+// or receive payouts. Connect platforms can also retrieve a connected account to see
+// its current requirements.
 //
 // For accounts where [controller.requirement_collection](https://docs.stripe.com/api/accounts/object#account_object-controller-requirement_collection)
 // is `application`, which includes Custom accounts, the properties below are always

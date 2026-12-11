@@ -31,6 +31,20 @@ func (c v2MoneyManagementTestHelpersFinancialAddressService) Credit(ctx context.
 	return financialaddresscreditsimulation, err
 }
 
+// Simulate debiting a FinancialAddress in a Sandbox environment. This can be used to remove virtual funds and decrease your balance for testing.
+func (c v2MoneyManagementTestHelpersFinancialAddressService) Debit(ctx context.Context, id string, params *V2MoneyManagementTestHelpersFinancialAddressDebitParams) (*V2MoneyManagementFinancialAddressDebitSimulation, error) {
+	if params == nil {
+		params = &V2MoneyManagementTestHelpersFinancialAddressDebitParams{}
+	}
+	params.Context = ctx
+	path := FormatURLPath(
+		"/v2/money_management/test_helpers/financial_addresses/%s/debit", id)
+	financialaddressdebitsimulation := &V2MoneyManagementFinancialAddressDebitSimulation{}
+	err := c.B.Call(
+		http.MethodPost, path, c.Key, params, financialaddressdebitsimulation)
+	return financialaddressdebitsimulation, err
+}
+
 // Generates microdeposits for a FinancialAddress in a Sandbox environment.
 func (c v2MoneyManagementTestHelpersFinancialAddressService) GenerateMicrodeposits(ctx context.Context, id string, params *V2MoneyManagementTestHelpersFinancialAddressGenerateMicrodepositsParams) (*V2MoneyManagementFinancialAddressGeneratedMicrodeposits, error) {
 	if params == nil {

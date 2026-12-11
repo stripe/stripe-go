@@ -1379,7 +1379,8 @@ type QuoteListPreviewInvoiceLinesParams struct {
 	ListParams `form:"*"`
 	// Unique identifier for the object.
 	PreviewInvoice *string `form:"-"` // Included in URL
-	Quote          *string `form:"-"` // Included in URL
+	// Unique identifier for the object.
+	Quote *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 }
@@ -3615,7 +3616,7 @@ type Quote struct {
 	LineItems *LineItemList `json:"line_items,omitempty"`
 	// A list of [quote lines](https://docs.stripe.com/api/quote_lines) on the quote. These lines describe changes, in the order provided, that will be used to create new subscription schedules or update existing subscription schedules when the quote is accepted.
 	Lines []string `json:"lines,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

@@ -74,28 +74,30 @@ const (
 	ErrorTypeInvalidRequest ErrorType = "invalid_request_error"
 
 	// V2 error types
-	ErrorTypeAlreadyCanceled               ErrorType = "already_canceled"
-	ErrorTypeAlreadyExists                 ErrorType = "already_exists"
-	ErrorTypeBlockedByStripe               ErrorType = "blocked_by_stripe"
-	ErrorTypeCannotProceed                 ErrorType = "cannot_proceed"
-	ErrorTypeCapabilityNotEnabled          ErrorType = "capability_not_enabled"
-	ErrorTypeControlledByAlternateResource ErrorType = "controlled_by_alternate_resource"
-	ErrorTypeFeatureNotEnabled             ErrorType = "feature_not_enabled"
-	ErrorTypeFinancialAccountNotOpen       ErrorType = "financial_account_not_open"
-	ErrorTypeFxQuoteNeedsRefresh           ErrorType = "fx_quote_needs_refresh"
-	ErrorTypeInsufficientFunds             ErrorType = "insufficient_funds"
-	ErrorTypeInvalidPaymentMethod          ErrorType = "invalid_payment_method"
-	ErrorTypeInvalidPayoutMethod           ErrorType = "invalid_payout_method"
-	ErrorTypeInvalidVaultedCredential      ErrorType = "invalid_vaulted_credential"
-	ErrorTypeNonZeroBalance                ErrorType = "non_zero_balance"
-	ErrorTypeNotCancelable                 ErrorType = "not_cancelable"
-	ErrorTypeQuotaExceeded                 ErrorType = "quota_exceeded"
-	ErrorTypeRateLimit                     ErrorType = "rate_limit"
-	ErrorTypeRecipientNotNotifiable        ErrorType = "recipient_not_notifiable"
-	ErrorTypeTemporarySessionExpired       ErrorType = "temporary_session_expired"
-	ErrorTypeVerificationAttemptFailed     ErrorType = "verification_attempt_failed"
-	ErrorTypeVerificationExpired           ErrorType = "verification_expired"
-	ErrorTypeVerificationNotInitiated      ErrorType = "verification_not_initiated"
+	ErrorTypeAlreadyCanceled                          ErrorType = "already_canceled"
+	ErrorTypeAlreadyExists                            ErrorType = "already_exists"
+	ErrorTypeBlockedByStripe                          ErrorType = "blocked_by_stripe"
+	ErrorTypeCannotProceed                            ErrorType = "cannot_proceed"
+	ErrorTypeCapabilityNotEnabled                     ErrorType = "capability_not_enabled"
+	ErrorTypeControlledByAlternateResource            ErrorType = "controlled_by_alternate_resource"
+	ErrorTypeFeatureNotEnabled                        ErrorType = "feature_not_enabled"
+	ErrorTypeFinancialAccountNotOpen                  ErrorType = "financial_account_not_open"
+	ErrorTypeFxQuoteExpired                           ErrorType = "fx_quote_expired"
+	ErrorTypeFxQuoteNeedsRefresh                      ErrorType = "fx_quote_needs_refresh"
+	ErrorTypeInactiveAPIOperationConfirmationRequired ErrorType = "inactive_api_operation_confirmation_required"
+	ErrorTypeInsufficientFunds                        ErrorType = "insufficient_funds"
+	ErrorTypeInvalidPaymentMethod                     ErrorType = "invalid_payment_method"
+	ErrorTypeInvalidPayoutMethod                      ErrorType = "invalid_payout_method"
+	ErrorTypeInvalidVaultedCredential                 ErrorType = "invalid_vaulted_credential"
+	ErrorTypeNonZeroBalance                           ErrorType = "non_zero_balance"
+	ErrorTypeNotCancelable                            ErrorType = "not_cancelable"
+	ErrorTypeQuotaExceeded                            ErrorType = "quota_exceeded"
+	ErrorTypeRateLimit                                ErrorType = "rate_limit"
+	ErrorTypeRecipientNotNotifiable                   ErrorType = "recipient_not_notifiable"
+	ErrorTypeTemporarySessionExpired                  ErrorType = "temporary_session_expired"
+	ErrorTypeVerificationAttemptFailed                ErrorType = "verification_attempt_failed"
+	ErrorTypeVerificationExpired                      ErrorType = "verification_expired"
+	ErrorTypeVerificationNotInitiated                 ErrorType = "verification_not_initiated"
 )
 
 // errorTypes: The end of the section generated from our OpenAPI spec
@@ -137,6 +139,7 @@ const (
 	ErrorCodeBankAccountUnusable                                         ErrorCode = "bank_account_unusable"
 	ErrorCodeBankAccountUnverified                                       ErrorCode = "bank_account_unverified"
 	ErrorCodeBankAccountVerificationFailed                               ErrorCode = "bank_account_verification_failed"
+	ErrorCodeBillingCycleAnchorInvalidTimestamp                          ErrorCode = "billing_cycle_anchor_invalid_timestamp"
 	ErrorCodeBillingInvalidMandate                                       ErrorCode = "billing_invalid_mandate"
 	ErrorCodeBitcoinUpgradeRequired                                      ErrorCode = "bitcoin_upgrade_required"
 	ErrorCodeCapabilityNotActive                                         ErrorCode = "capability_not_active"
@@ -631,13 +634,16 @@ func (e *BlockedByStripeError) canRetry() bool {
 }
 
 // CannotProceedError is the Go struct corresponding to the error type "cannot_proceed".
-// Returned when the GB Bank Account object is set as default_for_currency and cannot be archived.
+// Returned when a contract cannot be modified because the test clock its customer is attached to is
+// advancing. Retry once the clock reports that it is no longer advancing.
 type CannotProceedError struct {
 	APIResource
-	Code        string    `json:"code"`
-	DocURL      *string   `json:"doc_url,omitempty"`
-	Message     string    `json:"message"`
-	Reason      string    `json:"reason"`
+	Code    string  `json:"code"`
+	DocURL  *string `json:"doc_url,omitempty"`
+	Message string  `json:"message"`
+	Reason  string  `json:"reason"`
+	// The test clock that is advancing.
+	TestClock   string    `json:"test_clock"`
 	Type        ErrorType `json:"type"`
 	UserMessage *string   `json:"user_message,omitempty"`
 }
@@ -765,6 +771,33 @@ func (e *FinancialAccountNotOpenError) canRetry() bool {
 	return false
 }
 
+// FxQuoteExpiredError is the Go struct corresponding to the error type "fx_quote_expired".
+// The provided FX quote has already expired.
+type FxQuoteExpiredError struct {
+	APIResource
+	Code        string    `json:"code"`
+	DocURL      *string   `json:"doc_url,omitempty"`
+	Message     string    `json:"message"`
+	Type        ErrorType `json:"type"`
+	UserMessage *string   `json:"user_message,omitempty"`
+}
+
+// Error serializes the error object to JSON and returns it as a string.
+func (e *FxQuoteExpiredError) Error() string {
+	ret, _ := json.Marshal(e)
+	return string(ret)
+}
+
+// redact implements the redacter interface.
+func (e *FxQuoteExpiredError) redact() error {
+	return e
+}
+
+// canRetry implements the retrier interface.
+func (e *FxQuoteExpiredError) canRetry() bool {
+	return false
+}
+
 // FxQuoteNeedsRefreshError is the Go struct corresponding to the error type "fx_quote_needs_refresh".
 // Error returned when the FX quote rate lock for a PayoutIntent has expired.
 type FxQuoteNeedsRefreshError struct {
@@ -789,6 +822,34 @@ func (e *FxQuoteNeedsRefreshError) redact() error {
 
 // canRetry implements the retrier interface.
 func (e *FxQuoteNeedsRefreshError) canRetry() bool {
+	return false
+}
+
+// InactiveAPIOperationConfirmationRequiredError is the Go struct corresponding to the error type "inactive_api_operation_confirmation_required".
+// Account creation is temporarily restricted. Confirm in the Stripe Dashboard
+// that you intended to create this account, then retry.
+type InactiveAPIOperationConfirmationRequiredError struct {
+	APIResource
+	Code        string    `json:"code"`
+	DocURL      *string   `json:"doc_url,omitempty"`
+	Message     string    `json:"message"`
+	Type        ErrorType `json:"type"`
+	UserMessage *string   `json:"user_message,omitempty"`
+}
+
+// Error serializes the error object to JSON and returns it as a string.
+func (e *InactiveAPIOperationConfirmationRequiredError) Error() string {
+	ret, _ := json.Marshal(e)
+	return string(ret)
+}
+
+// redact implements the redacter interface.
+func (e *InactiveAPIOperationConfirmationRequiredError) redact() error {
+	return e
+}
+
+// canRetry implements the retrier interface.
+func (e *InactiveAPIOperationConfirmationRequiredError) canRetry() bool {
 	return false
 }
 

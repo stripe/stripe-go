@@ -55,26 +55,12 @@ type V2SignalsAccountActivityAccountDetailsDataDefaults struct {
 	Profile *V2SignalsAccountActivityAccountDetailsDataDefaultsProfile `json:"profile"`
 }
 
-// Business details for identity data.
-type V2SignalsAccountActivityAccountDetailsDataIdentityBusinessDetails struct {
-	// Registered business name.
-	RegisteredName string `json:"registered_name,omitempty"`
-}
-
-// Identity data.
-type V2SignalsAccountActivityAccountDetailsDataIdentity struct {
-	// Business details for identity data.
-	BusinessDetails *V2SignalsAccountActivityAccountDetailsDataIdentityBusinessDetails `json:"business_details"`
-}
-
-// Inline account data to evaluate without creating a v2 account.
+// Inline account data for the activity.
 type V2SignalsAccountActivityAccountDetailsData struct {
 	// The account's contact email.
 	ContactEmail string `json:"contact_email,omitempty"`
 	// Default account settings.
 	Defaults *V2SignalsAccountActivityAccountDetailsDataDefaults `json:"defaults,omitempty"`
-	// Identity data.
-	Identity *V2SignalsAccountActivityAccountDetailsDataIdentity `json:"identity,omitempty"`
 }
 
 // The account, customer, or inline account data associated with the activity.
@@ -83,7 +69,7 @@ type V2SignalsAccountActivityAccountDetails struct {
 	Account string `json:"account,omitempty"`
 	// The v1 customer ID of the account, for users not yet migrated to v2 accounts.
 	Customer string `json:"customer,omitempty"`
-	// Inline account data to evaluate without creating a v2 account.
+	// Inline account data for the activity.
 	Data *V2SignalsAccountActivityAccountDetailsData `json:"data,omitempty"`
 }
 
@@ -147,7 +133,7 @@ type V2SignalsAccountActivityRegistrationDecision struct {
 	Status V2SignalsAccountActivityRegistrationDecisionStatus `json:"status"`
 }
 
-// Account Activity resource for the Signals API.
+// Account Activity resource for the Signals API. Account activities are available through the API for 180 days after creation.
 type V2SignalsAccountActivity struct {
 	APIResource
 	// The account, customer, or inline account data associated with the activity.

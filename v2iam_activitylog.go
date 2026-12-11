@@ -185,6 +185,16 @@ const (
 	V2IamActivityLogDetailsSsoMandateRequired V2IamActivityLogDetailsSsoMandate = "required"
 )
 
+// The type of reason for granting access.
+type V2IamActivityLogDetailsStripeAccessReasonType string
+
+// List of values that V2IamActivityLogDetailsStripeAccessReasonType can take
+const (
+	V2IamActivityLogDetailsStripeAccessReasonTypeAccessRequest       V2IamActivityLogDetailsStripeAccessReasonType = "access_request"
+	V2IamActivityLogDetailsStripeAccessReasonTypeSupportRelationship V2IamActivityLogDetailsStripeAccessReasonType = "support_relationship"
+	V2IamActivityLogDetailsStripeAccessReasonTypeSupportTicket       V2IamActivityLogDetailsStripeAccessReasonType = "support_ticket"
+)
+
 // The action group type of the activity log entry.
 type V2IamActivityLogDetailsType string
 
@@ -202,10 +212,21 @@ const (
 	V2IamActivityLogDetailsTypeRadar            V2IamActivityLogDetailsType = "radar"
 	V2IamActivityLogDetailsTypeScim             V2IamActivityLogDetailsType = "scim"
 	V2IamActivityLogDetailsTypeSso              V2IamActivityLogDetailsType = "sso"
+	V2IamActivityLogDetailsTypeStripeAccess     V2IamActivityLogDetailsType = "stripe_access"
 	V2IamActivityLogDetailsTypeUserAccess       V2IamActivityLogDetailsType = "user_access"
 	V2IamActivityLogDetailsTypeUserInvite       V2IamActivityLogDetailsType = "user_invite"
 	V2IamActivityLogDetailsTypeUserProfile      V2IamActivityLogDetailsType = "user_profile"
 	V2IamActivityLogDetailsTypeUserRoles        V2IamActivityLogDetailsType = "user_roles"
+)
+
+// Reason for denied user access. Only set for user_access_denied actions.
+type V2IamActivityLogDetailsUserAccessDenialReason string
+
+// List of values that V2IamActivityLogDetailsUserAccessDenialReason can take
+const (
+	V2IamActivityLogDetailsUserAccessDenialReasonInvalidCredentials               V2IamActivityLogDetailsUserAccessDenialReason = "invalid_credentials"
+	V2IamActivityLogDetailsUserAccessDenialReasonInvalidTwoStepAuthenticationCode V2IamActivityLogDetailsUserAccessDenialReason = "invalid_two_step_authentication_code"
+	V2IamActivityLogDetailsUserAccessDenialReasonRateLimited                      V2IamActivityLogDetailsUserAccessDenialReason = "rate_limited"
 )
 
 // Type of risk signal.
@@ -222,6 +243,7 @@ type V2IamActivityLogDetailsUserAccessSurface string
 // List of values that V2IamActivityLogDetailsUserAccessSurface can take
 const (
 	V2IamActivityLogDetailsUserAccessSurfaceDashboard V2IamActivityLogDetailsUserAccessSurface = "dashboard"
+	V2IamActivityLogDetailsUserAccessSurfaceEmbedded  V2IamActivityLogDetailsUserAccessSurface = "embedded"
 	V2IamActivityLogDetailsUserAccessSurfaceExpress   V2IamActivityLogDetailsUserAccessSurface = "express"
 )
 
@@ -313,8 +335,10 @@ const (
 	V2IamActivityLogTypeSsoSettingsCreated                      V2IamActivityLogType = "sso_settings_created"
 	V2IamActivityLogTypeSsoSettingsDeleted                      V2IamActivityLogType = "sso_settings_deleted"
 	V2IamActivityLogTypeSsoSettingsUpdated                      V2IamActivityLogType = "sso_settings_updated"
+	V2IamActivityLogTypeStripeAccessStarted                     V2IamActivityLogType = "stripe_access_started"
 	V2IamActivityLogTypeTwoStepAuthenticationMandateDisabled    V2IamActivityLogType = "two_step_authentication_mandate_disabled"
 	V2IamActivityLogTypeTwoStepAuthenticationMandateEnabled     V2IamActivityLogType = "two_step_authentication_mandate_enabled"
+	V2IamActivityLogTypeUserAccessDenied                        V2IamActivityLogType = "user_access_denied"
 	V2IamActivityLogTypeUserAccessStarted                       V2IamActivityLogType = "user_access_started"
 	V2IamActivityLogTypeUserAuthChallengeFailed                 V2IamActivityLogType = "user_auth_challenge_failed"
 	V2IamActivityLogTypeUserEmailChanged                        V2IamActivityLogType = "user_email_changed"
@@ -334,6 +358,7 @@ const (
 	V2IamActivityLogTypeUserPasswordResetFailed                 V2IamActivityLogType = "user_password_reset_failed"
 	V2IamActivityLogTypeUserPasswordResetRequested              V2IamActivityLogType = "user_password_reset_requested"
 	V2IamActivityLogTypeUserPasswordResetSucceeded              V2IamActivityLogType = "user_password_reset_succeeded"
+	V2IamActivityLogTypeUserProvisioned                         V2IamActivityLogType = "user_provisioned"
 	V2IamActivityLogTypeUserRolesDeleted                        V2IamActivityLogType = "user_roles_deleted"
 	V2IamActivityLogTypeUserRolesUpdated                        V2IamActivityLogType = "user_roles_updated"
 	V2IamActivityLogTypeUserTwoStepAuthenticationBackupCodeUsed V2IamActivityLogType = "user_two_step_authentication_backup_code_used"
@@ -350,6 +375,12 @@ type V2IamActivityLogActorAPIKey struct {
 	ID string `json:"id"`
 }
 
+// Set when a display name is available for an action performed by Stripe.
+type V2IamActivityLogActorStripeAction struct {
+	// Public display name captured when the action occurs.
+	DisplayName string `json:"display_name"`
+}
+
 // Set when the actor is a user.
 type V2IamActivityLogActorUser struct {
 	// Email address of the user.
@@ -360,6 +391,8 @@ type V2IamActivityLogActorUser struct {
 type V2IamActivityLogActor struct {
 	// Set when the actor is an API key.
 	APIKey *V2IamActivityLogActorAPIKey `json:"api_key,omitempty"`
+	// Set when a display name is available for an action performed by Stripe.
+	StripeAction *V2IamActivityLogActorStripeAction `json:"stripe_action,omitempty"`
 	// The type of actor.
 	Type V2IamActivityLogActorType `json:"type"`
 	// Set when the actor is a user.
@@ -708,6 +741,44 @@ type V2IamActivityLogDetailsSso struct {
 	Mandate V2IamActivityLogDetailsSsoMandate `json:"mandate,omitempty"`
 }
 
+// Set when access is granted through an access request.
+type V2IamActivityLogDetailsStripeAccessReasonAccessRequest struct {
+	// Identifier of the access request.
+	ID string `json:"id"`
+}
+
+// Set when access is granted through a support relationship.
+type V2IamActivityLogDetailsStripeAccessReasonSupportRelationship struct {
+	// Identifier of the support relationship.
+	ID string `json:"id"`
+	// Role of the support contact, when available.
+	Role string `json:"role,omitempty"`
+}
+
+// Set when access is granted through a support ticket.
+type V2IamActivityLogDetailsStripeAccessReasonSupportTicket struct {
+	// Identifier of the support ticket.
+	ID string `json:"id"`
+}
+
+// The reason for granting Stripe access.
+type V2IamActivityLogDetailsStripeAccessReason struct {
+	// Set when access is granted through an access request.
+	AccessRequest *V2IamActivityLogDetailsStripeAccessReasonAccessRequest `json:"access_request,omitempty"`
+	// Set when access is granted through a support relationship.
+	SupportRelationship *V2IamActivityLogDetailsStripeAccessReasonSupportRelationship `json:"support_relationship,omitempty"`
+	// Set when access is granted through a support ticket.
+	SupportTicket *V2IamActivityLogDetailsStripeAccessReasonSupportTicket `json:"support_ticket,omitempty"`
+	// The type of reason for granting access.
+	Type V2IamActivityLogDetailsStripeAccessReasonType `json:"type"`
+}
+
+// Details of a Stripe access action.
+type V2IamActivityLogDetailsStripeAccess struct {
+	// The reason for granting Stripe access.
+	Reason *V2IamActivityLogDetailsStripeAccessReason `json:"reason"`
+}
+
 // Dashboard client details for the user access action.
 type V2IamActivityLogDetailsUserAccessDashboardClient struct {
 	// User-Agent header for the user access action.
@@ -747,6 +818,8 @@ type V2IamActivityLogDetailsUserAccessRisk struct {
 type V2IamActivityLogDetailsUserAccess struct {
 	// Dashboard client details for the user access action.
 	DashboardClient *V2IamActivityLogDetailsUserAccessDashboardClient `json:"dashboard_client,omitempty"`
+	// Reason for denied user access. Only set for user_access_denied actions.
+	DenialReason V2IamActivityLogDetailsUserAccessDenialReason `json:"denial_reason,omitempty"`
 	// Timestamp when the user access expires.
 	ExpiresAt time.Time `json:"expires_at"`
 	// Network details for the user access action.
@@ -811,6 +884,8 @@ type V2IamActivityLogDetails struct {
 	Scim *V2IamActivityLogDetailsScim `json:"scim,omitempty"`
 	// Details of an SSO action.
 	Sso *V2IamActivityLogDetailsSso `json:"sso,omitempty"`
+	// Details of a Stripe access action.
+	StripeAccess *V2IamActivityLogDetailsStripeAccess `json:"stripe_access,omitempty"`
 	// The action group type of the activity log entry.
 	Type V2IamActivityLogDetailsType `json:"type"`
 	// Details of a user access action.

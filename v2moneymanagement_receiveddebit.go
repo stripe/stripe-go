@@ -59,9 +59,12 @@ type V2MoneyManagementReceivedDebitStatusDetailsFailedReason string
 // List of values that V2MoneyManagementReceivedDebitStatusDetailsFailedReason can take
 const (
 	V2MoneyManagementReceivedDebitStatusDetailsFailedReasonCapabilityInactive       V2MoneyManagementReceivedDebitStatusDetailsFailedReason = "capability_inactive"
+	V2MoneyManagementReceivedDebitStatusDetailsFailedReasonDebitsDisabled           V2MoneyManagementReceivedDebitStatusDetailsFailedReason = "debits_disabled"
 	V2MoneyManagementReceivedDebitStatusDetailsFailedReasonFinancialAddressInactive V2MoneyManagementReceivedDebitStatusDetailsFailedReason = "financial_address_inactive"
 	V2MoneyManagementReceivedDebitStatusDetailsFailedReasonInsufficientFunds        V2MoneyManagementReceivedDebitStatusDetailsFailedReason = "insufficient_funds"
+	V2MoneyManagementReceivedDebitStatusDetailsFailedReasonNoMandate                V2MoneyManagementReceivedDebitStatusDetailsFailedReason = "no_mandate"
 	V2MoneyManagementReceivedDebitStatusDetailsFailedReasonStripeRejected           V2MoneyManagementReceivedDebitStatusDetailsFailedReason = "stripe_rejected"
+	V2MoneyManagementReceivedDebitStatusDetailsFailedReasonTransactionLimitExceeded V2MoneyManagementReceivedDebitStatusDetailsFailedReason = "transaction_limit_exceeded"
 )
 
 // Open Enum. The type of the ReceivedDebit.
@@ -114,6 +117,8 @@ type V2MoneyManagementReceivedDebitBankTransfer struct {
 	// Deprecated: Use `bank_transfer.originating_bank_account.type` instead.
 	// Open Enum. The type of the payment method used to originate the debit.
 	PaymentMethodType V2MoneyManagementReceivedDebitBankTransferPaymentMethodType `json:"payment_method_type"`
+	// The ID of the SpendingMandate associated with this debit.
+	SpendingMandate string `json:"spending_mandate,omitempty"`
 	// The statement descriptor set by the originator of the debit.
 	StatementDescriptor string `json:"statement_descriptor,omitempty"`
 	// Deprecated: Use `bank_transfer.originating_bank_account.aba` instead.
@@ -169,8 +174,6 @@ type V2MoneyManagementReceivedDebit struct {
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value of the object field.
 	Object string `json:"object"`
-	// A link to the Stripe-hosted receipt for this ReceivedDebit.
-	ReceiptURL string `json:"receipt_url,omitempty"`
 	// Open Enum. The status of the ReceivedDebit.
 	Status V2MoneyManagementReceivedDebitStatus `json:"status"`
 	// Detailed information about the status of the ReceivedDebit.

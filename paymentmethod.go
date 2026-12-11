@@ -108,6 +108,27 @@ const (
 	PaymentMethodCardGeneratedFromPaymentMethodDetailsCardPresentWalletTypeUnknown    PaymentMethodCardGeneratedFromPaymentMethodDetailsCardPresentWalletType = "unknown"
 )
 
+// The source integration type of the network token.
+type PaymentMethodCardNetworkTokenSource string
+
+// List of values that PaymentMethodCardNetworkTokenSource can take
+const (
+	PaymentMethodCardNetworkTokenSourceStripeManaged PaymentMethodCardNetworkTokenSource = "stripe_managed"
+	PaymentMethodCardNetworkTokenSourceUserProvided  PaymentMethodCardNetworkTokenSource = "user_provided"
+)
+
+// The status of the network token.
+type PaymentMethodCardNetworkTokenStatus string
+
+// List of values that PaymentMethodCardNetworkTokenStatus can take
+const (
+	PaymentMethodCardNetworkTokenStatusActive       PaymentMethodCardNetworkTokenStatus = "active"
+	PaymentMethodCardNetworkTokenStatusFailed       PaymentMethodCardNetworkTokenStatus = "failed"
+	PaymentMethodCardNetworkTokenStatusInactive     PaymentMethodCardNetworkTokenStatus = "inactive"
+	PaymentMethodCardNetworkTokenStatusProvisioning PaymentMethodCardNetworkTokenStatus = "provisioning"
+	PaymentMethodCardNetworkTokenStatusRevoked      PaymentMethodCardNetworkTokenStatus = "revoked"
+)
+
 // All networks available for selection via [payment_method_options.card.network](https://docs.stripe.com/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
 type PaymentMethodCardNetworksAvailable string
 
@@ -345,6 +366,7 @@ const (
 	PaymentMethodTypeTWINT            PaymentMethodType = "twint"
 	PaymentMethodTypeUpi              PaymentMethodType = "upi"
 	PaymentMethodTypeUSBankAccount    PaymentMethodType = "us_bank_account"
+	PaymentMethodTypeVipps            PaymentMethodType = "vipps"
 	PaymentMethodTypeWeChatPay        PaymentMethodType = "wechat_pay"
 	PaymentMethodTypeWero             PaymentMethodType = "wero"
 	PaymentMethodTypeZip              PaymentMethodType = "zip"
@@ -519,6 +541,18 @@ type PaymentMethodBoletoParams struct {
 	TaxID *string `form:"tax_id" json:"tax_id"`
 }
 
+// Contains the network token credentials for this card. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+type PaymentMethodCardNetworkTokenParams struct {
+	// Two-digit number representing the card's expiration month.
+	ExpMonth *int64 `form:"exp_month" json:"exp_month,omitempty"`
+	// Four-digit number representing the card's expiration year.
+	ExpYear *int64 `form:"exp_year" json:"exp_year,omitempty"`
+	// The card number, as a string without any separators.
+	Number *string `form:"number" json:"number,omitempty"`
+	// Payment Account Reference
+	PaymentAccountReference *string `form:"payment_account_reference" json:"payment_account_reference,omitempty"`
+}
+
 // Contains information about card networks used to process the payment.
 type PaymentMethodCardNetworksParams struct {
 	// The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
@@ -546,8 +580,12 @@ type PaymentMethodCardParams struct {
 	ExpMonth *int64 `form:"exp_month" json:"exp_month,omitempty"`
 	// Four-digit number representing the card's expiration year.
 	ExpYear *int64 `form:"exp_year" json:"exp_year,omitempty"`
+	// The last 4 digits of the underlying card. Required if `number` is not provided, since Stripe can't derive the last 4 digits from a network token alone.
+	Last4 *string `form:"last4" json:"last4,omitempty"`
 	// Contains information about card networks used to process the payment.
 	Networks *PaymentMethodCardNetworksParams `form:"networks" json:"networks,omitempty"`
+	// Contains the network token credentials for this card. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+	NetworkToken *PaymentMethodCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 	// The card number, as a string without any separators.
 	Number *string `form:"number" json:"number,omitempty"`
 	// For backwards compatibility, you can alternatively provide a Stripe token (e.g., for Apple Pay, Amex Express Checkout, or legacy Checkout) into the card hash with format card: {token: "tok_visa"}.
@@ -815,7 +853,12 @@ type PaymentMethodUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
+
+// If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+type PaymentMethodVippsParams struct{}
 
 // If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 type PaymentMethodWeChatPayParams struct{}
@@ -967,6 +1010,8 @@ type PaymentMethodParams struct {
 	Upi *PaymentMethodUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
 	USBankAccount *PaymentMethodUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+	Vipps *PaymentMethodVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 	WeChatPay *PaymentMethodWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
 	// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
@@ -1136,6 +1181,18 @@ type PaymentMethodCreateBoletoParams struct {
 	TaxID *string `form:"tax_id" json:"tax_id"`
 }
 
+// Contains the network token credentials for this card. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+type PaymentMethodCreateCardNetworkTokenParams struct {
+	// Two-digit number representing the card's expiration month.
+	ExpMonth *int64 `form:"exp_month" json:"exp_month,omitempty"`
+	// Four-digit number representing the card's expiration year.
+	ExpYear *int64 `form:"exp_year" json:"exp_year,omitempty"`
+	// The card number, as a string without any separators.
+	Number *string `form:"number" json:"number,omitempty"`
+	// Payment Account Reference
+	PaymentAccountReference *string `form:"payment_account_reference" json:"payment_account_reference,omitempty"`
+}
+
 // Contains information about card networks used to process the payment.
 type PaymentMethodCreateCardNetworksParams struct {
 	// The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
@@ -1150,8 +1207,12 @@ type PaymentMethodCreateCardParams struct {
 	ExpMonth *int64 `form:"exp_month" json:"exp_month,omitempty"`
 	// Four-digit number representing the card's expiration year.
 	ExpYear *int64 `form:"exp_year" json:"exp_year,omitempty"`
+	// The last 4 digits of the underlying card. Required if `number` is not provided, since Stripe can't derive the last 4 digits from a network token alone.
+	Last4 *string `form:"last4" json:"last4,omitempty"`
 	// Contains information about card networks used to process the payment.
 	Networks *PaymentMethodCreateCardNetworksParams `form:"networks" json:"networks,omitempty"`
+	// Contains the network token credentials for this card. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+	NetworkToken *PaymentMethodCreateCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 	// The card number, as a string without any separators.
 	Number *string `form:"number" json:"number,omitempty"`
 	// For backwards compatibility, you can alternatively provide a Stripe token (e.g., for Apple Pay, Amex Express Checkout, or legacy Checkout) into the card hash with format card: {token: "tok_visa"}.
@@ -1419,7 +1480,12 @@ type PaymentMethodCreateUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
+
+// If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+type PaymentMethodCreateVippsParams struct{}
 
 // If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 type PaymentMethodCreateWeChatPayParams struct{}
@@ -1575,6 +1641,8 @@ type PaymentMethodCreateParams struct {
 	Upi *PaymentMethodCreateUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
 	USBankAccount *PaymentMethodCreateUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+	Vipps *PaymentMethodCreateVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 	WeChatPay *PaymentMethodCreateWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
 	// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
@@ -1639,6 +1707,14 @@ func (p *PaymentMethodUpdateBillingDetailsParams) AddUnsetField(field PaymentMet
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Updates the network token's expiration. The network token number can't be updated; create a new PaymentMethod instead.
+type PaymentMethodUpdateCardNetworkTokenParams struct {
+	// Two-digit number representing the card's expiration month.
+	ExpMonth *int64 `form:"exp_month" json:"exp_month,omitempty"`
+	// Four-digit number representing the card's expiration year.
+	ExpYear *int64 `form:"exp_year" json:"exp_year,omitempty"`
+}
+
 // Contains information about card networks used to process the payment.
 type PaymentMethodUpdateCardNetworksParams struct {
 	// The customer's preferred card network for co-branded cards. Supports `cartes_bancaires`, `mastercard`, or `visa`. Selection of a network that does not apply to the card will be stored as `invalid_preference` on the card.
@@ -1666,6 +1742,8 @@ type PaymentMethodUpdateCardParams struct {
 	ExpYear *int64 `form:"exp_year" json:"exp_year,omitempty"`
 	// Contains information about card networks used to process the payment.
 	Networks *PaymentMethodUpdateCardNetworksParams `form:"networks" json:"networks,omitempty"`
+	// Updates the network token's expiration. The network token number can't be updated; create a new PaymentMethod instead.
+	NetworkToken *PaymentMethodUpdateCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 }
 
 // If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
@@ -1900,6 +1978,22 @@ type PaymentMethodCardGeneratedFrom struct {
 	SetupAttempt *SetupAttempt `json:"setup_attempt"`
 }
 
+// If this card has a network token credential, this contains the details of the network token credential.
+type PaymentMethodCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4"`
+	// The source integration type of the network token.
+	Source PaymentMethodCardNetworkTokenSource `json:"source"`
+	// The status of the network token.
+	Status PaymentMethodCardNetworkTokenStatus `json:"status"`
+}
+
 // Contains information about card networks that can be used to process the payment.
 type PaymentMethodCardNetworks struct {
 	// All networks available for selection via [payment_method_options.card.network](https://docs.stripe.com/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
@@ -1978,6 +2072,8 @@ type PaymentMethodCard struct {
 	Last4 string `json:"last4"`
 	// Contains information about card networks that can be used to process the payment.
 	Networks *PaymentMethodCardNetworks `json:"networks"`
+	// If this card has a network token credential, this contains the details of the network token credential.
+	NetworkToken *PaymentMethodCardNetworkToken `json:"network_token,omitempty"`
 	// Status of a card based on the card issuer.
 	RegulatedStatus PaymentMethodCardRegulatedStatus `json:"regulated_status"`
 	// Contains details on how this Card may be used for 3D Secure authentication.
@@ -2335,6 +2431,7 @@ type PaymentMethodUSBankAccount struct {
 	// Contains information about the future reusability of this PaymentMethod.
 	StatusDetails *PaymentMethodUSBankAccountStatusDetails `json:"status_details"`
 }
+type PaymentMethodVipps struct{}
 type PaymentMethodWeChatPay struct{}
 type PaymentMethodWero struct{}
 type PaymentMethodZip struct{}
@@ -2390,7 +2487,7 @@ type PaymentMethod struct {
 	// The Mandate object of the most recently created Mandate associated with this payment method
 	LatestActiveMandate *Mandate           `json:"latest_active_mandate,omitempty"`
 	Link                *PaymentMethodLink `json:"link,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool                `json:"livemode"`
 	MbWay    *PaymentMethodMbWay `json:"mb_way,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -2435,6 +2532,7 @@ type PaymentMethod struct {
 	Type          PaymentMethodType           `json:"type"`
 	Upi           *PaymentMethodUpi           `json:"upi,omitempty"`
 	USBankAccount *PaymentMethodUSBankAccount `json:"us_bank_account,omitempty"`
+	Vipps         *PaymentMethodVipps         `json:"vipps,omitempty"`
 	WeChatPay     *PaymentMethodWeChatPay     `json:"wechat_pay,omitempty"`
 	Wero          *PaymentMethodWero          `json:"wero,omitempty"`
 	Zip           *PaymentMethodZip           `json:"zip,omitempty"`

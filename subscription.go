@@ -101,6 +101,14 @@ const (
 	SubscriptionCancellationDetailsReasonPaymentFailed             SubscriptionCancellationDetailsReason = "payment_failed"
 )
 
+// Reason collection requires attention.
+type SubscriptionCollectionDetailsRequiresAttentionReason string
+
+// List of values that SubscriptionCollectionDetailsRequiresAttentionReason can take
+const (
+	SubscriptionCollectionDetailsRequiresAttentionReasonFailedInvoiceFinalization SubscriptionCollectionDetailsRequiresAttentionReason = "failed_invoice_finalization"
+)
+
 // Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`.
 type SubscriptionCollectionMethod string
 
@@ -526,7 +534,7 @@ type SubscriptionParams struct {
 	Params `form:"*"`
 	// A list of prices and quantities that will generate invoice items appended to the next invoice for this subscription. You may pass up to 20 items.
 	AddInvoiceItems []*SubscriptionAddInvoiceItemParams `form:"add_invoice_items" json:"add_invoice_items,omitempty"`
-	// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+	// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
 	ApplicationFeePercent *float64 `form:"application_fee_percent" json:"application_fee_percent,omitempty"`
 	// Automatic tax settings for this subscription. We recommend you only include this parameter when the existing value is being changed.
 	AutomaticTax *SubscriptionAutomaticTaxParams `form:"automatic_tax" json:"automatic_tax,omitempty"`
@@ -1481,6 +1489,8 @@ func (p *SubscriptionPauseParams) AddExpand(f string) {
 
 // The billing cycle anchor that applies when the subscription is resumed. Either `now` or `unchanged`. The default is `now`. For more information, see the billing cycle [documentation](https://docs.stripe.com/billing/subscriptions/billing-cycle).
 type SubscriptionResumeBillingCycleAnchorParams struct {
+	// A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
+	Timestamp *int64 `form:"timestamp" json:"timestamp,omitempty"`
 	// Determines how the billing cycle anchor changes when the subscription resumes.
 	Type *string `form:"type" json:"type"`
 }
@@ -2249,7 +2259,7 @@ type SubscriptionUpdateParams struct {
 	Params `form:"*"`
 	// A list of prices and quantities that will generate invoice items appended to the next invoice for this subscription. You may pass up to 20 items.
 	AddInvoiceItems []*SubscriptionUpdateAddInvoiceItemParams `form:"add_invoice_items" json:"add_invoice_items,omitempty"`
-	// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+	// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
 	ApplicationFeePercent *float64 `form:"application_fee_percent" json:"application_fee_percent,omitempty"`
 	// Automatic tax settings for this subscription. We recommend you only include this parameter when the existing value is being changed.
 	AutomaticTax *SubscriptionUpdateAutomaticTaxParams `form:"automatic_tax" json:"automatic_tax,omitempty"`
@@ -3099,7 +3109,7 @@ type SubscriptionCreateParams struct {
 	Params `form:"*"`
 	// A list of prices and quantities that will generate invoice items appended to the next invoice for this subscription. You may pass up to 20 items.
 	AddInvoiceItems []*SubscriptionCreateAddInvoiceItemParams `form:"add_invoice_items" json:"add_invoice_items,omitempty"`
-	// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+	// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
 	ApplicationFeePercent *float64 `form:"application_fee_percent" json:"application_fee_percent,omitempty"`
 	// Automatic tax settings for this subscription.
 	AutomaticTax *SubscriptionCreateAutomaticTaxParams `form:"automatic_tax" json:"automatic_tax,omitempty"`
@@ -3336,6 +3346,28 @@ type SubscriptionCancellationDetails struct {
 	FeedbackOption *BillingFeedbackOption `json:"feedback_option"`
 	// Why this subscription was canceled.
 	Reason SubscriptionCancellationDetailsReason `json:"reason"`
+}
+
+// The invoice whose finalization failed and when it failed.
+type SubscriptionCollectionDetailsRequiresAttentionFailedInvoiceFinalization struct {
+	// Unix timestamp in seconds when the invoice failed finalization.
+	FailedAt int64 `json:"failed_at"`
+	// ID of the invoice that failed finalization.
+	Invoice *Invoice `json:"invoice"`
+}
+
+// Information about a collection issue requiring attention, if any.
+type SubscriptionCollectionDetailsRequiresAttention struct {
+	// The invoice whose finalization failed and when it failed.
+	FailedInvoiceFinalization *SubscriptionCollectionDetailsRequiresAttentionFailedInvoiceFinalization `json:"failed_invoice_finalization"`
+	// Reason collection requires attention.
+	Reason SubscriptionCollectionDetailsRequiresAttentionReason `json:"reason"`
+}
+
+// Details about collection issues that require attention on this subscription.
+type SubscriptionCollectionDetails struct {
+	// Information about a collection issue requiring attention, if any.
+	RequiresAttention *SubscriptionCollectionDetailsRequiresAttention `json:"requires_attention"`
 }
 
 // A list of up to 4 custom fields to be displayed on the invoice.
@@ -3704,6 +3736,8 @@ type Subscription struct {
 	CanceledAt int64 `json:"canceled_at"`
 	// Details about why this subscription was cancelled
 	CancellationDetails *SubscriptionCancellationDetails `json:"cancellation_details"`
+	// Details about collection issues that require attention on this subscription.
+	CollectionDetails *SubscriptionCollectionDetails `json:"collection_details,omitempty"`
 	// Either `charge_automatically`, or `send_invoice`. When charging automatically, Stripe will attempt to pay this subscription at the end of the cycle using the default source attached to the customer. When sending an invoice, Stripe will email your customer an invoice with payment instructions and mark the subscription as `active`.
 	CollectionMethod SubscriptionCollectionMethod `json:"collection_method"`
 	// Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -3737,7 +3771,7 @@ type Subscription struct {
 	LastPriceMigrationError *SubscriptionLastPriceMigrationError `json:"last_price_migration_error,omitempty"`
 	// The most recent invoice this subscription has generated over its lifecycle (for example, when it cycles or is updated).
 	LatestInvoice *Invoice `json:"latest_invoice"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Settings for Managed Payments for this Subscription and resulting [Invoices](https://docs.stripe.com/api/invoices/object) and [PaymentIntents](https://docs.stripe.com/api/payment_intents/object).
 	ManagedPayments *SubscriptionManagedPayments `json:"managed_payments"`

@@ -9,8 +9,6 @@ package stripe
 // Returns a list of schemas describing the tables available to query.
 type V2DataSchemaListParams struct {
 	Params `form:"*"`
-	// If supplied, only return schemas belonging to this dataset.
-	Dataset *string `form:"dataset" json:"dataset,omitempty"`
 	// Any optional includes (see https://docs.stripe.com/api-includable-response-values).
 	Include []*string `form:"include" json:"include,omitempty"`
 	// The maximum number of results per page. Defaults to 10. Maximum is 1,000.

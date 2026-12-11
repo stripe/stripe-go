@@ -23,13 +23,14 @@ type V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork string
 
 // List of values that V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork can take
 const (
-	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkACH     V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "ach"
-	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkFedwire V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "fedwire"
-	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkFPS     V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "fps"
-	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkLocal   V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "local"
-	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkRTP     V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "rtp"
-	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkSEPA    V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "sepa"
-	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkSwift   V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "swift"
+	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkACH         V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "ach"
+	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkFedwire     V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "fedwire"
+	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkFPS         V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "fps"
+	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkLocal       V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "local"
+	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkRTP         V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "rtp"
+	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkSEPA        V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "sepa"
+	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkSEPAInstant V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "sepa_instant"
+	V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetworkSwift       V2MoneyManagementPayoutIntentEstimatedFeeNetworkFeeDetailsNetwork = "swift"
 )
 
 // Open Enum. ACH submission timing.
@@ -115,6 +116,7 @@ const (
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonFeatureNotActiveForRecipient                   V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "feature_not_active_for_recipient"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonFxRateDriftExceededAfterReview                 V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "fx_rate_drift_exceeded_after_review"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonInsufficientFunds                              V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "insufficient_funds"
+	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonNetworkNotSupportedForPayoutMethod             V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "network_not_supported_for_payout_method"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonPayoutMethodAccountTypeIncorrect               V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "payout_method_account_type_incorrect"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonPayoutMethodAmountLimitExceeded                V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "payout_method_amount_limit_exceeded"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonPayoutMethodCanceledByCustomer                 V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "payout_method_canceled_by_customer"
@@ -135,6 +137,7 @@ const (
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonRecipientCapabilityNotActive                   V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "recipient_capability_not_active"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonReviewRejected                                 V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "review_rejected"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonToDestinationInvalid                           V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "to_destination_invalid"
+	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonTransactionLimitExceeded                       V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "transaction_limit_exceeded"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonUnknownFailure                                 V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "unknown_failure"
 )
 
@@ -220,12 +223,13 @@ type V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwo
 
 // List of values that V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork can take
 const (
-	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkACH     V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "ach"
-	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkFedwire V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "fedwire"
-	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkFPS     V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "fps"
-	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkRTP     V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "rtp"
-	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkSEPA    V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "sepa"
-	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkSwift   V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "swift"
+	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkACH         V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "ach"
+	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkFedwire     V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "fedwire"
+	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkFPS         V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "fps"
+	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkRTP         V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "rtp"
+	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkSEPA        V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "sepa"
+	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkSEPAInstant V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "sepa_instant"
+	V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkSwift       V2MoneyManagementPayoutIntentToPayoutMethodOptionsBankAccountPreferredNetwork = "swift"
 )
 
 // ACH-specific network fee options.
@@ -319,6 +323,8 @@ type V2MoneyManagementPayoutIntentNextActionConfirm struct {
 
 // Details about a failure that requires user action. Populated when `type` is `handle_failure`.
 type V2MoneyManagementPayoutIntentNextActionHandleFailure struct {
+	// A human-readable message with more detail about the failure, such as the limit that was exceeded and how to resolve it.
+	FailureMessage string `json:"failure_message,omitempty"`
 	// Open Enum. The reason for the failure.
 	FailureReason V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason `json:"failure_reason"`
 }

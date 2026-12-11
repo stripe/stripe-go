@@ -64,8 +64,7 @@ type V2SignalsAccountEvaluationAccountActivityDetailsDataParams struct {
 	OccurredAt *time.Time `form:"occurred_at" json:"occurred_at,omitempty"`
 	// Details for the registration attempt. Provide only when type is registration_attempt.
 	RegistrationAttempt *V2SignalsAccountEvaluationAccountActivityDetailsDataRegistrationAttemptParams `form:"registration_attempt" json:"registration_attempt,omitempty"`
-	// The type of activity. Supports registration_attempt, login_attempt, mfa_addition, mfa_removal,
-	// credential_change, account_takeover_report, account_takeover_confirmation, or account_takeover_mitigation.
+	// The type of activity reported inline.
 	Type *string `form:"type" json:"type"`
 }
 
@@ -192,8 +191,7 @@ type V2SignalsAccountEvaluationCreateAccountActivityDetailsDataParams struct {
 	OccurredAt *time.Time `form:"occurred_at" json:"occurred_at,omitempty"`
 	// Details for the registration attempt. Provide only when type is registration_attempt.
 	RegistrationAttempt *V2SignalsAccountEvaluationCreateAccountActivityDetailsDataRegistrationAttemptParams `form:"registration_attempt" json:"registration_attempt,omitempty"`
-	// The type of activity. Supports registration_attempt, login_attempt, mfa_addition, mfa_removal,
-	// credential_change, account_takeover_report, account_takeover_confirmation, or account_takeover_mitigation.
+	// The type of activity reported inline.
 	Type *string `form:"type" json:"type"`
 }
 
@@ -264,7 +262,7 @@ type V2SignalsAccountEvaluationCreateParams struct {
 	RequestedSignals []*string `form:"requested_signals" json:"requested_signals"`
 }
 
-// Retrieves an AccountEvaluation by its ID when its created timestamp is no more than 90 days old.
+// Retrieves an AccountEvaluation by its ID for up to 180 days after creation. Evaluations more than 180 days old are inaccessible.
 type V2SignalsAccountEvaluationRetrieveParams struct {
 	Params `form:"*"`
 }

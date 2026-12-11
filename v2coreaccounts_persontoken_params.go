@@ -222,6 +222,14 @@ type V2CoreAccountsPersonTokenScriptAddressesParams struct {
 	Kanji *V2CoreAccountsPersonTokenScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountsPersonTokenScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountsPersonTokenScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -240,6 +248,8 @@ type V2CoreAccountsPersonTokenScriptNamesKanjiParams struct {
 
 // The script names (e.g. non-Latin characters) associated with the person.
 type V2CoreAccountsPersonTokenScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountsPersonTokenScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountsPersonTokenScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.
@@ -514,6 +524,14 @@ type V2CoreAccountsPersonTokenCreateScriptAddressesParams struct {
 	Kanji *V2CoreAccountsPersonTokenCreateScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountsPersonTokenCreateScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountsPersonTokenCreateScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -532,6 +550,8 @@ type V2CoreAccountsPersonTokenCreateScriptNamesKanjiParams struct {
 
 // The script names (e.g. non-Latin characters) associated with the person.
 type V2CoreAccountsPersonTokenCreateScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountsPersonTokenCreateScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountsPersonTokenCreateScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.

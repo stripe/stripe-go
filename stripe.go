@@ -1401,11 +1401,33 @@ func (s *BackendImplementation) responseToErrorV2(res *http.Response, resBody []
 		}
 		tmp.Error.SetLastResponse(newAPIResponse(res, resBody, nil))
 		typedError = tmp.Error
+	case "fx_quote_expired":
+		tmp := struct {
+			Error *FxQuoteExpiredError `json:"error"`
+		}{
+			Error: &FxQuoteExpiredError{},
+		}
+		if err := s.unmarshalJSONVerbose(ctx, res.StatusCode, resBody, &tmp); err != nil {
+			return err
+		}
+		tmp.Error.SetLastResponse(newAPIResponse(res, resBody, nil))
+		typedError = tmp.Error
 	case "fx_quote_needs_refresh":
 		tmp := struct {
 			Error *FxQuoteNeedsRefreshError `json:"error"`
 		}{
 			Error: &FxQuoteNeedsRefreshError{},
+		}
+		if err := s.unmarshalJSONVerbose(ctx, res.StatusCode, resBody, &tmp); err != nil {
+			return err
+		}
+		tmp.Error.SetLastResponse(newAPIResponse(res, resBody, nil))
+		typedError = tmp.Error
+	case "inactive_api_operation_confirmation_required":
+		tmp := struct {
+			Error *InactiveAPIOperationConfirmationRequiredError `json:"error"`
+		}{
+			Error: &InactiveAPIOperationConfirmationRequiredError{},
 		}
 		if err := s.unmarshalJSONVerbose(ctx, res.StatusCode, resBody, &tmp); err != nil {
 			return err

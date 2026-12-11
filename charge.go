@@ -43,6 +43,15 @@ const (
 	ChargePaymentMethodDetailsAmazonPayFundingTypeCard ChargePaymentMethodDetailsAmazonPayFundingType = "card"
 )
 
+// Indicates whether or not this charge is a funding transaction.
+type ChargePaymentMethodDetailsCardAccountFundingStatus string
+
+// List of values that ChargePaymentMethodDetailsCardAccountFundingStatus can take
+const (
+	ChargePaymentMethodDetailsCardAccountFundingStatusDisabled ChargePaymentMethodDetailsCardAccountFundingStatus = "disabled"
+	ChargePaymentMethodDetailsCardAccountFundingStatusEnabled  ChargePaymentMethodDetailsCardAccountFundingStatus = "enabled"
+)
+
 // If an address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
 type ChargePaymentMethodDetailsCardChecksAddressLine1Check string
 
@@ -936,7 +945,7 @@ type ChargePaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -1790,7 +1799,7 @@ type ChargeCapturePaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -2815,7 +2824,7 @@ type ChargeUpdatePaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -3833,6 +3842,10 @@ type ChargePaymentMethodDetailsBoleto struct {
 	// The tax ID of the customer (CPF for individuals consumers or CNPJ for businesses consumers)
 	TaxID string `json:"tax_id"`
 }
+type ChargePaymentMethodDetailsCardAccountFunding struct {
+	// Indicates whether or not this charge is a funding transaction.
+	Status ChargePaymentMethodDetailsCardAccountFundingStatus `json:"status"`
+}
 
 // Check results by Card networks on Card address and CVC at time of payment.
 type ChargePaymentMethodDetailsCardChecks struct {
@@ -3870,6 +3883,14 @@ type ChargePaymentMethodDetailsCardMulticapture struct {
 
 // If this card has network token credentials, this contains the details of the network token credentials.
 type ChargePaymentMethodDetailsCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month,omitempty"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year,omitempty"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4,omitempty"`
 	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
 	Used bool `json:"used"`
 }
@@ -3924,6 +3945,14 @@ type ChargePaymentMethodDetailsCardWalletLinkFundingSourceCardChecks struct {
 
 // If this card has network token credentials, this contains the details of the network token credentials.
 type ChargePaymentMethodDetailsCardWalletLinkFundingSourceCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month,omitempty"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year,omitempty"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4,omitempty"`
 	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
 	Used bool `json:"used"`
 }
@@ -4046,6 +4075,7 @@ type ChargePaymentMethodDetailsCardWallet struct {
 	VisaCheckout *ChargePaymentMethodDetailsCardWalletVisaCheckout `json:"visa_checkout,omitempty"`
 }
 type ChargePaymentMethodDetailsCard struct {
+	AccountFunding *ChargePaymentMethodDetailsCardAccountFunding `json:"account_funding,omitempty"`
 	// The authorized amount.
 	AmountAuthorized int64 `json:"amount_authorized"`
 	// The latest amount intended to be authorized by this charge.
@@ -4422,6 +4452,14 @@ type ChargePaymentMethodDetailsLinkFundingSourceCardChecks struct {
 
 // If this card has network token credentials, this contains the details of the network token credentials.
 type ChargePaymentMethodDetailsLinkFundingSourceCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month,omitempty"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year,omitempty"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4,omitempty"`
 	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
 	Used bool `json:"used"`
 }
@@ -4640,7 +4678,7 @@ type ChargePaymentMethodDetailsPayto struct {
 }
 type ChargePaymentMethodDetailsPix struct {
 	// Unique transaction id generated by BCB
-	BankTransactionID string `json:"bank_transaction_id,omitempty"`
+	BankTransactionID string `json:"bank_transaction_id"`
 	// Uniquely identifies this particular Pix account. You can use this attribute to check whether two Pix accounts are the same.
 	Fingerprint string `json:"fingerprint,omitempty"`
 	// ID of the multi use Mandate generated by the PaymentIntent or SetupIntent.
@@ -4791,6 +4829,26 @@ type ChargePaymentMethodDetailsUSBankAccount struct {
 	// Routing number of the bank account.
 	RoutingNumber string `json:"routing_number"`
 }
+
+// Internal card details
+type ChargePaymentMethodDetailsVippsCard struct {
+	// Brand of the card used in the transaction
+	Brand string `json:"brand"`
+	// Two-letter ISO code representing the country of the card
+	Country string `json:"country"`
+	// Two digit number representing the card's expiration month
+	ExpMonth int64 `json:"exp_month"`
+	// Two digit number representing the card's expiration year
+	ExpYear int64 `json:"exp_year"`
+	// The last 4 digits of the card
+	Last4 string `json:"last4"`
+}
+type ChargePaymentMethodDetailsVipps struct {
+	// Internal card details
+	Card *ChargePaymentMethodDetailsVippsCard `json:"card"`
+	// The order reference that will be displayed to customers in the Vipps application
+	Reference string `json:"reference"`
+}
 type ChargePaymentMethodDetailsWeChat struct{}
 type ChargePaymentMethodDetailsWeChatPay struct {
 	// Uniquely identifies this particular WeChat Pay account. You can use this attribute to check whether two WeChat accounts are the same.
@@ -4877,6 +4935,7 @@ type ChargePaymentMethodDetails struct {
 	Type          ChargePaymentMethodDetailsType           `json:"type"`
 	Upi           *ChargePaymentMethodDetailsUpi           `json:"upi,omitempty"`
 	USBankAccount *ChargePaymentMethodDetailsUSBankAccount `json:"us_bank_account,omitempty"`
+	Vipps         *ChargePaymentMethodDetailsVipps         `json:"vipps,omitempty"`
 	WeChat        *ChargePaymentMethodDetailsWeChat        `json:"wechat,omitempty"`
 	WeChatPay     *ChargePaymentMethodDetailsWeChatPay     `json:"wechat_pay,omitempty"`
 	Wero          *ChargePaymentMethodDetailsWero          `json:"wero,omitempty"`
@@ -4956,7 +5015,7 @@ type Charge struct {
 	// Unique identifier for the object.
 	ID     string        `json:"id"`
 	Level3 *ChargeLevel3 `json:"level3,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

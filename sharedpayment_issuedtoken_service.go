@@ -17,7 +17,7 @@ type v1SharedPaymentIssuedTokenService struct {
 	Key string
 }
 
-// Creates a new SharedPaymentIssuedToken object
+// Creates a SharedPaymentIssuedToken.
 func (c v1SharedPaymentIssuedTokenService) Create(ctx context.Context, params *SharedPaymentIssuedTokenCreateParams) (*SharedPaymentIssuedToken, error) {
 	if params == nil {
 		params = &SharedPaymentIssuedTokenCreateParams{}

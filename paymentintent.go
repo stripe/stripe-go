@@ -242,6 +242,7 @@ const (
 	PaymentIntentExcludedPaymentMethodTypeTWINT            PaymentIntentExcludedPaymentMethodType = "twint"
 	PaymentIntentExcludedPaymentMethodTypeUpi              PaymentIntentExcludedPaymentMethodType = "upi"
 	PaymentIntentExcludedPaymentMethodTypeUSBankAccount    PaymentIntentExcludedPaymentMethodType = "us_bank_account"
+	PaymentIntentExcludedPaymentMethodTypeVipps            PaymentIntentExcludedPaymentMethodType = "vipps"
 	PaymentIntentExcludedPaymentMethodTypeWeChatPay        PaymentIntentExcludedPaymentMethodType = "wechat_pay"
 	PaymentIntentExcludedPaymentMethodTypeWero             PaymentIntentExcludedPaymentMethodType = "wero"
 	PaymentIntentExcludedPaymentMethodTypeZip              PaymentIntentExcludedPaymentMethodType = "zip"
@@ -557,6 +558,14 @@ const (
 	PaymentIntentPaymentDetailsLodgingDatumTotalExtraChargeTypeOther      PaymentIntentPaymentDetailsLodgingDatumTotalExtraChargeType = "other"
 	PaymentIntentPaymentDetailsLodgingDatumTotalExtraChargeTypePhone      PaymentIntentPaymentDetailsLodgingDatumTotalExtraChargeType = "phone"
 	PaymentIntentPaymentDetailsLodgingDatumTotalExtraChargeTypeRestaurant PaymentIntentPaymentDetailsLodgingDatumTotalExtraChargeType = "restaurant"
+)
+
+// The type of money services transaction.
+type PaymentIntentPaymentDetailsMoneyServicesTransactionType string
+
+// List of values that PaymentIntentPaymentDetailsMoneyServicesTransactionType can take
+const (
+	PaymentIntentPaymentDetailsMoneyServicesTransactionTypeAccountFunding PaymentIntentPaymentDetailsMoneyServicesTransactionType = "account_funding"
 )
 
 // Specifies a type of interval unit. Either `day`, `week`, `month` or `year`.
@@ -876,7 +885,7 @@ const (
 	PaymentIntentPaymentMethodOptionsCardMandateOptionsSupportedTypeIndia PaymentIntentPaymentMethodOptionsCardMandateOptionsSupportedType = "india"
 )
 
-// Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+// Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn't guarantee that the payment will process on the requested network.
 type PaymentIntentPaymentMethodOptionsCardNetwork string
 
 // List of values that PaymentIntentPaymentMethodOptionsCardNetwork can take
@@ -894,6 +903,17 @@ const (
 	PaymentIntentPaymentMethodOptionsCardNetworkUnionpay        PaymentIntentPaymentMethodOptionsCardNetwork = "unionpay"
 	PaymentIntentPaymentMethodOptionsCardNetworkUnknown         PaymentIntentPaymentMethodOptionsCardNetwork = "unknown"
 	PaymentIntentPaymentMethodOptionsCardNetworkVisa            PaymentIntentPaymentMethodOptionsCardNetwork = "visa"
+)
+
+// The category of digital asset being acquired through this account funding transaction.
+type PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory string
+
+// List of values that PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory can take
+const (
+	PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategoryBlockchainNative PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory = "blockchain_native"
+	PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategoryNft              PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory = "nft"
+	PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategoryOtherNonFiat     PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory = "other_non_fiat"
+	PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategoryStablecoin       PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory = "stablecoin"
 )
 
 // Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
@@ -1003,6 +1023,17 @@ type PaymentIntentPaymentMethodOptionsCardPresentCaptureMethod string
 const (
 	PaymentIntentPaymentMethodOptionsCardPresentCaptureMethodManual          PaymentIntentPaymentMethodOptionsCardPresentCaptureMethod = "manual"
 	PaymentIntentPaymentMethodOptionsCardPresentCaptureMethodManualPreferred PaymentIntentPaymentMethodOptionsCardPresentCaptureMethod = "manual_preferred"
+)
+
+// The category of digital asset being acquired through this account funding transaction.
+type PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory string
+
+// List of values that PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory can take
+const (
+	PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategoryBlockchainNative PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory = "blockchain_native"
+	PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategoryNft              PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory = "nft"
+	PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategoryOtherNonFiat     PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory = "other_non_fiat"
+	PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategoryStablecoin       PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory = "stablecoin"
 )
 
 // Requested routing priority
@@ -1953,6 +1984,28 @@ const (
 	PaymentIntentPaymentMethodOptionsUSBankAccountVerificationMethodMicrodeposits PaymentIntentPaymentMethodOptionsUSBankAccountVerificationMethod = "microdeposits"
 )
 
+// Controls when the funds will be captured from the customer's account.
+type PaymentIntentPaymentMethodOptionsVippsCaptureMethod string
+
+// List of values that PaymentIntentPaymentMethodOptionsVippsCaptureMethod can take
+const (
+	PaymentIntentPaymentMethodOptionsVippsCaptureMethodManual PaymentIntentPaymentMethodOptionsVippsCaptureMethod = "manual"
+)
+
+// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+//
+// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+//
+// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+//
+// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+type PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage string
+
+// List of values that PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage can take
+const (
+	PaymentIntentPaymentMethodOptionsVippsSetupFutureUsageNone PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage = "none"
+)
+
 // The client type that the end customer will pay from
 type PaymentIntentPaymentMethodOptionsWeChatPayClient string
 
@@ -2439,7 +2492,7 @@ type PaymentIntentPaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -3085,6 +3138,104 @@ type PaymentIntentPaymentDetailsLodgingDatumParams struct {
 	Total *PaymentIntentPaymentDetailsLodgingDatumTotalParams `form:"total" json:"total"`
 }
 
+// Date of birth.
+type PaymentIntentPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirthParams struct {
+	// Day of birth, between 1 and 31.
+	Day *int64 `form:"day" json:"day"`
+	// Month of birth, between 1 and 12.
+	Month *int64 `form:"month" json:"month"`
+	// Four-digit year of birth.
+	Year *int64 `form:"year" json:"year"`
+}
+
+// Inline identity details for the sender of this account funding transaction.
+type PaymentIntentPaymentDetailsMoneyServicesAccountFundingSenderDetailsParams struct {
+	// Address.
+	Address *AddressParams `form:"address" json:"address,omitempty"`
+	// Date of birth.
+	DateOfBirth *PaymentIntentPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirthParams `form:"date_of_birth" json:"date_of_birth,omitempty"`
+	// Email address.
+	Email *string `form:"email" json:"email,omitempty"`
+	// Given (first) name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// Phone number.
+	Phone *string `form:"phone" json:"phone,omitempty"`
+	// Surname (family name).
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
+// Account funding transaction details including sender information.
+type PaymentIntentPaymentDetailsMoneyServicesAccountFundingParams struct {
+	// Inline identity details for the sender of this account funding transaction.
+	SenderDetails *PaymentIntentPaymentDetailsMoneyServicesAccountFundingSenderDetailsParams `form:"sender_details" json:"sender_details,omitempty"`
+	UnsetFields   []PaymentIntentPaymentDetailsMoneyServicesAccountFundingParamsUnsetField   `form:"-" json:"-"`
+}
+
+// PaymentIntentPaymentDetailsMoneyServicesAccountFundingParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentPaymentDetailsMoneyServicesAccountFundingParams.
+type PaymentIntentPaymentDetailsMoneyServicesAccountFundingParamsUnsetField string
+
+const (
+	PaymentIntentPaymentDetailsMoneyServicesAccountFundingParamsUnsetFieldSenderDetails PaymentIntentPaymentDetailsMoneyServicesAccountFundingParamsUnsetField = "sender_details"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentPaymentDetailsMoneyServicesAccountFundingParams) AddUnsetField(field PaymentIntentPaymentDetailsMoneyServicesAccountFundingParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Date of birth.
+type PaymentIntentPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirthParams struct {
+	// Day of birth, between 1 and 31.
+	Day *int64 `form:"day" json:"day"`
+	// Month of birth, between 1 and 12.
+	Month *int64 `form:"month" json:"month"`
+	// Four-digit year of birth.
+	Year *int64 `form:"year" json:"year"`
+}
+
+// Inline identity details for the beneficiary of this transaction.
+type PaymentIntentPaymentDetailsMoneyServicesBeneficiaryDetailsParams struct {
+	// An opaque identifier for the beneficiary's account (e.g. bank account number, card first6+last4, or other unique identifier).
+	AccountReference *string `form:"account_reference" json:"account_reference,omitempty"`
+	// Address.
+	Address *AddressParams `form:"address" json:"address,omitempty"`
+	// Date of birth.
+	DateOfBirth *PaymentIntentPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirthParams `form:"date_of_birth" json:"date_of_birth,omitempty"`
+	// Email address.
+	Email *string `form:"email" json:"email,omitempty"`
+	// Given (first) name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// Phone number.
+	Phone *string `form:"phone" json:"phone,omitempty"`
+	// Surname (family name).
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
+// Money services details for this PaymentIntent.
+type PaymentIntentPaymentDetailsMoneyServicesParams struct {
+	// Account funding transaction details including sender information.
+	AccountFunding *PaymentIntentPaymentDetailsMoneyServicesAccountFundingParams `form:"account_funding" json:"account_funding,omitempty"`
+	// Inline identity details for the beneficiary of this transaction.
+	BeneficiaryDetails *PaymentIntentPaymentDetailsMoneyServicesBeneficiaryDetailsParams `form:"beneficiary_details" json:"beneficiary_details,omitempty"`
+	// The type of money services transaction.
+	TransactionType *string                                                    `form:"transaction_type" json:"transaction_type,omitempty"`
+	UnsetFields     []PaymentIntentPaymentDetailsMoneyServicesParamsUnsetField `form:"-" json:"-"`
+}
+
+// PaymentIntentPaymentDetailsMoneyServicesParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentPaymentDetailsMoneyServicesParams.
+type PaymentIntentPaymentDetailsMoneyServicesParamsUnsetField string
+
+const (
+	PaymentIntentPaymentDetailsMoneyServicesParamsUnsetFieldAccountFunding     PaymentIntentPaymentDetailsMoneyServicesParamsUnsetField = "account_funding"
+	PaymentIntentPaymentDetailsMoneyServicesParamsUnsetFieldBeneficiaryDetails PaymentIntentPaymentDetailsMoneyServicesParamsUnsetField = "beneficiary_details"
+	PaymentIntentPaymentDetailsMoneyServicesParamsUnsetFieldTransactionType    PaymentIntentPaymentDetailsMoneyServicesParamsUnsetField = "transaction_type"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentPaymentDetailsMoneyServicesParams) AddUnsetField(field PaymentIntentPaymentDetailsMoneyServicesParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // Affiliate details for this purchase.
 type PaymentIntentPaymentDetailsSubscriptionAffiliateParams struct {
 	// The name of the affiliate that originated the purchase.
@@ -3135,6 +3286,8 @@ type PaymentIntentPaymentDetailsParams struct {
 	Lodging *PaymentIntentPaymentDetailsLodgingParams `form:"lodging" json:"lodging,omitempty"`
 	// Lodging data for this PaymentIntent.
 	LodgingData []*PaymentIntentPaymentDetailsLodgingDatumParams `form:"lodging_data" json:"lodging_data,omitempty"`
+	// Money services details for this PaymentIntent.
+	MoneyServices *PaymentIntentPaymentDetailsMoneyServicesParams `form:"money_services" json:"money_services,omitempty"`
 	// A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
 	//
 	// For Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app.
@@ -3152,6 +3305,7 @@ const (
 	PaymentIntentPaymentDetailsParamsUnsetFieldCustomerReference PaymentIntentPaymentDetailsParamsUnsetField = "customer_reference"
 	PaymentIntentPaymentDetailsParamsUnsetFieldFlightData        PaymentIntentPaymentDetailsParamsUnsetField = "flight_data"
 	PaymentIntentPaymentDetailsParamsUnsetFieldLodgingData       PaymentIntentPaymentDetailsParamsUnsetField = "lodging_data"
+	PaymentIntentPaymentDetailsParamsUnsetFieldMoneyServices     PaymentIntentPaymentDetailsParamsUnsetField = "money_services"
 	PaymentIntentPaymentDetailsParamsUnsetFieldOrderReference    PaymentIntentPaymentDetailsParamsUnsetField = "order_reference"
 )
 
@@ -3335,6 +3489,8 @@ type PaymentIntentPaymentMethodDataParams struct {
 	Upi *PaymentMethodUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
 	USBankAccount *PaymentMethodUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+	Vipps *PaymentMethodVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 	WeChatPay *PaymentMethodWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
 	// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
@@ -3858,6 +4014,37 @@ type PaymentIntentPaymentMethodOptionsCardMandateOptionsParams struct {
 	SupportedTypes []*string `form:"supported_types" json:"supported_types,omitempty"`
 }
 
+// Network Token specific transaction options.
+type PaymentIntentPaymentMethodOptionsCardNetworkTokenParams struct {
+	// The cryptogram, also known as the "token authentication verification value" (TAVV).
+	// This value is base64-encoded and is retrieved from your Token Service
+	// Provider.
+	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	// The Electronic Commerce Indicator (ECI) is returned by your Token Service
+	// Provider along with a cryptogram for some networks. Please note that if
+	// used alongside 3-D Secure, this ECI should still be the ECI returned by
+	// your Token Service Provider.
+	ElectronicCommerceIndicator *string `form:"electronic_commerce_indicator" json:"electronic_commerce_indicator,omitempty"`
+}
+
+// Payment method specific account funding transaction details.
+type PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingParams struct {
+	// The category of digital asset being acquired through this account funding transaction.
+	DigitalAssetCategory *string `form:"digital_asset_category" json:"digital_asset_category,omitempty"`
+}
+
+// Money services details for payment method specific funding fields.
+type PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesParams struct {
+	// Payment method specific account funding transaction details.
+	AccountFunding *PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingParams `form:"account_funding" json:"account_funding,omitempty"`
+}
+
+// Payment details for payment method specific funding fields.
+type PaymentIntentPaymentMethodOptionsCardPaymentDetailsParams struct {
+	// Money services details for payment method specific funding fields.
+	MoneyServices *PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesParams `form:"money_services" json:"money_services,omitempty"`
+}
+
 // Statement details for this payment intent. You can use this to override the merchant details shown on your customers' statements.
 type PaymentIntentPaymentMethodOptionsCardStatementDetailsParams struct {
 	// Please pass in an address that is within your Stripe user account country
@@ -3941,6 +4128,10 @@ type PaymentIntentPaymentMethodOptionsCardParams struct {
 	MOTO *bool `form:"moto" json:"moto,omitempty"`
 	// Selected network to process this PaymentIntent on. Depends on the available networks of the card attached to the PaymentIntent. Can be only set confirm-time.
 	Network *string `form:"network" json:"network,omitempty"`
+	// Network Token specific transaction options.
+	NetworkToken *PaymentIntentPaymentMethodOptionsCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
+	// Payment details for payment method specific funding fields.
+	PaymentDetails *PaymentIntentPaymentMethodOptionsCardPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
 	RequestDecrementalAuthorization *string `form:"request_decremental_authorization" json:"request_decremental_authorization,omitempty"`
 	// Request ability to [capture beyond the standard authorization validity window](https://docs.stripe.com/payments/extended-authorization) for this PaymentIntent.
@@ -4005,6 +4196,24 @@ func (p *PaymentIntentPaymentMethodOptionsCardParams) AddUnsetField(field Paymen
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Payment method specific account funding transaction details.
+type PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingParams struct {
+	// The category of digital asset being acquired through this account funding transaction.
+	DigitalAssetCategory *string `form:"digital_asset_category" json:"digital_asset_category,omitempty"`
+}
+
+// Money services details for payment method specific funding fields.
+type PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesParams struct {
+	// Payment method specific account funding transaction details.
+	AccountFunding *PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingParams `form:"account_funding" json:"account_funding,omitempty"`
+}
+
+// Payment details for payment method specific funding transaction fields.
+type PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsParams struct {
+	// Money services details for payment method specific funding fields.
+	MoneyServices *PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesParams `form:"money_services" json:"money_services,omitempty"`
+}
+
 // Network routing priority on co-branded EMV cards supporting domestic debit and international card schemes.
 type PaymentIntentPaymentMethodOptionsCardPresentRoutingParams struct {
 	// Routing requested priority
@@ -4019,6 +4228,8 @@ type PaymentIntentPaymentMethodOptionsCardPresentParams struct {
 	//
 	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
 	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Payment details for payment method specific funding transaction fields.
+	PaymentDetails *PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
 	RequestExtendedAuthorization *bool `form:"request_extended_authorization" json:"request_extended_authorization,omitempty"`
 	// Request ability to [increment](https://docs.stripe.com/terminal/features/incremental-authorizations) this PaymentIntent if the combination of MCC and card brand is eligible. Check [incremental_authorization_supported](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-incremental_authorization_supported) in the [Confirm](https://docs.stripe.com/api/payment_intents/confirm) response to verify support.
@@ -5589,7 +5800,7 @@ func (p *PaymentIntentPaymentMethodOptionsSequraParams) AddUnsetField(field Paym
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
-// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 type PaymentIntentPaymentMethodOptionsShopeepayParams struct {
 	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
 	//
@@ -5859,6 +6070,39 @@ func (p *PaymentIntentPaymentMethodOptionsUSBankAccountParams) AddUnsetField(fie
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+type PaymentIntentPaymentMethodOptionsVippsParams struct {
+	// Controls when the funds are captured from the customer's account.
+	//
+	// If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+	//
+	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	//
+	// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+	SetupFutureUsage *string                                                  `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+	UnsetFields      []PaymentIntentPaymentMethodOptionsVippsParamsUnsetField `form:"-" json:"-"`
+}
+
+// PaymentIntentPaymentMethodOptionsVippsParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentPaymentMethodOptionsVippsParams.
+type PaymentIntentPaymentMethodOptionsVippsParamsUnsetField string
+
+const (
+	PaymentIntentPaymentMethodOptionsVippsParamsUnsetFieldCaptureMethod PaymentIntentPaymentMethodOptionsVippsParamsUnsetField = "capture_method"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentPaymentMethodOptionsVippsParams) AddUnsetField(field PaymentIntentPaymentMethodOptionsVippsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 type PaymentIntentPaymentMethodOptionsWeChatPayParams struct {
 	// The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -6015,7 +6259,7 @@ type PaymentIntentPaymentMethodOptionsParams struct {
 	SEPADebit *PaymentIntentPaymentMethodOptionsSEPADebitParams `form:"sepa_debit" json:"sepa_debit,omitempty"`
 	// If this is a `sequra` PaymentMethod, this sub-hash contains details about the SeQura payment method options.
 	Sequra *PaymentIntentPaymentMethodOptionsSequraParams `form:"sequra" json:"sequra,omitempty"`
-	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 	Shopeepay *PaymentIntentPaymentMethodOptionsShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// If this is a `sofort` PaymentMethod, this sub-hash contains details about the SOFORT payment method options.
 	Sofort *PaymentIntentPaymentMethodOptionsSofortParams `form:"sofort" json:"sofort,omitempty"`
@@ -6031,6 +6275,8 @@ type PaymentIntentPaymentMethodOptionsParams struct {
 	Upi *PaymentIntentPaymentMethodOptionsUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options.
 	USBankAccount *PaymentIntentPaymentMethodOptionsUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+	Vipps *PaymentIntentPaymentMethodOptionsVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 	WeChatPay *PaymentIntentPaymentMethodOptionsWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
 	// If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
@@ -6106,6 +6352,7 @@ const (
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldTWINT            PaymentIntentPaymentMethodOptionsParamsUnsetField = "twint"
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldUpi              PaymentIntentPaymentMethodOptionsParamsUnsetField = "upi"
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldUSBankAccount    PaymentIntentPaymentMethodOptionsParamsUnsetField = "us_bank_account"
+	PaymentIntentPaymentMethodOptionsParamsUnsetFieldVipps            PaymentIntentPaymentMethodOptionsParamsUnsetField = "vipps"
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldWeChatPay        PaymentIntentPaymentMethodOptionsParamsUnsetField = "wechat_pay"
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldWero             PaymentIntentPaymentMethodOptionsParamsUnsetField = "wero"
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldZip              PaymentIntentPaymentMethodOptionsParamsUnsetField = "zip"
@@ -6118,6 +6365,8 @@ func (p *PaymentIntentPaymentMethodOptionsParams) AddUnsetField(field PaymentInt
 
 // Options to configure Radar. Learn more about [Radar Sessions](https://docs.stripe.com/radar/radar-session).
 type PaymentIntentRadarOptionsParams struct {
+	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	IsFreeTrial *bool `form:"is_free_trial" json:"is_free_trial,omitempty"`
 	// The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
 	Referrer *string `form:"referrer" json:"referrer,omitempty"`
 	// A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
@@ -6743,7 +6992,7 @@ type PaymentIntentCapturePaymentDetailsCarRentalDatumDriverDateOfBirthParams str
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -7845,7 +8094,7 @@ type PaymentIntentConfirmPaymentDetailsCarRentalDatumDriverDateOfBirthParams str
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -8491,6 +8740,104 @@ type PaymentIntentConfirmPaymentDetailsLodgingDatumParams struct {
 	Total *PaymentIntentConfirmPaymentDetailsLodgingDatumTotalParams `form:"total" json:"total"`
 }
 
+// Date of birth.
+type PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirthParams struct {
+	// Day of birth, between 1 and 31.
+	Day *int64 `form:"day" json:"day"`
+	// Month of birth, between 1 and 12.
+	Month *int64 `form:"month" json:"month"`
+	// Four-digit year of birth.
+	Year *int64 `form:"year" json:"year"`
+}
+
+// Inline identity details for the sender of this account funding transaction.
+type PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingSenderDetailsParams struct {
+	// Address.
+	Address *AddressParams `form:"address" json:"address,omitempty"`
+	// Date of birth.
+	DateOfBirth *PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirthParams `form:"date_of_birth" json:"date_of_birth,omitempty"`
+	// Email address.
+	Email *string `form:"email" json:"email,omitempty"`
+	// Given (first) name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// Phone number.
+	Phone *string `form:"phone" json:"phone,omitempty"`
+	// Surname (family name).
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
+// Account funding transaction details including sender information.
+type PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingParams struct {
+	// Inline identity details for the sender of this account funding transaction.
+	SenderDetails *PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingSenderDetailsParams `form:"sender_details" json:"sender_details,omitempty"`
+	UnsetFields   []PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingParamsUnsetField   `form:"-" json:"-"`
+}
+
+// PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingParams.
+type PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingParamsUnsetField string
+
+const (
+	PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingParamsUnsetFieldSenderDetails PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingParamsUnsetField = "sender_details"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingParams) AddUnsetField(field PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Date of birth.
+type PaymentIntentConfirmPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirthParams struct {
+	// Day of birth, between 1 and 31.
+	Day *int64 `form:"day" json:"day"`
+	// Month of birth, between 1 and 12.
+	Month *int64 `form:"month" json:"month"`
+	// Four-digit year of birth.
+	Year *int64 `form:"year" json:"year"`
+}
+
+// Inline identity details for the beneficiary of this transaction.
+type PaymentIntentConfirmPaymentDetailsMoneyServicesBeneficiaryDetailsParams struct {
+	// An opaque identifier for the beneficiary's account (e.g. bank account number, card first6+last4, or other unique identifier).
+	AccountReference *string `form:"account_reference" json:"account_reference,omitempty"`
+	// Address.
+	Address *AddressParams `form:"address" json:"address,omitempty"`
+	// Date of birth.
+	DateOfBirth *PaymentIntentConfirmPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirthParams `form:"date_of_birth" json:"date_of_birth,omitempty"`
+	// Email address.
+	Email *string `form:"email" json:"email,omitempty"`
+	// Given (first) name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// Phone number.
+	Phone *string `form:"phone" json:"phone,omitempty"`
+	// Surname (family name).
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
+// Money services details for this PaymentIntent.
+type PaymentIntentConfirmPaymentDetailsMoneyServicesParams struct {
+	// Account funding transaction details including sender information.
+	AccountFunding *PaymentIntentConfirmPaymentDetailsMoneyServicesAccountFundingParams `form:"account_funding" json:"account_funding,omitempty"`
+	// Inline identity details for the beneficiary of this transaction.
+	BeneficiaryDetails *PaymentIntentConfirmPaymentDetailsMoneyServicesBeneficiaryDetailsParams `form:"beneficiary_details" json:"beneficiary_details,omitempty"`
+	// The type of money services transaction.
+	TransactionType *string                                                           `form:"transaction_type" json:"transaction_type,omitempty"`
+	UnsetFields     []PaymentIntentConfirmPaymentDetailsMoneyServicesParamsUnsetField `form:"-" json:"-"`
+}
+
+// PaymentIntentConfirmPaymentDetailsMoneyServicesParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentConfirmPaymentDetailsMoneyServicesParams.
+type PaymentIntentConfirmPaymentDetailsMoneyServicesParamsUnsetField string
+
+const (
+	PaymentIntentConfirmPaymentDetailsMoneyServicesParamsUnsetFieldAccountFunding     PaymentIntentConfirmPaymentDetailsMoneyServicesParamsUnsetField = "account_funding"
+	PaymentIntentConfirmPaymentDetailsMoneyServicesParamsUnsetFieldBeneficiaryDetails PaymentIntentConfirmPaymentDetailsMoneyServicesParamsUnsetField = "beneficiary_details"
+	PaymentIntentConfirmPaymentDetailsMoneyServicesParamsUnsetFieldTransactionType    PaymentIntentConfirmPaymentDetailsMoneyServicesParamsUnsetField = "transaction_type"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentConfirmPaymentDetailsMoneyServicesParams) AddUnsetField(field PaymentIntentConfirmPaymentDetailsMoneyServicesParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // Affiliate details for this purchase.
 type PaymentIntentConfirmPaymentDetailsSubscriptionAffiliateParams struct {
 	// The name of the affiliate that originated the purchase.
@@ -8541,6 +8888,8 @@ type PaymentIntentConfirmPaymentDetailsParams struct {
 	Lodging *PaymentIntentConfirmPaymentDetailsLodgingParams `form:"lodging" json:"lodging,omitempty"`
 	// Lodging data for this PaymentIntent.
 	LodgingData []*PaymentIntentConfirmPaymentDetailsLodgingDatumParams `form:"lodging_data" json:"lodging_data,omitempty"`
+	// Money services details for this PaymentIntent.
+	MoneyServices *PaymentIntentConfirmPaymentDetailsMoneyServicesParams `form:"money_services" json:"money_services,omitempty"`
 	// A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
 	//
 	// For Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app.
@@ -8558,6 +8907,7 @@ const (
 	PaymentIntentConfirmPaymentDetailsParamsUnsetFieldCustomerReference PaymentIntentConfirmPaymentDetailsParamsUnsetField = "customer_reference"
 	PaymentIntentConfirmPaymentDetailsParamsUnsetFieldFlightData        PaymentIntentConfirmPaymentDetailsParamsUnsetField = "flight_data"
 	PaymentIntentConfirmPaymentDetailsParamsUnsetFieldLodgingData       PaymentIntentConfirmPaymentDetailsParamsUnsetField = "lodging_data"
+	PaymentIntentConfirmPaymentDetailsParamsUnsetFieldMoneyServices     PaymentIntentConfirmPaymentDetailsParamsUnsetField = "money_services"
 	PaymentIntentConfirmPaymentDetailsParamsUnsetFieldOrderReference    PaymentIntentConfirmPaymentDetailsParamsUnsetField = "order_reference"
 )
 
@@ -8568,6 +8918,8 @@ func (p *PaymentIntentConfirmPaymentDetailsParams) AddUnsetField(field PaymentIn
 
 // Options to configure Radar. Learn more about [Radar Sessions](https://docs.stripe.com/radar/radar-session).
 type PaymentIntentConfirmRadarOptionsParams struct {
+	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	IsFreeTrial *bool `form:"is_free_trial" json:"is_free_trial,omitempty"`
 	// The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
 	Referrer *string `form:"referrer" json:"referrer,omitempty"`
 	// A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
@@ -9707,7 +10059,7 @@ type PaymentIntentCreatePaymentDetailsCarRentalDatumDriverDateOfBirthParams stru
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -10353,6 +10705,104 @@ type PaymentIntentCreatePaymentDetailsLodgingDatumParams struct {
 	Total *PaymentIntentCreatePaymentDetailsLodgingDatumTotalParams `form:"total" json:"total"`
 }
 
+// Date of birth.
+type PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirthParams struct {
+	// Day of birth, between 1 and 31.
+	Day *int64 `form:"day" json:"day"`
+	// Month of birth, between 1 and 12.
+	Month *int64 `form:"month" json:"month"`
+	// Four-digit year of birth.
+	Year *int64 `form:"year" json:"year"`
+}
+
+// Inline identity details for the sender of this account funding transaction.
+type PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingSenderDetailsParams struct {
+	// Address.
+	Address *AddressParams `form:"address" json:"address,omitempty"`
+	// Date of birth.
+	DateOfBirth *PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirthParams `form:"date_of_birth" json:"date_of_birth,omitempty"`
+	// Email address.
+	Email *string `form:"email" json:"email,omitempty"`
+	// Given (first) name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// Phone number.
+	Phone *string `form:"phone" json:"phone,omitempty"`
+	// Surname (family name).
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
+// Account funding transaction details including sender information.
+type PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingParams struct {
+	// Inline identity details for the sender of this account funding transaction.
+	SenderDetails *PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingSenderDetailsParams `form:"sender_details" json:"sender_details,omitempty"`
+	UnsetFields   []PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingParamsUnsetField   `form:"-" json:"-"`
+}
+
+// PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingParams.
+type PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingParamsUnsetField string
+
+const (
+	PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingParamsUnsetFieldSenderDetails PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingParamsUnsetField = "sender_details"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingParams) AddUnsetField(field PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Date of birth.
+type PaymentIntentCreatePaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirthParams struct {
+	// Day of birth, between 1 and 31.
+	Day *int64 `form:"day" json:"day"`
+	// Month of birth, between 1 and 12.
+	Month *int64 `form:"month" json:"month"`
+	// Four-digit year of birth.
+	Year *int64 `form:"year" json:"year"`
+}
+
+// Inline identity details for the beneficiary of this transaction.
+type PaymentIntentCreatePaymentDetailsMoneyServicesBeneficiaryDetailsParams struct {
+	// An opaque identifier for the beneficiary's account (e.g. bank account number, card first6+last4, or other unique identifier).
+	AccountReference *string `form:"account_reference" json:"account_reference,omitempty"`
+	// Address.
+	Address *AddressParams `form:"address" json:"address,omitempty"`
+	// Date of birth.
+	DateOfBirth *PaymentIntentCreatePaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirthParams `form:"date_of_birth" json:"date_of_birth,omitempty"`
+	// Email address.
+	Email *string `form:"email" json:"email,omitempty"`
+	// Given (first) name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// Phone number.
+	Phone *string `form:"phone" json:"phone,omitempty"`
+	// Surname (family name).
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
+// Money services details for this PaymentIntent.
+type PaymentIntentCreatePaymentDetailsMoneyServicesParams struct {
+	// Account funding transaction details including sender information.
+	AccountFunding *PaymentIntentCreatePaymentDetailsMoneyServicesAccountFundingParams `form:"account_funding" json:"account_funding,omitempty"`
+	// Inline identity details for the beneficiary of this transaction.
+	BeneficiaryDetails *PaymentIntentCreatePaymentDetailsMoneyServicesBeneficiaryDetailsParams `form:"beneficiary_details" json:"beneficiary_details,omitempty"`
+	// The type of money services transaction.
+	TransactionType *string                                                          `form:"transaction_type" json:"transaction_type,omitempty"`
+	UnsetFields     []PaymentIntentCreatePaymentDetailsMoneyServicesParamsUnsetField `form:"-" json:"-"`
+}
+
+// PaymentIntentCreatePaymentDetailsMoneyServicesParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentCreatePaymentDetailsMoneyServicesParams.
+type PaymentIntentCreatePaymentDetailsMoneyServicesParamsUnsetField string
+
+const (
+	PaymentIntentCreatePaymentDetailsMoneyServicesParamsUnsetFieldAccountFunding     PaymentIntentCreatePaymentDetailsMoneyServicesParamsUnsetField = "account_funding"
+	PaymentIntentCreatePaymentDetailsMoneyServicesParamsUnsetFieldBeneficiaryDetails PaymentIntentCreatePaymentDetailsMoneyServicesParamsUnsetField = "beneficiary_details"
+	PaymentIntentCreatePaymentDetailsMoneyServicesParamsUnsetFieldTransactionType    PaymentIntentCreatePaymentDetailsMoneyServicesParamsUnsetField = "transaction_type"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentCreatePaymentDetailsMoneyServicesParams) AddUnsetField(field PaymentIntentCreatePaymentDetailsMoneyServicesParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // Affiliate details for this purchase.
 type PaymentIntentCreatePaymentDetailsSubscriptionAffiliateParams struct {
 	// The name of the affiliate that originated the purchase.
@@ -10403,6 +10853,8 @@ type PaymentIntentCreatePaymentDetailsParams struct {
 	Lodging *PaymentIntentCreatePaymentDetailsLodgingParams `form:"lodging" json:"lodging,omitempty"`
 	// Lodging data for this PaymentIntent.
 	LodgingData []*PaymentIntentCreatePaymentDetailsLodgingDatumParams `form:"lodging_data" json:"lodging_data,omitempty"`
+	// Money services details for this PaymentIntent.
+	MoneyServices *PaymentIntentCreatePaymentDetailsMoneyServicesParams `form:"money_services" json:"money_services,omitempty"`
 	// A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
 	//
 	// For Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app.
@@ -10420,6 +10872,7 @@ const (
 	PaymentIntentCreatePaymentDetailsParamsUnsetFieldCustomerReference PaymentIntentCreatePaymentDetailsParamsUnsetField = "customer_reference"
 	PaymentIntentCreatePaymentDetailsParamsUnsetFieldFlightData        PaymentIntentCreatePaymentDetailsParamsUnsetField = "flight_data"
 	PaymentIntentCreatePaymentDetailsParamsUnsetFieldLodgingData       PaymentIntentCreatePaymentDetailsParamsUnsetField = "lodging_data"
+	PaymentIntentCreatePaymentDetailsParamsUnsetFieldMoneyServices     PaymentIntentCreatePaymentDetailsParamsUnsetField = "money_services"
 	PaymentIntentCreatePaymentDetailsParamsUnsetFieldOrderReference    PaymentIntentCreatePaymentDetailsParamsUnsetField = "order_reference"
 )
 
@@ -10603,6 +11056,8 @@ type PaymentIntentCreatePaymentMethodDataParams struct {
 	Upi *PaymentMethodUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
 	USBankAccount *PaymentMethodUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+	Vipps *PaymentMethodVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 	WeChatPay *PaymentMethodWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
 	// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
@@ -11126,6 +11581,37 @@ type PaymentIntentCreatePaymentMethodOptionsCardMandateOptionsParams struct {
 	SupportedTypes []*string `form:"supported_types" json:"supported_types,omitempty"`
 }
 
+// Network Token specific transaction options.
+type PaymentIntentCreatePaymentMethodOptionsCardNetworkTokenParams struct {
+	// The cryptogram, also known as the "token authentication verification value" (TAVV).
+	// This value is base64-encoded and is retrieved from your Token Service
+	// Provider.
+	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	// The Electronic Commerce Indicator (ECI) is returned by your Token Service
+	// Provider along with a cryptogram for some networks. Please note that if
+	// used alongside 3-D Secure, this ECI should still be the ECI returned by
+	// your Token Service Provider.
+	ElectronicCommerceIndicator *string `form:"electronic_commerce_indicator" json:"electronic_commerce_indicator,omitempty"`
+}
+
+// Payment method specific account funding transaction details.
+type PaymentIntentCreatePaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingParams struct {
+	// The category of digital asset being acquired through this account funding transaction.
+	DigitalAssetCategory *string `form:"digital_asset_category" json:"digital_asset_category,omitempty"`
+}
+
+// Money services details for payment method specific funding fields.
+type PaymentIntentCreatePaymentMethodOptionsCardPaymentDetailsMoneyServicesParams struct {
+	// Payment method specific account funding transaction details.
+	AccountFunding *PaymentIntentCreatePaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingParams `form:"account_funding" json:"account_funding,omitempty"`
+}
+
+// Payment details for payment method specific funding fields.
+type PaymentIntentCreatePaymentMethodOptionsCardPaymentDetailsParams struct {
+	// Money services details for payment method specific funding fields.
+	MoneyServices *PaymentIntentCreatePaymentMethodOptionsCardPaymentDetailsMoneyServicesParams `form:"money_services" json:"money_services,omitempty"`
+}
+
 // Statement details for this payment intent. You can use this to override the merchant details shown on your customers' statements.
 type PaymentIntentCreatePaymentMethodOptionsCardStatementDetailsParams struct {
 	// Please pass in an address that is within your Stripe user account country
@@ -11209,6 +11695,10 @@ type PaymentIntentCreatePaymentMethodOptionsCardParams struct {
 	MOTO *bool `form:"moto" json:"moto,omitempty"`
 	// Selected network to process this PaymentIntent on. Depends on the available networks of the card attached to the PaymentIntent. Can be only set confirm-time.
 	Network *string `form:"network" json:"network,omitempty"`
+	// Network Token specific transaction options.
+	NetworkToken *PaymentIntentCreatePaymentMethodOptionsCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
+	// Payment details for payment method specific funding fields.
+	PaymentDetails *PaymentIntentCreatePaymentMethodOptionsCardPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
 	RequestDecrementalAuthorization *string `form:"request_decremental_authorization" json:"request_decremental_authorization,omitempty"`
 	// Request ability to [capture beyond the standard authorization validity window](https://docs.stripe.com/payments/extended-authorization) for this PaymentIntent.
@@ -11273,6 +11763,24 @@ func (p *PaymentIntentCreatePaymentMethodOptionsCardParams) AddUnsetField(field 
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Payment method specific account funding transaction details.
+type PaymentIntentCreatePaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingParams struct {
+	// The category of digital asset being acquired through this account funding transaction.
+	DigitalAssetCategory *string `form:"digital_asset_category" json:"digital_asset_category,omitempty"`
+}
+
+// Money services details for payment method specific funding fields.
+type PaymentIntentCreatePaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesParams struct {
+	// Payment method specific account funding transaction details.
+	AccountFunding *PaymentIntentCreatePaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingParams `form:"account_funding" json:"account_funding,omitempty"`
+}
+
+// Payment details for payment method specific funding transaction fields.
+type PaymentIntentCreatePaymentMethodOptionsCardPresentPaymentDetailsParams struct {
+	// Money services details for payment method specific funding fields.
+	MoneyServices *PaymentIntentCreatePaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesParams `form:"money_services" json:"money_services,omitempty"`
+}
+
 // Network routing priority on co-branded EMV cards supporting domestic debit and international card schemes.
 type PaymentIntentCreatePaymentMethodOptionsCardPresentRoutingParams struct {
 	// Routing requested priority
@@ -11287,6 +11795,8 @@ type PaymentIntentCreatePaymentMethodOptionsCardPresentParams struct {
 	//
 	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
 	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Payment details for payment method specific funding transaction fields.
+	PaymentDetails *PaymentIntentCreatePaymentMethodOptionsCardPresentPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
 	RequestExtendedAuthorization *bool `form:"request_extended_authorization" json:"request_extended_authorization,omitempty"`
 	// Request ability to [increment](https://docs.stripe.com/terminal/features/incremental-authorizations) this PaymentIntent if the combination of MCC and card brand is eligible. Check [incremental_authorization_supported](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-incremental_authorization_supported) in the [Confirm](https://docs.stripe.com/api/payment_intents/confirm) response to verify support.
@@ -12857,7 +13367,7 @@ func (p *PaymentIntentCreatePaymentMethodOptionsSequraParams) AddUnsetField(fiel
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
-// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 type PaymentIntentCreatePaymentMethodOptionsShopeepayParams struct {
 	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
 	//
@@ -13127,6 +13637,39 @@ func (p *PaymentIntentCreatePaymentMethodOptionsUSBankAccountParams) AddUnsetFie
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+type PaymentIntentCreatePaymentMethodOptionsVippsParams struct {
+	// Controls when the funds are captured from the customer's account.
+	//
+	// If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+	//
+	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	//
+	// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+	SetupFutureUsage *string                                                        `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+	UnsetFields      []PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetField `form:"-" json:"-"`
+}
+
+// PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentCreatePaymentMethodOptionsVippsParams.
+type PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetField string
+
+const (
+	PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetFieldCaptureMethod PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetField = "capture_method"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentCreatePaymentMethodOptionsVippsParams) AddUnsetField(field PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 type PaymentIntentCreatePaymentMethodOptionsWeChatPayParams struct {
 	// The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -13283,7 +13826,7 @@ type PaymentIntentCreatePaymentMethodOptionsParams struct {
 	SEPADebit *PaymentIntentCreatePaymentMethodOptionsSEPADebitParams `form:"sepa_debit" json:"sepa_debit,omitempty"`
 	// If this is a `sequra` PaymentMethod, this sub-hash contains details about the SeQura payment method options.
 	Sequra *PaymentIntentCreatePaymentMethodOptionsSequraParams `form:"sequra" json:"sequra,omitempty"`
-	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 	Shopeepay *PaymentIntentCreatePaymentMethodOptionsShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// If this is a `sofort` PaymentMethod, this sub-hash contains details about the SOFORT payment method options.
 	Sofort *PaymentIntentCreatePaymentMethodOptionsSofortParams `form:"sofort" json:"sofort,omitempty"`
@@ -13299,6 +13842,8 @@ type PaymentIntentCreatePaymentMethodOptionsParams struct {
 	Upi *PaymentIntentCreatePaymentMethodOptionsUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options.
 	USBankAccount *PaymentIntentCreatePaymentMethodOptionsUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+	Vipps *PaymentIntentCreatePaymentMethodOptionsVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 	WeChatPay *PaymentIntentCreatePaymentMethodOptionsWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
 	// If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
@@ -13374,6 +13919,7 @@ const (
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldTWINT            PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "twint"
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldUpi              PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "upi"
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldUSBankAccount    PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "us_bank_account"
+	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldVipps            PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "vipps"
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldWeChatPay        PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "wechat_pay"
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldWero             PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "wero"
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldZip              PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "zip"
@@ -13386,6 +13932,8 @@ func (p *PaymentIntentCreatePaymentMethodOptionsParams) AddUnsetField(field Paym
 
 // Options to configure Radar. Learn more about [Radar Sessions](https://docs.stripe.com/radar/radar-session).
 type PaymentIntentCreateRadarOptionsParams struct {
+	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	IsFreeTrial *bool `form:"is_free_trial" json:"is_free_trial,omitempty"`
 	// The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
 	Referrer *string `form:"referrer" json:"referrer,omitempty"`
 	// A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
@@ -13984,7 +14532,7 @@ type PaymentIntentUpdatePaymentDetailsCarRentalDatumDriverDateOfBirthParams stru
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -14630,6 +15178,104 @@ type PaymentIntentUpdatePaymentDetailsLodgingDatumParams struct {
 	Total *PaymentIntentUpdatePaymentDetailsLodgingDatumTotalParams `form:"total" json:"total"`
 }
 
+// Date of birth.
+type PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirthParams struct {
+	// Day of birth, between 1 and 31.
+	Day *int64 `form:"day" json:"day"`
+	// Month of birth, between 1 and 12.
+	Month *int64 `form:"month" json:"month"`
+	// Four-digit year of birth.
+	Year *int64 `form:"year" json:"year"`
+}
+
+// Inline identity details for the sender of this account funding transaction.
+type PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingSenderDetailsParams struct {
+	// Address.
+	Address *AddressParams `form:"address" json:"address,omitempty"`
+	// Date of birth.
+	DateOfBirth *PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirthParams `form:"date_of_birth" json:"date_of_birth,omitempty"`
+	// Email address.
+	Email *string `form:"email" json:"email,omitempty"`
+	// Given (first) name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// Phone number.
+	Phone *string `form:"phone" json:"phone,omitempty"`
+	// Surname (family name).
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
+// Account funding transaction details including sender information.
+type PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingParams struct {
+	// Inline identity details for the sender of this account funding transaction.
+	SenderDetails *PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingSenderDetailsParams `form:"sender_details" json:"sender_details,omitempty"`
+	UnsetFields   []PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingParamsUnsetField   `form:"-" json:"-"`
+}
+
+// PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingParams.
+type PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingParamsUnsetField string
+
+const (
+	PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingParamsUnsetFieldSenderDetails PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingParamsUnsetField = "sender_details"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingParams) AddUnsetField(field PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Date of birth.
+type PaymentIntentUpdatePaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirthParams struct {
+	// Day of birth, between 1 and 31.
+	Day *int64 `form:"day" json:"day"`
+	// Month of birth, between 1 and 12.
+	Month *int64 `form:"month" json:"month"`
+	// Four-digit year of birth.
+	Year *int64 `form:"year" json:"year"`
+}
+
+// Inline identity details for the beneficiary of this transaction.
+type PaymentIntentUpdatePaymentDetailsMoneyServicesBeneficiaryDetailsParams struct {
+	// An opaque identifier for the beneficiary's account (e.g. bank account number, card first6+last4, or other unique identifier).
+	AccountReference *string `form:"account_reference" json:"account_reference,omitempty"`
+	// Address.
+	Address *AddressParams `form:"address" json:"address,omitempty"`
+	// Date of birth.
+	DateOfBirth *PaymentIntentUpdatePaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirthParams `form:"date_of_birth" json:"date_of_birth,omitempty"`
+	// Email address.
+	Email *string `form:"email" json:"email,omitempty"`
+	// Given (first) name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// Phone number.
+	Phone *string `form:"phone" json:"phone,omitempty"`
+	// Surname (family name).
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
+// Money services details for this PaymentIntent.
+type PaymentIntentUpdatePaymentDetailsMoneyServicesParams struct {
+	// Account funding transaction details including sender information.
+	AccountFunding *PaymentIntentUpdatePaymentDetailsMoneyServicesAccountFundingParams `form:"account_funding" json:"account_funding,omitempty"`
+	// Inline identity details for the beneficiary of this transaction.
+	BeneficiaryDetails *PaymentIntentUpdatePaymentDetailsMoneyServicesBeneficiaryDetailsParams `form:"beneficiary_details" json:"beneficiary_details,omitempty"`
+	// The type of money services transaction.
+	TransactionType *string                                                          `form:"transaction_type" json:"transaction_type,omitempty"`
+	UnsetFields     []PaymentIntentUpdatePaymentDetailsMoneyServicesParamsUnsetField `form:"-" json:"-"`
+}
+
+// PaymentIntentUpdatePaymentDetailsMoneyServicesParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentUpdatePaymentDetailsMoneyServicesParams.
+type PaymentIntentUpdatePaymentDetailsMoneyServicesParamsUnsetField string
+
+const (
+	PaymentIntentUpdatePaymentDetailsMoneyServicesParamsUnsetFieldAccountFunding     PaymentIntentUpdatePaymentDetailsMoneyServicesParamsUnsetField = "account_funding"
+	PaymentIntentUpdatePaymentDetailsMoneyServicesParamsUnsetFieldBeneficiaryDetails PaymentIntentUpdatePaymentDetailsMoneyServicesParamsUnsetField = "beneficiary_details"
+	PaymentIntentUpdatePaymentDetailsMoneyServicesParamsUnsetFieldTransactionType    PaymentIntentUpdatePaymentDetailsMoneyServicesParamsUnsetField = "transaction_type"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentUpdatePaymentDetailsMoneyServicesParams) AddUnsetField(field PaymentIntentUpdatePaymentDetailsMoneyServicesParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // Affiliate details for this purchase.
 type PaymentIntentUpdatePaymentDetailsSubscriptionAffiliateParams struct {
 	// The name of the affiliate that originated the purchase.
@@ -14680,6 +15326,8 @@ type PaymentIntentUpdatePaymentDetailsParams struct {
 	Lodging *PaymentIntentUpdatePaymentDetailsLodgingParams `form:"lodging" json:"lodging,omitempty"`
 	// Lodging data for this PaymentIntent.
 	LodgingData []*PaymentIntentUpdatePaymentDetailsLodgingDatumParams `form:"lodging_data" json:"lodging_data,omitempty"`
+	// Money services details for this PaymentIntent.
+	MoneyServices *PaymentIntentUpdatePaymentDetailsMoneyServicesParams `form:"money_services" json:"money_services,omitempty"`
 	// A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
 	//
 	// For Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app.
@@ -14697,6 +15345,7 @@ const (
 	PaymentIntentUpdatePaymentDetailsParamsUnsetFieldCustomerReference PaymentIntentUpdatePaymentDetailsParamsUnsetField = "customer_reference"
 	PaymentIntentUpdatePaymentDetailsParamsUnsetFieldFlightData        PaymentIntentUpdatePaymentDetailsParamsUnsetField = "flight_data"
 	PaymentIntentUpdatePaymentDetailsParamsUnsetFieldLodgingData       PaymentIntentUpdatePaymentDetailsParamsUnsetField = "lodging_data"
+	PaymentIntentUpdatePaymentDetailsParamsUnsetFieldMoneyServices     PaymentIntentUpdatePaymentDetailsParamsUnsetField = "money_services"
 	PaymentIntentUpdatePaymentDetailsParamsUnsetFieldOrderReference    PaymentIntentUpdatePaymentDetailsParamsUnsetField = "order_reference"
 )
 
@@ -14880,6 +15529,8 @@ type PaymentIntentUpdatePaymentMethodDataParams struct {
 	Upi *PaymentMethodUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
 	USBankAccount *PaymentMethodUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+	Vipps *PaymentMethodVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 	WeChatPay *PaymentMethodWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
 	// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
@@ -15403,6 +16054,37 @@ type PaymentIntentUpdatePaymentMethodOptionsCardMandateOptionsParams struct {
 	SupportedTypes []*string `form:"supported_types" json:"supported_types,omitempty"`
 }
 
+// Network Token specific transaction options.
+type PaymentIntentUpdatePaymentMethodOptionsCardNetworkTokenParams struct {
+	// The cryptogram, also known as the "token authentication verification value" (TAVV).
+	// This value is base64-encoded and is retrieved from your Token Service
+	// Provider.
+	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	// The Electronic Commerce Indicator (ECI) is returned by your Token Service
+	// Provider along with a cryptogram for some networks. Please note that if
+	// used alongside 3-D Secure, this ECI should still be the ECI returned by
+	// your Token Service Provider.
+	ElectronicCommerceIndicator *string `form:"electronic_commerce_indicator" json:"electronic_commerce_indicator,omitempty"`
+}
+
+// Payment method specific account funding transaction details.
+type PaymentIntentUpdatePaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingParams struct {
+	// The category of digital asset being acquired through this account funding transaction.
+	DigitalAssetCategory *string `form:"digital_asset_category" json:"digital_asset_category,omitempty"`
+}
+
+// Money services details for payment method specific funding fields.
+type PaymentIntentUpdatePaymentMethodOptionsCardPaymentDetailsMoneyServicesParams struct {
+	// Payment method specific account funding transaction details.
+	AccountFunding *PaymentIntentUpdatePaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingParams `form:"account_funding" json:"account_funding,omitempty"`
+}
+
+// Payment details for payment method specific funding fields.
+type PaymentIntentUpdatePaymentMethodOptionsCardPaymentDetailsParams struct {
+	// Money services details for payment method specific funding fields.
+	MoneyServices *PaymentIntentUpdatePaymentMethodOptionsCardPaymentDetailsMoneyServicesParams `form:"money_services" json:"money_services,omitempty"`
+}
+
 // Statement details for this payment intent. You can use this to override the merchant details shown on your customers' statements.
 type PaymentIntentUpdatePaymentMethodOptionsCardStatementDetailsParams struct {
 	// Please pass in an address that is within your Stripe user account country
@@ -15486,6 +16168,10 @@ type PaymentIntentUpdatePaymentMethodOptionsCardParams struct {
 	MOTO *bool `form:"moto" json:"moto,omitempty"`
 	// Selected network to process this PaymentIntent on. Depends on the available networks of the card attached to the PaymentIntent. Can be only set confirm-time.
 	Network *string `form:"network" json:"network,omitempty"`
+	// Network Token specific transaction options.
+	NetworkToken *PaymentIntentUpdatePaymentMethodOptionsCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
+	// Payment details for payment method specific funding fields.
+	PaymentDetails *PaymentIntentUpdatePaymentMethodOptionsCardPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
 	RequestDecrementalAuthorization *string `form:"request_decremental_authorization" json:"request_decremental_authorization,omitempty"`
 	// Request ability to [capture beyond the standard authorization validity window](https://docs.stripe.com/payments/extended-authorization) for this PaymentIntent.
@@ -15550,6 +16236,24 @@ func (p *PaymentIntentUpdatePaymentMethodOptionsCardParams) AddUnsetField(field 
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Payment method specific account funding transaction details.
+type PaymentIntentUpdatePaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingParams struct {
+	// The category of digital asset being acquired through this account funding transaction.
+	DigitalAssetCategory *string `form:"digital_asset_category" json:"digital_asset_category,omitempty"`
+}
+
+// Money services details for payment method specific funding fields.
+type PaymentIntentUpdatePaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesParams struct {
+	// Payment method specific account funding transaction details.
+	AccountFunding *PaymentIntentUpdatePaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingParams `form:"account_funding" json:"account_funding,omitempty"`
+}
+
+// Payment details for payment method specific funding transaction fields.
+type PaymentIntentUpdatePaymentMethodOptionsCardPresentPaymentDetailsParams struct {
+	// Money services details for payment method specific funding fields.
+	MoneyServices *PaymentIntentUpdatePaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesParams `form:"money_services" json:"money_services,omitempty"`
+}
+
 // Network routing priority on co-branded EMV cards supporting domestic debit and international card schemes.
 type PaymentIntentUpdatePaymentMethodOptionsCardPresentRoutingParams struct {
 	// Routing requested priority
@@ -15564,6 +16268,8 @@ type PaymentIntentUpdatePaymentMethodOptionsCardPresentParams struct {
 	//
 	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
 	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Payment details for payment method specific funding transaction fields.
+	PaymentDetails *PaymentIntentUpdatePaymentMethodOptionsCardPresentPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
 	RequestExtendedAuthorization *bool `form:"request_extended_authorization" json:"request_extended_authorization,omitempty"`
 	// Request ability to [increment](https://docs.stripe.com/terminal/features/incremental-authorizations) this PaymentIntent if the combination of MCC and card brand is eligible. Check [incremental_authorization_supported](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-incremental_authorization_supported) in the [Confirm](https://docs.stripe.com/api/payment_intents/confirm) response to verify support.
@@ -17134,7 +17840,7 @@ func (p *PaymentIntentUpdatePaymentMethodOptionsSequraParams) AddUnsetField(fiel
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
-// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 type PaymentIntentUpdatePaymentMethodOptionsShopeepayParams struct {
 	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
 	//
@@ -17404,6 +18110,39 @@ func (p *PaymentIntentUpdatePaymentMethodOptionsUSBankAccountParams) AddUnsetFie
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+type PaymentIntentUpdatePaymentMethodOptionsVippsParams struct {
+	// Controls when the funds are captured from the customer's account.
+	//
+	// If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+	//
+	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	//
+	// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+	SetupFutureUsage *string                                                        `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+	UnsetFields      []PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetField `form:"-" json:"-"`
+}
+
+// PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentUpdatePaymentMethodOptionsVippsParams.
+type PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetField string
+
+const (
+	PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetFieldCaptureMethod PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetField = "capture_method"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentUpdatePaymentMethodOptionsVippsParams) AddUnsetField(field PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 type PaymentIntentUpdatePaymentMethodOptionsWeChatPayParams struct {
 	// The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
@@ -17560,7 +18299,7 @@ type PaymentIntentUpdatePaymentMethodOptionsParams struct {
 	SEPADebit *PaymentIntentUpdatePaymentMethodOptionsSEPADebitParams `form:"sepa_debit" json:"sepa_debit,omitempty"`
 	// If this is a `sequra` PaymentMethod, this sub-hash contains details about the SeQura payment method options.
 	Sequra *PaymentIntentUpdatePaymentMethodOptionsSequraParams `form:"sequra" json:"sequra,omitempty"`
-	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+	// If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
 	Shopeepay *PaymentIntentUpdatePaymentMethodOptionsShopeepayParams `form:"shopeepay" json:"shopeepay,omitempty"`
 	// If this is a `sofort` PaymentMethod, this sub-hash contains details about the SOFORT payment method options.
 	Sofort *PaymentIntentUpdatePaymentMethodOptionsSofortParams `form:"sofort" json:"sofort,omitempty"`
@@ -17576,6 +18315,8 @@ type PaymentIntentUpdatePaymentMethodOptionsParams struct {
 	Upi *PaymentIntentUpdatePaymentMethodOptionsUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options.
 	USBankAccount *PaymentIntentUpdatePaymentMethodOptionsUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+	Vipps *PaymentIntentUpdatePaymentMethodOptionsVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 	WeChatPay *PaymentIntentUpdatePaymentMethodOptionsWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
 	// If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
@@ -17651,6 +18392,7 @@ const (
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldTWINT            PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "twint"
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldUpi              PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "upi"
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldUSBankAccount    PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "us_bank_account"
+	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldVipps            PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "vipps"
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldWeChatPay        PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "wechat_pay"
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldWero             PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "wero"
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldZip              PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "zip"
@@ -18183,15 +18925,15 @@ type PaymentIntentNextActionPayNowDisplayQRCode struct {
 }
 type PaymentIntentNextActionPixDisplayQRCode struct {
 	// The raw data string used to generate QR code, it should be used together with QR code library.
-	Data string `json:"data,omitempty"`
+	Data string `json:"data"`
 	// The date (unix timestamp) when the PIX expires.
-	ExpiresAt int64 `json:"expires_at,omitempty"`
+	ExpiresAt int64 `json:"expires_at"`
 	// The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
-	HostedInstructionsURL string `json:"hosted_instructions_url,omitempty"`
+	HostedInstructionsURL string `json:"hosted_instructions_url"`
 	// The image_url_png string used to render png QR code
-	ImageURLPNG string `json:"image_url_png,omitempty"`
+	ImageURLPNG string `json:"image_url_png"`
 	// The image_url_svg string used to render svg QR code
-	ImageURLSVG string `json:"image_url_svg,omitempty"`
+	ImageURLSVG string `json:"image_url_svg"`
 }
 type PaymentIntentNextActionPromptPayDisplayQRCode struct {
 	// The raw data string used to generate QR code, it should be used together with QR code library.
@@ -18823,6 +19565,55 @@ type PaymentIntentPaymentDetailsLodgingDatum struct {
 	RenterName string                                        `json:"renter_name,omitempty"`
 	Total      *PaymentIntentPaymentDetailsLodgingDatumTotal `json:"total,omitempty"`
 }
+type PaymentIntentPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth struct {
+	// Day of birth, between 1 and 31.
+	Day int64 `json:"day"`
+	// Month of birth, between 1 and 12.
+	Month int64 `json:"month"`
+	// Four-digit year of birth.
+	Year int64 `json:"year"`
+}
+type PaymentIntentPaymentDetailsMoneyServicesAccountFundingSenderDetails struct {
+	Address     *Address                                                                        `json:"address,omitempty"`
+	DateOfBirth *PaymentIntentPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth `json:"date_of_birth,omitempty"`
+	// Email address.
+	Email string `json:"email,omitempty"`
+	// Given name (first name).
+	GivenName string `json:"given_name,omitempty"`
+	// Phone number.
+	Phone string `json:"phone,omitempty"`
+	// Surname (last name).
+	Surname string `json:"surname,omitempty"`
+}
+type PaymentIntentPaymentDetailsMoneyServicesAccountFunding struct {
+	SenderDetails *PaymentIntentPaymentDetailsMoneyServicesAccountFundingSenderDetails `json:"sender_details,omitempty"`
+}
+type PaymentIntentPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth struct {
+	// Day of birth, between 1 and 31.
+	Day int64 `json:"day"`
+	// Month of birth, between 1 and 12.
+	Month int64 `json:"month"`
+	// Four-digit year of birth.
+	Year int64 `json:"year"`
+}
+type PaymentIntentPaymentDetailsMoneyServicesBeneficiaryDetails struct {
+	Address     *Address                                                               `json:"address,omitempty"`
+	DateOfBirth *PaymentIntentPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth `json:"date_of_birth,omitempty"`
+	// Email address.
+	Email string `json:"email,omitempty"`
+	// Given name (first name).
+	GivenName string `json:"given_name,omitempty"`
+	// Phone number.
+	Phone string `json:"phone,omitempty"`
+	// Surname (last name).
+	Surname string `json:"surname,omitempty"`
+}
+type PaymentIntentPaymentDetailsMoneyServices struct {
+	AccountFunding     *PaymentIntentPaymentDetailsMoneyServicesAccountFunding     `json:"account_funding,omitempty"`
+	BeneficiaryDetails *PaymentIntentPaymentDetailsMoneyServicesBeneficiaryDetails `json:"beneficiary_details,omitempty"`
+	// The type of money services transaction.
+	TransactionType PaymentIntentPaymentDetailsMoneyServicesTransactionType `json:"transaction_type,omitempty"`
+}
 type PaymentIntentPaymentDetailsSubscriptionAffiliate struct {
 	// The name of the affiliate that originated the purchase.
 	Name string `json:"name,omitempty"`
@@ -18855,6 +19646,7 @@ type PaymentIntentPaymentDetails struct {
 	EventDetails      *PaymentIntentPaymentDetailsEventDetails   `json:"event_details,omitempty"`
 	FlightData        []*PaymentIntentPaymentDetailsFlightDatum  `json:"flight_data,omitempty"`
 	LodgingData       []*PaymentIntentPaymentDetailsLodgingDatum `json:"lodging_data,omitempty"`
+	MoneyServices     *PaymentIntentPaymentDetailsMoneyServices  `json:"money_services,omitempty"`
 	// A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
 	//
 	// For Cards, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks. For Klarna, this field is truncated to 255 characters and is visible to customers when they view the order in the Klarna app.
@@ -19083,6 +19875,16 @@ type PaymentIntentPaymentMethodOptionsCardMandateOptions struct {
 	// Specifies the type of mandates supported. Possible values are `india`.
 	SupportedTypes []PaymentIntentPaymentMethodOptionsCardMandateOptionsSupportedType `json:"supported_types"`
 }
+type PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding struct {
+	// The category of digital asset being acquired through this account funding transaction.
+	DigitalAssetCategory PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory `json:"digital_asset_category,omitempty"`
+}
+type PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServices struct {
+	AccountFunding *PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding `json:"account_funding,omitempty"`
+}
+type PaymentIntentPaymentMethodOptionsCardPaymentDetails struct {
+	MoneyServices *PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServices `json:"money_services,omitempty"`
+}
 type PaymentIntentPaymentMethodOptionsCardStatementDetails struct {
 	Address *Address `json:"address,omitempty"`
 	// Phone number
@@ -19097,8 +19899,9 @@ type PaymentIntentPaymentMethodOptionsCard struct {
 	Installments *PaymentIntentPaymentMethodOptionsCardInstallments `json:"installments"`
 	// Configuration options for setting up an eMandate for cards issued in India.
 	MandateOptions *PaymentIntentPaymentMethodOptionsCardMandateOptions `json:"mandate_options"`
-	// Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
-	Network PaymentIntentPaymentMethodOptionsCardNetwork `json:"network"`
+	// Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn't guarantee that the payment will process on the requested network.
+	Network        PaymentIntentPaymentMethodOptionsCardNetwork         `json:"network"`
+	PaymentDetails *PaymentIntentPaymentMethodOptionsCardPaymentDetails `json:"payment_details,omitempty"`
 	// Request ability to [decrement the authorization](https://docs.stripe.com/payments/decremental-authorization) for this PaymentIntent.
 	RequestDecrementalAuthorization PaymentIntentPaymentMethodOptionsCardRequestDecrementalAuthorization `json:"request_decremental_authorization,omitempty"`
 	// Request ability to [capture beyond the standard authorization validity window](https://docs.stripe.com/payments/extended-authorization) for this PaymentIntent.
@@ -19133,13 +19936,24 @@ type PaymentIntentPaymentMethodOptionsCard struct {
 	// Selected usage to indicate the transaction type of the off-session payment.
 	StoredCredentialUsage PaymentIntentPaymentMethodOptionsCardStoredCredentialUsage `json:"stored_credential_usage,omitempty"`
 }
+type PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding struct {
+	// The category of digital asset being acquired through this account funding transaction.
+	DigitalAssetCategory PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory `json:"digital_asset_category,omitempty"`
+}
+type PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices struct {
+	AccountFunding *PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding `json:"account_funding,omitempty"`
+}
+type PaymentIntentPaymentMethodOptionsCardPresentPaymentDetails struct {
+	MoneyServices *PaymentIntentPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices `json:"money_services,omitempty"`
+}
 type PaymentIntentPaymentMethodOptionsCardPresentRouting struct {
 	// Requested routing priority
 	RequestedPriority PaymentIntentPaymentMethodOptionsCardPresentRoutingRequestedPriority `json:"requested_priority"`
 }
 type PaymentIntentPaymentMethodOptionsCardPresent struct {
 	// Controls when the funds will be captured from the customer's account.
-	CaptureMethod PaymentIntentPaymentMethodOptionsCardPresentCaptureMethod `json:"capture_method,omitempty"`
+	CaptureMethod  PaymentIntentPaymentMethodOptionsCardPresentCaptureMethod   `json:"capture_method,omitempty"`
+	PaymentDetails *PaymentIntentPaymentMethodOptionsCardPresentPaymentDetails `json:"payment_details,omitempty"`
 	// Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
 	RequestExtendedAuthorization bool `json:"request_extended_authorization"`
 	// Request ability to [increment](https://docs.stripe.com/terminal/features/incremental-authorizations) this PaymentIntent if the combination of MCC and card brand is eligible. Check [incremental_authorization_supported](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-incremental_authorization_supported) in the [Confirm](https://docs.stripe.com/api/payment_intents/confirm) response to verify support.
@@ -19757,6 +20571,18 @@ type PaymentIntentPaymentMethodOptionsUSBankAccount struct {
 	// Bank account verification method. The default value is `automatic`.
 	VerificationMethod PaymentIntentPaymentMethodOptionsUSBankAccountVerificationMethod `json:"verification_method,omitempty"`
 }
+type PaymentIntentPaymentMethodOptionsVipps struct {
+	// Controls when the funds will be captured from the customer's account.
+	CaptureMethod PaymentIntentPaymentMethodOptionsVippsCaptureMethod `json:"capture_method,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	SetupFutureUsage PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage `json:"setup_future_usage,omitempty"`
+}
 type PaymentIntentPaymentMethodOptionsWeChatPay struct {
 	// The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
 	AppID string `json:"app_id"`
@@ -19856,6 +20682,7 @@ type PaymentIntentPaymentMethodOptions struct {
 	TWINT            *PaymentIntentPaymentMethodOptionsTWINT            `json:"twint,omitempty"`
 	Upi              *PaymentIntentPaymentMethodOptionsUpi              `json:"upi,omitempty"`
 	USBankAccount    *PaymentIntentPaymentMethodOptionsUSBankAccount    `json:"us_bank_account,omitempty"`
+	Vipps            *PaymentIntentPaymentMethodOptionsVipps            `json:"vipps,omitempty"`
 	WeChatPay        *PaymentIntentPaymentMethodOptionsWeChatPay        `json:"wechat_pay,omitempty"`
 	Wero             *PaymentIntentPaymentMethodOptionsWero             `json:"wero,omitempty"`
 	Zip              *PaymentIntentPaymentMethodOptionsZip              `json:"zip,omitempty"`
@@ -19982,7 +20809,7 @@ type PaymentIntent struct {
 	LastPaymentError *Error `json:"last_payment_error"`
 	// ID of the latest [Charge object](https://docs.stripe.com/api/charges) created by this PaymentIntent. This property is `null` until PaymentIntent confirmation is attempted.
 	LatestCharge *Charge `json:"latest_charge"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Settings for Managed Payments.
 	ManagedPayments *PaymentIntentManagedPayments `json:"managed_payments"`

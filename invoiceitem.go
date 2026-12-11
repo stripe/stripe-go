@@ -26,11 +26,21 @@ const (
 	InvoiceItemInvoicingRuleTypeDeferUntilCreditedItemsResolved InvoiceItemInvoicingRuleType = "defer_until_credited_items_resolved"
 )
 
+// Whether the term supplies the source price or an applied override.
+type InvoiceItemParentContractDetailsTermRole string
+
+// List of values that InvoiceItemParentContractDetailsTermRole can take
+const (
+	InvoiceItemParentContractDetailsTermRoleOverride InvoiceItemParentContractDetailsTermRole = "override"
+	InvoiceItemParentContractDetailsTermRoleSource   InvoiceItemParentContractDetailsTermRole = "source"
+)
+
 // The type of parent that generated this invoice item
 type InvoiceItemParentType string
 
 // List of values that InvoiceItemParentType can take
 const (
+	InvoiceItemParentTypeContractDetails     InvoiceItemParentType = "contract_details"
 	InvoiceItemParentTypeSubscriptionDetails InvoiceItemParentType = "subscription_details"
 )
 
@@ -498,6 +508,22 @@ type InvoiceItemInvoicingRule struct {
 	Type InvoiceItemInvoicingRuleType `json:"type"`
 }
 
+// The saved source term followed by applied override terms, or null when references were not recorded.
+type InvoiceItemParentContractDetailsTerm struct {
+	// Whether the term supplies the source price or an applied override.
+	Role InvoiceItemParentContractDetailsTermRole `json:"role"`
+	// The contract term applied to this item.
+	Term string `json:"term"`
+}
+
+// Details about the contract that generated this invoice item
+type InvoiceItemParentContractDetails struct {
+	// The contract that generated this invoice item
+	Contract string `json:"contract"`
+	// The saved source term followed by applied override terms, or null when references were not recorded.
+	Terms []*InvoiceItemParentContractDetailsTerm `json:"terms"`
+}
+
 // Details about the subscription that generated this invoice item
 type InvoiceItemParentSubscriptionDetails struct {
 	// The subscription that generated this invoice item
@@ -508,6 +534,8 @@ type InvoiceItemParentSubscriptionDetails struct {
 
 // The parent that generated this invoice item.
 type InvoiceItemParent struct {
+	// Details about the contract that generated this invoice item
+	ContractDetails *InvoiceItemParentContractDetails `json:"contract_details,omitempty"`
 	// Details about the subscription that generated this invoice item
 	SubscriptionDetails *InvoiceItemParentSubscriptionDetails `json:"subscription_details"`
 	// The type of parent that generated this invoice item
@@ -593,7 +621,7 @@ type InvoiceItem struct {
 	Invoice *Invoice `json:"invoice"`
 	// The rules that control when this invoice item is eligible for invoicing. All rules must be satisfied for the item to be invoiced.
 	InvoicingRules []*InvoiceItemInvoicingRule `json:"invoicing_rules,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The margins which apply to the invoice item. When set, the `default_margins` on the invoice do not apply to this invoice item.
 	Margins []*Margin `json:"margins,omitempty"`

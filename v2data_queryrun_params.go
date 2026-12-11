@@ -6,6 +6,18 @@
 
 package stripe
 
+// Returns a list of `QueryRun` objects created through the API, most recent first. Listed
+// `QueryRun` objects don't include `result`. Retrieve a `QueryRun` to access its result.
+type V2DataQueryRunListParams struct {
+	Params `form:"*"`
+	// If supplied, only return query runs created within this time range.
+	Created *RangeQueryParams `form:"created" json:"created,omitempty"`
+	// The maximum number of results per page. Defaults to 10. Maximum is 100.
+	Limit *int64 `form:"limit" json:"limit,omitempty"`
+	// If supplied, only return query runs that have any of these statuses.
+	Statuses []*string `form:"statuses" json:"statuses,omitempty"`
+}
+
 // The query to execute.
 type V2DataQueryRunQueryParams struct {
 	// Ad-hoc SQL to execute. The maximum length is 100,000 characters.
@@ -19,12 +31,10 @@ type V2DataQueryRunResultOptionsParams struct {
 	Compression *string `form:"compression" json:"compression,omitempty"`
 }
 
-// Submits a SQL query for execution against a dataset and returns a `QueryRun` object
-// to track progress and retrieve results.
+// Submits a SQL query for execution and returns a `QueryRun` object to track progress
+// and retrieve results.
 type V2DataQueryRunParams struct {
 	Params `form:"*"`
-	// The dataset to query.
-	Dataset *string `form:"dataset" json:"dataset,omitempty"`
 	// The file format for the result.
 	Format *string `form:"format" json:"format,omitempty"`
 	// Any optional includes (see [include-dependent response values](https://docs.stripe.com/api-includable-response-values)).
@@ -57,12 +67,10 @@ type V2DataQueryRunCreateResultOptionsParams struct {
 	Compression *string `form:"compression" json:"compression,omitempty"`
 }
 
-// Submits a SQL query for execution against a dataset and returns a `QueryRun` object
-// to track progress and retrieve results.
+// Submits a SQL query for execution and returns a `QueryRun` object to track progress
+// and retrieve results.
 type V2DataQueryRunCreateParams struct {
 	Params `form:"*"`
-	// The dataset to query.
-	Dataset *string `form:"dataset" json:"dataset"`
 	// The file format for the result.
 	Format *string `form:"format" json:"format"`
 	// Named bind parameters for the query. Keys are parameter names referenced in
