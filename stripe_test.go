@@ -717,7 +717,7 @@ func TestDo_StripeNoticeHeaderAbsent(t *testing.T) {
 	assert.Equal(t, "", stderr.String())
 }
 
-// Test that telemetry metrics are not sent by default
+// Test that telemetry metrics are not sent when telemetry is disabled
 func TestCall_TelemetryDisabled(t *testing.T) {
 	type testServerResponse struct {
 		APIResource
@@ -746,6 +746,7 @@ func TestCall_TelemetryDisabled(t *testing.T) {
 	backend := GetBackendWithConfig(
 		APIBackend,
 		&BackendConfig{
+			EnableTelemetry:   Bool(false),
 			LeveledLogger:     debugLeveledLogger,
 			MaxNetworkRetries: Int64(0),
 			URL:               String(testServer.URL),
@@ -803,11 +804,17 @@ func TestCall_TelemetryEnabled(t *testing.T) {
 
 			// The enabled follow-up should report its own previous request.
 			assert.Equal(t, telemetry.LastRequestMetrics.RequestID, "req_1")
-			assert.True(t, *telemetry.LastRequestMetrics.RequestDurationMS > 20,
+			assert.True(t, telemetry.LastRequestMetrics.RequestDurationMS > 20,
 				"request_duration_ms should be > 20ms")
 
 			// The enabled follow-up should retain the expected usage.
 			assert.ElementsMatch(t, telemetry.LastRequestMetrics.Usage, []string{"llama", "bufo"})
+
+			assert.Equal(t, http.StatusOK, telemetry.LastRequestMetrics.HTTPStatus)
+			assert.Empty(t, telemetry.LastRequestMetrics.Error)
+			assert.NotZero(t, telemetry.LastRequestMetrics.RequestStartMS)
+			assert.Equal(t, 0, telemetry.LastRequestMetrics.RetryCount)
+			assert.Regexp(t, uuid4Pattern, telemetry.LastRequestMetrics.RequestMetricID)
 		default:
 			assert.Fail(t, "Should not have reached request %v", requestNum)
 		}
