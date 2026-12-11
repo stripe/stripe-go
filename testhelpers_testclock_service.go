@@ -55,7 +55,7 @@ func (c v1TestHelpersTestClockService) Delete(ctx context.Context, id string, pa
 	return testclock, err
 }
 
-// Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+// Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
 func (c v1TestHelpersTestClockService) Advance(ctx context.Context, id string, params *TestHelpersTestClockAdvanceParams) (*TestHelpersTestClock, error) {
 	if params == nil {
 		params = &TestHelpersTestClockAdvanceParams{}

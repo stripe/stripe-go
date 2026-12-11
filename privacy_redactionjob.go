@@ -180,7 +180,7 @@ func (p *PrivacyRedactionJobUpdateParams) AddExpand(f string) {
 
 // The objects to redact in this job.
 type PrivacyRedactionJobObjects struct {
-	// Charge object identifiers usually starting with `ch_`
+	// Charge object identifiers usually starting with `ch_` or `py_`
 	Charges []string `json:"charges"`
 	// CheckoutSession object identifiers starting with `cs_`
 	CheckoutSessions []string `json:"checkout_sessions"`

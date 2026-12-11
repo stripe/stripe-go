@@ -1035,7 +1035,7 @@ type ChargePaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -1930,7 +1930,7 @@ type ChargeCapturePaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -2996,7 +2996,7 @@ type ChargeUpdatePaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -4079,6 +4079,14 @@ type ChargePaymentMethodDetailsCardMulticapture struct {
 
 // If this card has network token credentials, this contains the details of the network token credentials.
 type ChargePaymentMethodDetailsCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month,omitempty"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year,omitempty"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4,omitempty"`
 	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
 	Used bool `json:"used"`
 }
@@ -4139,6 +4147,14 @@ type ChargePaymentMethodDetailsCardWalletLinkFundingSourceCardChecks struct {
 
 // If this card has network token credentials, this contains the details of the network token credentials.
 type ChargePaymentMethodDetailsCardWalletLinkFundingSourceCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month,omitempty"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year,omitempty"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4,omitempty"`
 	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
 	Used bool `json:"used"`
 }
@@ -4731,6 +4747,14 @@ type ChargePaymentMethodDetailsLinkFundingSourceCardChecks struct {
 
 // If this card has network token credentials, this contains the details of the network token credentials.
 type ChargePaymentMethodDetailsLinkFundingSourceCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month,omitempty"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year,omitempty"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4,omitempty"`
 	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
 	Used bool `json:"used"`
 }

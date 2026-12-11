@@ -23,6 +23,29 @@ const (
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeTitleAndLogo                  InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "title_and_logo"
 )
 
+// The type of column.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType string
+
+// List of values that InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType can take
+const (
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeAmount             InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "amount"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeCustomPlainTextCel InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "custom_plain_text_cel"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeDescription        InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "description"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeQuantity           InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "quantity"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeTax                InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "tax"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeUnitPrice          InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "unit_price"
+)
+
+// The column visibility mode. Tax defaults to auto, following invoice tax-display rules. Merchants can override it with visible or hidden; other columns use visible or hidden.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility string
+
+// List of values that InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility can take
+const (
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibilityAuto    InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility = "auto"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibilityHidden  InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility = "hidden"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibilityVisible InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility = "visible"
+)
+
 // The status of the template, one of `active` or `archived`.
 type InvoiceRenderingTemplateStatus string
 
@@ -94,10 +117,64 @@ func (p *InvoiceRenderingTemplateRenderingSettingsInvoicePDFParams) AddUnsetFiel
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Configuration for a custom column. Rejected for standard columns.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnCustomPlainTextCelParams struct {
+	// A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column; omission preserves an existing column's expression.
+	CelExpression *string `form:"cel_expression" json:"cel_expression,omitempty"`
+}
+
+// An ordered list of up to ten columns, including description, quantity, unit_price, tax, and amount exactly once each. Omit for the default table. Empty strings and empty lists are rejected.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParams struct {
+	// Configuration for a custom column. Rejected for standard columns.
+	CustomPlainTextCel *InvoiceRenderingTemplateRenderingSettingsLineItemsColumnCustomPlainTextCelParams `form:"custom_plain_text_cel" json:"custom_plain_text_cel,omitempty"`
+	// A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+	Key *string `form:"key" json:"key,omitempty"`
+	// The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+	Label *string `form:"label" json:"label,omitempty"`
+	// The column type. Required for a new key; immutable for an existing key. Omit to retain the existing type.
+	Type *string `form:"type" json:"type,omitempty"`
+	// Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+	Visibility  *string                                                                    `form:"visibility" json:"visibility,omitempty"`
+	UnsetFields []InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetField `form:"-" json:"-"`
+}
+
+// InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParams.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetFieldLabel InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetField = "label"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParams) AddUnsetField(field InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Rendering settings for invoice line items.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsParams struct {
+	// The complete ordered column list, up to ten columns including description, quantity, unit_price, tax, and amount exactly once each. Match existing columns by key; omitted custom columns are removed. Omit to preserve settings, or pass an empty string to restore the default table. Empty lists are rejected.
+	Columns     []*InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParams    `form:"columns" json:"columns,omitempty"`
+	UnsetFields []InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField `form:"-" json:"-"`
+}
+
+// InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateRenderingSettingsLineItemsParams.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetFieldColumns InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField = "columns"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateRenderingSettingsLineItemsParams) AddUnsetField(field InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // Rendering settings for invoices using this template.
 type InvoiceRenderingTemplateRenderingSettingsParams struct {
 	// Rendering settings for the invoice PDF.
 	InvoicePDF *InvoiceRenderingTemplateRenderingSettingsInvoicePDFParams `form:"invoice_pdf" json:"invoice_pdf,omitempty"`
+	// Rendering settings for invoice line items.
+	LineItems *InvoiceRenderingTemplateRenderingSettingsLineItemsParams `form:"line_items" json:"line_items,omitempty"`
 }
 
 // Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
@@ -230,10 +307,38 @@ func (p *InvoiceRenderingTemplateCreateRenderingSettingsInvoicePDFParams) AddUns
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Configuration for a custom column. Rejected for standard columns.
+type InvoiceRenderingTemplateCreateRenderingSettingsLineItemsColumnCustomPlainTextCelParams struct {
+	// A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column.
+	CelExpression *string `form:"cel_expression" json:"cel_expression"`
+}
+
+// An ordered list of up to ten columns, including description, quantity, unit_price, tax, and amount exactly once each. Omit for the default table. Empty strings and empty lists are rejected.
+type InvoiceRenderingTemplateCreateRenderingSettingsLineItemsColumnParams struct {
+	// Configuration for a custom column. Rejected for standard columns.
+	CustomPlainTextCel *InvoiceRenderingTemplateCreateRenderingSettingsLineItemsColumnCustomPlainTextCelParams `form:"custom_plain_text_cel" json:"custom_plain_text_cel,omitempty"`
+	// A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+	Key *string `form:"key" json:"key,omitempty"`
+	// The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+	Label *string `form:"label" json:"label,omitempty"`
+	// The standard column to display, or custom_plain_text_cel for a CEL column.
+	Type *string `form:"type" json:"type"`
+	// Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+	Visibility *string `form:"visibility" json:"visibility,omitempty"`
+}
+
+// Rendering settings for invoice line items.
+type InvoiceRenderingTemplateCreateRenderingSettingsLineItemsParams struct {
+	// An ordered list of up to ten columns, including description, quantity, unit_price, tax, and amount exactly once each. Omit for the default table. Empty strings and empty lists are rejected.
+	Columns []*InvoiceRenderingTemplateCreateRenderingSettingsLineItemsColumnParams `form:"columns" json:"columns,omitempty"`
+}
+
 // Rendering settings for invoices using this template.
 type InvoiceRenderingTemplateCreateRenderingSettingsParams struct {
 	// Rendering settings for the invoice PDF.
 	InvoicePDF *InvoiceRenderingTemplateCreateRenderingSettingsInvoicePDFParams `form:"invoice_pdf" json:"invoice_pdf,omitempty"`
+	// Rendering settings for invoice line items.
+	LineItems *InvoiceRenderingTemplateCreateRenderingSettingsLineItemsParams `form:"line_items" json:"line_items,omitempty"`
 }
 
 // Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
@@ -339,10 +444,64 @@ func (p *InvoiceRenderingTemplateUpdateRenderingSettingsInvoicePDFParams) AddUns
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Configuration for a custom column. Rejected for standard columns.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnCustomPlainTextCelParams struct {
+	// A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column; omission preserves an existing column's expression.
+	CelExpression *string `form:"cel_expression" json:"cel_expression,omitempty"`
+}
+
+// The complete ordered column list, up to ten columns including description, quantity, unit_price, tax, and amount exactly once each. Match existing columns by key; omitted custom columns are removed. Omit to preserve settings, or pass an empty string to restore the default table. Empty lists are rejected.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParams struct {
+	// Configuration for a custom column. Rejected for standard columns.
+	CustomPlainTextCel *InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnCustomPlainTextCelParams `form:"custom_plain_text_cel" json:"custom_plain_text_cel,omitempty"`
+	// A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+	Key *string `form:"key" json:"key,omitempty"`
+	// The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+	Label *string `form:"label" json:"label,omitempty"`
+	// The column type. Required for a new key; immutable for an existing key. Omit to retain the existing type.
+	Type *string `form:"type" json:"type,omitempty"`
+	// Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+	Visibility  *string                                                                          `form:"visibility" json:"visibility,omitempty"`
+	UnsetFields []InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetField `form:"-" json:"-"`
+}
+
+// InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParams.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetFieldLabel InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetField = "label"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParams) AddUnsetField(field InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Rendering settings for invoice line items.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParams struct {
+	// The complete ordered column list, up to ten columns including description, quantity, unit_price, tax, and amount exactly once each. Match existing columns by key; omitted custom columns are removed. Omit to preserve settings, or pass an empty string to restore the default table. Empty lists are rejected.
+	Columns     []*InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParams    `form:"columns" json:"columns,omitempty"`
+	UnsetFields []InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField `form:"-" json:"-"`
+}
+
+// InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParams.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetFieldColumns InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField = "columns"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParams) AddUnsetField(field InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // Rendering settings for invoices using this template.
 type InvoiceRenderingTemplateUpdateRenderingSettingsParams struct {
 	// Rendering settings for the invoice PDF.
 	InvoicePDF *InvoiceRenderingTemplateUpdateRenderingSettingsInvoicePDFParams `form:"invoice_pdf" json:"invoice_pdf,omitempty"`
+	// Rendering settings for invoice line items.
+	LineItems *InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParams `form:"line_items" json:"line_items,omitempty"`
 }
 
 // Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
@@ -430,8 +589,33 @@ type InvoiceRenderingTemplateRenderingSettingsInvoicePDF struct {
 	// The ordered invoice PDF blocks.
 	Blocks []*InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlock `json:"blocks"`
 }
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnCustomPlainTextCel struct {
+	// The merchant's CEL expression for this column.
+	CelExpression string `json:"cel_expression"`
+}
+
+// The ordered line item columns. Null uses the default columns.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumn struct {
+	CustomPlainTextCel *InvoiceRenderingTemplateRenderingSettingsLineItemsColumnCustomPlainTextCel `json:"custom_plain_text_cel,omitempty"`
+	// The stable key of this column within the template.
+	Key string `json:"key"`
+	// The merchant's column heading. Null uses the standard heading in the invoice's language.
+	Label string `json:"label"`
+	// The type of column.
+	Type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType `json:"type"`
+	// The column visibility mode. Tax defaults to auto, following invoice tax-display rules. Merchants can override it with visible or hidden; other columns use visible or hidden.
+	Visibility InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility `json:"visibility"`
+}
+
+// Rendering settings for invoice line items.
+type InvoiceRenderingTemplateRenderingSettingsLineItems struct {
+	// The ordered line item columns. Null uses the default columns.
+	Columns []*InvoiceRenderingTemplateRenderingSettingsLineItemsColumn `json:"columns"`
+}
 type InvoiceRenderingTemplateRenderingSettings struct {
 	InvoicePDF *InvoiceRenderingTemplateRenderingSettingsInvoicePDF `json:"invoice_pdf"`
+	// Rendering settings for invoice line items.
+	LineItems *InvoiceRenderingTemplateRenderingSettingsLineItems `json:"line_items,omitempty"`
 }
 
 // The policies that control how line items are grouped into summary items

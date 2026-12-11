@@ -237,7 +237,7 @@ type TestHelpersIssuingAuthorizationParams struct {
 	Fuel *TestHelpersIssuingAuthorizationFuelParams `form:"fuel" json:"fuel,omitempty"`
 	// Healthcare-specific information for IIAS-eligible authorizations.
 	Healthcare *TestHelpersIssuingAuthorizationHealthcareParams `form:"healthcare" json:"healthcare,omitempty"`
-	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
 	IsAmountControllable *bool `form:"is_amount_controllable" json:"is_amount_controllable,omitempty"`
 	// The total amount to attempt to authorize. This amount is in the provided merchant currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
 	MerchantAmount *int64 `form:"merchant_amount" json:"merchant_amount,omitempty"`
@@ -264,6 +264,14 @@ type TestHelpersIssuingAuthorizationParams struct {
 // AddExpand appends a new field to expand.
 func (p *TestHelpersIssuingAuthorizationParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
+}
+
+// Details about ATM activity to simulate on the capture Transaction. Omitted or null fields fall back to the Authorization's `atm_data`. Only allowed when the Authorization's `merchant_data.category` is `automated_cash_disburse`.
+type TestHelpersIssuingAuthorizationCaptureAtmDataParams struct {
+	// The ATM location to simulate, such as a street address or branch descriptor.
+	LocationDescriptor *string `form:"location_descriptor" json:"location_descriptor,omitempty"`
+	// The ATM institution or operator name, label, or identifier to simulate.
+	NameDescriptor *string `form:"name_descriptor" json:"name_descriptor,omitempty"`
 }
 
 // Details about the transaction, such as processing dates, set by the card network.
@@ -417,6 +425,8 @@ type TestHelpersIssuingAuthorizationCaptureSettlementDetailsParams struct {
 // Capture an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationCaptureParams struct {
 	Params `form:"*"`
+	// Details about ATM activity to simulate on the capture Transaction. Omitted or null fields fall back to the Authorization's `atm_data`. Only allowed when the Authorization's `merchant_data.category` is `automated_cash_disburse`.
+	AtmData *TestHelpersIssuingAuthorizationCaptureAtmDataParams `form:"atm_data" json:"atm_data,omitempty"`
 	// The amount to capture from the authorization. If not provided, the full amount of the authorization will be captured. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
 	CaptureAmount *int64 `form:"capture_amount" json:"capture_amount,omitempty"`
 	// Whether to close the authorization after capture. Defaults to true. Set to false to enable multi-capture flows.
@@ -559,7 +569,7 @@ type TestHelpersIssuingAuthorizationIncrementParams struct {
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// The amount to increment the authorization by. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
 	IncrementAmount *int64 `form:"increment_amount" json:"increment_amount"`
-	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
 	IsAmountControllable *bool `form:"is_amount_controllable" json:"is_amount_controllable,omitempty"`
 }
 
@@ -811,7 +821,7 @@ type TestHelpersIssuingAuthorizationCreateParams struct {
 	Fuel *TestHelpersIssuingAuthorizationCreateFuelParams `form:"fuel" json:"fuel,omitempty"`
 	// Healthcare-specific information for IIAS-eligible authorizations.
 	Healthcare *TestHelpersIssuingAuthorizationCreateHealthcareParams `form:"healthcare" json:"healthcare,omitempty"`
-	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
 	IsAmountControllable *bool `form:"is_amount_controllable" json:"is_amount_controllable,omitempty"`
 	// The total amount to attempt to authorize. This amount is in the provided merchant currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
 	MerchantAmount *int64 `form:"merchant_amount" json:"merchant_amount,omitempty"`

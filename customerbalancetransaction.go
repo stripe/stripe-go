@@ -56,7 +56,7 @@ type CustomerBalanceTransactionAppliedToInvoiceParams struct {
 // Creates an immutable transaction that updates the customer's credit [balance](https://docs.stripe.com/docs/billing/customer/balance).
 type CustomerBalanceTransactionParams struct {
 	Params `form:"*"`
-	// Unique identifier for the object.
+	// The ID of the customer that owns the balance transaction.
 	Customer *string `form:"-"` // Included in URL
 	// The integer amount in **cents (or local equivalent)** to apply to the customer's credit balance.
 	Amount *int64 `form:"amount" json:"amount,omitempty"`
@@ -157,7 +157,8 @@ func (p *CustomerBalanceTransactionCreateParams) AddMetadata(key string, value s
 
 // Retrieves a specific customer balance transaction that updated the customer's [balances](https://docs.stripe.com/docs/billing/customer/balance).
 type CustomerBalanceTransactionRetrieveParams struct {
-	Params   `form:"*"`
+	Params `form:"*"`
+	// The ID of the customer that owns the balance transaction.
 	Customer *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -170,7 +171,8 @@ func (p *CustomerBalanceTransactionRetrieveParams) AddExpand(f string) {
 
 // Most credit balance transaction fields are immutable, but you may update its description and metadata.
 type CustomerBalanceTransactionUpdateParams struct {
-	Params   `form:"*"`
+	Params `form:"*"`
+	// The ID of the customer that owns the balance transaction.
 	Customer *string `form:"-"` // Included in URL
 	// An arbitrary string attached to the object. Often useful for displaying to users.
 	Description *string `form:"description" json:"description,omitempty"`

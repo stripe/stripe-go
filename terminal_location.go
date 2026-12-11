@@ -104,6 +104,8 @@ type TerminalLocationAddressKanjiParams struct {
 // Returns a list of Location objects.
 type TerminalLocationListParams struct {
 	ListParams `form:"*"`
+	// If present, filter locations by DeviceDeployGroup ID.
+	DeviceDeployGroup *string `form:"device_deploy_group" json:"device_deploy_group,omitempty"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 }

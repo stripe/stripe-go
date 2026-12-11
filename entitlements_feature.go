@@ -27,7 +27,7 @@ func (p *EntitlementsFeatureListParams) AddExpand(f string) {
 // Creates a feature
 type EntitlementsFeatureParams struct {
 	Params `form:"*"`
-	// Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+	// Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
 	Active *bool `form:"active" json:"active,omitempty"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -108,7 +108,7 @@ func (p *EntitlementsFeatureRetrieveParams) AddExpand(f string) {
 // Update a feature's metadata or permanently deactivate it.
 type EntitlementsFeatureUpdateParams struct {
 	Params `form:"*"`
-	// Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+	// Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
 	Active *bool `form:"active" json:"active,omitempty"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -149,7 +149,7 @@ func (p *EntitlementsFeatureUpdateParams) AddMetadata(key string, value string) 
 // Features can be assigned to products, and when those products are purchased, Stripe will create an entitlement to the feature for the purchasing customer.
 type EntitlementsFeature struct {
 	APIResource
-	// Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+	// Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
 	Active bool `json:"active"`
 	// Unique identifier for the object.
 	ID string `json:"id"`

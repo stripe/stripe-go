@@ -129,7 +129,7 @@ type BillingCreditBalanceTransactionCreditAmountCustomPricingUnit struct {
 type BillingCreditBalanceTransactionCreditAmountMonetary struct {
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency Currency `json:"currency"`
-	// A positive integer representing the amount.
+	// A non-negative integer representing the amount.
 	Value int64 `json:"value"`
 }
 type BillingCreditBalanceTransactionCreditAmount struct {
@@ -188,7 +188,7 @@ type BillingCreditBalanceTransactionDebitAmountCustomPricingUnit struct {
 type BillingCreditBalanceTransactionDebitAmountMonetary struct {
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency Currency `json:"currency"`
-	// A positive integer representing the amount.
+	// A non-negative integer representing the amount.
 	Value int64 `json:"value"`
 }
 type BillingCreditBalanceTransactionDebitAmount struct {

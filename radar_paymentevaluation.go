@@ -6,18 +6,6 @@
 
 package stripe
 
-// The name verification result.
-type RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome string
-
-// List of values that RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome can take
-const (
-	RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcomeFail         RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome = "fail"
-	RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcomeNotProvided  RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome = "not_provided"
-	RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcomePartialMatch RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome = "partial_match"
-	RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcomePass         RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome = "pass"
-	RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcomeUnavailable  RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome = "unavailable"
-)
-
 // Pasted fields from the checkout flow.
 type RadarPaymentEvaluationClientDeviceMetadataDetailsDataPastedField string
 
@@ -277,6 +265,16 @@ const (
 	RadarPaymentEvaluationPaymentDetailsMoneyMovementDetailsUSBankAccountPaymentTypeRecurring RadarPaymentEvaluationPaymentDetailsMoneyMovementDetailsUSBankAccountPaymentType = "recurring"
 )
 
+// Type of the inline payment method details.
+type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType string
+
+// List of values that RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType can take
+const (
+	RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsTypeCard    RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType = "card"
+	RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsTypeCashApp RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType = "cashapp"
+	RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsTypePaypal  RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType = "paypal"
+)
+
 // Recommended action for this payment based on its evaluated signals and rules.
 type RadarPaymentEvaluationRecommendedAction string
 
@@ -300,6 +298,24 @@ const (
 	RadarPaymentEvaluationRequestedSignalEarlyFraudWarning   RadarPaymentEvaluationRequestedSignal = "early_fraud_warning"
 	RadarPaymentEvaluationRequestedSignalFraudulentDispute   RadarPaymentEvaluationRequestedSignal = "fraudulent_dispute"
 	RadarPaymentEvaluationRequestedSignalFraudulentPayment   RadarPaymentEvaluationRequestedSignal = "fraudulent_payment"
+)
+
+// Card data to report on the Payment Record.
+type RadarPaymentEvaluationRulesDependenciesCard string
+
+// List of values that RadarPaymentEvaluationRulesDependenciesCard can take
+const (
+	RadarPaymentEvaluationRulesDependenciesCardChecks       RadarPaymentEvaluationRulesDependenciesCard = "checks"
+	RadarPaymentEvaluationRulesDependenciesCardThreeDSecure RadarPaymentEvaluationRulesDependenciesCard = "three_d_secure"
+)
+
+// Whether rule evaluation is final. If `requires_dependencies`, report the data listed in `dependencies` on the Payment Record, then evaluate the Payment Record again.
+type RadarPaymentEvaluationRulesStatus string
+
+// List of values that RadarPaymentEvaluationRulesStatus can take
+const (
+	RadarPaymentEvaluationRulesStatusComplete             RadarPaymentEvaluationRulesStatus = "complete"
+	RadarPaymentEvaluationRulesStatusRequiresDependencies RadarPaymentEvaluationRulesStatus = "requires_dependencies"
 )
 
 // Risk level of this signal, based on the score.
@@ -722,14 +738,6 @@ func (p *RadarPaymentEvaluationCreateParams) AddMetadata(key string, value strin
 	p.Metadata[key] = value
 }
 
-type RadarPaymentEvaluationAdditionalDetailsNameVerification struct {
-	// The name verification result.
-	Outcome RadarPaymentEvaluationAdditionalDetailsNameVerificationOutcome `json:"outcome"`
-}
-type RadarPaymentEvaluationAdditionalDetails struct {
-	NameVerification *RadarPaymentEvaluationAdditionalDetailsNameVerification `json:"name_verification,omitempty"`
-}
-
 // Direct client device attributes such as IP address and user agent. Use this as an alternative to radar_session when a Radar Session isn't available.
 type RadarPaymentEvaluationClientDeviceMetadataDetailsData struct {
 	// The IP address of the client device.
@@ -950,14 +958,40 @@ type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCard struct {
 	Last4 string `json:"last4"`
 }
 
+// Cash App Pay details associated with the payment evaluation.
+type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCashApp struct {
+	// A unique and immutable identifier assigned by Cash App to every buyer.
+	BuyerID string `json:"buyer_id"`
+	// A public identifier for buyers using Cash App.
+	Cashtag string `json:"cashtag"`
+}
+
+// PayPal details associated with the payment evaluation.
+type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsPaypal struct {
+	// Two-letter ISO code representing the buyer's country.
+	Country string `json:"country"`
+	// PayPal account owner's email.
+	PayerEmail string `json:"payer_email"`
+	// PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+	PayerID string `json:"payer_id"`
+	// PayPal account owner's full name.
+	PayerName string `json:"payer_name"`
+}
+
 // Details about the payment method used for the payment.
 type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetails struct {
 	// Billing information associated with the payment evaluation.
 	BillingDetails *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsBillingDetails `json:"billing_details"`
 	// Card details associated with the payment evaluation.
 	Card *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCard `json:"card,omitempty"`
+	// Cash App Pay details associated with the payment evaluation.
+	CashApp *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCashApp `json:"cashapp,omitempty"`
 	// The payment method used in this payment evaluation.
 	PaymentMethod *PaymentMethod `json:"payment_method"`
+	// PayPal details associated with the payment evaluation.
+	Paypal *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsPaypal `json:"paypal,omitempty"`
+	// Type of the inline payment method details.
+	Type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType `json:"type,omitempty"`
 }
 
 // Shipping details for the payment evaluation.
@@ -988,12 +1022,24 @@ type RadarPaymentEvaluationPaymentDetails struct {
 	StatementDescriptor string `json:"statement_descriptor"`
 }
 
+// Data to report on the Payment Record before the rules in `pending` can be evaluated. Not present when there is nothing to report.
+type RadarPaymentEvaluationRulesDependencies struct {
+	// Card data to report on the Payment Record.
+	Card []RadarPaymentEvaluationRulesDependenciesCard `json:"card"`
+}
+
 // Details about Radar Rules associated with the payment evaluation.
 type RadarPaymentEvaluationRules struct {
+	// Data to report on the Payment Record before the rules in `pending` can be evaluated. Not present when there is nothing to report.
+	Dependencies *RadarPaymentEvaluationRulesDependencies `json:"dependencies,omitempty"`
 	// List of Radar rule tokens that matched during evaluation. Expandable to full rule objects.
 	Matched []*RadarRule `json:"matched"`
+	// List of Radar rule tokens that can't be evaluated until the data in `dependencies` is reported. Expandable to full rule objects.
+	Pending []*RadarRule `json:"pending,omitempty"`
 	// The Radar rule token selected as the decisive rule for this evaluation. Expandable to the full rule object.
 	Selected *RadarRule `json:"selected"`
+	// Whether rule evaluation is final. If `requires_dependencies`, report the data listed in `dependencies` on the Payment Record, then evaluate the Payment Record again.
+	Status RadarPaymentEvaluationRulesStatus `json:"status,omitempty"`
 }
 
 // A payment evaluation signal with evaluated_at, risk_level, and score fields.
@@ -1075,7 +1121,6 @@ type RadarPaymentEvaluationSignals struct {
 // Payment Evaluations represent the risk lifecycle of an externally processed payment. It includes the Radar risk score from Stripe, payment outcome taken by the merchant or processor, and any post transaction events, such as refunds or disputes. See the [Radar API guide](https://docs.stripe.com/radar/multiprocessor) for integration steps.
 type RadarPaymentEvaluation struct {
 	APIResource
-	AdditionalDetails *RadarPaymentEvaluationAdditionalDetails `json:"additional_details,omitempty"`
 	// Client device metadata attached to this payment evaluation.
 	ClientDeviceMetadataDetails *RadarPaymentEvaluationClientDeviceMetadataDetails `json:"client_device_metadata_details,omitempty"`
 	// Time at which the object was created. Measured in seconds since the Unix epoch.

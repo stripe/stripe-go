@@ -170,6 +170,27 @@ const (
 	PaymentMethodCardGeneratedFromPaymentMethodDetailsCardPresentWalletTypeUnknown    PaymentMethodCardGeneratedFromPaymentMethodDetailsCardPresentWalletType = "unknown"
 )
 
+// The source integration type of the network token.
+type PaymentMethodCardNetworkTokenSource string
+
+// List of values that PaymentMethodCardNetworkTokenSource can take
+const (
+	PaymentMethodCardNetworkTokenSourceStripeManaged PaymentMethodCardNetworkTokenSource = "stripe_managed"
+	PaymentMethodCardNetworkTokenSourceUserProvided  PaymentMethodCardNetworkTokenSource = "user_provided"
+)
+
+// The status of the network token.
+type PaymentMethodCardNetworkTokenStatus string
+
+// List of values that PaymentMethodCardNetworkTokenStatus can take
+const (
+	PaymentMethodCardNetworkTokenStatusActive       PaymentMethodCardNetworkTokenStatus = "active"
+	PaymentMethodCardNetworkTokenStatusFailed       PaymentMethodCardNetworkTokenStatus = "failed"
+	PaymentMethodCardNetworkTokenStatusInactive     PaymentMethodCardNetworkTokenStatus = "inactive"
+	PaymentMethodCardNetworkTokenStatusProvisioning PaymentMethodCardNetworkTokenStatus = "provisioning"
+	PaymentMethodCardNetworkTokenStatusRevoked      PaymentMethodCardNetworkTokenStatus = "revoked"
+)
+
 // All networks available for selection via [payment_method_options.card.network](https://docs.stripe.com/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
 type PaymentMethodCardNetworksAvailable string
 
@@ -2191,6 +2212,22 @@ type PaymentMethodCardGeneratedFrom struct {
 	SetupAttempt *SetupAttempt `json:"setup_attempt"`
 }
 
+// If this card has a network token credential, this contains the details of the network token credential.
+type PaymentMethodCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4"`
+	// The source integration type of the network token.
+	Source PaymentMethodCardNetworkTokenSource `json:"source"`
+	// The status of the network token.
+	Status PaymentMethodCardNetworkTokenStatus `json:"status"`
+}
+
 // Contains information about card networks that can be used to process the payment.
 type PaymentMethodCardNetworks struct {
 	// All networks available for selection via [payment_method_options.card.network](https://docs.stripe.com/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
@@ -2270,6 +2307,8 @@ type PaymentMethodCard struct {
 	Last4 string `json:"last4"`
 	// Contains information about card networks that can be used to process the payment.
 	Networks *PaymentMethodCardNetworks `json:"networks"`
+	// If this card has a network token credential, this contains the details of the network token credential.
+	NetworkToken *PaymentMethodCardNetworkToken `json:"network_token,omitempty"`
 	// Status of a card based on the card issuer.
 	RegulatedStatus PaymentMethodCardRegulatedStatus `json:"regulated_status"`
 	// Contains details on how this Card may be used for 3D Secure authentication.

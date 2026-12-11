@@ -124,8 +124,8 @@ func (c Client) Cancel(id string, params *stripe.IdentityVerificationSessionCanc
 // the VerificationSession and all objects related to it, including VerificationReports, Events,
 // request logs, etc.
 //
-// A VerificationSession object can be redacted when it is in requires_input or verified
-// [status](https://docs.stripe.com/docs/identity/how-sessions-work). Redacting a VerificationSession in requires_action
+// A VerificationSession object can be redacted when it is in requires_input, verified or canceled
+// [status](https://docs.stripe.com/docs/identity/how-sessions-work). Redacting a VerificationSession in requires_input
 // state will automatically cancel it.
 //
 // The redaction process may take up to four days. When the redaction process is in progress, the
@@ -147,8 +147,8 @@ func Redact(id string, params *stripe.IdentityVerificationSessionRedactParams) (
 // the VerificationSession and all objects related to it, including VerificationReports, Events,
 // request logs, etc.
 //
-// A VerificationSession object can be redacted when it is in requires_input or verified
-// [status](https://docs.stripe.com/docs/identity/how-sessions-work). Redacting a VerificationSession in requires_action
+// A VerificationSession object can be redacted when it is in requires_input, verified or canceled
+// [status](https://docs.stripe.com/docs/identity/how-sessions-work). Redacting a VerificationSession in requires_input
 // state will automatically cancel it.
 //
 // The redaction process may take up to four days. When the redaction process is in progress, the

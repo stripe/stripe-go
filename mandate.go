@@ -436,6 +436,12 @@ type MandatePaymentMethodDetailsUSBankAccount struct {
 	// Mandate collection method
 	CollectionMethod MandatePaymentMethodDetailsUSBankAccountCollectionMethod `json:"collection_method,omitempty"`
 }
+type MandatePaymentMethodDetailsVipps struct {
+	// HTTPS URL where the customer can manage the agreement.
+	ManagementURL string `json:"management_url,omitempty"`
+	// Product name displayed when the customer approved the agreement.
+	ProductName string `json:"product_name"`
+}
 type MandatePaymentMethodDetails struct {
 	ACSSDebit     *MandatePaymentMethodDetailsACSSDebit     `json:"acss_debit,omitempty"`
 	AeonPay       *MandatePaymentMethodDetailsAeonPay       `json:"aeon_pay,omitempty"`
@@ -466,6 +472,7 @@ type MandatePaymentMethodDetails struct {
 	Type          MandatePaymentMethodDetailsType           `json:"type"`
 	Upi           *MandatePaymentMethodDetailsUpi           `json:"upi,omitempty"`
 	USBankAccount *MandatePaymentMethodDetailsUSBankAccount `json:"us_bank_account,omitempty"`
+	Vipps         *MandatePaymentMethodDetailsVipps         `json:"vipps,omitempty"`
 }
 type MandateSingleUse struct {
 	// The amount of the payment on a single use mandate.

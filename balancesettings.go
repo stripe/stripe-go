@@ -85,7 +85,7 @@ type BalanceSettingsPaymentsPayoutsAutomaticTransferRulesByCurrencyParams struct
 	Type *string `form:"type" json:"type"`
 }
 
-// Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 type BalanceSettingsPaymentsPayoutsScheduleParams struct {
 	// How frequently available funds are paid out. One of: `daily`, `manual`, `weekly`, or `monthly`. Default is `daily`.
 	Interval *string `form:"interval" json:"interval,omitempty"`
@@ -101,7 +101,7 @@ type BalanceSettingsPaymentsPayoutsParams struct {
 	AutomaticTransferRulesByCurrency map[string][]*BalanceSettingsPaymentsPayoutsAutomaticTransferRulesByCurrencyParams `form:"automatic_transfer_rules_by_currency" json:"automatic_transfer_rules_by_currency,omitempty"`
 	// The minimum balance amount to retain per currency after automatic payouts. Only funds that exceed these amounts are paid out. Learn more about the [minimum balances for automatic payouts](https://docs.stripe.com/payouts/minimum-balances-for-automatic-payouts).
 	MinimumBalanceByCurrency map[string]*int64 `form:"minimum_balance_by_currency" json:"minimum_balance_by_currency,omitempty"`
-	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 	Schedule *BalanceSettingsPaymentsPayoutsScheduleParams `form:"schedule" json:"schedule,omitempty"`
 	// The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
 	StatementDescriptor *string                                          `form:"statement_descriptor" json:"statement_descriptor,omitempty"`
@@ -191,7 +191,7 @@ type BalanceSettingsUpdatePaymentsPayoutsAutomaticTransferRulesByCurrencyParams 
 	Type *string `form:"type" json:"type"`
 }
 
-// Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 type BalanceSettingsUpdatePaymentsPayoutsScheduleParams struct {
 	// How frequently available funds are paid out. One of: `daily`, `manual`, `weekly`, or `monthly`. Default is `daily`.
 	Interval *string `form:"interval" json:"interval,omitempty"`
@@ -207,7 +207,7 @@ type BalanceSettingsUpdatePaymentsPayoutsParams struct {
 	AutomaticTransferRulesByCurrency map[string][]*BalanceSettingsUpdatePaymentsPayoutsAutomaticTransferRulesByCurrencyParams `form:"automatic_transfer_rules_by_currency" json:"automatic_transfer_rules_by_currency,omitempty"`
 	// The minimum balance amount to retain per currency after automatic payouts. Only funds that exceed these amounts are paid out. Learn more about the [minimum balances for automatic payouts](https://docs.stripe.com/payouts/minimum-balances-for-automatic-payouts).
 	MinimumBalanceByCurrency map[string]*int64 `form:"minimum_balance_by_currency" json:"minimum_balance_by_currency,omitempty"`
-	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 	Schedule *BalanceSettingsUpdatePaymentsPayoutsScheduleParams `form:"schedule" json:"schedule,omitempty"`
 	// The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
 	StatementDescriptor *string                                                `form:"statement_descriptor" json:"statement_descriptor,omitempty"`
@@ -299,7 +299,7 @@ type BalanceSettingsPaymentsPayoutsAutomaticTransferRulesByCurrency struct {
 	Type BalanceSettingsPaymentsPayoutsAutomaticTransferRulesByCurrencyType `json:"type"`
 }
 
-// Details on when funds from charges are available, and when they are paid out to an external account. See our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation for details.
+// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 type BalanceSettingsPaymentsPayoutsSchedule struct {
 	// How frequently funds will be paid out. One of `manual` (payouts only created via API call), `daily`, `weekly`, or `monthly`.
 	Interval BalanceSettingsPaymentsPayoutsScheduleInterval `json:"interval"`
@@ -315,7 +315,7 @@ type BalanceSettingsPaymentsPayouts struct {
 	AutomaticTransferRulesByCurrency map[Currency][]*BalanceSettingsPaymentsPayoutsAutomaticTransferRulesByCurrency `json:"automatic_transfer_rules_by_currency"`
 	// The minimum balance amount to retain per currency after automatic payouts. Only funds that exceed these amounts are paid out. Learn more about the [minimum balances for automatic payouts](https://docs.stripe.com/payouts/minimum-balances-for-automatic-payouts).
 	MinimumBalanceByCurrency map[Currency]int64 `json:"minimum_balance_by_currency"`
-	// Details on when funds from charges are available, and when they are paid out to an external account. See our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation for details.
+	// Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
 	Schedule *BalanceSettingsPaymentsPayoutsSchedule `json:"schedule"`
 	// The text that appears on the bank account statement for payouts. If not set, this defaults to the platform's bank descriptor as set in the Dashboard.
 	StatementDescriptor string `json:"statement_descriptor"`

@@ -2496,7 +2496,8 @@ type PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage string
 
 // List of values that PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage can take
 const (
-	PaymentIntentPaymentMethodOptionsVippsSetupFutureUsageNone PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage = "none"
+	PaymentIntentPaymentMethodOptionsVippsSetupFutureUsageNone       PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage = "none"
+	PaymentIntentPaymentMethodOptionsVippsSetupFutureUsageOffSession PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage = "off_session"
 )
 
 // The client type that the end customer will pay from
@@ -3097,7 +3098,7 @@ type PaymentIntentPaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -4753,6 +4754,24 @@ type PaymentIntentPaymentMethodOptionsCardMandateOptionsParams struct {
 	SupportedTypes []*string `form:"supported_types" json:"supported_types,omitempty"`
 }
 
+// Network Token specific transaction options.
+type PaymentIntentPaymentMethodOptionsCardNetworkTokenParams struct {
+	// The cryptogram, also known as the "token authentication verification value" (TAVV).
+	// This value is base64-encoded and is retrieved from your Token Service
+	// Provider.
+	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	// The dynamic CVC (dCVC) for an externally provisioned American Express or
+	// Discover network token. This is a 3 to 6 digit one-time value retrieved from
+	// your Token Service Provider, and is the credential those networks use in
+	// place of a cryptogram. It is not the card's CVC.
+	DynamicCVC *string `form:"dynamic_cvc" json:"dynamic_cvc,omitempty"`
+	// The Electronic Commerce Indicator (ECI) is returned by your Token Service
+	// Provider along with a cryptogram for some networks. Please note that if
+	// used alongside 3-D Secure, this ECI should still be the ECI returned by
+	// your Token Service Provider.
+	ElectronicCommerceIndicator *string `form:"electronic_commerce_indicator" json:"electronic_commerce_indicator,omitempty"`
+}
+
 // Payment method specific account funding transaction details.
 type PaymentIntentPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingParams struct {
 	// The category of digital asset being acquired through this account funding transaction.
@@ -4862,6 +4881,8 @@ type PaymentIntentPaymentMethodOptionsCardParams struct {
 	MOTO *bool `form:"moto" json:"moto,omitempty"`
 	// Selected network to process this PaymentIntent on. Depends on the available networks of the card attached to the PaymentIntent. Can be only set confirm-time.
 	Network *string `form:"network" json:"network,omitempty"`
+	// Network Token specific transaction options.
+	NetworkToken *PaymentIntentPaymentMethodOptionsCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 	// Payment details for payment method specific funding fields.
 	PaymentDetails *PaymentIntentPaymentMethodOptionsCardPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Controls whether Stripe may synchronously request a real-time card account update on this confirmation. Use `if_available` to allow the update and `never` to opt out. Defaults to `if_available` when omitted. Only valid on confirmation; does not affect batch Card Account Updater.
@@ -7164,6 +7185,14 @@ func (p *PaymentIntentPaymentMethodOptionsUSBankAccountParams) AddUnsetField(fie
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Details of the Vipps agreement to create.
+type PaymentIntentPaymentMethodOptionsVippsMandateOptionsParams struct {
+	// HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+	ManagementURL *string `form:"management_url" json:"management_url,omitempty"`
+	// Product name displayed when the customer approves the agreement.
+	ProductName *string `form:"product_name" json:"product_name,omitempty"`
+}
+
 // Payment method specific account funding transaction details.
 type PaymentIntentPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFundingParams struct {
 	// The category of digital asset being acquired through this account funding transaction.
@@ -7190,6 +7219,8 @@ type PaymentIntentPaymentMethodOptionsVippsParams struct {
 	//
 	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
 	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Details of the Vipps agreement to create.
+	MandateOptions *PaymentIntentPaymentMethodOptionsVippsMandateOptionsParams `form:"mandate_options" json:"mandate_options,omitempty"`
 	// Payment details for payment method specific funding transaction fields.
 	PaymentDetails *PaymentIntentPaymentMethodOptionsVippsPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Request ability to make [multiple captures](https://docs.stripe.com/payments/multicapture) for this PaymentIntent.
@@ -7504,7 +7535,7 @@ type PaymentIntentPaymentsOrchestrationParams struct {
 
 // Options to configure Radar. Learn more about [Radar Sessions](https://docs.stripe.com/radar/radar-session).
 type PaymentIntentRadarOptionsParams struct {
-	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	// Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
 	IsFreeTrialTransaction *bool `form:"is_free_trial_transaction" json:"is_free_trial_transaction,omitempty"`
 	// The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
 	Referrer *string `form:"referrer" json:"referrer,omitempty"`
@@ -8225,7 +8256,7 @@ type PaymentIntentCapturePaymentDetailsCarRentalDatumDriverDateOfBirthParams str
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -9491,7 +9522,7 @@ type PaymentIntentConfirmPaymentDetailsCarRentalDatumDriverDateOfBirthParams str
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -10362,7 +10393,7 @@ func (p *PaymentIntentConfirmPaymentDetailsParams) AddUnsetField(field PaymentIn
 
 // Options to configure Radar. Learn more about [Radar Sessions](https://docs.stripe.com/radar/radar-session).
 type PaymentIntentConfirmRadarOptionsParams struct {
-	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	// Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
 	IsFreeTrialTransaction *bool `form:"is_free_trial_transaction" json:"is_free_trial_transaction,omitempty"`
 	// The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
 	Referrer *string `form:"referrer" json:"referrer,omitempty"`
@@ -11840,7 +11871,7 @@ type PaymentIntentCreatePaymentDetailsCarRentalDatumDriverDateOfBirthParams stru
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -13496,6 +13527,24 @@ type PaymentIntentCreatePaymentMethodOptionsCardMandateOptionsParams struct {
 	SupportedTypes []*string `form:"supported_types" json:"supported_types,omitempty"`
 }
 
+// Network Token specific transaction options.
+type PaymentIntentCreatePaymentMethodOptionsCardNetworkTokenParams struct {
+	// The cryptogram, also known as the "token authentication verification value" (TAVV).
+	// This value is base64-encoded and is retrieved from your Token Service
+	// Provider.
+	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	// The dynamic CVC (dCVC) for an externally provisioned American Express or
+	// Discover network token. This is a 3 to 6 digit one-time value retrieved from
+	// your Token Service Provider, and is the credential those networks use in
+	// place of a cryptogram. It is not the card's CVC.
+	DynamicCVC *string `form:"dynamic_cvc" json:"dynamic_cvc,omitempty"`
+	// The Electronic Commerce Indicator (ECI) is returned by your Token Service
+	// Provider along with a cryptogram for some networks. Please note that if
+	// used alongside 3-D Secure, this ECI should still be the ECI returned by
+	// your Token Service Provider.
+	ElectronicCommerceIndicator *string `form:"electronic_commerce_indicator" json:"electronic_commerce_indicator,omitempty"`
+}
+
 // Payment method specific account funding transaction details.
 type PaymentIntentCreatePaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingParams struct {
 	// The category of digital asset being acquired through this account funding transaction.
@@ -13605,6 +13654,8 @@ type PaymentIntentCreatePaymentMethodOptionsCardParams struct {
 	MOTO *bool `form:"moto" json:"moto,omitempty"`
 	// Selected network to process this PaymentIntent on. Depends on the available networks of the card attached to the PaymentIntent. Can be only set confirm-time.
 	Network *string `form:"network" json:"network,omitempty"`
+	// Network Token specific transaction options.
+	NetworkToken *PaymentIntentCreatePaymentMethodOptionsCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 	// Payment details for payment method specific funding fields.
 	PaymentDetails *PaymentIntentCreatePaymentMethodOptionsCardPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Controls whether Stripe may synchronously request a real-time card account update on this confirmation. Use `if_available` to allow the update and `never` to opt out. Defaults to `if_available` when omitted. Only valid on confirmation; does not affect batch Card Account Updater.
@@ -15907,6 +15958,14 @@ func (p *PaymentIntentCreatePaymentMethodOptionsUSBankAccountParams) AddUnsetFie
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Details of the Vipps agreement to create.
+type PaymentIntentCreatePaymentMethodOptionsVippsMandateOptionsParams struct {
+	// HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+	ManagementURL *string `form:"management_url" json:"management_url,omitempty"`
+	// Product name displayed when the customer approves the agreement.
+	ProductName *string `form:"product_name" json:"product_name,omitempty"`
+}
+
 // Payment method specific account funding transaction details.
 type PaymentIntentCreatePaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFundingParams struct {
 	// The category of digital asset being acquired through this account funding transaction.
@@ -15933,6 +15992,8 @@ type PaymentIntentCreatePaymentMethodOptionsVippsParams struct {
 	//
 	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
 	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Details of the Vipps agreement to create.
+	MandateOptions *PaymentIntentCreatePaymentMethodOptionsVippsMandateOptionsParams `form:"mandate_options" json:"mandate_options,omitempty"`
 	// Payment details for payment method specific funding transaction fields.
 	PaymentDetails *PaymentIntentCreatePaymentMethodOptionsVippsPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Request ability to make [multiple captures](https://docs.stripe.com/payments/multicapture) for this PaymentIntent.
@@ -16247,7 +16308,7 @@ type PaymentIntentCreatePaymentsOrchestrationParams struct {
 
 // Options to configure Radar. Learn more about [Radar Sessions](https://docs.stripe.com/radar/radar-session).
 type PaymentIntentCreateRadarOptionsParams struct {
-	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	// Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
 	IsFreeTrialTransaction *bool `form:"is_free_trial_transaction" json:"is_free_trial_transaction,omitempty"`
 	// The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
 	Referrer *string `form:"referrer" json:"referrer,omitempty"`
@@ -16974,7 +17035,7 @@ type PaymentIntentUpdatePaymentDetailsCarRentalDatumDriverDateOfBirthParams stru
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -18630,6 +18691,24 @@ type PaymentIntentUpdatePaymentMethodOptionsCardMandateOptionsParams struct {
 	SupportedTypes []*string `form:"supported_types" json:"supported_types,omitempty"`
 }
 
+// Network Token specific transaction options.
+type PaymentIntentUpdatePaymentMethodOptionsCardNetworkTokenParams struct {
+	// The cryptogram, also known as the "token authentication verification value" (TAVV).
+	// This value is base64-encoded and is retrieved from your Token Service
+	// Provider.
+	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	// The dynamic CVC (dCVC) for an externally provisioned American Express or
+	// Discover network token. This is a 3 to 6 digit one-time value retrieved from
+	// your Token Service Provider, and is the credential those networks use in
+	// place of a cryptogram. It is not the card's CVC.
+	DynamicCVC *string `form:"dynamic_cvc" json:"dynamic_cvc,omitempty"`
+	// The Electronic Commerce Indicator (ECI) is returned by your Token Service
+	// Provider along with a cryptogram for some networks. Please note that if
+	// used alongside 3-D Secure, this ECI should still be the ECI returned by
+	// your Token Service Provider.
+	ElectronicCommerceIndicator *string `form:"electronic_commerce_indicator" json:"electronic_commerce_indicator,omitempty"`
+}
+
 // Payment method specific account funding transaction details.
 type PaymentIntentUpdatePaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFundingParams struct {
 	// The category of digital asset being acquired through this account funding transaction.
@@ -18739,6 +18818,8 @@ type PaymentIntentUpdatePaymentMethodOptionsCardParams struct {
 	MOTO *bool `form:"moto" json:"moto,omitempty"`
 	// Selected network to process this PaymentIntent on. Depends on the available networks of the card attached to the PaymentIntent. Can be only set confirm-time.
 	Network *string `form:"network" json:"network,omitempty"`
+	// Network Token specific transaction options.
+	NetworkToken *PaymentIntentUpdatePaymentMethodOptionsCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 	// Payment details for payment method specific funding fields.
 	PaymentDetails *PaymentIntentUpdatePaymentMethodOptionsCardPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Controls whether Stripe may synchronously request a real-time card account update on this confirmation. Use `if_available` to allow the update and `never` to opt out. Defaults to `if_available` when omitted. Only valid on confirmation; does not affect batch Card Account Updater.
@@ -21041,6 +21122,14 @@ func (p *PaymentIntentUpdatePaymentMethodOptionsUSBankAccountParams) AddUnsetFie
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Details of the Vipps agreement to create.
+type PaymentIntentUpdatePaymentMethodOptionsVippsMandateOptionsParams struct {
+	// HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+	ManagementURL *string `form:"management_url" json:"management_url,omitempty"`
+	// Product name displayed when the customer approves the agreement.
+	ProductName *string `form:"product_name" json:"product_name,omitempty"`
+}
+
 // Payment method specific account funding transaction details.
 type PaymentIntentUpdatePaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFundingParams struct {
 	// The category of digital asset being acquired through this account funding transaction.
@@ -21067,6 +21156,8 @@ type PaymentIntentUpdatePaymentMethodOptionsVippsParams struct {
 	//
 	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
 	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Details of the Vipps agreement to create.
+	MandateOptions *PaymentIntentUpdatePaymentMethodOptionsVippsMandateOptionsParams `form:"mandate_options" json:"mandate_options,omitempty"`
 	// Payment details for payment method specific funding transaction fields.
 	PaymentDetails *PaymentIntentUpdatePaymentMethodOptionsVippsPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
 	// Request ability to make [multiple captures](https://docs.stripe.com/payments/multicapture) for this PaymentIntent.
@@ -23918,6 +24009,12 @@ type PaymentIntentPaymentMethodOptionsUSBankAccount struct {
 	// Bank account verification method. The default value is `automatic`.
 	VerificationMethod PaymentIntentPaymentMethodOptionsUSBankAccountVerificationMethod `json:"verification_method,omitempty"`
 }
+type PaymentIntentPaymentMethodOptionsVippsMandateOptions struct {
+	// HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+	ManagementURL string `json:"management_url,omitempty"`
+	// Product name displayed when the customer approves the agreement.
+	ProductName string `json:"product_name,omitempty"`
+}
 type PaymentIntentPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFunding struct {
 	// The category of digital asset being acquired through this account funding transaction.
 	DigitalAssetCategory PaymentIntentPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFundingDigitalAssetCategory `json:"digital_asset_category,omitempty"`
@@ -23931,6 +24028,7 @@ type PaymentIntentPaymentMethodOptionsVippsPaymentDetails struct {
 type PaymentIntentPaymentMethodOptionsVipps struct {
 	// Controls when the funds will be captured from the customer's account.
 	CaptureMethod  PaymentIntentPaymentMethodOptionsVippsCaptureMethod   `json:"capture_method,omitempty"`
+	MandateOptions *PaymentIntentPaymentMethodOptionsVippsMandateOptions `json:"mandate_options,omitempty"`
 	PaymentDetails *PaymentIntentPaymentMethodOptionsVippsPaymentDetails `json:"payment_details,omitempty"`
 	// Request ability to make [multiple captures](https://docs.stripe.com/payments/multicapture) for this PaymentIntent.
 	RequestMulticapture PaymentIntentPaymentMethodOptionsVippsRequestMulticapture `json:"request_multicapture,omitempty"`
@@ -24077,12 +24175,6 @@ type PaymentIntentProcessing struct {
 	Type PaymentIntentProcessingType `json:"type"`
 }
 
-// Options to configure Radar.
-type PaymentIntentRadarOptions struct {
-	// The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-	IsFreeTrialTransaction bool `json:"is_free_trial_transaction,omitempty"`
-}
-
 // Redaction status of this PaymentIntent. If the PaymentIntent isn't redacted, this field is null.
 type PaymentIntentRedaction struct {
 	// Indicates whether this object and its related objects have been redacted or not.
@@ -24218,8 +24310,6 @@ type PaymentIntent struct {
 	PresentmentDetails    *PaymentIntentPresentmentDetails    `json:"presentment_details,omitempty"`
 	// If present, this property tells you about the processing state of the payment.
 	Processing *PaymentIntentProcessing `json:"processing"`
-	// Options to configure Radar.
-	RadarOptions *PaymentIntentRadarOptions `json:"radar_options,omitempty"`
 	// Email address that the receipt for the resulting payment will be sent to. If `receipt_email` is specified for a payment in live mode, a receipt will be sent regardless of your [email settings](https://dashboard.stripe.com/account/emails).
 	ReceiptEmail string `json:"receipt_email"`
 	// Redaction status of this PaymentIntent. If the PaymentIntent isn't redacted, this field is null.

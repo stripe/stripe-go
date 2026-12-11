@@ -643,7 +643,7 @@ type Refund struct {
 	// ID of the payment method associated with this refund.
 	PaymentMethod *PaymentMethod `json:"payment_method"`
 	// ID of the PaymentRecord associated with the payment that has been refunded.
-	PaymentRecord string `json:"payment_record,omitempty"`
+	PaymentRecord *PaymentRecord `json:"payment_record,omitempty"`
 	// Provides the reason for why the refund is pending. Possible values are: `processing`, `insufficient_funds`, or `charge_pending`.
 	PendingReason      RefundPendingReason       `json:"pending_reason,omitempty"`
 	PresentmentDetails *RefundPresentmentDetails `json:"presentment_details,omitempty"`

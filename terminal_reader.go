@@ -46,6 +46,24 @@ const (
 	TerminalReaderActionCollectInputsInputTypeText      TerminalReaderActionCollectInputsInputType = "text"
 )
 
+// Whether a surcharge can be applied to this PaymentIntent.
+type TerminalReaderActionCollectPaymentMethodSurchargeStatus string
+
+// List of values that TerminalReaderActionCollectPaymentMethodSurchargeStatus can take
+const (
+	TerminalReaderActionCollectPaymentMethodSurchargeStatusAvailable   TerminalReaderActionCollectPaymentMethodSurchargeStatus = "available"
+	TerminalReaderActionCollectPaymentMethodSurchargeStatusUnavailable TerminalReaderActionCollectPaymentMethodSurchargeStatus = "unavailable"
+)
+
+// Surcharge amount to be used when confirming the PaymentIntent
+type TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollection string
+
+// List of values that TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollection can take
+const (
+	TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollectionDisabled TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollection = "disabled"
+	TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollectionEnabled  TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollection = "enabled"
+)
+
 // The type of content to print. Currently supports `image`.
 type TerminalReaderActionPrintContentType string
 
@@ -204,9 +222,19 @@ func (p *TerminalReaderParams) AddMetadata(key string, value string) {
 	p.Metadata[key] = value
 }
 
+// Filters readers by deployment details
+type TerminalReaderListDeploymentDetailsParams struct {
+	// Filters readers by deployment completion status
+	CompletionStatuses []*string `form:"completion_statuses" json:"completion_statuses"`
+}
+
 // Returns a list of Reader objects.
 type TerminalReaderListParams struct {
 	ListParams `form:"*"`
+	// Filters readers by deployment details
+	DeploymentDetails *TerminalReaderListDeploymentDetailsParams `form:"deployment_details" json:"deployment_details,omitempty"`
+	// Filters readers by device deploy group
+	DeviceDeployGroup *string `form:"device_deploy_group" json:"device_deploy_group,omitempty"`
 	// Filters readers by device type
 	DeviceType *string `form:"device_type" json:"device_type,omitempty"`
 	// Specifies which fields in the response should be expanded.
@@ -850,8 +878,18 @@ type TerminalReaderActionCollectPaymentMethodCollectConfig struct {
 	EnableCustomerCancellation bool `json:"enable_customer_cancellation,omitempty"`
 	// Override showing a tipping selection screen on this transaction.
 	SkipTipping bool `json:"skip_tipping,omitempty"`
+	// Surcharge notice to be displayed to the cardholder on the reader screen.
+	SurchargeNotice string `json:"surcharge_notice,omitempty"`
 	// Represents a per-transaction tipping configuration
 	Tipping *TerminalReaderActionCollectPaymentMethodCollectConfigTipping `json:"tipping,omitempty"`
+}
+
+// Represents a surcharge to be displayed on the reader
+type TerminalReaderActionCollectPaymentMethodSurcharge struct {
+	// The maximum surcharge amount allowed for this PaymentIntent. Not returned when surcharge validation is disabled.
+	MaximumAmount int64 `json:"maximum_amount,omitempty"`
+	// Whether a surcharge can be applied to this PaymentIntent.
+	Status TerminalReaderActionCollectPaymentMethodSurchargeStatus `json:"status"`
 }
 
 // Represents a reader action to collect a payment method
@@ -860,6 +898,8 @@ type TerminalReaderActionCollectPaymentMethod struct {
 	Account string `json:"account,omitempty"`
 	// Represents a per-transaction override of a reader configuration
 	CollectConfig *TerminalReaderActionCollectPaymentMethodCollectConfig `json:"collect_config,omitempty"`
+	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+	Currency Currency `json:"currency,omitempty"`
 	// Most recent PaymentIntent processed by the reader.
 	PaymentIntent *PaymentIntent `json:"payment_intent"`
 	// PaymentMethod objects represent your customer's payment instruments.
@@ -868,12 +908,34 @@ type TerminalReaderActionCollectPaymentMethod struct {
 	//
 	// Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
 	PaymentMethod *PaymentMethod `json:"payment_method,omitempty"`
+	// Represents a surcharge to be displayed on the reader
+	Surcharge *TerminalReaderActionCollectPaymentMethodSurcharge `json:"surcharge,omitempty"`
+}
+
+// The consent information for the surcharge.
+type TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsent struct {
+	// Surcharge amount to be used when confirming the PaymentIntent
+	Collection TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollection `json:"collection"`
+	// The notice to display to the customer when collecting consent for surcharging.
+	Notice string `json:"notice"`
+}
+
+// Configure surcharge related parameters for the transaction.
+type TerminalReaderActionConfirmPaymentIntentConfirmConfigSurcharge struct {
+	// Surcharge amount to be used when confirming the PaymentIntent
+	Amount int64 `json:"amount"`
+	// The consent information for the surcharge.
+	Consent *TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsent `json:"consent,omitempty"`
 }
 
 // Represents a per-transaction override of a reader configuration
 type TerminalReaderActionConfirmPaymentIntentConfirmConfig struct {
+	// Surcharge amount to be used when confirming the PaymentIntent
+	AmountSurcharge int64 `json:"amount_surcharge,omitempty"`
 	// If the customer doesn't abandon authenticating the payment, they're redirected to this URL after completion.
 	ReturnURL string `json:"return_url,omitempty"`
+	// Configure surcharge related parameters for the transaction.
+	Surcharge *TerminalReaderActionConfirmPaymentIntentConfirmConfigSurcharge `json:"surcharge,omitempty"`
 }
 
 // Represents a reader action to confirm a payment
@@ -882,6 +944,8 @@ type TerminalReaderActionConfirmPaymentIntent struct {
 	Account string `json:"account,omitempty"`
 	// Represents a per-transaction override of a reader configuration
 	ConfirmConfig *TerminalReaderActionConfirmPaymentIntentConfirmConfig `json:"confirm_config,omitempty"`
+	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+	Currency Currency `json:"currency,omitempty"`
 	// Most recent PaymentIntent processed by the reader.
 	PaymentIntent *PaymentIntent `json:"payment_intent"`
 }

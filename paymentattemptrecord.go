@@ -15,6 +15,17 @@ const (
 	PaymentAttemptRecordCustomerPresenceOnSession  PaymentAttemptRecordCustomerPresence = "on_session"
 )
 
+// The type of failure that occurred
+type PaymentAttemptRecordFailureDetailsType string
+
+// List of values that PaymentAttemptRecordFailureDetailsType can take
+const (
+	PaymentAttemptRecordFailureDetailsTypeAuthenticationFailed         PaymentAttemptRecordFailureDetailsType = "authentication_failed"
+	PaymentAttemptRecordFailureDetailsTypeAuthorizationFailed          PaymentAttemptRecordFailureDetailsType = "authorization_failed"
+	PaymentAttemptRecordFailureDetailsTypeAuthorizationPartiallyFailed PaymentAttemptRecordFailureDetailsType = "authorization_partially_failed"
+	PaymentAttemptRecordFailureDetailsTypeCaptureFailed                PaymentAttemptRecordFailureDetailsType = "capture_failed"
+)
+
 // Type of entity that holds the account. This can be either `individual` or `company`.
 type PaymentAttemptRecordPaymentMethodDetailsACHDebitAccountHolderType string
 
@@ -1597,6 +1608,22 @@ type PaymentAttemptRecordDisputeDetails struct {
 	// Total amounts withdrawn across all disputes, keyed by currency, with each value containing the total for that currency. Reinstatements are not subtracted from these totals.
 	Withdrawn map[string]*PaymentAttemptRecordDisputeDetailsWithdrawn `json:"withdrawn"`
 }
+
+// Information about why this payment attempt failed.
+type PaymentAttemptRecordFailureDetails struct {
+	// For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+	Code string `json:"code"`
+	// The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+	DeclineCode string `json:"decline_code,omitempty"`
+	// A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+	Message string `json:"message"`
+	// The raw decline code reported by the processor.
+	ProcessorDeclineCode string `json:"processor_decline_code,omitempty"`
+	// The raw message reported by the processor.
+	ProcessorMessage string `json:"processor_message,omitempty"`
+	// The type of failure that occurred
+	Type PaymentAttemptRecordFailureDetailsType `json:"type,omitempty"`
+}
 type PaymentAttemptRecordPaymentMethodDetailsACHCreditTransfer struct {
 	// Account number to transfer funds to.
 	AccountNumber string `json:"account_number"`
@@ -2866,6 +2893,8 @@ type PaymentAttemptRecord struct {
 	Description string `json:"description"`
 	// Summary information about disputes associated with this Payment Attempt Record.
 	DisputeDetails *PaymentAttemptRecordDisputeDetails `json:"dispute_details,omitempty"`
+	// Information about why this payment attempt failed.
+	FailureDetails *PaymentAttemptRecordFailureDetails `json:"failure_details,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
 	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.

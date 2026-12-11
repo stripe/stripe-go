@@ -71,7 +71,11 @@ type SharedPaymentIssuedTokenParams struct {
 	ReferralFeeDetails *SharedPaymentIssuedTokenReferralFeeDetailsParams `form:"referral_fee_details" json:"referral_fee_details,omitempty"`
 	// If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
 	ReturnURL *string `form:"return_url" json:"return_url,omitempty"`
+	// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+	// The recipient of the SharedPaymentIssuedToken. Omit this parameter or set `seller_details.network_business_profile` to your account's own business profile to create a token that you resolve yourself.
+	// {% else /%}
 	// Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
+	// {% /if %}
 	SellerDetails *SharedPaymentIssuedTokenSellerDetailsParams `form:"seller_details" json:"seller_details,omitempty"`
 	// Indicates that you intend to save the PaymentMethod of this SharedPaymentToken to a customer later.
 	SetupFutureUsage *string `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
@@ -98,7 +102,11 @@ type SharedPaymentIssuedTokenReferralFeeDetailsParams struct {
 	ReferralFeePercent *float64 `form:"referral_fee_percent" json:"referral_fee_percent"`
 }
 
+// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+// The recipient of the SharedPaymentIssuedToken. Omit this parameter or set `seller_details.network_business_profile` to your account's own business profile to create a token that you resolve yourself.
+// {% else /%}
 // Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
+// {% /if %}
 type SharedPaymentIssuedTokenSellerDetailsParams struct {
 	// A unique id within a network that identifies a logical seller, usually this would be the unique merchant id.
 	ExternalID *string `form:"external_id" json:"external_id,omitempty"`
@@ -162,7 +170,11 @@ type SharedPaymentIssuedTokenCreateReferralFeeDetailsParams struct {
 	ReferralFeePercent *float64 `form:"referral_fee_percent" json:"referral_fee_percent"`
 }
 
+// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+// The recipient of the SharedPaymentIssuedToken. Omit this parameter or set `seller_details.network_business_profile` to your account's own business profile to create a token that you resolve yourself.
+// {% else /%}
 // Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
+// {% /if %}
 type SharedPaymentIssuedTokenCreateSellerDetailsParams struct {
 	// A unique id within a network that identifies a logical seller, usually this would be the unique merchant id.
 	ExternalID *string `form:"external_id" json:"external_id,omitempty"`
@@ -192,7 +204,7 @@ type SharedPaymentIssuedTokenCreateUsageLimitsParams struct {
 	RecurringInterval *string `form:"recurring_interval" json:"recurring_interval,omitempty"`
 }
 
-// Creates a new SharedPaymentIssuedToken object
+// Creates a SharedPaymentIssuedToken.
 type SharedPaymentIssuedTokenCreateParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -205,7 +217,11 @@ type SharedPaymentIssuedTokenCreateParams struct {
 	ReferralFeeDetails *SharedPaymentIssuedTokenCreateReferralFeeDetailsParams `form:"referral_fee_details" json:"referral_fee_details,omitempty"`
 	// If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
 	ReturnURL *string `form:"return_url" json:"return_url,omitempty"`
+	// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+	// The recipient of the SharedPaymentIssuedToken. Omit this parameter or set `seller_details.network_business_profile` to your account's own business profile to create a token that you resolve yourself.
+	// {% else /%}
 	// Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
+	// {% /if %}
 	SellerDetails *SharedPaymentIssuedTokenCreateSellerDetailsParams `form:"seller_details" json:"seller_details,omitempty"`
 	// Indicates that you intend to save the PaymentMethod of this SharedPaymentToken to a customer later.
 	SetupFutureUsage *string `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
@@ -360,7 +376,11 @@ type SharedPaymentIssuedTokenUsageLimits struct {
 	RecurringInterval SharedPaymentIssuedTokenUsageLimitsRecurringInterval `json:"recurring_interval,omitempty"`
 }
 
-// A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that can be created with a secret key. When shared with another Stripe account (Seller), it enables that account to either process a payment on Stripe against a PaymentMethod that your Stripe account owns, or to forward a usable credential created against the originalPaymentMethod to then process the payment off-Stripe.
+// A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that you create on your server. Sharing it with another Stripe account (the seller) lets that account process a payment on Stripe with your account's PaymentMethod, or forward a usable credential to process the payment off-Stripe.
+//
+// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+// With Vault for agents you can also create a token that you resolve yourself. To do this, omit `seller_details` or supply your account's own network business profile.
+// {% /if %}
 type SharedPaymentIssuedToken struct {
 	APIResource
 	// Time at which the object was created. Measured in seconds since the Unix epoch.

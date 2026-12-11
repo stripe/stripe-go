@@ -286,7 +286,7 @@ type BillingPortalConfigurationFeaturesSubscriptionPauseParams struct {
 
 // Control whether the quantity of the product can be adjusted.
 type BillingPortalConfigurationFeaturesSubscriptionUpdateProductAdjustableQuantityParams struct {
-	// Set to true if the quantity can be adjusted to any non-negative integer.
+	// Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
 	Enabled *bool `form:"enabled" json:"enabled"`
 	// The maximum quantity that can be set for the product.
 	Maximum *int64 `form:"maximum" json:"maximum,omitempty"`
@@ -377,7 +377,7 @@ type BillingPortalConfigurationFeaturesParams struct {
 	SubscriptionUpdate *BillingPortalConfigurationFeaturesSubscriptionUpdateParams `form:"subscription_update" json:"subscription_update,omitempty"`
 }
 
-// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
 type BillingPortalConfigurationLoginPageParams struct {
 	// Set to `true` to generate a shareable URL [`login_page.url`](https://docs.stripe.com/api/customer_portal/configuration#portal_configuration_object-login_page-url) that will take your customers to a hosted login page for the customer portal.
 	//
@@ -398,7 +398,7 @@ type BillingPortalConfigurationParams struct {
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// Information about the features available in the portal.
 	Features *BillingPortalConfigurationFeaturesParams `form:"features" json:"features,omitempty"`
-	// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+	// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
 	LoginPage *BillingPortalConfigurationLoginPageParams `form:"login_page" json:"login_page,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -581,7 +581,7 @@ type BillingPortalConfigurationCreateFeaturesSubscriptionPauseParams struct {
 
 // Control whether the quantity of the product can be adjusted.
 type BillingPortalConfigurationCreateFeaturesSubscriptionUpdateProductAdjustableQuantityParams struct {
-	// Set to true if the quantity can be adjusted to any non-negative integer.
+	// Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
 	Enabled *bool `form:"enabled" json:"enabled"`
 	// The maximum quantity that can be set for the product.
 	Maximum *int64 `form:"maximum" json:"maximum,omitempty"`
@@ -659,7 +659,7 @@ type BillingPortalConfigurationCreateFeaturesParams struct {
 	SubscriptionUpdate *BillingPortalConfigurationCreateFeaturesSubscriptionUpdateParams `form:"subscription_update" json:"subscription_update,omitempty"`
 }
 
-// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
 type BillingPortalConfigurationCreateLoginPageParams struct {
 	// Set to `true` to generate a shareable URL [`login_page.url`](https://docs.stripe.com/api/customer_portal/configuration#portal_configuration_object-login_page-url) that will take your customers to a hosted login page for the customer portal.
 	Enabled *bool `form:"enabled" json:"enabled"`
@@ -676,7 +676,7 @@ type BillingPortalConfigurationCreateParams struct {
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// Information about the features available in the portal.
 	Features *BillingPortalConfigurationCreateFeaturesParams `form:"features" json:"features"`
-	// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+	// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
 	LoginPage *BillingPortalConfigurationCreateLoginPageParams `form:"login_page" json:"login_page,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -872,7 +872,7 @@ type BillingPortalConfigurationUpdateFeaturesSubscriptionPauseParams struct {
 
 // Control whether the quantity of the product can be adjusted.
 type BillingPortalConfigurationUpdateFeaturesSubscriptionUpdateProductAdjustableQuantityParams struct {
-	// Set to true if the quantity can be adjusted to any non-negative integer.
+	// Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
 	Enabled *bool `form:"enabled" json:"enabled"`
 	// The maximum quantity that can be set for the product.
 	Maximum *int64 `form:"maximum" json:"maximum,omitempty"`
@@ -963,7 +963,7 @@ type BillingPortalConfigurationUpdateFeaturesParams struct {
 	SubscriptionUpdate *BillingPortalConfigurationUpdateFeaturesSubscriptionUpdateParams `form:"subscription_update" json:"subscription_update,omitempty"`
 }
 
-// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
 type BillingPortalConfigurationUpdateLoginPageParams struct {
 	// Set to `true` to generate a shareable URL [`login_page.url`](https://docs.stripe.com/api/customer_portal/configuration#portal_configuration_object-login_page-url) that will take your customers to a hosted login page for the customer portal.
 	//
@@ -984,7 +984,7 @@ type BillingPortalConfigurationUpdateParams struct {
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// Information about the features available in the portal.
 	Features *BillingPortalConfigurationUpdateFeaturesParams `form:"features" json:"features,omitempty"`
-	// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+	// The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
 	LoginPage *BillingPortalConfigurationUpdateLoginPageParams `form:"login_page" json:"login_page,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -1028,6 +1028,10 @@ type BillingPortalConfigurationBusinessProfile struct {
 	PrivacyPolicyURL string `json:"privacy_policy_url"`
 	// A link to the business's publicly available terms of service.
 	TermsOfServiceURL string `json:"terms_of_service_url"`
+}
+type BillingPortalConfigurationFeaturesBrowserBinding struct {
+	// Whether the feature is enabled.
+	Enabled bool `json:"enabled"`
 }
 type BillingPortalConfigurationFeaturesCustomerUpdate struct {
 	// The types of customer updates that are supported. When empty, customers are not updateable.
@@ -1082,7 +1086,7 @@ type BillingPortalConfigurationFeaturesSubscriptionPause struct {
 	Enabled bool `json:"enabled"`
 }
 type BillingPortalConfigurationFeaturesSubscriptionUpdateProductAdjustableQuantity struct {
-	// If true, the quantity can be adjusted to any non-negative integer.
+	// If true, the quantity can be adjusted to any integer between `minimum` and `maximum`.
 	Enabled bool `json:"enabled"`
 	// The maximum quantity that can be set for the product.
 	Maximum int64 `json:"maximum"`
@@ -1124,6 +1128,7 @@ type BillingPortalConfigurationFeaturesSubscriptionUpdate struct {
 	TrialUpdateBehavior BillingPortalConfigurationFeaturesSubscriptionUpdateTrialUpdateBehavior `json:"trial_update_behavior"`
 }
 type BillingPortalConfigurationFeatures struct {
+	BrowserBinding      *BillingPortalConfigurationFeaturesBrowserBinding      `json:"browser_binding,omitempty"`
 	CustomerUpdate      *BillingPortalConfigurationFeaturesCustomerUpdate      `json:"customer_update"`
 	InvoiceHistory      *BillingPortalConfigurationFeaturesInvoiceHistory      `json:"invoice_history"`
 	PaymentMethodUpdate *BillingPortalConfigurationFeaturesPaymentMethodUpdate `json:"payment_method_update"`

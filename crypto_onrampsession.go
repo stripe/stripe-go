@@ -504,7 +504,7 @@ type CryptoOnrampSession struct {
 	Object string `json:"object"`
 	// Redirect your users to the URL for a prebuilt frontend integration of the crypto onramp on the standalone hosted onramp.
 	//
-	// Related guide: [Mint a session with a redirect url](https://docs.stripe.com/crypto/standalone-hosted-onramp#mint-a-session-with-a-redirect-url)
+	// Related guide: [Mint a session with a redirect URL](https://docs.stripe.com/crypto/onramp/stripe-hosted#mint-session-redirect-url)
 	RedirectURL string `json:"redirect_url"`
 	// The status of the Onramp Session. One of = `{initialized, rejected, requires_payment, fulfillment_processing, fulfillment_complete}`
 	Status             string                                 `json:"status"`

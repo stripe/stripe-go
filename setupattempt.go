@@ -197,6 +197,20 @@ type SetupAttemptPaymentMethodDetailsCardChecks struct {
 	CVCCheck string `json:"cvc_check"`
 }
 
+// If this card has network token credentials, this contains the details of the network token credentials.
+type SetupAttemptPaymentMethodDetailsCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month,omitempty"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year,omitempty"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4,omitempty"`
+	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+	Used bool `json:"used"`
+}
+
 // Populated if this authorization used 3D Secure authentication.
 type SetupAttemptPaymentMethodDetailsCardThreeDSecure struct {
 	// For authenticated transactions: how the customer was authenticated by
@@ -255,6 +269,8 @@ type SetupAttemptPaymentMethodDetailsCard struct {
 	MOTO bool `json:"moto,omitempty"`
 	// Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
 	Network string `json:"network"`
+	// If this card has network token credentials, this contains the details of the network token credentials.
+	NetworkToken *SetupAttemptPaymentMethodDetailsCardNetworkToken `json:"network_token,omitempty"`
 	// Populated if this authorization used 3D Secure authentication.
 	ThreeDSecure *SetupAttemptPaymentMethodDetailsCardThreeDSecure `json:"three_d_secure"`
 	// If this Card is part of a card wallet, this contains the details of the card wallet.
@@ -355,6 +371,7 @@ type SetupAttemptPaymentMethodDetailsTossPay struct {
 type SetupAttemptPaymentMethodDetailsTWINT struct{}
 type SetupAttemptPaymentMethodDetailsUpi struct{}
 type SetupAttemptPaymentMethodDetailsUSBankAccount struct{}
+type SetupAttemptPaymentMethodDetailsVipps struct{}
 type SetupAttemptPaymentMethodDetails struct {
 	ACSSDebit      *SetupAttemptPaymentMethodDetailsACSSDebit      `json:"acss_debit,omitempty"`
 	AeonPay        *SetupAttemptPaymentMethodDetailsAeonPay        `json:"aeon_pay,omitempty"`
@@ -396,6 +413,7 @@ type SetupAttemptPaymentMethodDetails struct {
 	Type          SetupAttemptPaymentMethodDetailsType           `json:"type"`
 	Upi           *SetupAttemptPaymentMethodDetailsUpi           `json:"upi,omitempty"`
 	USBankAccount *SetupAttemptPaymentMethodDetailsUSBankAccount `json:"us_bank_account,omitempty"`
+	Vipps         *SetupAttemptPaymentMethodDetailsVipps         `json:"vipps,omitempty"`
 }
 
 // A SetupAttempt describes one attempted confirmation of a SetupIntent,
