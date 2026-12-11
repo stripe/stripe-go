@@ -188,7 +188,7 @@ type PriceCustomUnitAmountParams struct {
 
 // Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes) and an optional performance location.
 type PriceProductDataTaxDetailsParams struct {
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
 	TaxCode     *string                                      `form:"tax_code" json:"tax_code,omitempty"`
@@ -432,7 +432,7 @@ type PriceCreateCustomUnitAmountParams struct {
 
 // Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes) and an optional performance location.
 type PriceCreateProductDataTaxDetailsParams struct {
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
 	TaxCode     *string                                            `form:"tax_code" json:"tax_code,omitempty"`
@@ -799,7 +799,7 @@ type Price struct {
 	Deleted          bool                   `json:"deleted,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// A lookup key used to retrieve prices dynamically from a static string. This may be up to 200 characters.
 	LookupKey string `json:"lookup_key"`

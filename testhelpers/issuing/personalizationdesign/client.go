@@ -22,12 +22,12 @@ type Client struct {
 	Key string
 }
 
-// Updates the status of the specified testmode personalization design object to active.
+// Updates the status of the specified personalization design object in a sandbox to active.
 func Activate(id string, params *stripe.TestHelpersIssuingPersonalizationDesignActivateParams) (*stripe.IssuingPersonalizationDesign, error) {
 	return getC().Activate(id, params)
 }
 
-// Updates the status of the specified testmode personalization design object to active.
+// Updates the status of the specified personalization design object in a sandbox to active.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -40,12 +40,12 @@ func (c Client) Activate(id string, params *stripe.TestHelpersIssuingPersonaliza
 	return personalizationdesign, err
 }
 
-// Updates the status of the specified testmode personalization design object to inactive.
+// Updates the status of the specified personalization design object in a sandbox to inactive.
 func Deactivate(id string, params *stripe.TestHelpersIssuingPersonalizationDesignDeactivateParams) (*stripe.IssuingPersonalizationDesign, error) {
 	return getC().Deactivate(id, params)
 }
 
-// Updates the status of the specified testmode personalization design object to inactive.
+// Updates the status of the specified personalization design object in a sandbox to inactive.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -58,12 +58,12 @@ func (c Client) Deactivate(id string, params *stripe.TestHelpersIssuingPersonali
 	return personalizationdesign, err
 }
 
-// Updates the status of the specified testmode personalization design object to rejected.
+// Updates the status of the specified personalization design object in a sandbox to rejected.
 func Reject(id string, params *stripe.TestHelpersIssuingPersonalizationDesignRejectParams) (*stripe.IssuingPersonalizationDesign, error) {
 	return getC().Reject(id, params)
 }
 
-// Updates the status of the specified testmode personalization design object to rejected.
+// Updates the status of the specified personalization design object in a sandbox to rejected.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

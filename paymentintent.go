@@ -226,7 +226,9 @@ const (
 	PaymentIntentExcludedPaymentMethodTypeTWINT            PaymentIntentExcludedPaymentMethodType = "twint"
 	PaymentIntentExcludedPaymentMethodTypeUpi              PaymentIntentExcludedPaymentMethodType = "upi"
 	PaymentIntentExcludedPaymentMethodTypeUSBankAccount    PaymentIntentExcludedPaymentMethodType = "us_bank_account"
+	PaymentIntentExcludedPaymentMethodTypeVipps            PaymentIntentExcludedPaymentMethodType = "vipps"
 	PaymentIntentExcludedPaymentMethodTypeWeChatPay        PaymentIntentExcludedPaymentMethodType = "wechat_pay"
+	PaymentIntentExcludedPaymentMethodTypeWero             PaymentIntentExcludedPaymentMethodType = "wero"
 	PaymentIntentExcludedPaymentMethodTypeZip              PaymentIntentExcludedPaymentMethodType = "zip"
 )
 
@@ -748,7 +750,7 @@ const (
 	PaymentIntentPaymentMethodOptionsCardMandateOptionsSupportedTypeIndia PaymentIntentPaymentMethodOptionsCardMandateOptionsSupportedType = "india"
 )
 
-// Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+// Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn't guarantee that the payment will process on the requested network.
 type PaymentIntentPaymentMethodOptionsCardNetwork string
 
 // List of values that PaymentIntentPaymentMethodOptionsCardNetwork can take
@@ -1706,6 +1708,28 @@ const (
 	PaymentIntentPaymentMethodOptionsUSBankAccountVerificationMethodMicrodeposits PaymentIntentPaymentMethodOptionsUSBankAccountVerificationMethod = "microdeposits"
 )
 
+// Controls when the funds will be captured from the customer's account.
+type PaymentIntentPaymentMethodOptionsVippsCaptureMethod string
+
+// List of values that PaymentIntentPaymentMethodOptionsVippsCaptureMethod can take
+const (
+	PaymentIntentPaymentMethodOptionsVippsCaptureMethodManual PaymentIntentPaymentMethodOptionsVippsCaptureMethod = "manual"
+)
+
+// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+//
+// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+//
+// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+//
+// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+type PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage string
+
+// List of values that PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage can take
+const (
+	PaymentIntentPaymentMethodOptionsVippsSetupFutureUsageNone PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage = "none"
+)
+
 // The client type that the end customer will pay from
 type PaymentIntentPaymentMethodOptionsWeChatPayClient string
 
@@ -1728,6 +1752,20 @@ type PaymentIntentPaymentMethodOptionsWeChatPaySetupFutureUsage string
 // List of values that PaymentIntentPaymentMethodOptionsWeChatPaySetupFutureUsage can take
 const (
 	PaymentIntentPaymentMethodOptionsWeChatPaySetupFutureUsageNone PaymentIntentPaymentMethodOptionsWeChatPaySetupFutureUsage = "none"
+)
+
+// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+//
+// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+//
+// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+//
+// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+type PaymentIntentPaymentMethodOptionsWeroSetupFutureUsage string
+
+// List of values that PaymentIntentPaymentMethodOptionsWeroSetupFutureUsage can take
+const (
+	PaymentIntentPaymentMethodOptionsWeroSetupFutureUsageNone PaymentIntentPaymentMethodOptionsWeroSetupFutureUsage = "none"
 )
 
 // Indicates that you intend to make future payments with this PaymentIntent's payment method.
@@ -2040,7 +2078,7 @@ type PaymentIntentPaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -2531,8 +2569,12 @@ type PaymentIntentPaymentMethodDataParams struct {
 	Upi *PaymentMethodUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
 	USBankAccount *PaymentMethodUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+	Vipps *PaymentMethodVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 	WeChatPay *PaymentMethodWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+	Wero *PaymentMethodWeroParams `form:"wero" json:"wero,omitempty"`
 	// If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
 	Zip *PaymentMethodZipParams `form:"zip" json:"zip,omitempty"`
 }
@@ -4369,12 +4411,59 @@ func (p *PaymentIntentPaymentMethodOptionsUSBankAccountParams) AddUnsetField(fie
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+type PaymentIntentPaymentMethodOptionsVippsParams struct {
+	// Controls when the funds are captured from the customer's account.
+	//
+	// If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+	//
+	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	//
+	// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+	SetupFutureUsage *string                                                  `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+	UnsetFields      []PaymentIntentPaymentMethodOptionsVippsParamsUnsetField `form:"-" json:"-"`
+}
+
+// PaymentIntentPaymentMethodOptionsVippsParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentPaymentMethodOptionsVippsParams.
+type PaymentIntentPaymentMethodOptionsVippsParamsUnsetField string
+
+const (
+	PaymentIntentPaymentMethodOptionsVippsParamsUnsetFieldCaptureMethod PaymentIntentPaymentMethodOptionsVippsParamsUnsetField = "capture_method"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentPaymentMethodOptionsVippsParams) AddUnsetField(field PaymentIntentPaymentMethodOptionsVippsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 type PaymentIntentPaymentMethodOptionsWeChatPayParams struct {
 	// The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
 	AppID *string `form:"app_id" json:"app_id,omitempty"`
 	// The client type that the end customer will pay from
 	Client *string `form:"client" json:"client,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	//
+	// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+	SetupFutureUsage *string `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+}
+
+// If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+type PaymentIntentPaymentMethodOptionsWeroParams struct {
 	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
 	//
 	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
@@ -4515,8 +4604,12 @@ type PaymentIntentPaymentMethodOptionsParams struct {
 	Upi *PaymentIntentPaymentMethodOptionsUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options.
 	USBankAccount *PaymentIntentPaymentMethodOptionsUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+	Vipps *PaymentIntentPaymentMethodOptionsVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 	WeChatPay *PaymentIntentPaymentMethodOptionsWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+	Wero *PaymentIntentPaymentMethodOptionsWeroParams `form:"wero" json:"wero,omitempty"`
 	// If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment method options.
 	Zip         *PaymentIntentPaymentMethodOptionsZipParams         `form:"zip" json:"zip,omitempty"`
 	UnsetFields []PaymentIntentPaymentMethodOptionsParamsUnsetField `form:"-" json:"-"`
@@ -4582,7 +4675,9 @@ const (
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldTWINT            PaymentIntentPaymentMethodOptionsParamsUnsetField = "twint"
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldUpi              PaymentIntentPaymentMethodOptionsParamsUnsetField = "upi"
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldUSBankAccount    PaymentIntentPaymentMethodOptionsParamsUnsetField = "us_bank_account"
+	PaymentIntentPaymentMethodOptionsParamsUnsetFieldVipps            PaymentIntentPaymentMethodOptionsParamsUnsetField = "vipps"
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldWeChatPay        PaymentIntentPaymentMethodOptionsParamsUnsetField = "wechat_pay"
+	PaymentIntentPaymentMethodOptionsParamsUnsetFieldWero             PaymentIntentPaymentMethodOptionsParamsUnsetField = "wero"
 	PaymentIntentPaymentMethodOptionsParamsUnsetFieldZip              PaymentIntentPaymentMethodOptionsParamsUnsetField = "zip"
 )
 
@@ -4593,6 +4688,8 @@ func (p *PaymentIntentPaymentMethodOptionsParams) AddUnsetField(field PaymentInt
 
 // Options to configure Radar. Learn more about [Radar Sessions](https://docs.stripe.com/radar/radar-session).
 type PaymentIntentRadarOptionsParams struct {
+	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	IsFreeTrial *bool `form:"is_free_trial" json:"is_free_trial,omitempty"`
 	// The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
 	Referrer *string `form:"referrer" json:"referrer,omitempty"`
 	// A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
@@ -5095,7 +5192,7 @@ type PaymentIntentCapturePaymentDetailsCarRentalDatumDriverDateOfBirthParams str
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -5687,7 +5784,7 @@ type PaymentIntentConfirmPaymentDetailsCarRentalDatumDriverDateOfBirthParams str
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -6019,6 +6116,8 @@ func (p *PaymentIntentConfirmPaymentDetailsParams) AddUnsetField(field PaymentIn
 
 // Options to configure Radar. Learn more about [Radar Sessions](https://docs.stripe.com/radar/radar-session).
 type PaymentIntentConfirmRadarOptionsParams struct {
+	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	IsFreeTrial *bool `form:"is_free_trial" json:"is_free_trial,omitempty"`
 	// The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
 	Referrer *string `form:"referrer" json:"referrer,omitempty"`
 	// A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
@@ -6684,7 +6783,7 @@ type PaymentIntentCreatePaymentDetailsCarRentalDatumDriverDateOfBirthParams stru
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -7175,8 +7274,12 @@ type PaymentIntentCreatePaymentMethodDataParams struct {
 	Upi *PaymentMethodUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
 	USBankAccount *PaymentMethodUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+	Vipps *PaymentMethodVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 	WeChatPay *PaymentMethodWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+	Wero *PaymentMethodWeroParams `form:"wero" json:"wero,omitempty"`
 	// If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
 	Zip *PaymentMethodZipParams `form:"zip" json:"zip,omitempty"`
 }
@@ -9013,12 +9116,59 @@ func (p *PaymentIntentCreatePaymentMethodOptionsUSBankAccountParams) AddUnsetFie
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+type PaymentIntentCreatePaymentMethodOptionsVippsParams struct {
+	// Controls when the funds are captured from the customer's account.
+	//
+	// If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+	//
+	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	//
+	// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+	SetupFutureUsage *string                                                        `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+	UnsetFields      []PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetField `form:"-" json:"-"`
+}
+
+// PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentCreatePaymentMethodOptionsVippsParams.
+type PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetField string
+
+const (
+	PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetFieldCaptureMethod PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetField = "capture_method"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentCreatePaymentMethodOptionsVippsParams) AddUnsetField(field PaymentIntentCreatePaymentMethodOptionsVippsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 type PaymentIntentCreatePaymentMethodOptionsWeChatPayParams struct {
 	// The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
 	AppID *string `form:"app_id" json:"app_id,omitempty"`
 	// The client type that the end customer will pay from
 	Client *string `form:"client" json:"client,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	//
+	// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+	SetupFutureUsage *string `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+}
+
+// If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+type PaymentIntentCreatePaymentMethodOptionsWeroParams struct {
 	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
 	//
 	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
@@ -9159,8 +9309,12 @@ type PaymentIntentCreatePaymentMethodOptionsParams struct {
 	Upi *PaymentIntentCreatePaymentMethodOptionsUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options.
 	USBankAccount *PaymentIntentCreatePaymentMethodOptionsUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+	Vipps *PaymentIntentCreatePaymentMethodOptionsVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 	WeChatPay *PaymentIntentCreatePaymentMethodOptionsWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+	Wero *PaymentIntentCreatePaymentMethodOptionsWeroParams `form:"wero" json:"wero,omitempty"`
 	// If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment method options.
 	Zip         *PaymentIntentCreatePaymentMethodOptionsZipParams         `form:"zip" json:"zip,omitempty"`
 	UnsetFields []PaymentIntentCreatePaymentMethodOptionsParamsUnsetField `form:"-" json:"-"`
@@ -9226,7 +9380,9 @@ const (
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldTWINT            PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "twint"
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldUpi              PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "upi"
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldUSBankAccount    PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "us_bank_account"
+	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldVipps            PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "vipps"
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldWeChatPay        PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "wechat_pay"
+	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldWero             PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "wero"
 	PaymentIntentCreatePaymentMethodOptionsParamsUnsetFieldZip              PaymentIntentCreatePaymentMethodOptionsParamsUnsetField = "zip"
 )
 
@@ -9237,6 +9393,8 @@ func (p *PaymentIntentCreatePaymentMethodOptionsParams) AddUnsetField(field Paym
 
 // Options to configure Radar. Learn more about [Radar Sessions](https://docs.stripe.com/radar/radar-session).
 type PaymentIntentCreateRadarOptionsParams struct {
+	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	IsFreeTrial *bool `form:"is_free_trial" json:"is_free_trial,omitempty"`
 	// The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
 	Referrer *string `form:"referrer" json:"referrer,omitempty"`
 	// A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
@@ -9690,7 +9848,7 @@ type PaymentIntentUpdatePaymentDetailsCarRentalDatumDriverDateOfBirthParams stru
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -10181,8 +10339,12 @@ type PaymentIntentUpdatePaymentMethodDataParams struct {
 	Upi *PaymentMethodUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
 	USBankAccount *PaymentMethodUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+	Vipps *PaymentMethodVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 	WeChatPay *PaymentMethodWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+	Wero *PaymentMethodWeroParams `form:"wero" json:"wero,omitempty"`
 	// If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
 	Zip *PaymentMethodZipParams `form:"zip" json:"zip,omitempty"`
 }
@@ -12019,12 +12181,59 @@ func (p *PaymentIntentUpdatePaymentMethodOptionsUSBankAccountParams) AddUnsetFie
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+type PaymentIntentUpdatePaymentMethodOptionsVippsParams struct {
+	// Controls when the funds are captured from the customer's account.
+	//
+	// If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+	//
+	// If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+	CaptureMethod *string `form:"capture_method" json:"capture_method,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	//
+	// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+	SetupFutureUsage *string                                                        `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+	UnsetFields      []PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetField `form:"-" json:"-"`
+}
+
+// PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetField is the list of fields that can be cleared/unset on PaymentIntentUpdatePaymentMethodOptionsVippsParams.
+type PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetField string
+
+const (
+	PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetFieldCaptureMethod PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetField = "capture_method"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *PaymentIntentUpdatePaymentMethodOptionsVippsParams) AddUnsetField(field PaymentIntentUpdatePaymentMethodOptionsVippsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 type PaymentIntentUpdatePaymentMethodOptionsWeChatPayParams struct {
 	// The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
 	AppID *string `form:"app_id" json:"app_id,omitempty"`
 	// The client type that the end customer will pay from
 	Client *string `form:"client" json:"client,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	//
+	// If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+	SetupFutureUsage *string `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+}
+
+// If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+type PaymentIntentUpdatePaymentMethodOptionsWeroParams struct {
 	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
 	//
 	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
@@ -12165,8 +12374,12 @@ type PaymentIntentUpdatePaymentMethodOptionsParams struct {
 	Upi *PaymentIntentUpdatePaymentMethodOptionsUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options.
 	USBankAccount *PaymentIntentUpdatePaymentMethodOptionsUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+	Vipps *PaymentIntentUpdatePaymentMethodOptionsVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
 	WeChatPay *PaymentIntentUpdatePaymentMethodOptionsWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
+	Wero *PaymentIntentUpdatePaymentMethodOptionsWeroParams `form:"wero" json:"wero,omitempty"`
 	// If this is a `zip` PaymentMethod, this sub-hash contains details about the Zip payment method options.
 	Zip         *PaymentIntentUpdatePaymentMethodOptionsZipParams         `form:"zip" json:"zip,omitempty"`
 	UnsetFields []PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField `form:"-" json:"-"`
@@ -12232,7 +12445,9 @@ const (
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldTWINT            PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "twint"
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldUpi              PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "upi"
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldUSBankAccount    PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "us_bank_account"
+	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldVipps            PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "vipps"
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldWeChatPay        PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "wechat_pay"
+	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldWero             PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "wero"
 	PaymentIntentUpdatePaymentMethodOptionsParamsUnsetFieldZip              PaymentIntentUpdatePaymentMethodOptionsParamsUnsetField = "zip"
 )
 
@@ -12739,15 +12954,15 @@ type PaymentIntentNextActionPayNowDisplayQRCode struct {
 }
 type PaymentIntentNextActionPixDisplayQRCode struct {
 	// The raw data string used to generate QR code, it should be used together with QR code library.
-	Data string `json:"data,omitempty"`
+	Data string `json:"data"`
 	// The date (unix timestamp) when the PIX expires.
-	ExpiresAt int64 `json:"expires_at,omitempty"`
+	ExpiresAt int64 `json:"expires_at"`
 	// The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
-	HostedInstructionsURL string `json:"hosted_instructions_url,omitempty"`
+	HostedInstructionsURL string `json:"hosted_instructions_url"`
 	// The image_url_png string used to render png QR code
-	ImageURLPNG string `json:"image_url_png,omitempty"`
+	ImageURLPNG string `json:"image_url_png"`
 	// The image_url_svg string used to render svg QR code
-	ImageURLSVG string `json:"image_url_svg,omitempty"`
+	ImageURLSVG string `json:"image_url_svg"`
 }
 type PaymentIntentNextActionPromptPayDisplayQRCode struct {
 	// The raw data string used to generate QR code, it should be used together with QR code library.
@@ -13374,7 +13589,7 @@ type PaymentIntentPaymentMethodOptionsCard struct {
 	Installments *PaymentIntentPaymentMethodOptionsCardInstallments `json:"installments"`
 	// Configuration options for setting up an eMandate for cards issued in India.
 	MandateOptions *PaymentIntentPaymentMethodOptionsCardMandateOptions `json:"mandate_options"`
-	// Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+	// Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn't guarantee that the payment will process on the requested network.
 	Network PaymentIntentPaymentMethodOptionsCardNetwork `json:"network"`
 	// Request ability to [capture beyond the standard authorization validity window](https://docs.stripe.com/payments/extended-authorization) for this PaymentIntent.
 	RequestExtendedAuthorization PaymentIntentPaymentMethodOptionsCardRequestExtendedAuthorization `json:"request_extended_authorization,omitempty"`
@@ -13936,6 +14151,18 @@ type PaymentIntentPaymentMethodOptionsUSBankAccount struct {
 	// Bank account verification method. The default value is `automatic`.
 	VerificationMethod PaymentIntentPaymentMethodOptionsUSBankAccountVerificationMethod `json:"verification_method,omitempty"`
 }
+type PaymentIntentPaymentMethodOptionsVipps struct {
+	// Controls when the funds will be captured from the customer's account.
+	CaptureMethod PaymentIntentPaymentMethodOptionsVippsCaptureMethod `json:"capture_method,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	SetupFutureUsage PaymentIntentPaymentMethodOptionsVippsSetupFutureUsage `json:"setup_future_usage,omitempty"`
+}
 type PaymentIntentPaymentMethodOptionsWeChatPay struct {
 	// The app ID registered with WeChat Pay. Only required when client is ios, android, or mini_program.
 	AppID string `json:"app_id"`
@@ -13949,6 +14176,16 @@ type PaymentIntentPaymentMethodOptionsWeChatPay struct {
 	//
 	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
 	SetupFutureUsage PaymentIntentPaymentMethodOptionsWeChatPaySetupFutureUsage `json:"setup_future_usage,omitempty"`
+}
+type PaymentIntentPaymentMethodOptionsWero struct {
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	SetupFutureUsage PaymentIntentPaymentMethodOptionsWeroSetupFutureUsage `json:"setup_future_usage,omitempty"`
 }
 type PaymentIntentPaymentMethodOptionsZip struct {
 	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
@@ -14019,7 +14256,9 @@ type PaymentIntentPaymentMethodOptions struct {
 	TWINT            *PaymentIntentPaymentMethodOptionsTWINT            `json:"twint,omitempty"`
 	Upi              *PaymentIntentPaymentMethodOptionsUpi              `json:"upi,omitempty"`
 	USBankAccount    *PaymentIntentPaymentMethodOptionsUSBankAccount    `json:"us_bank_account,omitempty"`
+	Vipps            *PaymentIntentPaymentMethodOptionsVipps            `json:"vipps,omitempty"`
 	WeChatPay        *PaymentIntentPaymentMethodOptionsWeChatPay        `json:"wechat_pay,omitempty"`
+	Wero             *PaymentIntentPaymentMethodOptionsWero             `json:"wero,omitempty"`
 	Zip              *PaymentIntentPaymentMethodOptionsZip              `json:"zip,omitempty"`
 }
 type PaymentIntentPresentmentDetails struct {
@@ -14135,7 +14374,7 @@ type PaymentIntent struct {
 	LastPaymentError *Error `json:"last_payment_error"`
 	// ID of the latest [Charge object](https://docs.stripe.com/api/charges) created by this PaymentIntent. This property is `null` until PaymentIntent confirmation is attempted.
 	LatestCharge *Charge `json:"latest_charge"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Settings for Managed Payments.
 	ManagedPayments *PaymentIntentManagedPayments `json:"managed_payments"`

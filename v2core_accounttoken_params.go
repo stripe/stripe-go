@@ -22,11 +22,11 @@ type V2CoreAccountTokenIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountTokenIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -308,6 +308,12 @@ type V2CoreAccountTokenIdentityBusinessDetailsScriptAddressesParams struct {
 	Kanji *V2CoreAccountTokenIdentityBusinessDetailsScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Chinese name. The registered name can't exceed 32 characters.
+type V2CoreAccountTokenIdentityBusinessDetailsScriptNamesChineseParams struct {
+	// Registered name of the business.
+	RegisteredName *string `form:"registered_name" json:"registered_name,omitempty"`
+}
+
 // Kana name.
 type V2CoreAccountTokenIdentityBusinessDetailsScriptNamesKanaParams struct {
 	// Registered name of the business.
@@ -322,6 +328,8 @@ type V2CoreAccountTokenIdentityBusinessDetailsScriptNamesKanjiParams struct {
 
 // The business legal name in non latin script.
 type V2CoreAccountTokenIdentityBusinessDetailsScriptNamesParams struct {
+	// Chinese name. The registered name can't exceed 32 characters.
+	Chinese *V2CoreAccountTokenIdentityBusinessDetailsScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Kana name.
 	Kana *V2CoreAccountTokenIdentityBusinessDetailsScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Kanji name.
@@ -554,6 +562,14 @@ type V2CoreAccountTokenIdentityIndividualScriptAddressesParams struct {
 	Kanji *V2CoreAccountTokenIdentityIndividualScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountTokenIdentityIndividualScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountTokenIdentityIndividualScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -572,6 +588,8 @@ type V2CoreAccountTokenIdentityIndividualScriptNamesKanjiParams struct {
 
 // The individuals primary name in non latin script.
 type V2CoreAccountTokenIdentityIndividualScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountTokenIdentityIndividualScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountTokenIdentityIndividualScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.
@@ -602,7 +620,10 @@ type V2CoreAccountTokenIdentityIndividualParams struct {
 	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
 	// The countries where the individual is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
 	Nationalities []*string `form:"nationalities" json:"nationalities,omitempty"`
-	// The individual's phone number.
+	// The individual's phone number. You can include a country calling code prefixed with `+`,
+	// for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+	// and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+	// the numbering rules for their country calling code, including valid prefixes and number lengths.
 	Phone *string `form:"phone" json:"phone,omitempty"`
 	// The individual's political exposure.
 	PoliticalExposure *string `form:"political_exposure" json:"political_exposure,omitempty"`
@@ -668,11 +689,11 @@ type V2CoreAccountTokenCreateIdentityAttestationsOwnershipDeclarationParams stru
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountTokenCreateIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -954,6 +975,12 @@ type V2CoreAccountTokenCreateIdentityBusinessDetailsScriptAddressesParams struct
 	Kanji *V2CoreAccountTokenCreateIdentityBusinessDetailsScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Chinese name. The registered name can't exceed 32 characters.
+type V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesChineseParams struct {
+	// Registered name of the business.
+	RegisteredName *string `form:"registered_name" json:"registered_name,omitempty"`
+}
+
 // Kana name.
 type V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesKanaParams struct {
 	// Registered name of the business.
@@ -968,6 +995,8 @@ type V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesKanjiParams struc
 
 // The business legal name in non latin script.
 type V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesParams struct {
+	// Chinese name. The registered name can't exceed 32 characters.
+	Chinese *V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Kana name.
 	Kana *V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Kanji name.
@@ -1200,6 +1229,14 @@ type V2CoreAccountTokenCreateIdentityIndividualScriptAddressesParams struct {
 	Kanji *V2CoreAccountTokenCreateIdentityIndividualScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountTokenCreateIdentityIndividualScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountTokenCreateIdentityIndividualScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -1218,6 +1255,8 @@ type V2CoreAccountTokenCreateIdentityIndividualScriptNamesKanjiParams struct {
 
 // The individuals primary name in non latin script.
 type V2CoreAccountTokenCreateIdentityIndividualScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountTokenCreateIdentityIndividualScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountTokenCreateIdentityIndividualScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.
@@ -1248,7 +1287,10 @@ type V2CoreAccountTokenCreateIdentityIndividualParams struct {
 	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
 	// The countries where the individual is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
 	Nationalities []*string `form:"nationalities" json:"nationalities,omitempty"`
-	// The individual's phone number.
+	// The individual's phone number. You can include a country calling code prefixed with `+`,
+	// for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+	// and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+	// the numbering rules for their country calling code, including valid prefixes and number lengths.
 	Phone *string `form:"phone" json:"phone,omitempty"`
 	// The individual's political exposure.
 	PoliticalExposure *string `form:"political_exposure" json:"political_exposure,omitempty"`

@@ -17,7 +17,7 @@ const (
 	V2CoreVaultUSBankAccountBankAccountTypeSavings  V2CoreVaultUSBankAccountBankAccountType = "savings"
 )
 
-// Microdeposit type can be amounts or descriptor_type.
+// Microdeposit type can be `amounts` or `descriptor_code`.
 type V2CoreVaultUSBankAccountVerificationMicrodepositVerificationDetailsMicrodepositType string
 
 // List of values that V2CoreVaultUSBankAccountVerificationMicrodepositVerificationDetailsMicrodepositType can take
@@ -41,7 +41,7 @@ const (
 type V2CoreVaultUSBankAccountVerificationMicrodepositVerificationDetails struct {
 	// Time when microdeposits will expire and have to be re-sent.
 	Expires time.Time `json:"expires"`
-	// Microdeposit type can be amounts or descriptor_type.
+	// Microdeposit type can be `amounts` or `descriptor_code`.
 	MicrodepositType V2CoreVaultUSBankAccountVerificationMicrodepositVerificationDetailsMicrodepositType `json:"microdeposit_type"`
 	// Time when microdeposits were sent.
 	Sent time.Time `json:"sent"`

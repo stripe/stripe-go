@@ -438,6 +438,12 @@ type V2CoreAccountConfigurationMerchantCapabilitiesUSBankTransferPaymentsParams 
 	Requested *bool `form:"requested" json:"requested,omitempty"`
 }
 
+// Allow the merchant to process Wero payments.
+type V2CoreAccountConfigurationMerchantCapabilitiesWeroPaymentsParams struct {
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
 // Allow the merchant to process Zip payments.
 type V2CoreAccountConfigurationMerchantCapabilitiesZipPaymentsParams struct {
 	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
@@ -550,6 +556,8 @@ type V2CoreAccountConfigurationMerchantCapabilitiesParams struct {
 	TWINTPayments *V2CoreAccountConfigurationMerchantCapabilitiesTWINTPaymentsParams `form:"twint_payments" json:"twint_payments,omitempty"`
 	// Allow the merchant to process US bank transfer payments.
 	USBankTransferPayments *V2CoreAccountConfigurationMerchantCapabilitiesUSBankTransferPaymentsParams `form:"us_bank_transfer_payments" json:"us_bank_transfer_payments,omitempty"`
+	// Allow the merchant to process Wero payments.
+	WeroPayments *V2CoreAccountConfigurationMerchantCapabilitiesWeroPaymentsParams `form:"wero_payments" json:"wero_payments,omitempty"`
 	// Allow the merchant to process Zip payments.
 	ZipPayments *V2CoreAccountConfigurationMerchantCapabilitiesZipPaymentsParams `form:"zip_payments" json:"zip_payments,omitempty"`
 }
@@ -767,6 +775,12 @@ type V2CoreAccountConfigurationRecipientCapabilitiesBankAccountsSEPAParams struc
 	Requested *bool `form:"requested" json:"requested,omitempty"`
 }
 
+// Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+type V2CoreAccountConfigurationRecipientCapabilitiesBankAccountsSEPAInstantParams struct {
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
 // Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
 type V2CoreAccountConfigurationRecipientCapabilitiesBankAccountsSwiftParams struct {
 	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
@@ -787,6 +801,8 @@ type V2CoreAccountConfigurationRecipientCapabilitiesBankAccountsParams struct {
 	RTP *V2CoreAccountConfigurationRecipientCapabilitiesBankAccountsRTPParams `form:"rtp" json:"rtp,omitempty"`
 	// Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
 	SEPA *V2CoreAccountConfigurationRecipientCapabilitiesBankAccountsSEPAParams `form:"sepa" json:"sepa,omitempty"`
+	// Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+	SEPAInstant *V2CoreAccountConfigurationRecipientCapabilitiesBankAccountsSEPAInstantParams `form:"sepa_instant" json:"sepa_instant,omitempty"`
 	// Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
 	Swift *V2CoreAccountConfigurationRecipientCapabilitiesBankAccountsSwiftParams `form:"swift" json:"swift,omitempty"`
 }
@@ -797,7 +813,7 @@ type V2CoreAccountConfigurationRecipientCapabilitiesCardsParams struct {
 	Requested *bool `form:"requested" json:"requested,omitempty"`
 }
 
-// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
 type V2CoreAccountConfigurationRecipientCapabilitiesStripeBalanceStripeTransfersParams struct {
 	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
 	Requested *bool `form:"requested" json:"requested,omitempty"`
@@ -805,7 +821,7 @@ type V2CoreAccountConfigurationRecipientCapabilitiesStripeBalanceStripeTransfers
 
 // Capabilities that enable the recipient to manage their Stripe Balance (/v1/balance).
 type V2CoreAccountConfigurationRecipientCapabilitiesStripeBalanceParams struct {
-	// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+	// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
 	StripeTransfers *V2CoreAccountConfigurationRecipientCapabilitiesStripeBalanceStripeTransfersParams `form:"stripe_transfers" json:"stripe_transfers,omitempty"`
 }
 
@@ -819,7 +835,7 @@ type V2CoreAccountConfigurationRecipientCapabilitiesParams struct {
 	StripeBalance *V2CoreAccountConfigurationRecipientCapabilitiesStripeBalanceParams `form:"stripe_balance" json:"stripe_balance,omitempty"`
 }
 
-// The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+// The Recipient Configuration allows the Account to receive funds from you.
 type V2CoreAccountConfigurationRecipientParams struct {
 	// Represents the state of the configuration, and can be updated to deactivate or re-apply a configuration.
 	Applied *bool `form:"applied" json:"applied,omitempty"`
@@ -833,7 +849,7 @@ type V2CoreAccountConfigurationParams struct {
 	Customer *V2CoreAccountConfigurationCustomerParams `form:"customer" json:"customer,omitempty"`
 	// Enables the Account to act as a connected account and collect payments facilitated by a Connect platform. You must onboard your platform to Connect before you can add this configuration to your connected accounts. Utilize this configuration when the Account will be the Merchant of Record, like with Direct charges or Destination Charges with on_behalf_of set.
 	Merchant *V2CoreAccountConfigurationMerchantParams `form:"merchant" json:"merchant,omitempty"`
-	// The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+	// The Recipient Configuration allows the Account to receive funds from you.
 	Recipient *V2CoreAccountConfigurationRecipientParams `form:"recipient" json:"recipient,omitempty"`
 }
 
@@ -891,11 +907,11 @@ type V2CoreAccountIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -927,6 +943,8 @@ type V2CoreAccountIdentityAttestationsTermsOfServiceParams struct {
 	Account *V2CoreAccountIdentityAttestationsTermsOfServiceAccountParams `form:"account" json:"account,omitempty"`
 	// Details on the Account's acceptance of Crypto-specific terms of service.
 	CryptoMoneyManager *V2CoreAccountIdentityAttestationsTermsOfServiceCryptoMoneyManagerParams `form:"crypto_money_manager" json:"crypto_money_manager,omitempty"`
+	// Details on the Account's acceptance of ZeroHash recipient-specific terms of service.
+	CryptoTransfersZerohashRecipient *V2CoreAccountIdentityAttestationsTermsOfServiceCryptoTransfersZerohashRecipientParams `form:"crypto_transfers_zerohash_recipient" json:"crypto_transfers_zerohash_recipient,omitempty"`
 	// Details on the Account's acceptance of Treasury-specific terms of service.
 	MoneyManager *V2CoreAccountIdentityAttestationsTermsOfServiceMoneyManagerParams `form:"money_manager" json:"money_manager,omitempty"`
 }
@@ -1189,6 +1207,12 @@ type V2CoreAccountIdentityBusinessDetailsScriptAddressesParams struct {
 	Kanji *V2CoreAccountIdentityBusinessDetailsScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Chinese name. The registered name can't exceed 32 characters.
+type V2CoreAccountIdentityBusinessDetailsScriptNamesChineseParams struct {
+	// Registered name of the business.
+	RegisteredName *string `form:"registered_name" json:"registered_name,omitempty"`
+}
+
 // Kana name.
 type V2CoreAccountIdentityBusinessDetailsScriptNamesKanaParams struct {
 	// Registered name of the business.
@@ -1203,6 +1227,8 @@ type V2CoreAccountIdentityBusinessDetailsScriptNamesKanjiParams struct {
 
 // The business legal name in non latin script.
 type V2CoreAccountIdentityBusinessDetailsScriptNamesParams struct {
+	// Chinese name. The registered name can't exceed 32 characters.
+	Chinese *V2CoreAccountIdentityBusinessDetailsScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Kana name.
 	Kana *V2CoreAccountIdentityBusinessDetailsScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Kanji name.
@@ -1435,6 +1461,14 @@ type V2CoreAccountIdentityIndividualScriptAddressesParams struct {
 	Kanji *V2CoreAccountIdentityIndividualScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountIdentityIndividualScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountIdentityIndividualScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -1453,6 +1487,8 @@ type V2CoreAccountIdentityIndividualScriptNamesKanjiParams struct {
 
 // The individuals primary name in non latin script.
 type V2CoreAccountIdentityIndividualScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountIdentityIndividualScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountIdentityIndividualScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.
@@ -1483,7 +1519,10 @@ type V2CoreAccountIdentityIndividualParams struct {
 	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
 	// The countries where the individual is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
 	Nationalities []*string `form:"nationalities" json:"nationalities,omitempty"`
-	// The individual's phone number.
+	// The individual's phone number. You can include a country calling code prefixed with `+`,
+	// for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+	// and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+	// the numbering rules for their country calling code, including valid prefixes and number lengths.
 	Phone *string `form:"phone" json:"phone,omitempty"`
 	// The individual's political exposure.
 	PoliticalExposure *string `form:"political_exposure" json:"political_exposure,omitempty"`
@@ -1564,6 +1603,16 @@ type V2CoreAccountIdentityAttestationsTermsOfServiceCryptoMoneyManagerParams str
 	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
 }
 
+// Details on the Account's acceptance of ZeroHash recipient-specific terms of service.
+type V2CoreAccountIdentityAttestationsTermsOfServiceCryptoTransfersZerohashRecipientParams struct {
+	// The time when the Account's representative accepted the terms of service. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+	Date *time.Time `form:"date" json:"date,omitempty"`
+	// The IP address from which the Account's representative accepted the terms of service.
+	IP *string `form:"ip" json:"ip,omitempty"`
+	// The user agent of the browser from which the Account's representative accepted the terms of service.
+	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
+}
+
 // Details on the Account's acceptance of Treasury-specific terms of service.
 type V2CoreAccountIdentityAttestationsTermsOfServiceMoneyManagerParams struct {
 	// The time when the Account's representative accepted the terms of service. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
@@ -1579,6 +1628,24 @@ type V2CoreAccountCloseParams struct {
 	Params `form:"*"`
 	// Configurations on the Account to be closed. All configurations on the Account must be passed in for this request to succeed.
 	AppliedConfigurations []*string `form:"applied_configurations" json:"applied_configurations,omitempty"`
+}
+
+// Rejects an Account and prevents it from operating across its configurations.
+type V2CoreAccountRejectParams struct {
+	Params `form:"*"`
+	// Additional fields to include in the response.
+	Include []*string `form:"include" json:"include,omitempty"`
+	// Operations that remain unaffected by the rejection. Repeated requests replace the previous set; omitting this field clears any preserved operations.
+	PreserveOperations []*string `form:"preserve_operations" json:"preserve_operations,omitempty"`
+	// The reason for rejecting the Account. Repeated requests replace the previously recorded reason.
+	Reason *string `form:"reason" json:"reason"`
+}
+
+// Reverses a platform rejection on an Account. Restrictions applied by Stripe or other risk controls remain in place.
+type V2CoreAccountUnrejectParams struct {
+	Params `form:"*"`
+	// Additional fields to include in the response.
+	Include []*string `form:"include" json:"include,omitempty"`
 }
 
 // Automatic indirect tax settings to be used when automatic tax calculation is enabled on the customer's invoices, subscriptions, checkout sessions, or payment links. Surfaces if automatic tax calculation is possible given the current customer location information.
@@ -1991,6 +2058,12 @@ type V2CoreAccountCreateConfigurationMerchantCapabilitiesUSBankTransferPaymentsP
 	Requested *bool `form:"requested" json:"requested"`
 }
 
+// Allow the merchant to process Wero payments.
+type V2CoreAccountCreateConfigurationMerchantCapabilitiesWeroPaymentsParams struct {
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
 // Allow the merchant to process Zip payments.
 type V2CoreAccountCreateConfigurationMerchantCapabilitiesZipPaymentsParams struct {
 	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
@@ -2103,6 +2176,8 @@ type V2CoreAccountCreateConfigurationMerchantCapabilitiesParams struct {
 	TWINTPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesTWINTPaymentsParams `form:"twint_payments" json:"twint_payments,omitempty"`
 	// Allow the merchant to process US bank transfer payments.
 	USBankTransferPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesUSBankTransferPaymentsParams `form:"us_bank_transfer_payments" json:"us_bank_transfer_payments,omitempty"`
+	// Allow the merchant to process Wero payments.
+	WeroPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesWeroPaymentsParams `form:"wero_payments" json:"wero_payments,omitempty"`
 	// Allow the merchant to process Zip payments.
 	ZipPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesZipPaymentsParams `form:"zip_payments" json:"zip_payments,omitempty"`
 }
@@ -2231,7 +2306,7 @@ type V2CoreAccountCreateConfigurationMerchantSupportAddressParams struct {
 	// City, district, suburb, town, or village.
 	City *string `form:"city" json:"city,omitempty"`
 	// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-	Country *string `form:"country" json:"country"`
+	Country *string `form:"country" json:"country,omitempty"`
 	// Address line 1 (e.g., street, PO Box, or company name).
 	Line1 *string `form:"line1" json:"line1,omitempty"`
 	// Address line 2 (e.g., apartment, suite, unit, or building).
@@ -2318,6 +2393,12 @@ type V2CoreAccountCreateConfigurationRecipientCapabilitiesBankAccountsSEPAParams
 	Requested *bool `form:"requested" json:"requested"`
 }
 
+// Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+type V2CoreAccountCreateConfigurationRecipientCapabilitiesBankAccountsSEPAInstantParams struct {
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
 // Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
 type V2CoreAccountCreateConfigurationRecipientCapabilitiesBankAccountsSwiftParams struct {
 	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
@@ -2338,6 +2419,8 @@ type V2CoreAccountCreateConfigurationRecipientCapabilitiesBankAccountsParams str
 	RTP *V2CoreAccountCreateConfigurationRecipientCapabilitiesBankAccountsRTPParams `form:"rtp" json:"rtp,omitempty"`
 	// Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
 	SEPA *V2CoreAccountCreateConfigurationRecipientCapabilitiesBankAccountsSEPAParams `form:"sepa" json:"sepa,omitempty"`
+	// Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+	SEPAInstant *V2CoreAccountCreateConfigurationRecipientCapabilitiesBankAccountsSEPAInstantParams `form:"sepa_instant" json:"sepa_instant,omitempty"`
 	// Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
 	Swift *V2CoreAccountCreateConfigurationRecipientCapabilitiesBankAccountsSwiftParams `form:"swift" json:"swift,omitempty"`
 }
@@ -2348,7 +2431,7 @@ type V2CoreAccountCreateConfigurationRecipientCapabilitiesCardsParams struct {
 	Requested *bool `form:"requested" json:"requested"`
 }
 
-// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
 type V2CoreAccountCreateConfigurationRecipientCapabilitiesStripeBalanceStripeTransfersParams struct {
 	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
 	Requested *bool `form:"requested" json:"requested"`
@@ -2356,7 +2439,7 @@ type V2CoreAccountCreateConfigurationRecipientCapabilitiesStripeBalanceStripeTra
 
 // Capabilities that enable the recipient to manage their Stripe Balance (/v1/balance).
 type V2CoreAccountCreateConfigurationRecipientCapabilitiesStripeBalanceParams struct {
-	// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+	// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
 	StripeTransfers *V2CoreAccountCreateConfigurationRecipientCapabilitiesStripeBalanceStripeTransfersParams `form:"stripe_transfers" json:"stripe_transfers,omitempty"`
 }
 
@@ -2370,7 +2453,7 @@ type V2CoreAccountCreateConfigurationRecipientCapabilitiesParams struct {
 	StripeBalance *V2CoreAccountCreateConfigurationRecipientCapabilitiesStripeBalanceParams `form:"stripe_balance" json:"stripe_balance,omitempty"`
 }
 
-// The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+// The Recipient Configuration allows the Account to receive funds from you.
 type V2CoreAccountCreateConfigurationRecipientParams struct {
 	// Capabilities to be requested on the Recipient Configuration.
 	Capabilities *V2CoreAccountCreateConfigurationRecipientCapabilitiesParams `form:"capabilities" json:"capabilities,omitempty"`
@@ -2382,7 +2465,7 @@ type V2CoreAccountCreateConfigurationParams struct {
 	Customer *V2CoreAccountCreateConfigurationCustomerParams `form:"customer" json:"customer,omitempty"`
 	// Enables the Account to act as a connected account and collect payments facilitated by a Connect platform. You must onboard your platform to Connect before you can add this configuration to your connected accounts. Utilize this configuration when the Account will be the Merchant of Record, like with Direct charges or Destination Charges with on_behalf_of set.
 	Merchant *V2CoreAccountCreateConfigurationMerchantParams `form:"merchant" json:"merchant,omitempty"`
-	// The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+	// The Recipient Configuration allows the Account to receive funds from you.
 	Recipient *V2CoreAccountCreateConfigurationRecipientParams `form:"recipient" json:"recipient,omitempty"`
 }
 
@@ -2438,11 +2521,11 @@ type V2CoreAccountCreateIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountCreateIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -2513,7 +2596,7 @@ type V2CoreAccountCreateIdentityBusinessDetailsAddressParams struct {
 	// City, district, suburb, town, or village.
 	City *string `form:"city" json:"city,omitempty"`
 	// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-	Country *string `form:"country" json:"country"`
+	Country *string `form:"country" json:"country,omitempty"`
 	// Address line 1 (e.g., street, PO Box, or company name).
 	Line1 *string `form:"line1" json:"line1,omitempty"`
 	// Address line 2 (e.g., apartment, suite, unit, or building).
@@ -2693,7 +2776,7 @@ type V2CoreAccountCreateIdentityBusinessDetailsScriptAddressesKanaParams struct 
 	// City, district, suburb, town, or village.
 	City *string `form:"city" json:"city,omitempty"`
 	// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-	Country *string `form:"country" json:"country"`
+	Country *string `form:"country" json:"country,omitempty"`
 	// Address line 1 (e.g., street, PO Box, or company name).
 	Line1 *string `form:"line1" json:"line1,omitempty"`
 	// Address line 2 (e.g., apartment, suite, unit, or building).
@@ -2711,7 +2794,7 @@ type V2CoreAccountCreateIdentityBusinessDetailsScriptAddressesKanjiParams struct
 	// City, district, suburb, town, or village.
 	City *string `form:"city" json:"city,omitempty"`
 	// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-	Country *string `form:"country" json:"country"`
+	Country *string `form:"country" json:"country,omitempty"`
 	// Address line 1 (e.g., street, PO Box, or company name).
 	Line1 *string `form:"line1" json:"line1,omitempty"`
 	// Address line 2 (e.g., apartment, suite, unit, or building).
@@ -2732,6 +2815,12 @@ type V2CoreAccountCreateIdentityBusinessDetailsScriptAddressesParams struct {
 	Kanji *V2CoreAccountCreateIdentityBusinessDetailsScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Chinese name. The registered name can't exceed 32 characters.
+type V2CoreAccountCreateIdentityBusinessDetailsScriptNamesChineseParams struct {
+	// Registered name of the business.
+	RegisteredName *string `form:"registered_name" json:"registered_name,omitempty"`
+}
+
 // Kana name.
 type V2CoreAccountCreateIdentityBusinessDetailsScriptNamesKanaParams struct {
 	// Registered name of the business.
@@ -2746,6 +2835,8 @@ type V2CoreAccountCreateIdentityBusinessDetailsScriptNamesKanjiParams struct {
 
 // The business legal name in non latin script.
 type V2CoreAccountCreateIdentityBusinessDetailsScriptNamesParams struct {
+	// Chinese name. The registered name can't exceed 32 characters.
+	Chinese *V2CoreAccountCreateIdentityBusinessDetailsScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Kana name.
 	Kana *V2CoreAccountCreateIdentityBusinessDetailsScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Kanji name.
@@ -2787,7 +2878,7 @@ type V2CoreAccountCreateIdentityIndividualAdditionalAddressParams struct {
 	// City, district, suburb, town, or village.
 	City *string `form:"city" json:"city,omitempty"`
 	// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-	Country *string `form:"country" json:"country"`
+	Country *string `form:"country" json:"country,omitempty"`
 	// Address line 1 (e.g., street, PO Box, or company name).
 	Line1 *string `form:"line1" json:"line1,omitempty"`
 	// Address line 2 (e.g., apartment, suite, unit, or building).
@@ -2819,7 +2910,7 @@ type V2CoreAccountCreateIdentityIndividualAddressParams struct {
 	// City, district, suburb, town, or village.
 	City *string `form:"city" json:"city,omitempty"`
 	// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-	Country *string `form:"country" json:"country"`
+	Country *string `form:"country" json:"country,omitempty"`
 	// Address line 1 (e.g., street, PO Box, or company name).
 	Line1 *string `form:"line1" json:"line1,omitempty"`
 	// Address line 2 (e.g., apartment, suite, unit, or building).
@@ -2939,7 +3030,7 @@ type V2CoreAccountCreateIdentityIndividualScriptAddressesKanaParams struct {
 	// City, district, suburb, town, or village.
 	City *string `form:"city" json:"city,omitempty"`
 	// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-	Country *string `form:"country" json:"country"`
+	Country *string `form:"country" json:"country,omitempty"`
 	// Address line 1 (e.g., street, PO Box, or company name).
 	Line1 *string `form:"line1" json:"line1,omitempty"`
 	// Address line 2 (e.g., apartment, suite, unit, or building).
@@ -2957,7 +3048,7 @@ type V2CoreAccountCreateIdentityIndividualScriptAddressesKanjiParams struct {
 	// City, district, suburb, town, or village.
 	City *string `form:"city" json:"city,omitempty"`
 	// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
-	Country *string `form:"country" json:"country"`
+	Country *string `form:"country" json:"country,omitempty"`
 	// Address line 1 (e.g., street, PO Box, or company name).
 	Line1 *string `form:"line1" json:"line1,omitempty"`
 	// Address line 2 (e.g., apartment, suite, unit, or building).
@@ -2978,6 +3069,14 @@ type V2CoreAccountCreateIdentityIndividualScriptAddressesParams struct {
 	Kanji *V2CoreAccountCreateIdentityIndividualScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountCreateIdentityIndividualScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountCreateIdentityIndividualScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -2996,6 +3095,8 @@ type V2CoreAccountCreateIdentityIndividualScriptNamesKanjiParams struct {
 
 // The individuals primary name in non latin script.
 type V2CoreAccountCreateIdentityIndividualScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountCreateIdentityIndividualScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountCreateIdentityIndividualScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.
@@ -3520,6 +3621,12 @@ type V2CoreAccountUpdateConfigurationMerchantCapabilitiesUSBankTransferPaymentsP
 	Requested *bool `form:"requested" json:"requested,omitempty"`
 }
 
+// Allow the merchant to process Wero payments.
+type V2CoreAccountUpdateConfigurationMerchantCapabilitiesWeroPaymentsParams struct {
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
 // Allow the merchant to process Zip payments.
 type V2CoreAccountUpdateConfigurationMerchantCapabilitiesZipPaymentsParams struct {
 	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
@@ -3632,6 +3739,8 @@ type V2CoreAccountUpdateConfigurationMerchantCapabilitiesParams struct {
 	TWINTPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesTWINTPaymentsParams `form:"twint_payments" json:"twint_payments,omitempty"`
 	// Allow the merchant to process US bank transfer payments.
 	USBankTransferPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesUSBankTransferPaymentsParams `form:"us_bank_transfer_payments" json:"us_bank_transfer_payments,omitempty"`
+	// Allow the merchant to process Wero payments.
+	WeroPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesWeroPaymentsParams `form:"wero_payments" json:"wero_payments,omitempty"`
 	// Allow the merchant to process Zip payments.
 	ZipPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesZipPaymentsParams `form:"zip_payments" json:"zip_payments,omitempty"`
 }
@@ -3849,6 +3958,12 @@ type V2CoreAccountUpdateConfigurationRecipientCapabilitiesBankAccountsSEPAParams
 	Requested *bool `form:"requested" json:"requested,omitempty"`
 }
 
+// Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+type V2CoreAccountUpdateConfigurationRecipientCapabilitiesBankAccountsSEPAInstantParams struct {
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
 // Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
 type V2CoreAccountUpdateConfigurationRecipientCapabilitiesBankAccountsSwiftParams struct {
 	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
@@ -3869,6 +3984,8 @@ type V2CoreAccountUpdateConfigurationRecipientCapabilitiesBankAccountsParams str
 	RTP *V2CoreAccountUpdateConfigurationRecipientCapabilitiesBankAccountsRTPParams `form:"rtp" json:"rtp,omitempty"`
 	// Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
 	SEPA *V2CoreAccountUpdateConfigurationRecipientCapabilitiesBankAccountsSEPAParams `form:"sepa" json:"sepa,omitempty"`
+	// Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+	SEPAInstant *V2CoreAccountUpdateConfigurationRecipientCapabilitiesBankAccountsSEPAInstantParams `form:"sepa_instant" json:"sepa_instant,omitempty"`
 	// Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
 	Swift *V2CoreAccountUpdateConfigurationRecipientCapabilitiesBankAccountsSwiftParams `form:"swift" json:"swift,omitempty"`
 }
@@ -3879,7 +3996,7 @@ type V2CoreAccountUpdateConfigurationRecipientCapabilitiesCardsParams struct {
 	Requested *bool `form:"requested" json:"requested,omitempty"`
 }
 
-// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
 type V2CoreAccountUpdateConfigurationRecipientCapabilitiesStripeBalanceStripeTransfersParams struct {
 	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
 	Requested *bool `form:"requested" json:"requested,omitempty"`
@@ -3887,7 +4004,7 @@ type V2CoreAccountUpdateConfigurationRecipientCapabilitiesStripeBalanceStripeTra
 
 // Capabilities that enable the recipient to manage their Stripe Balance (/v1/balance).
 type V2CoreAccountUpdateConfigurationRecipientCapabilitiesStripeBalanceParams struct {
-	// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance).
+	// Enables this Account to receive /v1/transfers into their Stripe Balance (/v1/balance). Use this capability if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
 	StripeTransfers *V2CoreAccountUpdateConfigurationRecipientCapabilitiesStripeBalanceStripeTransfersParams `form:"stripe_transfers" json:"stripe_transfers,omitempty"`
 }
 
@@ -3901,7 +4018,7 @@ type V2CoreAccountUpdateConfigurationRecipientCapabilitiesParams struct {
 	StripeBalance *V2CoreAccountUpdateConfigurationRecipientCapabilitiesStripeBalanceParams `form:"stripe_balance" json:"stripe_balance,omitempty"`
 }
 
-// The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+// The Recipient Configuration allows the Account to receive funds from you.
 type V2CoreAccountUpdateConfigurationRecipientParams struct {
 	// Represents the state of the configuration, and can be updated to deactivate or re-apply a configuration.
 	Applied *bool `form:"applied" json:"applied,omitempty"`
@@ -3915,7 +4032,7 @@ type V2CoreAccountUpdateConfigurationParams struct {
 	Customer *V2CoreAccountUpdateConfigurationCustomerParams `form:"customer" json:"customer,omitempty"`
 	// Enables the Account to act as a connected account and collect payments facilitated by a Connect platform. You must onboard your platform to Connect before you can add this configuration to your connected accounts. Utilize this configuration when the Account will be the Merchant of Record, like with Direct charges or Destination Charges with on_behalf_of set.
 	Merchant *V2CoreAccountUpdateConfigurationMerchantParams `form:"merchant" json:"merchant,omitempty"`
-	// The Recipient Configuration allows the Account to receive funds. Utilize this configuration if the Account will not be the Merchant of Record, like with Separate Charges & Transfers, or Destination Charges without on_behalf_of set.
+	// The Recipient Configuration allows the Account to receive funds from you.
 	Recipient *V2CoreAccountUpdateConfigurationRecipientParams `form:"recipient" json:"recipient,omitempty"`
 }
 
@@ -3973,11 +4090,11 @@ type V2CoreAccountUpdateIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountUpdateIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -4013,6 +4130,16 @@ type V2CoreAccountUpdateIdentityAttestationsTermsOfServiceCryptoMoneyManagerPara
 	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
 }
 
+// Details on the Account's acceptance of ZeroHash recipient-specific terms of service.
+type V2CoreAccountUpdateIdentityAttestationsTermsOfServiceCryptoTransfersZerohashRecipientParams struct {
+	// The time when the Account's representative accepted the terms of service. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+	Date *time.Time `form:"date" json:"date,omitempty"`
+	// The IP address from which the Account's representative accepted the terms of service.
+	IP *string `form:"ip" json:"ip,omitempty"`
+	// The user agent of the browser from which the Account's representative accepted the terms of service.
+	UserAgent *string `form:"user_agent" json:"user_agent,omitempty"`
+}
+
 // Details on the Account's acceptance of Treasury-specific terms of service.
 type V2CoreAccountUpdateIdentityAttestationsTermsOfServiceMoneyManagerParams struct {
 	// The time when the Account's representative accepted the terms of service. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
@@ -4029,6 +4156,8 @@ type V2CoreAccountUpdateIdentityAttestationsTermsOfServiceParams struct {
 	Account *V2CoreAccountUpdateIdentityAttestationsTermsOfServiceAccountParams `form:"account" json:"account,omitempty"`
 	// Details on the Account's acceptance of Crypto-specific terms of service.
 	CryptoMoneyManager *V2CoreAccountUpdateIdentityAttestationsTermsOfServiceCryptoMoneyManagerParams `form:"crypto_money_manager" json:"crypto_money_manager,omitempty"`
+	// Details on the Account's acceptance of ZeroHash recipient-specific terms of service.
+	CryptoTransfersZerohashRecipient *V2CoreAccountUpdateIdentityAttestationsTermsOfServiceCryptoTransfersZerohashRecipientParams `form:"crypto_transfers_zerohash_recipient" json:"crypto_transfers_zerohash_recipient,omitempty"`
 	// Details on the Account's acceptance of Treasury-specific terms of service.
 	MoneyManager *V2CoreAccountUpdateIdentityAttestationsTermsOfServiceMoneyManagerParams `form:"money_manager" json:"money_manager,omitempty"`
 }
@@ -4291,6 +4420,12 @@ type V2CoreAccountUpdateIdentityBusinessDetailsScriptAddressesParams struct {
 	Kanji *V2CoreAccountUpdateIdentityBusinessDetailsScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Chinese name. The registered name can't exceed 32 characters.
+type V2CoreAccountUpdateIdentityBusinessDetailsScriptNamesChineseParams struct {
+	// Registered name of the business.
+	RegisteredName *string `form:"registered_name" json:"registered_name,omitempty"`
+}
+
 // Kana name.
 type V2CoreAccountUpdateIdentityBusinessDetailsScriptNamesKanaParams struct {
 	// Registered name of the business.
@@ -4305,6 +4440,8 @@ type V2CoreAccountUpdateIdentityBusinessDetailsScriptNamesKanjiParams struct {
 
 // The business legal name in non latin script.
 type V2CoreAccountUpdateIdentityBusinessDetailsScriptNamesParams struct {
+	// Chinese name. The registered name can't exceed 32 characters.
+	Chinese *V2CoreAccountUpdateIdentityBusinessDetailsScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Kana name.
 	Kana *V2CoreAccountUpdateIdentityBusinessDetailsScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Kanji name.
@@ -4537,6 +4674,14 @@ type V2CoreAccountUpdateIdentityIndividualScriptAddressesParams struct {
 	Kanji *V2CoreAccountUpdateIdentityIndividualScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountUpdateIdentityIndividualScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountUpdateIdentityIndividualScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -4555,6 +4700,8 @@ type V2CoreAccountUpdateIdentityIndividualScriptNamesKanjiParams struct {
 
 // The individuals primary name in non latin script.
 type V2CoreAccountUpdateIdentityIndividualScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountUpdateIdentityIndividualScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountUpdateIdentityIndividualScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.
@@ -4585,7 +4732,10 @@ type V2CoreAccountUpdateIdentityIndividualParams struct {
 	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
 	// The countries where the individual is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
 	Nationalities []*string `form:"nationalities" json:"nationalities,omitempty"`
-	// The individual's phone number.
+	// The individual's phone number. You can include a country calling code prefixed with `+`,
+	// for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+	// and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+	// the numbering rules for their country calling code, including valid prefixes and number lengths.
 	Phone *string `form:"phone" json:"phone,omitempty"`
 	// The individual's political exposure.
 	PoliticalExposure *string `form:"political_exposure" json:"political_exposure,omitempty"`

@@ -139,7 +139,7 @@ type TaxSettings struct {
 	Defaults *TaxSettingsDefaults `json:"defaults"`
 	// The place where your business is located.
 	HeadOffice *TaxSettingsHeadOffice `json:"head_office"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

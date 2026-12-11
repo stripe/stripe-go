@@ -86,7 +86,7 @@ type TestHelpersIssuingAuthorizationFuelParams struct {
 	UnitCostDecimal *decimal.Decimal `form:"unit_cost_decimal" json:"unit_cost_decimal,omitempty"`
 }
 
-// Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
+// Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code` only if `merchant_data.country` is `US` or `CA`, or they will be ignored.
 type TestHelpersIssuingAuthorizationMerchantDataParams struct {
 	// A categorization of the seller's type of business. See our [merchant categories guide](https://docs.stripe.com/issuing/merchant-categories) for a list of possible values.
 	Category *string `form:"category" json:"category,omitempty"`
@@ -180,7 +180,7 @@ type TestHelpersIssuingAuthorizationVerificationDataParams struct {
 	ThreeDSecure *TestHelpersIssuingAuthorizationVerificationDataThreeDSecureParams `form:"three_d_secure" json:"three_d_secure,omitempty"`
 }
 
-// Create a test-mode authorization.
+// Create an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationParams struct {
 	Params `form:"*"`
 	// The total amount to attempt to authorize. This amount is in the provided currency, or defaults to the card's currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
@@ -201,13 +201,13 @@ type TestHelpersIssuingAuthorizationParams struct {
 	FraudDisputabilityLikelihood *string `form:"fraud_disputability_likelihood" json:"fraud_disputability_likelihood,omitempty"`
 	// Information about fuel that was purchased with this transaction.
 	Fuel *TestHelpersIssuingAuthorizationFuelParams `form:"fuel" json:"fuel,omitempty"`
-	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
 	IsAmountControllable *bool `form:"is_amount_controllable" json:"is_amount_controllable,omitempty"`
 	// The total amount to attempt to authorize. This amount is in the provided merchant currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
 	MerchantAmount *int64 `form:"merchant_amount" json:"merchant_amount,omitempty"`
 	// The currency of the authorization. If not provided, defaults to the currency of the card. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	MerchantCurrency *string `form:"merchant_currency" json:"merchant_currency,omitempty"`
-	// Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
+	// Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code` only if `merchant_data.country` is `US` or `CA`, or they will be ignored.
 	MerchantData *TestHelpersIssuingAuthorizationMerchantDataParams `form:"merchant_data" json:"merchant_data,omitempty"`
 	// Details about the authorization, such as identifiers, set by the card network.
 	NetworkData *TestHelpersIssuingAuthorizationNetworkDataParams `form:"network_data" json:"network_data,omitempty"`
@@ -356,7 +356,7 @@ type TestHelpersIssuingAuthorizationCapturePurchaseDetailsParams struct {
 	Reference *string `form:"reference" json:"reference,omitempty"`
 }
 
-// Capture a test-mode authorization.
+// Capture an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationCaptureParams struct {
 	Params `form:"*"`
 	// The amount to capture from the authorization. If not provided, the full amount of the authorization will be captured. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
@@ -374,7 +374,7 @@ func (p *TestHelpersIssuingAuthorizationCaptureParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Expire a test-mode Authorization.
+// Expire an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationExpireParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -474,7 +474,7 @@ func (p *TestHelpersIssuingAuthorizationFinalizeAmountParams) AddExpand(f string
 	p.Expand = append(p.Expand, &f)
 }
 
-// Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+// Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
 type TestHelpersIssuingAuthorizationRespondParams struct {
 	Params `form:"*"`
 	// Whether to simulate the user confirming that the transaction was legitimate (true) or telling Stripe that it was fraudulent (false).
@@ -488,14 +488,14 @@ func (p *TestHelpersIssuingAuthorizationRespondParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Increment a test-mode Authorization.
+// Increment an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationIncrementParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// The amount to increment the authorization by. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
 	IncrementAmount *int64 `form:"increment_amount" json:"increment_amount"`
-	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
 	IsAmountControllable *bool `form:"is_amount_controllable" json:"is_amount_controllable,omitempty"`
 }
 
@@ -504,7 +504,7 @@ func (p *TestHelpersIssuingAuthorizationIncrementParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Reverse a test-mode Authorization.
+// Reverse an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationReverseParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -596,7 +596,7 @@ type TestHelpersIssuingAuthorizationCreateFuelParams struct {
 	UnitCostDecimal *decimal.Decimal `form:"unit_cost_decimal" json:"unit_cost_decimal,omitempty"`
 }
 
-// Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
+// Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code` only if `merchant_data.country` is `US` or `CA`, or they will be ignored.
 type TestHelpersIssuingAuthorizationCreateMerchantDataParams struct {
 	// A categorization of the seller's type of business. See our [merchant categories guide](https://docs.stripe.com/issuing/merchant-categories) for a list of possible values.
 	Category *string `form:"category" json:"category,omitempty"`
@@ -690,7 +690,7 @@ type TestHelpersIssuingAuthorizationCreateVerificationDataParams struct {
 	ThreeDSecure *TestHelpersIssuingAuthorizationCreateVerificationDataThreeDSecureParams `form:"three_d_secure" json:"three_d_secure,omitempty"`
 }
 
-// Create a test-mode authorization.
+// Create an Authorization in a sandbox.
 type TestHelpersIssuingAuthorizationCreateParams struct {
 	Params `form:"*"`
 	// The total amount to attempt to authorize. This amount is in the provided currency, or defaults to the card's currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
@@ -711,13 +711,13 @@ type TestHelpersIssuingAuthorizationCreateParams struct {
 	FraudDisputabilityLikelihood *string `form:"fraud_disputability_likelihood" json:"fraud_disputability_likelihood,omitempty"`
 	// Information about fuel that was purchased with this transaction.
 	Fuel *TestHelpersIssuingAuthorizationCreateFuelParams `form:"fuel" json:"fuel,omitempty"`
-	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+	// If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
 	IsAmountControllable *bool `form:"is_amount_controllable" json:"is_amount_controllable,omitempty"`
 	// The total amount to attempt to authorize. This amount is in the provided merchant currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
 	MerchantAmount *int64 `form:"merchant_amount" json:"merchant_amount,omitempty"`
 	// The currency of the authorization. If not provided, defaults to the currency of the card. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	MerchantCurrency *string `form:"merchant_currency" json:"merchant_currency,omitempty"`
-	// Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
+	// Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code` only if `merchant_data.country` is `US` or `CA`, or they will be ignored.
 	MerchantData *TestHelpersIssuingAuthorizationCreateMerchantDataParams `form:"merchant_data" json:"merchant_data,omitempty"`
 	// Details about the authorization, such as identifiers, set by the card network.
 	NetworkData *TestHelpersIssuingAuthorizationCreateNetworkDataParams `form:"network_data" json:"network_data,omitempty"`

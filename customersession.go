@@ -72,7 +72,7 @@ const (
 	CustomerSessionComponentsMobilePaymentElementFeaturesPaymentMethodSaveEnabled  CustomerSessionComponentsMobilePaymentElementFeaturesPaymentMethodSave = "enabled"
 )
 
-// Allows overriding the value of allow_override when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
+// Allows overriding the value of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
 //
 // If not specified, defaults to `nil` (no override value).
 type CustomerSessionComponentsMobilePaymentElementFeaturesPaymentMethodSaveAllowRedisplayOverride string
@@ -192,7 +192,7 @@ type CustomerSessionComponentsMobilePaymentElementFeaturesParams struct {
 	//
 	// If a customer checks the box, the [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) value on the PaymentMethod is set to `'always'` at confirmation time. For PaymentIntents, the [`setup_future_usage`](https://docs.stripe.com/api/payment_intents/object#payment_intent_object-setup_future_usage) value is also set to the value defined in `payment_method_save_usage`.
 	PaymentMethodSave *string `form:"payment_method_save" json:"payment_method_save,omitempty"`
-	// Allows overriding the value of allow_override when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
+	// Allows overriding the value of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
 	//
 	// If not specified, defaults to `nil` (no override value).
 	PaymentMethodSaveAllowRedisplayOverride *string `form:"payment_method_save_allow_redisplay_override" json:"payment_method_save_allow_redisplay_override,omitempty"`
@@ -334,7 +334,7 @@ type CustomerSessionCreateComponentsMobilePaymentElementFeaturesParams struct {
 	//
 	// If a customer checks the box, the [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) value on the PaymentMethod is set to `'always'` at confirmation time. For PaymentIntents, the [`setup_future_usage`](https://docs.stripe.com/api/payment_intents/object#payment_intent_object-setup_future_usage) value is also set to the value defined in `payment_method_save_usage`.
 	PaymentMethodSave *string `form:"payment_method_save" json:"payment_method_save,omitempty"`
-	// Allows overriding the value of allow_override when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
+	// Allows overriding the value of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
 	//
 	// If not specified, defaults to `nil` (no override value).
 	PaymentMethodSaveAllowRedisplayOverride *string `form:"payment_method_save_allow_redisplay_override" json:"payment_method_save_allow_redisplay_override,omitempty"`
@@ -476,7 +476,7 @@ type CustomerSessionComponentsMobilePaymentElementFeatures struct {
 	//
 	// If a customer checks the box, the [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) value on the PaymentMethod is set to `'always'` at confirmation time. For PaymentIntents, the [`setup_future_usage`](https://docs.stripe.com/api/payment_intents/object#payment_intent_object-setup_future_usage) value is also set to the value defined in `payment_method_save_usage`.
 	PaymentMethodSave CustomerSessionComponentsMobilePaymentElementFeaturesPaymentMethodSave `json:"payment_method_save"`
-	// Allows overriding the value of allow_override when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
+	// Allows overriding the value of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
 	//
 	// If not specified, defaults to `nil` (no override value).
 	PaymentMethodSaveAllowRedisplayOverride CustomerSessionComponentsMobilePaymentElementFeaturesPaymentMethodSaveAllowRedisplayOverride `json:"payment_method_save_allow_redisplay_override"`
@@ -568,7 +568,7 @@ type CustomerSession struct {
 	CustomerAccount string `json:"customer_account"`
 	// The timestamp at which this Customer Session will expire.
 	ExpiresAt int64 `json:"expires_at"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

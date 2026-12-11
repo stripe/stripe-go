@@ -1109,6 +1109,25 @@ const (
 )
 
 // The account's display preference.
+type PaymentMethodConfigurationVippsDisplayPreferencePreference string
+
+// List of values that PaymentMethodConfigurationVippsDisplayPreferencePreference can take
+const (
+	PaymentMethodConfigurationVippsDisplayPreferencePreferenceNone PaymentMethodConfigurationVippsDisplayPreferencePreference = "none"
+	PaymentMethodConfigurationVippsDisplayPreferencePreferenceOff  PaymentMethodConfigurationVippsDisplayPreferencePreference = "off"
+	PaymentMethodConfigurationVippsDisplayPreferencePreferenceOn   PaymentMethodConfigurationVippsDisplayPreferencePreference = "on"
+)
+
+// The effective display preference value.
+type PaymentMethodConfigurationVippsDisplayPreferenceValue string
+
+// List of values that PaymentMethodConfigurationVippsDisplayPreferenceValue can take
+const (
+	PaymentMethodConfigurationVippsDisplayPreferenceValueOff PaymentMethodConfigurationVippsDisplayPreferenceValue = "off"
+	PaymentMethodConfigurationVippsDisplayPreferenceValueOn  PaymentMethodConfigurationVippsDisplayPreferenceValue = "on"
+)
+
+// The account's display preference.
 type PaymentMethodConfigurationWeChatPayDisplayPreferencePreference string
 
 // List of values that PaymentMethodConfigurationWeChatPayDisplayPreferencePreference can take
@@ -1125,6 +1144,25 @@ type PaymentMethodConfigurationWeChatPayDisplayPreferenceValue string
 const (
 	PaymentMethodConfigurationWeChatPayDisplayPreferenceValueOff PaymentMethodConfigurationWeChatPayDisplayPreferenceValue = "off"
 	PaymentMethodConfigurationWeChatPayDisplayPreferenceValueOn  PaymentMethodConfigurationWeChatPayDisplayPreferenceValue = "on"
+)
+
+// The account's display preference.
+type PaymentMethodConfigurationWeroDisplayPreferencePreference string
+
+// List of values that PaymentMethodConfigurationWeroDisplayPreferencePreference can take
+const (
+	PaymentMethodConfigurationWeroDisplayPreferencePreferenceNone PaymentMethodConfigurationWeroDisplayPreferencePreference = "none"
+	PaymentMethodConfigurationWeroDisplayPreferencePreferenceOff  PaymentMethodConfigurationWeroDisplayPreferencePreference = "off"
+	PaymentMethodConfigurationWeroDisplayPreferencePreferenceOn   PaymentMethodConfigurationWeroDisplayPreferencePreference = "on"
+)
+
+// The effective display preference value.
+type PaymentMethodConfigurationWeroDisplayPreferenceValue string
+
+// List of values that PaymentMethodConfigurationWeroDisplayPreferenceValue can take
+const (
+	PaymentMethodConfigurationWeroDisplayPreferenceValueOff PaymentMethodConfigurationWeroDisplayPreferenceValue = "off"
+	PaymentMethodConfigurationWeroDisplayPreferenceValueOn  PaymentMethodConfigurationWeroDisplayPreferenceValue = "on"
 )
 
 // The account's display preference.
@@ -1883,6 +1921,18 @@ type PaymentMethodConfigurationUSBankAccountParams struct {
 }
 
 // Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationVippsDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details.
+type PaymentMethodConfigurationVippsParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationVippsDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
 type PaymentMethodConfigurationWeChatPayDisplayPreferenceParams struct {
 	// The account's preference for whether or not to display this payment method.
 	Preference *string `form:"preference" json:"preference,omitempty"`
@@ -1892,6 +1942,18 @@ type PaymentMethodConfigurationWeChatPayDisplayPreferenceParams struct {
 type PaymentMethodConfigurationWeChatPayParams struct {
 	// Whether or not the payment method should be displayed.
 	DisplayPreference *PaymentMethodConfigurationWeChatPayDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationWeroDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method.
+type PaymentMethodConfigurationWeroParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationWeroDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
 }
 
 // Whether or not the payment method should be displayed.
@@ -2037,8 +2099,12 @@ type PaymentMethodConfigurationParams struct {
 	Upi *PaymentMethodConfigurationUpiParams `form:"upi" json:"upi,omitempty"`
 	// Stripe users in the United States can accept ACH direct debit payments from customers with a US bank account using the Automated Clearing House (ACH) payments system operated by Nacha. Check this [page](https://docs.stripe.com/payments/ach-direct-debit) for more details.
 	USBankAccount *PaymentMethodConfigurationUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details.
+	Vipps *PaymentMethodConfigurationVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly active users. Chinese consumers can use WeChat Pay to pay for goods and services inside of businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce, travel, online education, and food/nutrition. Check this [page](https://docs.stripe.com/payments/wechat-pay) for more details.
 	WeChatPay *PaymentMethodConfigurationWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method.
+	Wero *PaymentMethodConfigurationWeroParams `form:"wero" json:"wero,omitempty"`
 	// Zip gives your customers a way to split purchases over a series of payments. Check this [page](https://docs.stripe.com/payments/zip) for more details like country availability.
 	Zip *PaymentMethodConfigurationZipParams `form:"zip" json:"zip,omitempty"`
 }
@@ -2769,6 +2835,18 @@ type PaymentMethodConfigurationCreateUSBankAccountParams struct {
 }
 
 // Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationCreateVippsDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details.
+type PaymentMethodConfigurationCreateVippsParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationCreateVippsDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
 type PaymentMethodConfigurationCreateWeChatPayDisplayPreferenceParams struct {
 	// The account's preference for whether or not to display this payment method.
 	Preference *string `form:"preference" json:"preference,omitempty"`
@@ -2778,6 +2856,18 @@ type PaymentMethodConfigurationCreateWeChatPayDisplayPreferenceParams struct {
 type PaymentMethodConfigurationCreateWeChatPayParams struct {
 	// Whether or not the payment method should be displayed.
 	DisplayPreference *PaymentMethodConfigurationCreateWeChatPayDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationCreateWeroDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method.
+type PaymentMethodConfigurationCreateWeroParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationCreateWeroDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
 }
 
 // Whether or not the payment method should be displayed.
@@ -2921,8 +3011,12 @@ type PaymentMethodConfigurationCreateParams struct {
 	Upi *PaymentMethodConfigurationCreateUpiParams `form:"upi" json:"upi,omitempty"`
 	// Stripe users in the United States can accept ACH direct debit payments from customers with a US bank account using the Automated Clearing House (ACH) payments system operated by Nacha. Check this [page](https://docs.stripe.com/payments/ach-direct-debit) for more details.
 	USBankAccount *PaymentMethodConfigurationCreateUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details.
+	Vipps *PaymentMethodConfigurationCreateVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly active users. Chinese consumers can use WeChat Pay to pay for goods and services inside of businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce, travel, online education, and food/nutrition. Check this [page](https://docs.stripe.com/payments/wechat-pay) for more details.
 	WeChatPay *PaymentMethodConfigurationCreateWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method.
+	Wero *PaymentMethodConfigurationCreateWeroParams `form:"wero" json:"wero,omitempty"`
 	// Zip gives your customers a way to split purchases over a series of payments. Check this [page](https://docs.stripe.com/payments/zip) for more details like country availability.
 	Zip *PaymentMethodConfigurationCreateZipParams `form:"zip" json:"zip,omitempty"`
 }
@@ -3665,6 +3759,18 @@ type PaymentMethodConfigurationUpdateUSBankAccountParams struct {
 }
 
 // Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationUpdateVippsDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details.
+type PaymentMethodConfigurationUpdateVippsParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationUpdateVippsDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
 type PaymentMethodConfigurationUpdateWeChatPayDisplayPreferenceParams struct {
 	// The account's preference for whether or not to display this payment method.
 	Preference *string `form:"preference" json:"preference,omitempty"`
@@ -3674,6 +3780,18 @@ type PaymentMethodConfigurationUpdateWeChatPayDisplayPreferenceParams struct {
 type PaymentMethodConfigurationUpdateWeChatPayParams struct {
 	// Whether or not the payment method should be displayed.
 	DisplayPreference *PaymentMethodConfigurationUpdateWeChatPayDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
+}
+
+// Whether or not the payment method should be displayed.
+type PaymentMethodConfigurationUpdateWeroDisplayPreferenceParams struct {
+	// The account's preference for whether or not to display this payment method.
+	Preference *string `form:"preference" json:"preference,omitempty"`
+}
+
+// Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method.
+type PaymentMethodConfigurationUpdateWeroParams struct {
+	// Whether or not the payment method should be displayed.
+	DisplayPreference *PaymentMethodConfigurationUpdateWeroDisplayPreferenceParams `form:"display_preference" json:"display_preference,omitempty"`
 }
 
 // Whether or not the payment method should be displayed.
@@ -3817,8 +3935,12 @@ type PaymentMethodConfigurationUpdateParams struct {
 	Upi *PaymentMethodConfigurationUpdateUpiParams `form:"upi" json:"upi,omitempty"`
 	// Stripe users in the United States can accept ACH direct debit payments from customers with a US bank account using the Automated Clearing House (ACH) payments system operated by Nacha. Check this [page](https://docs.stripe.com/payments/ach-direct-debit) for more details.
 	USBankAccount *PaymentMethodConfigurationUpdateUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details.
+	Vipps *PaymentMethodConfigurationUpdateVippsParams `form:"vipps" json:"vipps,omitempty"`
 	// WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly active users. Chinese consumers can use WeChat Pay to pay for goods and services inside of businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce, travel, online education, and food/nutrition. Check this [page](https://docs.stripe.com/payments/wechat-pay) for more details.
 	WeChatPay *PaymentMethodConfigurationUpdateWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method.
+	Wero *PaymentMethodConfigurationUpdateWeroParams `form:"wero" json:"wero,omitempty"`
 	// Zip gives your customers a way to split purchases over a series of payments. Check this [page](https://docs.stripe.com/payments/zip) for more details like country availability.
 	Zip *PaymentMethodConfigurationUpdateZipParams `form:"zip" json:"zip,omitempty"`
 }
@@ -4582,6 +4704,19 @@ type PaymentMethodConfigurationUSBankAccount struct {
 	Available         bool                                                      `json:"available"`
 	DisplayPreference *PaymentMethodConfigurationUSBankAccountDisplayPreference `json:"display_preference"`
 }
+type PaymentMethodConfigurationVippsDisplayPreference struct {
+	// For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+	Overridable bool `json:"overridable"`
+	// The account's display preference.
+	Preference PaymentMethodConfigurationVippsDisplayPreferencePreference `json:"preference"`
+	// The effective display preference value.
+	Value PaymentMethodConfigurationVippsDisplayPreferenceValue `json:"value"`
+}
+type PaymentMethodConfigurationVipps struct {
+	// Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+	Available         bool                                              `json:"available"`
+	DisplayPreference *PaymentMethodConfigurationVippsDisplayPreference `json:"display_preference"`
+}
 type PaymentMethodConfigurationWeChatPayDisplayPreference struct {
 	// For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
 	Overridable bool `json:"overridable"`
@@ -4594,6 +4729,19 @@ type PaymentMethodConfigurationWeChatPay struct {
 	// Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
 	Available         bool                                                  `json:"available"`
 	DisplayPreference *PaymentMethodConfigurationWeChatPayDisplayPreference `json:"display_preference"`
+}
+type PaymentMethodConfigurationWeroDisplayPreference struct {
+	// For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+	Overridable bool `json:"overridable"`
+	// The account's display preference.
+	Preference PaymentMethodConfigurationWeroDisplayPreferencePreference `json:"preference"`
+	// The effective display preference value.
+	Value PaymentMethodConfigurationWeroDisplayPreferenceValue `json:"value"`
+}
+type PaymentMethodConfigurationWero struct {
+	// Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+	Available         bool                                             `json:"available"`
+	DisplayPreference *PaymentMethodConfigurationWeroDisplayPreference `json:"display_preference"`
 }
 type PaymentMethodConfigurationZipDisplayPreference struct {
 	// For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
@@ -4664,7 +4812,7 @@ type PaymentMethodConfiguration struct {
 	Konbini   *PaymentMethodConfigurationKonbini  `json:"konbini,omitempty"`
 	KrCard    *PaymentMethodConfigurationKrCard   `json:"kr_card,omitempty"`
 	Link      *PaymentMethodConfigurationLink     `json:"link,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode   bool                                  `json:"livemode"`
 	MbWay      *PaymentMethodConfigurationMbWay      `json:"mb_way,omitempty"`
 	Mobilepay  *PaymentMethodConfigurationMobilepay  `json:"mobilepay,omitempty"`
@@ -4699,7 +4847,9 @@ type PaymentMethodConfiguration struct {
 	TWINT         *PaymentMethodConfigurationTWINT         `json:"twint,omitempty"`
 	Upi           *PaymentMethodConfigurationUpi           `json:"upi,omitempty"`
 	USBankAccount *PaymentMethodConfigurationUSBankAccount `json:"us_bank_account,omitempty"`
+	Vipps         *PaymentMethodConfigurationVipps         `json:"vipps,omitempty"`
 	WeChatPay     *PaymentMethodConfigurationWeChatPay     `json:"wechat_pay,omitempty"`
+	Wero          *PaymentMethodConfigurationWero          `json:"wero,omitempty"`
 	Zip           *PaymentMethodConfigurationZip           `json:"zip,omitempty"`
 }
 

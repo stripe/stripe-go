@@ -151,10 +151,26 @@ func (h *eventNotificationHandlerBase) OnV1AccountApplicationDeauthorized(callba
 		h, "v1.account.application.deauthorized", callback)
 }
 
+// OnV1AccountBusinessTypeChanged registers a callback to handle notifications about the "v1.account.business_type_changed" event.
+func (h *eventNotificationHandlerBase) OnV1AccountBusinessTypeChanged(callback func(ctx context.Context, notif *V1AccountBusinessTypeChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.account.business_type_changed", callback)
+}
+
+// OnV1AccountDetailsSubmitted registers a callback to handle notifications about the "v1.account.details_submitted" event.
+func (h *eventNotificationHandlerBase) OnV1AccountDetailsSubmitted(callback func(ctx context.Context, notif *V1AccountDetailsSubmittedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.account.details_submitted", callback)
+}
+
 // OnV1AccountExternalAccountCreated registers a callback to handle notifications about the "v1.account.external_account.created" event.
 func (h *eventNotificationHandlerBase) OnV1AccountExternalAccountCreated(callback func(ctx context.Context, notif *V1AccountExternalAccountCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
 		h, "v1.account.external_account.created", callback)
+}
+
+// OnV1AccountExternalAccountDefaultForCurrencyChanged registers a callback to handle notifications about the "v1.account.external_account.default_for_currency_changed" event.
+func (h *eventNotificationHandlerBase) OnV1AccountExternalAccountDefaultForCurrencyChanged(callback func(ctx context.Context, notif *V1AccountExternalAccountDefaultForCurrencyChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.account.external_account.default_for_currency_changed", callback)
 }
 
 // OnV1AccountExternalAccountDeleted registers a callback to handle notifications about the "v1.account.external_account.deleted" event.
@@ -163,10 +179,50 @@ func (h *eventNotificationHandlerBase) OnV1AccountExternalAccountDeleted(callbac
 		h, "v1.account.external_account.deleted", callback)
 }
 
+// OnV1AccountExternalAccountErrored registers a callback to handle notifications about the "v1.account.external_account.errored" event.
+func (h *eventNotificationHandlerBase) OnV1AccountExternalAccountErrored(callback func(ctx context.Context, notif *V1AccountExternalAccountErroredEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.account.external_account.errored", callback)
+}
+
+// OnV1AccountExternalAccountPayoutMethodAdded registers a callback to handle notifications about the "v1.account.external_account.payout_method_added" event.
+func (h *eventNotificationHandlerBase) OnV1AccountExternalAccountPayoutMethodAdded(callback func(ctx context.Context, notif *V1AccountExternalAccountPayoutMethodAddedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.account.external_account.payout_method_added", callback)
+}
+
+// OnV1AccountExternalAccountPayoutMethodRemoved registers a callback to handle notifications about the "v1.account.external_account.payout_method_removed" event.
+func (h *eventNotificationHandlerBase) OnV1AccountExternalAccountPayoutMethodRemoved(callback func(ctx context.Context, notif *V1AccountExternalAccountPayoutMethodRemovedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.account.external_account.payout_method_removed", callback)
+}
+
+// OnV1AccountExternalAccountTokenizedAccountNumberDeactivated registers a callback to handle notifications about the "v1.account.external_account.tokenized_account_number_deactivated" event.
+func (h *eventNotificationHandlerBase) OnV1AccountExternalAccountTokenizedAccountNumberDeactivated(callback func(ctx context.Context, notif *V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.account.external_account.tokenized_account_number_deactivated", callback)
+}
+
 // OnV1AccountExternalAccountUpdated registers a callback to handle notifications about the "v1.account.external_account.updated" event.
 func (h *eventNotificationHandlerBase) OnV1AccountExternalAccountUpdated(callback func(ctx context.Context, notif *V1AccountExternalAccountUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
 		h, "v1.account.external_account.updated", callback)
+}
+
+// OnV1AccountExternalAccountVerificationFailed registers a callback to handle notifications about the "v1.account.external_account.verification_failed" event.
+func (h *eventNotificationHandlerBase) OnV1AccountExternalAccountVerificationFailed(callback func(ctx context.Context, notif *V1AccountExternalAccountVerificationFailedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.account.external_account.verification_failed", callback)
+}
+
+// OnV1AccountRequirementsChanged registers a callback to handle notifications about the "v1.account.requirements_changed" event.
+func (h *eventNotificationHandlerBase) OnV1AccountRequirementsChanged(callback func(ctx context.Context, notif *V1AccountRequirementsChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.account.requirements_changed", callback)
+}
+
+// OnV1AccountTOSAcceptanceChanged registers a callback to handle notifications about the "v1.account.tos_acceptance_changed" event.
+func (h *eventNotificationHandlerBase) OnV1AccountTOSAcceptanceChanged(callback func(ctx context.Context, notif *V1AccountTOSAcceptanceChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.account.tos_acceptance_changed", callback)
 }
 
 // OnV1AccountUpdated registers a callback to handle notifications about the "v1.account.updated" event.
@@ -187,6 +243,21 @@ func (h *eventNotificationHandlerBase) OnV1ApplicationFeeRefundUpdated(callback 
 // OnV1ApplicationFeeRefunded registers a callback to handle notifications about the "v1.application_fee.refunded" event.
 func (h *eventNotificationHandlerBase) OnV1ApplicationFeeRefunded(callback func(ctx context.Context, notif *V1ApplicationFeeRefundedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.application_fee.refunded", callback)
+}
+
+// OnV1AppsInstallCreated registers a callback to handle notifications about the "v1.apps.install.created" event.
+func (h *eventNotificationHandlerBase) OnV1AppsInstallCreated(callback func(ctx context.Context, notif *V1AppsInstallCreatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.apps.install.created", callback)
+}
+
+// OnV1AppsInstallDeleted registers a callback to handle notifications about the "v1.apps.install.deleted" event.
+func (h *eventNotificationHandlerBase) OnV1AppsInstallDeleted(callback func(ctx context.Context, notif *V1AppsInstallDeletedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.apps.install.deleted", callback)
+}
+
+// OnV1AppsInstallUpdated registers a callback to handle notifications about the "v1.apps.install.updated" event.
+func (h *eventNotificationHandlerBase) OnV1AppsInstallUpdated(callback func(ctx context.Context, notif *V1AppsInstallUpdatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.apps.install.updated", callback)
 }
 
 // OnV1BalanceAvailable registers a callback to handle notifications about the "v1.balance.available" event.
@@ -215,9 +286,20 @@ func (h *eventNotificationHandlerBase) OnV1BillingCreditGrantCreated(callback fu
 	return registerTypedHandler(h, "v1.billing.credit_grant.created", callback)
 }
 
+// OnV1BillingCreditGrantExpiresAtChanged registers a callback to handle notifications about the "v1.billing.credit_grant.expires_at_changed" event.
+func (h *eventNotificationHandlerBase) OnV1BillingCreditGrantExpiresAtChanged(callback func(ctx context.Context, notif *V1BillingCreditGrantExpiresAtChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.billing.credit_grant.expires_at_changed", callback)
+}
+
 // OnV1BillingCreditGrantUpdated registers a callback to handle notifications about the "v1.billing.credit_grant.updated" event.
 func (h *eventNotificationHandlerBase) OnV1BillingCreditGrantUpdated(callback func(ctx context.Context, notif *V1BillingCreditGrantUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.billing.credit_grant.updated", callback)
+}
+
+// OnV1BillingCreditGrantVoided registers a callback to handle notifications about the "v1.billing.credit_grant.voided" event.
+func (h *eventNotificationHandlerBase) OnV1BillingCreditGrantVoided(callback func(ctx context.Context, notif *V1BillingCreditGrantVoidedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.billing.credit_grant.voided", callback)
 }
 
 // OnV1BillingMeterCreated registers a callback to handle notifications about the "v1.billing.meter.created" event.
@@ -257,6 +339,24 @@ func (h *eventNotificationHandlerBase) OnV1BillingPortalConfigurationCreated(cal
 		h, "v1.billing_portal.configuration.created", callback)
 }
 
+// OnV1BillingPortalConfigurationDeactivated registers a callback to handle notifications about the "v1.billing_portal.configuration.deactivated" event.
+func (h *eventNotificationHandlerBase) OnV1BillingPortalConfigurationDeactivated(callback func(ctx context.Context, notif *V1BillingPortalConfigurationDeactivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.billing_portal.configuration.deactivated", callback)
+}
+
+// OnV1BillingPortalConfigurationFeaturesChanged registers a callback to handle notifications about the "v1.billing_portal.configuration.features_changed" event.
+func (h *eventNotificationHandlerBase) OnV1BillingPortalConfigurationFeaturesChanged(callback func(ctx context.Context, notif *V1BillingPortalConfigurationFeaturesChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.billing_portal.configuration.features_changed", callback)
+}
+
+// OnV1BillingPortalConfigurationReactivated registers a callback to handle notifications about the "v1.billing_portal.configuration.reactivated" event.
+func (h *eventNotificationHandlerBase) OnV1BillingPortalConfigurationReactivated(callback func(ctx context.Context, notif *V1BillingPortalConfigurationReactivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.billing_portal.configuration.reactivated", callback)
+}
+
 // OnV1BillingPortalConfigurationUpdated registers a callback to handle notifications about the "v1.billing_portal.configuration.updated" event.
 func (h *eventNotificationHandlerBase) OnV1BillingPortalConfigurationUpdated(callback func(ctx context.Context, notif *V1BillingPortalConfigurationUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
@@ -266,6 +366,26 @@ func (h *eventNotificationHandlerBase) OnV1BillingPortalConfigurationUpdated(cal
 // OnV1BillingPortalSessionCreated registers a callback to handle notifications about the "v1.billing_portal.session.created" event.
 func (h *eventNotificationHandlerBase) OnV1BillingPortalSessionCreated(callback func(ctx context.Context, notif *V1BillingPortalSessionCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.billing_portal.session.created", callback)
+}
+
+// OnV1CapabilityActive registers a callback to handle notifications about the "v1.capability.active" event.
+func (h *eventNotificationHandlerBase) OnV1CapabilityActive(callback func(ctx context.Context, notif *V1CapabilityActiveEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.capability.active", callback)
+}
+
+// OnV1CapabilityInactive registers a callback to handle notifications about the "v1.capability.inactive" event.
+func (h *eventNotificationHandlerBase) OnV1CapabilityInactive(callback func(ctx context.Context, notif *V1CapabilityInactiveEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.capability.inactive", callback)
+}
+
+// OnV1CapabilityRequirementsChanged registers a callback to handle notifications about the "v1.capability.requirements_changed" event.
+func (h *eventNotificationHandlerBase) OnV1CapabilityRequirementsChanged(callback func(ctx context.Context, notif *V1CapabilityRequirementsChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.capability.requirements_changed", callback)
+}
+
+// OnV1CapabilityUnrequested registers a callback to handle notifications about the "v1.capability.unrequested" event.
+func (h *eventNotificationHandlerBase) OnV1CapabilityUnrequested(callback func(ctx context.Context, notif *V1CapabilityUnrequestedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.capability.unrequested", callback)
 }
 
 // OnV1CapabilityUpdated registers a callback to handle notifications about the "v1.capability.updated" event.
@@ -278,9 +398,27 @@ func (h *eventNotificationHandlerBase) OnV1CashBalanceFundsAvailable(callback fu
 	return registerTypedHandler(h, "v1.cash_balance.funds_available", callback)
 }
 
+// OnV1ChargeBalanceTransactionCreated registers a callback to handle notifications about the "v1.charge.balance_transaction_created" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeBalanceTransactionCreated(callback func(ctx context.Context, notif *V1ChargeBalanceTransactionCreatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.balance_transaction_created", callback)
+}
+
 // OnV1ChargeCaptured registers a callback to handle notifications about the "v1.charge.captured" event.
 func (h *eventNotificationHandlerBase) OnV1ChargeCaptured(callback func(ctx context.Context, notif *V1ChargeCapturedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.charge.captured", callback)
+}
+
+// OnV1ChargeDisputeAppealNeedsResponse registers a callback to handle notifications about the "v1.charge.dispute.appeal_needs_response" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeAppealNeedsResponse(callback func(ctx context.Context, notif *V1ChargeDisputeAppealNeedsResponseEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.dispute.appeal_needs_response", callback)
+}
+
+// OnV1ChargeDisputeAppealUnderReview registers a callback to handle notifications about the "v1.charge.dispute.appeal_under_review" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeAppealUnderReview(callback func(ctx context.Context, notif *V1ChargeDisputeAppealUnderReviewEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.dispute.appeal_under_review", callback)
 }
 
 // OnV1ChargeDisputeClosed registers a callback to handle notifications about the "v1.charge.dispute.closed" event.
@@ -293,6 +431,18 @@ func (h *eventNotificationHandlerBase) OnV1ChargeDisputeCreated(callback func(ct
 	return registerTypedHandler(h, "v1.charge.dispute.created", callback)
 }
 
+// OnV1ChargeDisputeEnhancedEligibilityChanged registers a callback to handle notifications about the "v1.charge.dispute.enhanced_eligibility_changed" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeEnhancedEligibilityChanged(callback func(ctx context.Context, notif *V1ChargeDisputeEnhancedEligibilityChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.dispute.enhanced_eligibility_changed", callback)
+}
+
+// OnV1ChargeDisputeEvidenceDueByChanged registers a callback to handle notifications about the "v1.charge.dispute.evidence_due_by_changed" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeEvidenceDueByChanged(callback func(ctx context.Context, notif *V1ChargeDisputeEvidenceDueByChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.dispute.evidence_due_by_changed", callback)
+}
+
 // OnV1ChargeDisputeFundsReinstated registers a callback to handle notifications about the "v1.charge.dispute.funds_reinstated" event.
 func (h *eventNotificationHandlerBase) OnV1ChargeDisputeFundsReinstated(callback func(ctx context.Context, notif *V1ChargeDisputeFundsReinstatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.charge.dispute.funds_reinstated", callback)
@@ -303,9 +453,74 @@ func (h *eventNotificationHandlerBase) OnV1ChargeDisputeFundsWithdrawn(callback 
 	return registerTypedHandler(h, "v1.charge.dispute.funds_withdrawn", callback)
 }
 
+// OnV1ChargeDisputeLost registers a callback to handle notifications about the "v1.charge.dispute.lost" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeLost(callback func(ctx context.Context, notif *V1ChargeDisputeLostEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.charge.dispute.lost", callback)
+}
+
+// OnV1ChargeDisputeNeedsResponse registers a callback to handle notifications about the "v1.charge.dispute.needs_response" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeNeedsResponse(callback func(ctx context.Context, notif *V1ChargeDisputeNeedsResponseEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.charge.dispute.needs_response", callback)
+}
+
+// OnV1ChargeDisputePrevented registers a callback to handle notifications about the "v1.charge.dispute.prevented" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputePrevented(callback func(ctx context.Context, notif *V1ChargeDisputePreventedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.charge.dispute.prevented", callback)
+}
+
+// OnV1ChargeDisputeSmartDisputesAvailable registers a callback to handle notifications about the "v1.charge.dispute.smart_disputes_available" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeSmartDisputesAvailable(callback func(ctx context.Context, notif *V1ChargeDisputeSmartDisputesAvailableEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.dispute.smart_disputes_available", callback)
+}
+
+// OnV1ChargeDisputeSmartDisputesRequiresEvidence registers a callback to handle notifications about the "v1.charge.dispute.smart_disputes_requires_evidence" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeSmartDisputesRequiresEvidence(callback func(ctx context.Context, notif *V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.dispute.smart_disputes_requires_evidence", callback)
+}
+
+// OnV1ChargeDisputeSmartDisputesUnavailable registers a callback to handle notifications about the "v1.charge.dispute.smart_disputes_unavailable" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeSmartDisputesUnavailable(callback func(ctx context.Context, notif *V1ChargeDisputeSmartDisputesUnavailableEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.dispute.smart_disputes_unavailable", callback)
+}
+
+// OnV1ChargeDisputeUnderReview registers a callback to handle notifications about the "v1.charge.dispute.under_review" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeUnderReview(callback func(ctx context.Context, notif *V1ChargeDisputeUnderReviewEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.charge.dispute.under_review", callback)
+}
+
 // OnV1ChargeDisputeUpdated registers a callback to handle notifications about the "v1.charge.dispute.updated" event.
 func (h *eventNotificationHandlerBase) OnV1ChargeDisputeUpdated(callback func(ctx context.Context, notif *V1ChargeDisputeUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.charge.dispute.updated", callback)
+}
+
+// OnV1ChargeDisputeWarningClosed registers a callback to handle notifications about the "v1.charge.dispute.warning_closed" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeWarningClosed(callback func(ctx context.Context, notif *V1ChargeDisputeWarningClosedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.charge.dispute.warning_closed", callback)
+}
+
+// OnV1ChargeDisputeWarningNeedsResponse registers a callback to handle notifications about the "v1.charge.dispute.warning_needs_response" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeWarningNeedsResponse(callback func(ctx context.Context, notif *V1ChargeDisputeWarningNeedsResponseEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.dispute.warning_needs_response", callback)
+}
+
+// OnV1ChargeDisputeWarningUnderReview registers a callback to handle notifications about the "v1.charge.dispute.warning_under_review" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeWarningUnderReview(callback func(ctx context.Context, notif *V1ChargeDisputeWarningUnderReviewEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.dispute.warning_under_review", callback)
+}
+
+// OnV1ChargeDisputeWon registers a callback to handle notifications about the "v1.charge.dispute.won" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputeWon(callback func(ctx context.Context, notif *V1ChargeDisputeWonEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.charge.dispute.won", callback)
+}
+
+// OnV1ChargeDisputed registers a callback to handle notifications about the "v1.charge.disputed" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeDisputed(callback func(ctx context.Context, notif *V1ChargeDisputedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.charge.disputed", callback)
 }
 
 // OnV1ChargeExpired registers a callback to handle notifications about the "v1.charge.expired" event.
@@ -318,9 +533,25 @@ func (h *eventNotificationHandlerBase) OnV1ChargeFailed(callback func(ctx contex
 	return registerTypedHandler(h, "v1.charge.failed", callback)
 }
 
+// OnV1ChargeFraudDetailsUpdated registers a callback to handle notifications about the "v1.charge.fraud_details_updated" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeFraudDetailsUpdated(callback func(ctx context.Context, notif *V1ChargeFraudDetailsUpdatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.charge.fraud_details_updated", callback)
+}
+
 // OnV1ChargePending registers a callback to handle notifications about the "v1.charge.pending" event.
 func (h *eventNotificationHandlerBase) OnV1ChargePending(callback func(ctx context.Context, notif *V1ChargePendingEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.charge.pending", callback)
+}
+
+// OnV1ChargeReauthorizationFailed registers a callback to handle notifications about the "v1.charge.reauthorization_failed" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeReauthorizationFailed(callback func(ctx context.Context, notif *V1ChargeReauthorizationFailedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.charge.reauthorization_failed", callback)
+}
+
+// OnV1ChargeReauthorizationSucceeded registers a callback to handle notifications about the "v1.charge.reauthorization_succeeded" event.
+func (h *eventNotificationHandlerBase) OnV1ChargeReauthorizationSucceeded(callback func(ctx context.Context, notif *V1ChargeReauthorizationSucceededEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.charge.reauthorization_succeeded", callback)
 }
 
 // OnV1ChargeRefundUpdated registers a callback to handle notifications about the "v1.charge.refund.updated" event.
@@ -358,6 +589,11 @@ func (h *eventNotificationHandlerBase) OnV1CheckoutSessionAsyncPaymentSucceeded(
 // OnV1CheckoutSessionCompleted registers a callback to handle notifications about the "v1.checkout.session.completed" event.
 func (h *eventNotificationHandlerBase) OnV1CheckoutSessionCompleted(callback func(ctx context.Context, notif *V1CheckoutSessionCompletedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.checkout.session.completed", callback)
+}
+
+// OnV1CheckoutSessionCreated registers a callback to handle notifications about the "v1.checkout.session.created" event.
+func (h *eventNotificationHandlerBase) OnV1CheckoutSessionCreated(callback func(ctx context.Context, notif *V1CheckoutSessionCreatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.checkout.session.created", callback)
 }
 
 // OnV1CheckoutSessionExpired registers a callback to handle notifications about the "v1.checkout.session.expired" event.
@@ -431,14 +667,29 @@ func (h *eventNotificationHandlerBase) OnV1CreditNoteVoided(callback func(ctx co
 	return registerTypedHandler(h, "v1.credit_note.voided", callback)
 }
 
+// OnV1CustomerAddressChanged registers a callback to handle notifications about the "v1.customer.address_changed" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerAddressChanged(callback func(ctx context.Context, notif *V1CustomerAddressChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.address_changed", callback)
+}
+
 // OnV1CustomerCreated registers a callback to handle notifications about the "v1.customer.created" event.
 func (h *eventNotificationHandlerBase) OnV1CustomerCreated(callback func(ctx context.Context, notif *V1CustomerCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.customer.created", callback)
 }
 
+// OnV1CustomerDefaultSourceChanged registers a callback to handle notifications about the "v1.customer.default_source_changed" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerDefaultSourceChanged(callback func(ctx context.Context, notif *V1CustomerDefaultSourceChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.default_source_changed", callback)
+}
+
 // OnV1CustomerDeleted registers a callback to handle notifications about the "v1.customer.deleted" event.
 func (h *eventNotificationHandlerBase) OnV1CustomerDeleted(callback func(ctx context.Context, notif *V1CustomerDeletedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.customer.deleted", callback)
+}
+
+// OnV1CustomerDelinquent registers a callback to handle notifications about the "v1.customer.delinquent" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerDelinquent(callback func(ctx context.Context, notif *V1CustomerDelinquentEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.delinquent", callback)
 }
 
 // OnV1CustomerDiscountCreated registers a callback to handle notifications about the "v1.customer.discount.created" event.
@@ -460,6 +711,55 @@ func (h *eventNotificationHandlerBase) OnV1CustomerDiscountSourceChanged(callbac
 // OnV1CustomerDiscountUpdated registers a callback to handle notifications about the "v1.customer.discount.updated" event.
 func (h *eventNotificationHandlerBase) OnV1CustomerDiscountUpdated(callback func(ctx context.Context, notif *V1CustomerDiscountUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.customer.discount.updated", callback)
+}
+
+// OnV1CustomerInvoiceSettingsChanged registers a callback to handle notifications about the "v1.customer.invoice_settings_changed" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerInvoiceSettingsChanged(callback func(ctx context.Context, notif *V1CustomerInvoiceSettingsChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.customer.invoice_settings_changed", callback)
+}
+
+// OnV1CustomerNoLongerDelinquent registers a callback to handle notifications about the "v1.customer.no_longer_delinquent" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerNoLongerDelinquent(callback func(ctx context.Context, notif *V1CustomerNoLongerDelinquentEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.no_longer_delinquent", callback)
+}
+
+// OnV1CustomerNoLongerTaxExempt registers a callback to handle notifications about the "v1.customer.no_longer_tax_exempt" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerNoLongerTaxExempt(callback func(ctx context.Context, notif *V1CustomerNoLongerTaxExemptEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.no_longer_tax_exempt", callback)
+}
+
+// OnV1CustomerSourceErrored registers a callback to handle notifications about the "v1.customer.source.errored" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerSourceErrored(callback func(ctx context.Context, notif *V1CustomerSourceErroredEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.source.errored", callback)
+}
+
+// OnV1CustomerSourceExpirationChanged registers a callback to handle notifications about the "v1.customer.source.expiration_changed" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerSourceExpirationChanged(callback func(ctx context.Context, notif *V1CustomerSourceExpirationChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.customer.source.expiration_changed", callback)
+}
+
+// OnV1CustomerSourceTokenizedAccountNumberDeactivated registers a callback to handle notifications about the "v1.customer.source.tokenized_account_number_deactivated" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerSourceTokenizedAccountNumberDeactivated(callback func(ctx context.Context, notif *V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.customer.source.tokenized_account_number_deactivated", callback)
+}
+
+// OnV1CustomerSourceValidated registers a callback to handle notifications about the "v1.customer.source.validated" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerSourceValidated(callback func(ctx context.Context, notif *V1CustomerSourceValidatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.source.validated", callback)
+}
+
+// OnV1CustomerSourceVerificationFailed registers a callback to handle notifications about the "v1.customer.source.verification_failed" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerSourceVerificationFailed(callback func(ctx context.Context, notif *V1CustomerSourceVerificationFailedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.customer.source.verification_failed", callback)
+}
+
+// OnV1CustomerSourceVerified registers a callback to handle notifications about the "v1.customer.source.verified" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerSourceVerified(callback func(ctx context.Context, notif *V1CustomerSourceVerifiedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.source.verified", callback)
 }
 
 // OnV1CustomerSubscriptionActive registers a callback to handle notifications about the "v1.customer.subscription.active" event.
@@ -558,6 +858,12 @@ func (h *eventNotificationHandlerBase) OnV1CustomerSubscriptionResumed(callback 
 	return registerTypedHandler(h, "v1.customer.subscription.resumed", callback)
 }
 
+// OnV1CustomerSubscriptionTrialEndChanged registers a callback to handle notifications about the "v1.customer.subscription.trial_end_changed" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerSubscriptionTrialEndChanged(callback func(ctx context.Context, notif *V1CustomerSubscriptionTrialEndChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.customer.subscription.trial_end_changed", callback)
+}
+
 // OnV1CustomerSubscriptionTrialWillEnd registers a callback to handle notifications about the "v1.customer.subscription.trial_will_end" event.
 func (h *eventNotificationHandlerBase) OnV1CustomerSubscriptionTrialWillEnd(callback func(ctx context.Context, notif *V1CustomerSubscriptionTrialWillEndEventNotification, client *Client) error) error {
 	return registerTypedHandler(
@@ -579,6 +885,16 @@ func (h *eventNotificationHandlerBase) OnV1CustomerSubscriptionUpdated(callback 
 	return registerTypedHandler(h, "v1.customer.subscription.updated", callback)
 }
 
+// OnV1CustomerTaxExempt registers a callback to handle notifications about the "v1.customer.tax_exempt" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerTaxExempt(callback func(ctx context.Context, notif *V1CustomerTaxExemptEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.tax_exempt", callback)
+}
+
+// OnV1CustomerTaxExemptReverse registers a callback to handle notifications about the "v1.customer.tax_exempt_reverse" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerTaxExemptReverse(callback func(ctx context.Context, notif *V1CustomerTaxExemptReverseEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.tax_exempt_reverse", callback)
+}
+
 // OnV1CustomerTaxIDCreated registers a callback to handle notifications about the "v1.customer.tax_id.created" event.
 func (h *eventNotificationHandlerBase) OnV1CustomerTaxIDCreated(callback func(ctx context.Context, notif *V1CustomerTaxIDCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.customer.tax_id.created", callback)
@@ -589,9 +905,24 @@ func (h *eventNotificationHandlerBase) OnV1CustomerTaxIDDeleted(callback func(ct
 	return registerTypedHandler(h, "v1.customer.tax_id.deleted", callback)
 }
 
+// OnV1CustomerTaxIDUnavailable registers a callback to handle notifications about the "v1.customer.tax_id.unavailable" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerTaxIDUnavailable(callback func(ctx context.Context, notif *V1CustomerTaxIDUnavailableEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.tax_id.unavailable", callback)
+}
+
+// OnV1CustomerTaxIDUnverified registers a callback to handle notifications about the "v1.customer.tax_id.unverified" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerTaxIDUnverified(callback func(ctx context.Context, notif *V1CustomerTaxIDUnverifiedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.tax_id.unverified", callback)
+}
+
 // OnV1CustomerTaxIDUpdated registers a callback to handle notifications about the "v1.customer.tax_id.updated" event.
 func (h *eventNotificationHandlerBase) OnV1CustomerTaxIDUpdated(callback func(ctx context.Context, notif *V1CustomerTaxIDUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.customer.tax_id.updated", callback)
+}
+
+// OnV1CustomerTaxIDVerified registers a callback to handle notifications about the "v1.customer.tax_id.verified" event.
+func (h *eventNotificationHandlerBase) OnV1CustomerTaxIDVerified(callback func(ctx context.Context, notif *V1CustomerTaxIDVerifiedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.customer.tax_id.verified", callback)
 }
 
 // OnV1CustomerUpdated registers a callback to handle notifications about the "v1.customer.updated" event.
@@ -954,14 +1285,24 @@ func (h *eventNotificationHandlerBase) OnV1InvoiceitemDiscountRemoved(callback f
 	return registerTypedHandler(h, "v1.invoiceitem.discount_removed", callback)
 }
 
+// OnV1IssuingAuthorizationClosed registers a callback to handle notifications about the "v1.issuing_authorization.closed" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingAuthorizationClosed(callback func(ctx context.Context, notif *V1IssuingAuthorizationClosedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_authorization.closed", callback)
+}
+
 // OnV1IssuingAuthorizationCreated registers a callback to handle notifications about the "v1.issuing_authorization.created" event.
 func (h *eventNotificationHandlerBase) OnV1IssuingAuthorizationCreated(callback func(ctx context.Context, notif *V1IssuingAuthorizationCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.issuing_authorization.created", callback)
 }
 
-// OnV1IssuingAuthorizationRequest registers a callback to handle notifications about the "v1.issuing_authorization.request" event.
-func (h *eventNotificationHandlerBase) OnV1IssuingAuthorizationRequest(callback func(ctx context.Context, notif *V1IssuingAuthorizationRequestEventNotification, client *Client) error) error {
-	return registerTypedHandler(h, "v1.issuing_authorization.request", callback)
+// OnV1IssuingAuthorizationExpired registers a callback to handle notifications about the "v1.issuing_authorization.expired" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingAuthorizationExpired(callback func(ctx context.Context, notif *V1IssuingAuthorizationExpiredEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_authorization.expired", callback)
+}
+
+// OnV1IssuingAuthorizationReversed registers a callback to handle notifications about the "v1.issuing_authorization.reversed" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingAuthorizationReversed(callback func(ctx context.Context, notif *V1IssuingAuthorizationReversedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_authorization.reversed", callback)
 }
 
 // OnV1IssuingAuthorizationUpdated registers a callback to handle notifications about the "v1.issuing_authorization.updated" event.
@@ -969,9 +1310,77 @@ func (h *eventNotificationHandlerBase) OnV1IssuingAuthorizationUpdated(callback 
 	return registerTypedHandler(h, "v1.issuing_authorization.updated", callback)
 }
 
+// OnV1IssuingCardActivated registers a callback to handle notifications about the "v1.issuing_card.activated" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardActivated(callback func(ctx context.Context, notif *V1IssuingCardActivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_card.activated", callback)
+}
+
+// OnV1IssuingCardCanceled registers a callback to handle notifications about the "v1.issuing_card.canceled" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardCanceled(callback func(ctx context.Context, notif *V1IssuingCardCanceledEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_card.canceled", callback)
+}
+
+// OnV1IssuingCardCardDelivered registers a callback to handle notifications about the "v1.issuing_card.card_delivered" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardCardDelivered(callback func(ctx context.Context, notif *V1IssuingCardCardDeliveredEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_card.card_delivered", callback)
+}
+
+// OnV1IssuingCardCardDeliveryFailed registers a callback to handle notifications about the "v1.issuing_card.card_delivery_failed" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardCardDeliveryFailed(callback func(ctx context.Context, notif *V1IssuingCardCardDeliveryFailedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.issuing_card.card_delivery_failed", callback)
+}
+
+// OnV1IssuingCardCardReturned registers a callback to handle notifications about the "v1.issuing_card.card_returned" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardCardReturned(callback func(ctx context.Context, notif *V1IssuingCardCardReturnedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_card.card_returned", callback)
+}
+
+// OnV1IssuingCardCardShipped registers a callback to handle notifications about the "v1.issuing_card.card_shipped" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardCardShipped(callback func(ctx context.Context, notif *V1IssuingCardCardShippedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_card.card_shipped", callback)
+}
+
 // OnV1IssuingCardCreated registers a callback to handle notifications about the "v1.issuing_card.created" event.
 func (h *eventNotificationHandlerBase) OnV1IssuingCardCreated(callback func(ctx context.Context, notif *V1IssuingCardCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.issuing_card.created", callback)
+}
+
+// OnV1IssuingCardDeactivated registers a callback to handle notifications about the "v1.issuing_card.deactivated" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardDeactivated(callback func(ctx context.Context, notif *V1IssuingCardDeactivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_card.deactivated", callback)
+}
+
+// OnV1IssuingCardOfflinePINActive registers a callback to handle notifications about the "v1.issuing_card.offline_pin_active" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardOfflinePINActive(callback func(ctx context.Context, notif *V1IssuingCardOfflinePINActiveEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_card.offline_pin_active", callback)
+}
+
+// OnV1IssuingCardOfflinePINBlocked registers a callback to handle notifications about the "v1.issuing_card.offline_pin_blocked" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardOfflinePINBlocked(callback func(ctx context.Context, notif *V1IssuingCardOfflinePINBlockedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.issuing_card.offline_pin_blocked", callback)
+}
+
+// OnV1IssuingCardOfflinePINUpdating registers a callback to handle notifications about the "v1.issuing_card.offline_pin_updating" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardOfflinePINUpdating(callback func(ctx context.Context, notif *V1IssuingCardOfflinePINUpdatingEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.issuing_card.offline_pin_updating", callback)
+}
+
+// OnV1IssuingCardOnlinePINActive registers a callback to handle notifications about the "v1.issuing_card.online_pin_active" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardOnlinePINActive(callback func(ctx context.Context, notif *V1IssuingCardOnlinePINActiveEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_card.online_pin_active", callback)
+}
+
+// OnV1IssuingCardOnlinePINBlocked registers a callback to handle notifications about the "v1.issuing_card.online_pin_blocked" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardOnlinePINBlocked(callback func(ctx context.Context, notif *V1IssuingCardOnlinePINBlockedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_card.online_pin_blocked", callback)
+}
+
+// OnV1IssuingCardReplaced registers a callback to handle notifications about the "v1.issuing_card.replaced" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardReplaced(callback func(ctx context.Context, notif *V1IssuingCardReplacedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_card.replaced", callback)
 }
 
 // OnV1IssuingCardUpdated registers a callback to handle notifications about the "v1.issuing_card.updated" event.
@@ -979,9 +1388,42 @@ func (h *eventNotificationHandlerBase) OnV1IssuingCardUpdated(callback func(ctx 
 	return registerTypedHandler(h, "v1.issuing_card.updated", callback)
 }
 
+// OnV1IssuingCardholderActivated registers a callback to handle notifications about the "v1.issuing_cardholder.activated" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardholderActivated(callback func(ctx context.Context, notif *V1IssuingCardholderActivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_cardholder.activated", callback)
+}
+
+// OnV1IssuingCardholderBillingAddressChanged registers a callback to handle notifications about the "v1.issuing_cardholder.billing_address_changed" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardholderBillingAddressChanged(callback func(ctx context.Context, notif *V1IssuingCardholderBillingAddressChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.issuing_cardholder.billing_address_changed", callback)
+}
+
+// OnV1IssuingCardholderBlocked registers a callback to handle notifications about the "v1.issuing_cardholder.blocked" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardholderBlocked(callback func(ctx context.Context, notif *V1IssuingCardholderBlockedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_cardholder.blocked", callback)
+}
+
 // OnV1IssuingCardholderCreated registers a callback to handle notifications about the "v1.issuing_cardholder.created" event.
 func (h *eventNotificationHandlerBase) OnV1IssuingCardholderCreated(callback func(ctx context.Context, notif *V1IssuingCardholderCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.issuing_cardholder.created", callback)
+}
+
+// OnV1IssuingCardholderDeactivated registers a callback to handle notifications about the "v1.issuing_cardholder.deactivated" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardholderDeactivated(callback func(ctx context.Context, notif *V1IssuingCardholderDeactivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_cardholder.deactivated", callback)
+}
+
+// OnV1IssuingCardholderRequirementsChanged registers a callback to handle notifications about the "v1.issuing_cardholder.requirements_changed" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardholderRequirementsChanged(callback func(ctx context.Context, notif *V1IssuingCardholderRequirementsChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.issuing_cardholder.requirements_changed", callback)
+}
+
+// OnV1IssuingCardholderSpendingControlsChanged registers a callback to handle notifications about the "v1.issuing_cardholder.spending_controls_changed" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingCardholderSpendingControlsChanged(callback func(ctx context.Context, notif *V1IssuingCardholderSpendingControlsChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.issuing_cardholder.spending_controls_changed", callback)
 }
 
 // OnV1IssuingCardholderUpdated registers a callback to handle notifications about the "v1.issuing_cardholder.updated" event.
@@ -999,6 +1441,11 @@ func (h *eventNotificationHandlerBase) OnV1IssuingDisputeCreated(callback func(c
 	return registerTypedHandler(h, "v1.issuing_dispute.created", callback)
 }
 
+// OnV1IssuingDisputeExpired registers a callback to handle notifications about the "v1.issuing_dispute.expired" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingDisputeExpired(callback func(ctx context.Context, notif *V1IssuingDisputeExpiredEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_dispute.expired", callback)
+}
+
 // OnV1IssuingDisputeFundsReinstated registers a callback to handle notifications about the "v1.issuing_dispute.funds_reinstated" event.
 func (h *eventNotificationHandlerBase) OnV1IssuingDisputeFundsReinstated(callback func(ctx context.Context, notif *V1IssuingDisputeFundsReinstatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
@@ -1008,6 +1455,11 @@ func (h *eventNotificationHandlerBase) OnV1IssuingDisputeFundsReinstated(callbac
 // OnV1IssuingDisputeFundsRescinded registers a callback to handle notifications about the "v1.issuing_dispute.funds_rescinded" event.
 func (h *eventNotificationHandlerBase) OnV1IssuingDisputeFundsRescinded(callback func(ctx context.Context, notif *V1IssuingDisputeFundsRescindedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.issuing_dispute.funds_rescinded", callback)
+}
+
+// OnV1IssuingDisputeLost registers a callback to handle notifications about the "v1.issuing_dispute.lost" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingDisputeLost(callback func(ctx context.Context, notif *V1IssuingDisputeLostEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_dispute.lost", callback)
 }
 
 // OnV1IssuingDisputeSubmitted registers a callback to handle notifications about the "v1.issuing_dispute.submitted" event.
@@ -1020,10 +1472,21 @@ func (h *eventNotificationHandlerBase) OnV1IssuingDisputeUpdated(callback func(c
 	return registerTypedHandler(h, "v1.issuing_dispute.updated", callback)
 }
 
+// OnV1IssuingDisputeWon registers a callback to handle notifications about the "v1.issuing_dispute.won" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingDisputeWon(callback func(ctx context.Context, notif *V1IssuingDisputeWonEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_dispute.won", callback)
+}
+
 // OnV1IssuingPersonalizationDesignActivated registers a callback to handle notifications about the "v1.issuing_personalization_design.activated" event.
 func (h *eventNotificationHandlerBase) OnV1IssuingPersonalizationDesignActivated(callback func(ctx context.Context, notif *V1IssuingPersonalizationDesignActivatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
 		h, "v1.issuing_personalization_design.activated", callback)
+}
+
+// OnV1IssuingPersonalizationDesignCreated registers a callback to handle notifications about the "v1.issuing_personalization_design.created" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingPersonalizationDesignCreated(callback func(ctx context.Context, notif *V1IssuingPersonalizationDesignCreatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.issuing_personalization_design.created", callback)
 }
 
 // OnV1IssuingPersonalizationDesignDeactivated registers a callback to handle notifications about the "v1.issuing_personalization_design.deactivated" event.
@@ -1044,9 +1507,29 @@ func (h *eventNotificationHandlerBase) OnV1IssuingPersonalizationDesignUpdated(c
 		h, "v1.issuing_personalization_design.updated", callback)
 }
 
+// OnV1IssuingTokenActivated registers a callback to handle notifications about the "v1.issuing_token.activated" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingTokenActivated(callback func(ctx context.Context, notif *V1IssuingTokenActivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_token.activated", callback)
+}
+
 // OnV1IssuingTokenCreated registers a callback to handle notifications about the "v1.issuing_token.created" event.
 func (h *eventNotificationHandlerBase) OnV1IssuingTokenCreated(callback func(ctx context.Context, notif *V1IssuingTokenCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.issuing_token.created", callback)
+}
+
+// OnV1IssuingTokenDeleted registers a callback to handle notifications about the "v1.issuing_token.deleted" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingTokenDeleted(callback func(ctx context.Context, notif *V1IssuingTokenDeletedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_token.deleted", callback)
+}
+
+// OnV1IssuingTokenMigrated registers a callback to handle notifications about the "v1.issuing_token.migrated" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingTokenMigrated(callback func(ctx context.Context, notif *V1IssuingTokenMigratedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_token.migrated", callback)
+}
+
+// OnV1IssuingTokenSuspended registers a callback to handle notifications about the "v1.issuing_token.suspended" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingTokenSuspended(callback func(ctx context.Context, notif *V1IssuingTokenSuspendedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.issuing_token.suspended", callback)
 }
 
 // OnV1IssuingTokenUpdated registers a callback to handle notifications about the "v1.issuing_token.updated" event.
@@ -1057,6 +1540,12 @@ func (h *eventNotificationHandlerBase) OnV1IssuingTokenUpdated(callback func(ctx
 // OnV1IssuingTransactionCreated registers a callback to handle notifications about the "v1.issuing_transaction.created" event.
 func (h *eventNotificationHandlerBase) OnV1IssuingTransactionCreated(callback func(ctx context.Context, notif *V1IssuingTransactionCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.issuing_transaction.created", callback)
+}
+
+// OnV1IssuingTransactionDisputeLinked registers a callback to handle notifications about the "v1.issuing_transaction.dispute_linked" event.
+func (h *eventNotificationHandlerBase) OnV1IssuingTransactionDisputeLinked(callback func(ctx context.Context, notif *V1IssuingTransactionDisputeLinkedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.issuing_transaction.dispute_linked", callback)
 }
 
 // OnV1IssuingTransactionPurchaseDetailsReceiptUpdated registers a callback to handle notifications about the "v1.issuing_transaction.purchase_details_receipt_updated" event.
@@ -1070,9 +1559,96 @@ func (h *eventNotificationHandlerBase) OnV1IssuingTransactionUpdated(callback fu
 	return registerTypedHandler(h, "v1.issuing_transaction.updated", callback)
 }
 
+// OnV1MandateActive registers a callback to handle notifications about the "v1.mandate.active" event.
+func (h *eventNotificationHandlerBase) OnV1MandateActive(callback func(ctx context.Context, notif *V1MandateActiveEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.mandate.active", callback)
+}
+
+// OnV1MandateInactive registers a callback to handle notifications about the "v1.mandate.inactive" event.
+func (h *eventNotificationHandlerBase) OnV1MandateInactive(callback func(ctx context.Context, notif *V1MandateInactiveEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.mandate.inactive", callback)
+}
+
+// OnV1MandatePending registers a callback to handle notifications about the "v1.mandate.pending" event.
+func (h *eventNotificationHandlerBase) OnV1MandatePending(callback func(ctx context.Context, notif *V1MandatePendingEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.mandate.pending", callback)
+}
+
 // OnV1MandateUpdated registers a callback to handle notifications about the "v1.mandate.updated" event.
 func (h *eventNotificationHandlerBase) OnV1MandateUpdated(callback func(ctx context.Context, notif *V1MandateUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.mandate.updated", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryAnomalousGuaranteed registers a callback to handle notifications about the "v1.payment_attempt_record_entry.anomalous_guaranteed" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryAnomalousGuaranteed(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.anomalous_guaranteed", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryAuthenticated registers a callback to handle notifications about the "v1.payment_attempt_record_entry.authenticated" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryAuthenticated(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryAuthenticatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.authenticated", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryAuthorized registers a callback to handle notifications about the "v1.payment_attempt_record_entry.authorized" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryAuthorized(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryAuthorizedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.authorized", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryCanceled registers a callback to handle notifications about the "v1.payment_attempt_record_entry.canceled" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryCanceled(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryCanceledEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.canceled", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryCaptureInitiated registers a callback to handle notifications about the "v1.payment_attempt_record_entry.capture_initiated" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryCaptureInitiated(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.capture_initiated", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryCaptureSettled registers a callback to handle notifications about the "v1.payment_attempt_record_entry.capture_settled" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryCaptureSettled(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryCaptureSettledEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.capture_settled", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryFailed registers a callback to handle notifications about the "v1.payment_attempt_record_entry.failed" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryFailed(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryFailedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.failed", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryGuaranteed registers a callback to handle notifications about the "v1.payment_attempt_record_entry.guaranteed" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryGuaranteed(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryGuaranteedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.guaranteed", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryInitiated registers a callback to handle notifications about the "v1.payment_attempt_record_entry.initiated" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryInitiated(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryInitiatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.initiated", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryRefundFailed registers a callback to handle notifications about the "v1.payment_attempt_record_entry.refund_failed" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryRefundFailed(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryRefundFailedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.refund_failed", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryRefundInitiated registers a callback to handle notifications about the "v1.payment_attempt_record_entry.refund_initiated" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryRefundInitiated(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryRefundInitiatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.refund_initiated", callback)
+}
+
+// OnV1PaymentAttemptRecordEntryRefunded registers a callback to handle notifications about the "v1.payment_attempt_record_entry.refunded" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentAttemptRecordEntryRefunded(callback func(ctx context.Context, notif *V1PaymentAttemptRecordEntryRefundedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_attempt_record_entry.refunded", callback)
 }
 
 // OnV1PaymentIntentAmountCapturableUpdated registers a callback to handle notifications about the "v1.payment_intent.amount_capturable_updated" event.
@@ -1111,9 +1687,25 @@ func (h *eventNotificationHandlerBase) OnV1PaymentIntentRequiresAction(callback 
 	return registerTypedHandler(h, "v1.payment_intent.requires_action", callback)
 }
 
+// OnV1PaymentIntentRequiresCapture registers a callback to handle notifications about the "v1.payment_intent.requires_capture" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentIntentRequiresCapture(callback func(ctx context.Context, notif *V1PaymentIntentRequiresCaptureEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.payment_intent.requires_capture", callback)
+}
+
+// OnV1PaymentIntentRequiresReauthorization registers a callback to handle notifications about the "v1.payment_intent.requires_reauthorization" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentIntentRequiresReauthorization(callback func(ctx context.Context, notif *V1PaymentIntentRequiresReauthorizationEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_intent.requires_reauthorization", callback)
+}
+
 // OnV1PaymentIntentSucceeded registers a callback to handle notifications about the "v1.payment_intent.succeeded" event.
 func (h *eventNotificationHandlerBase) OnV1PaymentIntentSucceeded(callback func(ctx context.Context, notif *V1PaymentIntentSucceededEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.payment_intent.succeeded", callback)
+}
+
+// OnV1PaymentLinkActivated registers a callback to handle notifications about the "v1.payment_link.activated" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentLinkActivated(callback func(ctx context.Context, notif *V1PaymentLinkActivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.payment_link.activated", callback)
 }
 
 // OnV1PaymentLinkCreated registers a callback to handle notifications about the "v1.payment_link.created" event.
@@ -1121,9 +1713,20 @@ func (h *eventNotificationHandlerBase) OnV1PaymentLinkCreated(callback func(ctx 
 	return registerTypedHandler(h, "v1.payment_link.created", callback)
 }
 
+// OnV1PaymentLinkDeactivated registers a callback to handle notifications about the "v1.payment_link.deactivated" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentLinkDeactivated(callback func(ctx context.Context, notif *V1PaymentLinkDeactivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.payment_link.deactivated", callback)
+}
+
 // OnV1PaymentLinkUpdated registers a callback to handle notifications about the "v1.payment_link.updated" event.
 func (h *eventNotificationHandlerBase) OnV1PaymentLinkUpdated(callback func(ctx context.Context, notif *V1PaymentLinkUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.payment_link.updated", callback)
+}
+
+// OnV1PaymentMethodAllowRedisplayChanged registers a callback to handle notifications about the "v1.payment_method.allow_redisplay_changed" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentMethodAllowRedisplayChanged(callback func(ctx context.Context, notif *V1PaymentMethodAllowRedisplayChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.payment_method.allow_redisplay_changed", callback)
 }
 
 // OnV1PaymentMethodAttached registers a callback to handle notifications about the "v1.payment_method.attached" event.
@@ -1135,6 +1738,11 @@ func (h *eventNotificationHandlerBase) OnV1PaymentMethodAttached(callback func(c
 func (h *eventNotificationHandlerBase) OnV1PaymentMethodAutomaticallyUpdated(callback func(ctx context.Context, notif *V1PaymentMethodAutomaticallyUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
 		h, "v1.payment_method.automatically_updated", callback)
+}
+
+// OnV1PaymentMethodCreated registers a callback to handle notifications about the "v1.payment_method.created" event.
+func (h *eventNotificationHandlerBase) OnV1PaymentMethodCreated(callback func(ctx context.Context, notif *V1PaymentMethodCreatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.payment_method.created", callback)
 }
 
 // OnV1PaymentMethodDetached registers a callback to handle notifications about the "v1.payment_method.detached" event.
@@ -1162,6 +1770,11 @@ func (h *eventNotificationHandlerBase) OnV1PayoutFailed(callback func(ctx contex
 	return registerTypedHandler(h, "v1.payout.failed", callback)
 }
 
+// OnV1PayoutInTransit registers a callback to handle notifications about the "v1.payout.in_transit" event.
+func (h *eventNotificationHandlerBase) OnV1PayoutInTransit(callback func(ctx context.Context, notif *V1PayoutInTransitEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.payout.in_transit", callback)
+}
+
 // OnV1PayoutPaid registers a callback to handle notifications about the "v1.payout.paid" event.
 func (h *eventNotificationHandlerBase) OnV1PayoutPaid(callback func(ctx context.Context, notif *V1PayoutPaidEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.payout.paid", callback)
@@ -1177,6 +1790,11 @@ func (h *eventNotificationHandlerBase) OnV1PayoutUpdated(callback func(ctx conte
 	return registerTypedHandler(h, "v1.payout.updated", callback)
 }
 
+// OnV1PersonAddressChanged registers a callback to handle notifications about the "v1.person.address_changed" event.
+func (h *eventNotificationHandlerBase) OnV1PersonAddressChanged(callback func(ctx context.Context, notif *V1PersonAddressChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.person.address_changed", callback)
+}
+
 // OnV1PersonCreated registers a callback to handle notifications about the "v1.person.created" event.
 func (h *eventNotificationHandlerBase) OnV1PersonCreated(callback func(ctx context.Context, notif *V1PersonCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.person.created", callback)
@@ -1185,6 +1803,21 @@ func (h *eventNotificationHandlerBase) OnV1PersonCreated(callback func(ctx conte
 // OnV1PersonDeleted registers a callback to handle notifications about the "v1.person.deleted" event.
 func (h *eventNotificationHandlerBase) OnV1PersonDeleted(callback func(ctx context.Context, notif *V1PersonDeletedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.person.deleted", callback)
+}
+
+// OnV1PersonIDNumberChanged registers a callback to handle notifications about the "v1.person.id_number_changed" event.
+func (h *eventNotificationHandlerBase) OnV1PersonIDNumberChanged(callback func(ctx context.Context, notif *V1PersonIDNumberChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.person.id_number_changed", callback)
+}
+
+// OnV1PersonRelationshipChanged registers a callback to handle notifications about the "v1.person.relationship_changed" event.
+func (h *eventNotificationHandlerBase) OnV1PersonRelationshipChanged(callback func(ctx context.Context, notif *V1PersonRelationshipChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.person.relationship_changed", callback)
+}
+
+// OnV1PersonRequirementsChanged registers a callback to handle notifications about the "v1.person.requirements_changed" event.
+func (h *eventNotificationHandlerBase) OnV1PersonRequirementsChanged(callback func(ctx context.Context, notif *V1PersonRequirementsChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.person.requirements_changed", callback)
 }
 
 // OnV1PersonUpdated registers a callback to handle notifications about the "v1.person.updated" event.
@@ -1312,6 +1945,12 @@ func (h *eventNotificationHandlerBase) OnV1QuoteFinalized(callback func(ctx cont
 	return registerTypedHandler(h, "v1.quote.finalized", callback)
 }
 
+// OnV1RadarEarlyFraudWarningActionableChanged registers a callback to handle notifications about the "v1.radar.early_fraud_warning.actionable_changed" event.
+func (h *eventNotificationHandlerBase) OnV1RadarEarlyFraudWarningActionableChanged(callback func(ctx context.Context, notif *V1RadarEarlyFraudWarningActionableChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.radar.early_fraud_warning.actionable_changed", callback)
+}
+
 // OnV1RadarEarlyFraudWarningCreated registers a callback to handle notifications about the "v1.radar.early_fraud_warning.created" event.
 func (h *eventNotificationHandlerBase) OnV1RadarEarlyFraudWarningCreated(callback func(ctx context.Context, notif *V1RadarEarlyFraudWarningCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
@@ -1324,6 +1963,11 @@ func (h *eventNotificationHandlerBase) OnV1RadarEarlyFraudWarningUpdated(callbac
 		h, "v1.radar.early_fraud_warning.updated", callback)
 }
 
+// OnV1RefundCanceled registers a callback to handle notifications about the "v1.refund.canceled" event.
+func (h *eventNotificationHandlerBase) OnV1RefundCanceled(callback func(ctx context.Context, notif *V1RefundCanceledEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.refund.canceled", callback)
+}
+
 // OnV1RefundCreated registers a callback to handle notifications about the "v1.refund.created" event.
 func (h *eventNotificationHandlerBase) OnV1RefundCreated(callback func(ctx context.Context, notif *V1RefundCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.refund.created", callback)
@@ -1334,9 +1978,46 @@ func (h *eventNotificationHandlerBase) OnV1RefundFailed(callback func(ctx contex
 	return registerTypedHandler(h, "v1.refund.failed", callback)
 }
 
+// OnV1RefundPending registers a callback to handle notifications about the "v1.refund.pending" event.
+func (h *eventNotificationHandlerBase) OnV1RefundPending(callback func(ctx context.Context, notif *V1RefundPendingEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.refund.pending", callback)
+}
+
+// OnV1RefundRequiresAction registers a callback to handle notifications about the "v1.refund.requires_action" event.
+func (h *eventNotificationHandlerBase) OnV1RefundRequiresAction(callback func(ctx context.Context, notif *V1RefundRequiresActionEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.refund.requires_action", callback)
+}
+
+// OnV1RefundSucceeded registers a callback to handle notifications about the "v1.refund.succeeded" event.
+func (h *eventNotificationHandlerBase) OnV1RefundSucceeded(callback func(ctx context.Context, notif *V1RefundSucceededEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.refund.succeeded", callback)
+}
+
 // OnV1RefundUpdated registers a callback to handle notifications about the "v1.refund.updated" event.
 func (h *eventNotificationHandlerBase) OnV1RefundUpdated(callback func(ctx context.Context, notif *V1RefundUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.refund.updated", callback)
+}
+
+// OnV1ReportingReportTypeDataAvailable registers a callback to handle notifications about the "v1.reporting.report_type.data_available" event.
+func (h *eventNotificationHandlerBase) OnV1ReportingReportTypeDataAvailable(callback func(ctx context.Context, notif *V1ReportingReportTypeDataAvailableEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.reporting.report_type.data_available", callback)
+}
+
+// OnV1ReserveHoldReleaseScheduleChanged registers a callback to handle notifications about the "v1.reserve.hold.release_schedule_changed" event.
+func (h *eventNotificationHandlerBase) OnV1ReserveHoldReleaseScheduleChanged(callback func(ctx context.Context, notif *V1ReserveHoldReleaseScheduleChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.reserve.hold.release_schedule_changed", callback)
+}
+
+// OnV1ReservePlanPercentChanged registers a callback to handle notifications about the "v1.reserve.plan.percent_changed" event.
+func (h *eventNotificationHandlerBase) OnV1ReservePlanPercentChanged(callback func(ctx context.Context, notif *V1ReservePlanPercentChangedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.reserve.plan.percent_changed", callback)
+}
+
+// OnV1ReviewApproved registers a callback to handle notifications about the "v1.review.approved" event.
+func (h *eventNotificationHandlerBase) OnV1ReviewApproved(callback func(ctx context.Context, notif *V1ReviewApprovedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.review.approved", callback)
 }
 
 // OnV1ReviewClosed registers a callback to handle notifications about the "v1.review.closed" event.
@@ -1359,9 +2040,26 @@ func (h *eventNotificationHandlerBase) OnV1SetupIntentCreated(callback func(ctx 
 	return registerTypedHandler(h, "v1.setup_intent.created", callback)
 }
 
+// OnV1SetupIntentProcessing registers a callback to handle notifications about the "v1.setup_intent.processing" event.
+func (h *eventNotificationHandlerBase) OnV1SetupIntentProcessing(callback func(ctx context.Context, notif *V1SetupIntentProcessingEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.setup_intent.processing", callback)
+}
+
 // OnV1SetupIntentRequiresAction registers a callback to handle notifications about the "v1.setup_intent.requires_action" event.
 func (h *eventNotificationHandlerBase) OnV1SetupIntentRequiresAction(callback func(ctx context.Context, notif *V1SetupIntentRequiresActionEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.setup_intent.requires_action", callback)
+}
+
+// OnV1SetupIntentRequiresConfirmation registers a callback to handle notifications about the "v1.setup_intent.requires_confirmation" event.
+func (h *eventNotificationHandlerBase) OnV1SetupIntentRequiresConfirmation(callback func(ctx context.Context, notif *V1SetupIntentRequiresConfirmationEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.setup_intent.requires_confirmation", callback)
+}
+
+// OnV1SetupIntentRequiresPaymentMethod registers a callback to handle notifications about the "v1.setup_intent.requires_payment_method" event.
+func (h *eventNotificationHandlerBase) OnV1SetupIntentRequiresPaymentMethod(callback func(ctx context.Context, notif *V1SetupIntentRequiresPaymentMethodEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.setup_intent.requires_payment_method", callback)
 }
 
 // OnV1SetupIntentSetupFailed registers a callback to handle notifications about the "v1.setup_intent.setup_failed" event.
@@ -1390,15 +2088,57 @@ func (h *eventNotificationHandlerBase) OnV1SourceChargeable(callback func(ctx co
 	return registerTypedHandler(h, "v1.source.chargeable", callback)
 }
 
+// OnV1SourceConsumed registers a callback to handle notifications about the "v1.source.consumed" event.
+func (h *eventNotificationHandlerBase) OnV1SourceConsumed(callback func(ctx context.Context, notif *V1SourceConsumedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.source.consumed", callback)
+}
+
 // OnV1SourceFailed registers a callback to handle notifications about the "v1.source.failed" event.
 func (h *eventNotificationHandlerBase) OnV1SourceFailed(callback func(ctx context.Context, notif *V1SourceFailedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.source.failed", callback)
+}
+
+// OnV1SourceMandateNotificationPending registers a callback to handle notifications about the "v1.source.mandate_notification.pending" event.
+func (h *eventNotificationHandlerBase) OnV1SourceMandateNotificationPending(callback func(ctx context.Context, notif *V1SourceMandateNotificationPendingEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.source.mandate_notification.pending", callback)
+}
+
+// OnV1SourceMandateNotificationSubmitted registers a callback to handle notifications about the "v1.source.mandate_notification.submitted" event.
+func (h *eventNotificationHandlerBase) OnV1SourceMandateNotificationSubmitted(callback func(ctx context.Context, notif *V1SourceMandateNotificationSubmittedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.source.mandate_notification.submitted", callback)
+}
+
+// OnV1SourceMandateRevoked registers a callback to handle notifications about the "v1.source.mandate_revoked" event.
+func (h *eventNotificationHandlerBase) OnV1SourceMandateRevoked(callback func(ctx context.Context, notif *V1SourceMandateRevokedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.source.mandate_revoked", callback)
+}
+
+// OnV1SourcePending registers a callback to handle notifications about the "v1.source.pending" event.
+func (h *eventNotificationHandlerBase) OnV1SourcePending(callback func(ctx context.Context, notif *V1SourcePendingEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.source.pending", callback)
 }
 
 // OnV1SourceRefundAttributesRequired registers a callback to handle notifications about the "v1.source.refund_attributes_required" event.
 func (h *eventNotificationHandlerBase) OnV1SourceRefundAttributesRequired(callback func(ctx context.Context, notif *V1SourceRefundAttributesRequiredEventNotification, client *Client) error) error {
 	return registerTypedHandler(
 		h, "v1.source.refund_attributes_required", callback)
+}
+
+// OnV1SourceTransactionFailed registers a callback to handle notifications about the "v1.source.transaction.failed" event.
+func (h *eventNotificationHandlerBase) OnV1SourceTransactionFailed(callback func(ctx context.Context, notif *V1SourceTransactionFailedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.source.transaction.failed", callback)
+}
+
+// OnV1SourceTransactionPending registers a callback to handle notifications about the "v1.source.transaction.pending" event.
+func (h *eventNotificationHandlerBase) OnV1SourceTransactionPending(callback func(ctx context.Context, notif *V1SourceTransactionPendingEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.source.transaction.pending", callback)
+}
+
+// OnV1SourceTransactionSucceeded registers a callback to handle notifications about the "v1.source.transaction.succeeded" event.
+func (h *eventNotificationHandlerBase) OnV1SourceTransactionSucceeded(callback func(ctx context.Context, notif *V1SourceTransactionSucceededEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.source.transaction.succeeded", callback)
 }
 
 // OnV1SubscriptionScheduleAborted registers a callback to handle notifications about the "v1.subscription_schedule.aborted" event.
@@ -1450,6 +2190,12 @@ func (h *eventNotificationHandlerBase) OnV1SubscriptionSchedulePhaseRemoved(call
 		h, "v1.subscription_schedule.phase_removed", callback)
 }
 
+// OnV1SubscriptionSchedulePhaseStarted registers a callback to handle notifications about the "v1.subscription_schedule.phase_started" event.
+func (h *eventNotificationHandlerBase) OnV1SubscriptionSchedulePhaseStarted(callback func(ctx context.Context, notif *V1SubscriptionSchedulePhaseStartedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.subscription_schedule.phase_started", callback)
+}
+
 // OnV1SubscriptionSchedulePhaseTrialEndChanged registers a callback to handle notifications about the "v1.subscription_schedule.phase_trial_end_changed" event.
 func (h *eventNotificationHandlerBase) OnV1SubscriptionSchedulePhaseTrialEndChanged(callback func(ctx context.Context, notif *V1SubscriptionSchedulePhaseTrialEndChangedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
@@ -1466,14 +2212,34 @@ func (h *eventNotificationHandlerBase) OnV1SubscriptionScheduleUpdated(callback 
 	return registerTypedHandler(h, "v1.subscription_schedule.updated", callback)
 }
 
+// OnV1TaxSettingsActive registers a callback to handle notifications about the "v1.tax.settings.active" event.
+func (h *eventNotificationHandlerBase) OnV1TaxSettingsActive(callback func(ctx context.Context, notif *V1TaxSettingsActiveEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.tax.settings.active", callback)
+}
+
+// OnV1TaxSettingsPending registers a callback to handle notifications about the "v1.tax.settings.pending" event.
+func (h *eventNotificationHandlerBase) OnV1TaxSettingsPending(callback func(ctx context.Context, notif *V1TaxSettingsPendingEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.tax.settings.pending", callback)
+}
+
 // OnV1TaxSettingsUpdated registers a callback to handle notifications about the "v1.tax.settings.updated" event.
 func (h *eventNotificationHandlerBase) OnV1TaxSettingsUpdated(callback func(ctx context.Context, notif *V1TaxSettingsUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.tax.settings.updated", callback)
 }
 
+// OnV1TaxRateActivated registers a callback to handle notifications about the "v1.tax_rate.activated" event.
+func (h *eventNotificationHandlerBase) OnV1TaxRateActivated(callback func(ctx context.Context, notif *V1TaxRateActivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.tax_rate.activated", callback)
+}
+
 // OnV1TaxRateCreated registers a callback to handle notifications about the "v1.tax_rate.created" event.
 func (h *eventNotificationHandlerBase) OnV1TaxRateCreated(callback func(ctx context.Context, notif *V1TaxRateCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.tax_rate.created", callback)
+}
+
+// OnV1TaxRateDeactivated registers a callback to handle notifications about the "v1.tax_rate.deactivated" event.
+func (h *eventNotificationHandlerBase) OnV1TaxRateDeactivated(callback func(ctx context.Context, notif *V1TaxRateDeactivatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.tax_rate.deactivated", callback)
 }
 
 // OnV1TaxRateUpdated registers a callback to handle notifications about the "v1.tax_rate.updated" event.
@@ -1564,6 +2330,17 @@ func (h *eventNotificationHandlerBase) OnV1TransferUpdated(callback func(ctx con
 	return registerTypedHandler(h, "v1.transfer.updated", callback)
 }
 
+// OnV1TreasuryReceivedDebitFailed registers a callback to handle notifications about the "v1.treasury.received_debit.failed" event.
+func (h *eventNotificationHandlerBase) OnV1TreasuryReceivedDebitFailed(callback func(ctx context.Context, notif *V1TreasuryReceivedDebitFailedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.treasury.received_debit.failed", callback)
+}
+
+// OnV1TreasuryReceivedDebitSucceeded registers a callback to handle notifications about the "v1.treasury.received_debit.succeeded" event.
+func (h *eventNotificationHandlerBase) OnV1TreasuryReceivedDebitSucceeded(callback func(ctx context.Context, notif *V1TreasuryReceivedDebitSucceededEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v1.treasury.received_debit.succeeded", callback)
+}
+
 // OnV2CommerceProductCatalogImportsFailed registers a callback to handle notifications about the "v2.commerce.product_catalog.imports.failed" event.
 func (h *eventNotificationHandlerBase) OnV2CommerceProductCatalogImportsFailed(callback func(ctx context.Context, notif *V2CommerceProductCatalogImportsFailedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
@@ -1593,9 +2370,19 @@ func (h *eventNotificationHandlerBase) OnV2CoreAccountClosed(callback func(ctx c
 	return registerTypedHandler(h, "v2.core.account.closed", callback)
 }
 
+// OnV2CoreAccountConnected registers a callback to handle notifications about the "v2.core.account.connected" event.
+func (h *eventNotificationHandlerBase) OnV2CoreAccountConnected(callback func(ctx context.Context, notif *V2CoreAccountConnectedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v2.core.account.connected", callback)
+}
+
 // OnV2CoreAccountCreated registers a callback to handle notifications about the "v2.core.account.created" event.
 func (h *eventNotificationHandlerBase) OnV2CoreAccountCreated(callback func(ctx context.Context, notif *V2CoreAccountCreatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v2.core.account.created", callback)
+}
+
+// OnV2CoreAccountDisconnected registers a callback to handle notifications about the "v2.core.account.disconnected" event.
+func (h *eventNotificationHandlerBase) OnV2CoreAccountDisconnected(callback func(ctx context.Context, notif *V2CoreAccountDisconnectedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v2.core.account.disconnected", callback)
 }
 
 // OnV2CoreAccountUpdated registers a callback to handle notifications about the "v2.core.account.updated" event.
@@ -1919,6 +2706,24 @@ func (h *eventNotificationHandlerBase) OnV2MoneyManagementTransactionCreated(cal
 func (h *eventNotificationHandlerBase) OnV2MoneyManagementTransactionUpdated(callback func(ctx context.Context, notif *V2MoneyManagementTransactionUpdatedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
 		h, "v2.money_management.transaction.updated", callback)
+}
+
+// OnV2SignalsAccountEvaluationComplete registers a callback to handle notifications about the "v2.signals.account_evaluation.complete" event.
+func (h *eventNotificationHandlerBase) OnV2SignalsAccountEvaluationComplete(callback func(ctx context.Context, notif *V2SignalsAccountEvaluationCompleteEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.signals.account_evaluation.complete", callback)
+}
+
+// OnV2SignalsAccountSignalFraudulentMerchantReady registers a callback to handle notifications about the "v2.signals.account_signal.fraudulent_merchant_ready" event.
+func (h *eventNotificationHandlerBase) OnV2SignalsAccountSignalFraudulentMerchantReady(callback func(ctx context.Context, notif *V2SignalsAccountSignalFraudulentMerchantReadyEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.signals.account_signal.fraudulent_merchant_ready", callback)
+}
+
+// OnV2SignalsAccountSignalFraudulentWebsiteReady registers a callback to handle notifications about the "v2.signals.account_signal.fraudulent_website_ready" event.
+func (h *eventNotificationHandlerBase) OnV2SignalsAccountSignalFraudulentWebsiteReady(callback func(ctx context.Context, notif *V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.signals.account_signal.fraudulent_website_ready", callback)
 }
 
 // event-handler-methods: The end of the section generated from our OpenAPI spec

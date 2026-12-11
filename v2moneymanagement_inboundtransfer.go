@@ -48,7 +48,7 @@ const (
 type V2MoneyManagementInboundTransferFromPaymentMethod struct {
 	// The type of PaymentMethod used to create the InboundTransfer. Clients should tolerate future values.
 	Type string `json:"type"`
-	// The destination US bank account identifier. eg "usba_***".
+	// The ID of the US bank account credential debited for this InboundTransfer, for example `usba_...`.
 	USBankAccount string `json:"us_bank_account,omitempty"`
 }
 
@@ -127,6 +127,8 @@ type V2MoneyManagementInboundTransfer struct {
 	ID string `json:"id"`
 	// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
 	Livemode bool `json:"livemode"`
+	// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+	Metadata map[string]string `json:"metadata,omitempty"`
 	// String representing the object's type. Objects of the same type share the same value of the object field.
 	Object string `json:"object"`
 	// A nested object containing information about the destination of the InboundTransfer.

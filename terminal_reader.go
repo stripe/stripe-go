@@ -97,6 +97,21 @@ const (
 	TerminalReaderActionTypeSetReaderDisplay     TerminalReaderActionType = "set_reader_display"
 )
 
+// The result of the update
+type TerminalReaderDeploymentDetailsCompletionStatus string
+
+// List of values that TerminalReaderDeploymentDetailsCompletionStatus can take
+const (
+	TerminalReaderDeploymentDetailsCompletionStatusDeferredBatteryInsufficient TerminalReaderDeploymentDetailsCompletionStatus = "deferred_battery_insufficient"
+	TerminalReaderDeploymentDetailsCompletionStatusDeferredUser                TerminalReaderDeploymentDetailsCompletionStatus = "deferred_user"
+	TerminalReaderDeploymentDetailsCompletionStatusFailedDownload              TerminalReaderDeploymentDetailsCompletionStatus = "failed_download"
+	TerminalReaderDeploymentDetailsCompletionStatusFailedInstall               TerminalReaderDeploymentDetailsCompletionStatus = "failed_install"
+	TerminalReaderDeploymentDetailsCompletionStatusFailedUnknown               TerminalReaderDeploymentDetailsCompletionStatus = "failed_unknown"
+	TerminalReaderDeploymentDetailsCompletionStatusPending                     TerminalReaderDeploymentDetailsCompletionStatus = "pending"
+	TerminalReaderDeploymentDetailsCompletionStatusServed                      TerminalReaderDeploymentDetailsCompletionStatus = "served"
+	TerminalReaderDeploymentDetailsCompletionStatusSuccess                     TerminalReaderDeploymentDetailsCompletionStatus = "success"
+)
+
 // Device type of the reader.
 type TerminalReaderDeviceType string
 
@@ -182,9 +197,19 @@ func (p *TerminalReaderParams) AddMetadata(key string, value string) {
 	p.Metadata[key] = value
 }
 
+// Filters readers by deployment details
+type TerminalReaderListDeploymentDetailsParams struct {
+	// Filters readers by deployment completion status
+	CompletionStatuses []*string `form:"completion_statuses" json:"completion_statuses"`
+}
+
 // Returns a list of Reader objects.
 type TerminalReaderListParams struct {
 	ListParams `form:"*"`
+	// Filters readers by deployment details
+	DeploymentDetails *TerminalReaderListDeploymentDetailsParams `form:"deployment_details" json:"deployment_details,omitempty"`
+	// Filters readers by device deploy group
+	DeviceDeployGroup *string `form:"device_deploy_group" json:"device_deploy_group,omitempty"`
 	// Filters readers by device type
 	DeviceType *string `form:"device_type" json:"device_type,omitempty"`
 	// Specifies which fields in the response should be expanded.
@@ -886,6 +911,22 @@ type TerminalReaderAction struct {
 	Type TerminalReaderActionType `json:"type"`
 }
 
+// Details about the last deployment for this Reader.
+type TerminalReaderDeploymentDetails struct {
+	// The result of the update
+	CompletionStatus TerminalReaderDeploymentDetailsCompletionStatus `json:"completion_status"`
+	// The DeployPlan this reader most recently checked for updates against
+	LatestDeployPlan string `json:"latest_deploy_plan"`
+}
+
+// A description of software versions on this reader.
+type TerminalReaderSoftware struct {
+	// list of installed android apks on this reader
+	DeviceAssetVersions []*TerminalDeviceAssetVersion `json:"device_asset_versions,omitempty"`
+	// A description of software versions on this reader
+	Version string `json:"version"`
+}
+
 // A Reader represents a physical device for accepting payment details.
 //
 // Related guide: [Connecting to a reader](https://docs.stripe.com/terminal/payments/connect-reader)
@@ -894,6 +935,10 @@ type TerminalReader struct {
 	// The most recent action performed by the reader.
 	Action  *TerminalReaderAction `json:"action"`
 	Deleted bool                  `json:"deleted,omitempty"`
+	// Details about the last deployment for this Reader.
+	DeploymentDetails *TerminalReaderDeploymentDetails `json:"deployment_details"`
+	// The DeviceDeployGroup which this reader belongs to.
+	DeviceDeployGroup *TerminalDeviceDeployGroup `json:"device_deploy_group"`
 	// The current software version of the reader.
 	DeviceSwVersion string `json:"device_sw_version"`
 	// Device type of the reader.
@@ -904,9 +949,11 @@ type TerminalReader struct {
 	IPAddress string `json:"ip_address"`
 	// Custom label given to the reader for easier identification.
 	Label string `json:"label"`
+	// The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+	LastReportedAt int64 `json:"last_reported_at"`
 	// The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
 	LastSeenAt int64 `json:"last_seen_at"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The location identifier of the reader.
 	Location *TerminalLocation `json:"location"`
@@ -916,6 +963,8 @@ type TerminalReader struct {
 	Object string `json:"object"`
 	// Serial number of the reader.
 	SerialNumber string `json:"serial_number"`
+	// A description of software versions on this reader.
+	Software *TerminalReaderSoftware `json:"software"`
 	// The networking status of the reader. This value is `null` for mobile readers. We do not recommend using this field in flows that may block taking payments.
 	Status TerminalReaderStatus `json:"status"`
 }

@@ -33,13 +33,13 @@ func (p *BillingMeterEventSummaryListParams) AddExpand(f string) {
 //
 // Note: Meters events are aggregated asynchronously so the meter event summaries provide an eventually consistent view of the reported usage.
 type BillingMeterEventSummary struct {
-	// Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+	// Aggregated value of all the events within `start_time` (inclusive) and `end_time` (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.
 	AggregatedValue float64 `json:"aggregated_value"`
 	// End timestamp for this event summary (exclusive). Must be aligned with minute boundaries.
 	EndTime int64 `json:"end_time"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The meter associated with this event summary.
 	Meter string `json:"meter"`

@@ -41,7 +41,7 @@ func (c v2CoreVaultUSBankAccountService) Retrieve(ctx context.Context, id string
 	return usbankaccount, err
 }
 
-// Update a USBankAccount object. This is limited to supplying a previously empty routing_number field.
+// Update a USBankAccount object. This is limited to supplying a previously empty `routing_number` or `fedwire_routing_number` field.
 func (c v2CoreVaultUSBankAccountService) Update(ctx context.Context, id string, params *V2CoreVaultUSBankAccountUpdateParams) (*V2CoreVaultUSBankAccount, error) {
 	if params == nil {
 		params = &V2CoreVaultUSBankAccountUpdateParams{}

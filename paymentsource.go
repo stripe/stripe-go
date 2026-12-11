@@ -25,7 +25,8 @@ const (
 // List sources for a specified customer.
 type PaymentSourceListParams struct {
 	ListParams `form:"*"`
-	Customer   *string `form:"-"` // Included in URL
+	// The ID of the customer whose sources to list.
+	Customer *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// Filter sources according to a particular object type.

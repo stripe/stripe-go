@@ -237,6 +237,14 @@ type Client struct {
 	V1TerminalConfigurations *v1TerminalConfigurationService
 	// V1TerminalConnectionTokens is the service used to invoke /v1/terminal/connection_tokens APIs.
 	V1TerminalConnectionTokens *v1TerminalConnectionTokenService
+	// V1TerminalDeployPlans is the service used to invoke /v1/terminal/deploy_plans APIs.
+	V1TerminalDeployPlans *v1TerminalDeployPlanService
+	// V1TerminalDeviceAssets is the service used to invoke /v1/terminal/device_assets APIs.
+	V1TerminalDeviceAssets *v1TerminalDeviceAssetService
+	// V1TerminalDeviceAssetVersions is the service used to invoke /v1/terminal/device_asset_versions APIs.
+	V1TerminalDeviceAssetVersions *v1TerminalDeviceAssetVersionService
+	// V1TerminalDeviceDeployGroups is the service used to invoke /v1/terminal/device_deploy_groups APIs.
+	V1TerminalDeviceDeployGroups *v1TerminalDeviceDeployGroupService
 	// V1TerminalLocations is the service used to invoke /v1/terminal/locations APIs.
 	V1TerminalLocations *v1TerminalLocationService
 	// V1TerminalOnboardingLinks is the service used to invoke /v1/terminal/onboarding_links APIs.
@@ -361,6 +369,12 @@ type Client struct {
 	V2MoneyManagementTransactionEntries *v2MoneyManagementTransactionEntryService
 	// V2MoneyManagementTransactions is the service used to invoke /v2/money_management/transactions APIs.
 	V2MoneyManagementTransactions *v2MoneyManagementTransactionService
+	// V2SignalsAccountActivities is the service used to invoke /v2/signals/account_activities APIs.
+	V2SignalsAccountActivities *v2SignalsAccountActivityService
+	// V2SignalsAccountEvaluations is the service used to invoke /v2/signals/account_evaluations APIs.
+	V2SignalsAccountEvaluations *v2SignalsAccountEvaluationService
+	// V2SignalsAccountSignals is the service used to invoke /v2/signals/account_signals APIs.
+	V2SignalsAccountSignals *v2SignalsAccountSignalService
 	// V2TestHelpersMoneyManagements is the service used to invoke moneymanagement related APIs.
 	V2TestHelpersMoneyManagements *v2TestHelpersMoneyManagementService
 	// stripeClientStruct: The end of the section generated from our OpenAPI spec
@@ -517,6 +531,10 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V1TaxTransactions = &v1TaxTransactionService{B: backends.API, Key: key}
 	client.V1TerminalConfigurations = &v1TerminalConfigurationService{B: backends.API, Key: key}
 	client.V1TerminalConnectionTokens = &v1TerminalConnectionTokenService{B: backends.API, Key: key}
+	client.V1TerminalDeployPlans = &v1TerminalDeployPlanService{B: backends.API, Key: key}
+	client.V1TerminalDeviceAssets = &v1TerminalDeviceAssetService{B: backends.API, Key: key}
+	client.V1TerminalDeviceAssetVersions = &v1TerminalDeviceAssetVersionService{B: backends.API, Key: key}
+	client.V1TerminalDeviceDeployGroups = &v1TerminalDeviceDeployGroupService{B: backends.API, Key: key}
 	client.V1TerminalLocations = &v1TerminalLocationService{B: backends.API, Key: key}
 	client.V1TerminalOnboardingLinks = &v1TerminalOnboardingLinkService{B: backends.API, Key: key}
 	client.V1TerminalReaders = &v1TerminalReaderService{B: backends.API, Key: key}
@@ -579,6 +597,9 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2MoneyManagementTestHelpersFinancialAddresses = &v2MoneyManagementTestHelpersFinancialAddressService{B: backends.API, Key: key}
 	client.V2MoneyManagementTransactionEntries = &v2MoneyManagementTransactionEntryService{B: backends.API, Key: key}
 	client.V2MoneyManagementTransactions = &v2MoneyManagementTransactionService{B: backends.API, Key: key}
+	client.V2SignalsAccountActivities = &v2SignalsAccountActivityService{B: backends.API, Key: key}
+	client.V2SignalsAccountEvaluations = &v2SignalsAccountEvaluationService{B: backends.API, Key: key}
+	client.V2SignalsAccountSignals = &v2SignalsAccountSignalService{B: backends.API, Key: key}
 	client.V2TestHelpersMoneyManagements = &v2TestHelpersMoneyManagementService{B: backends.API, Key: key}
 	// stripeClientInit: The end of the section generated from our OpenAPI spec
 }
