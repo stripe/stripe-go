@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1InvoiceRenderingTemplateService is used to invoke /v1/invoice_rendering_templates APIs.
 type v1InvoiceRenderingTemplateService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1InvoiceRenderingTemplateService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1InvoiceRenderingTemplateService{...}")
 }
 
 // Retrieves an invoice rendering template with the given ID. It by default returns the latest version of the template. Optionally, specify a version to see previous versions.

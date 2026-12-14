@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1TreasuryReceivedCreditService is used to invoke /v1/treasury/received_credits APIs.
 type v1TreasuryReceivedCreditService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1TreasuryReceivedCreditService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1TreasuryReceivedCreditService{...}")
 }
 
 // Retrieves the details of an existing ReceivedCredit by passing the unique ReceivedCredit ID from the ReceivedCredit list.

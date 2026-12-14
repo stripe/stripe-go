@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1InvoiceItemService is used to invoke /v1/invoiceitems APIs.
 type v1InvoiceItemService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1InvoiceItemService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1InvoiceItemService{...}")
 }
 
 // Creates an item to be added to a draft invoice (up to 250 items per invoice). If no invoice is specified, the item will be on the next invoice created for the customer specified.

@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v1TestHelpersTreasuryReceivedCreditService is used to invoke /v1/treasury/received_credits APIs.
 type v1TestHelpersTreasuryReceivedCreditService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1TestHelpersTreasuryReceivedCreditService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersTreasuryReceivedCreditService{...}")
 }
 
 // Simulates a test ReceivedCredit initiated by a third party. In live mode, you can't directly create ReceivedCredit objects initiated by third parties.

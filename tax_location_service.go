@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1TaxLocationService is used to invoke /v1/tax/locations APIs.
 type v1TaxLocationService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1TaxLocationService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1TaxLocationService{...}")
 }
 
 // Create a tax location to use in calculating taxes for a service, ticket, or other type of product. The resulting object contains the ID, address, type, and description of the tax location.

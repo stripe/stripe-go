@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1RadarValueListItemService is used to invoke /v1/radar/value_list_items APIs.
 type v1RadarValueListItemService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1RadarValueListItemService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1RadarValueListItemService{...}")
 }
 
 // Creates a new ValueListItem object, which is added to the specified parent value list.

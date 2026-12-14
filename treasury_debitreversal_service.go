@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1TreasuryDebitReversalService is used to invoke /v1/treasury/debit_reversals APIs.
 type v1TreasuryDebitReversalService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1TreasuryDebitReversalService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1TreasuryDebitReversalService{...}")
 }
 
 // Reverses a ReceivedDebit and creates a DebitReversal object.

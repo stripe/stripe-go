@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v1TerminalOnboardingLinkService is used to invoke /v1/terminal/onboarding_links APIs.
 type v1TerminalOnboardingLinkService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1TerminalOnboardingLinkService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1TerminalOnboardingLinkService{...}")
 }
 
 // Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.

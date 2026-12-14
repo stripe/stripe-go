@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1TestHelpersTestClockService is used to invoke /v1/test_helpers/test_clocks APIs.
 type v1TestHelpersTestClockService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1TestHelpersTestClockService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersTestClockService{...}")
 }
 
 // Creates a new test clock that can be attached to new customers and quotes.

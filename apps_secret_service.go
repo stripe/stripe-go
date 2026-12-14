@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1AppsSecretService is used to invoke /v1/apps/secrets APIs.
 type v1AppsSecretService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1AppsSecretService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1AppsSecretService{...}")
 }
 
 // Create or replace a secret in the secret store.

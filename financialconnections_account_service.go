@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1FinancialConnectionsAccountService is used to invoke /v1/financial_connections/accounts APIs.
 type v1FinancialConnectionsAccountService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1FinancialConnectionsAccountService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1FinancialConnectionsAccountService{...}")
 }
 
 // Retrieves the details of a Financial Connections Account.

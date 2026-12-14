@@ -18,7 +18,12 @@ import (
 // Client is used to invoke /sources/:source_id/transactions APIs.
 type Client struct {
 	B   stripe.Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c Client) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "sourcetransaction.Client{...}")
 }
 
 // List source transactions for a given source.

@@ -17,7 +17,12 @@ import (
 // v1PaymentSourceService is used to invoke /v1/customers/{customer}/sources APIs.
 type v1PaymentSourceService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1PaymentSourceService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1PaymentSourceService{...}")
 }
 
 // When you create a new credit card, you must specify a customer or recipient on which to create it.

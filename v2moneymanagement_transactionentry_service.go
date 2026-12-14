@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2MoneyManagementTransactionEntryService is used to invoke transactionentry related APIs.
 type v2MoneyManagementTransactionEntryService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2MoneyManagementTransactionEntryService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2MoneyManagementTransactionEntryService{...}")
 }
 
 // Retrieves the details of a TransactionEntry by ID.

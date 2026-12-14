@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v1TestHelpersIssuingAuthorizationService is used to invoke /v1/issuing/authorizations APIs.
 type v1TestHelpersIssuingAuthorizationService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1TestHelpersIssuingAuthorizationService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersIssuingAuthorizationService{...}")
 }
 
 // Create a test-mode authorization.
