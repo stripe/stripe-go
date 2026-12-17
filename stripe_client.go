@@ -345,6 +345,14 @@ type Client struct {
 	V1TerminalConfigurations *v1TerminalConfigurationService
 	// V1TerminalConnectionTokens is the service used to invoke /v1/terminal/connection_tokens APIs.
 	V1TerminalConnectionTokens *v1TerminalConnectionTokenService
+	// V1TerminalDeployPlans is the service used to invoke /v1/terminal/deploy_plans APIs.
+	V1TerminalDeployPlans *v1TerminalDeployPlanService
+	// V1TerminalDeviceAssets is the service used to invoke /v1/terminal/device_assets APIs.
+	V1TerminalDeviceAssets *v1TerminalDeviceAssetService
+	// V1TerminalDeviceAssetVersions is the service used to invoke /v1/terminal/device_asset_versions APIs.
+	V1TerminalDeviceAssetVersions *v1TerminalDeviceAssetVersionService
+	// V1TerminalDeviceDeployGroups is the service used to invoke /v1/terminal/device_deploy_groups APIs.
+	V1TerminalDeviceDeployGroups *v1TerminalDeviceDeployGroupService
 	// V1TerminalLocations is the service used to invoke /v1/terminal/locations APIs.
 	V1TerminalLocations *v1TerminalLocationService
 	// V1TerminalOnboardingLinks is the service used to invoke /v1/terminal/onboarding_links APIs.
@@ -547,6 +555,10 @@ type Client struct {
 	V2DataReports *v2DataReportService
 	// V2DataSchemas is the service used to invoke /v2/data/schemas APIs.
 	V2DataSchemas *v2DataSchemaService
+	// V2ExtendExtensions is the service used to invoke /v2/extend/extensions APIs.
+	V2ExtendExtensions *v2ExtendExtensionService
+	// V2ExtendExtensionsVersions is the service used to invoke /v2/extend/extensions/{extension_id}/versions APIs.
+	V2ExtendExtensionsVersions *v2ExtendExtensionsVersionService
 	// V2ExtendObjectDefinitions is the service used to invoke /v2/extend/object_definitions APIs.
 	V2ExtendObjectDefinitions *v2ExtendObjectDefinitionService
 	// V2ExtendObjectDefinitionsVersions is the service used to invoke /v2/extend/object_definitions/{object_definition_id}/versions APIs.
@@ -891,6 +903,10 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V1TaxTransactions = &v1TaxTransactionService{B: backends.API, Key: key}
 	client.V1TerminalConfigurations = &v1TerminalConfigurationService{B: backends.API, Key: key}
 	client.V1TerminalConnectionTokens = &v1TerminalConnectionTokenService{B: backends.API, Key: key}
+	client.V1TerminalDeployPlans = &v1TerminalDeployPlanService{B: backends.API, Key: key}
+	client.V1TerminalDeviceAssets = &v1TerminalDeviceAssetService{B: backends.API, Key: key}
+	client.V1TerminalDeviceAssetVersions = &v1TerminalDeviceAssetVersionService{B: backends.API, Key: key}
+	client.V1TerminalDeviceDeployGroups = &v1TerminalDeviceDeployGroupService{B: backends.API, Key: key}
 	client.V1TerminalLocations = &v1TerminalLocationService{B: backends.API, Key: key}
 	client.V1TerminalOnboardingLinks = &v1TerminalOnboardingLinkService{B: backends.API, Key: key}
 	client.V1TerminalReaderCollectedData = &v1TerminalReaderCollectedDataService{B: backends.API, Key: key}
@@ -992,6 +1008,8 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2DataReportRuns = &v2DataReportRunService{B: backends.API, Key: key}
 	client.V2DataReports = &v2DataReportService{B: backends.API, Key: key}
 	client.V2DataSchemas = &v2DataSchemaService{B: backends.API, Key: key}
+	client.V2ExtendExtensions = &v2ExtendExtensionService{B: backends.API, Key: key}
+	client.V2ExtendExtensionsVersions = &v2ExtendExtensionsVersionService{B: backends.API, Key: key}
 	client.V2ExtendObjectDefinitions = &v2ExtendObjectDefinitionService{B: backends.API, Key: key}
 	client.V2ExtendObjectDefinitionsVersions = &v2ExtendObjectDefinitionsVersionService{B: backends.API, Key: key}
 	client.V2ExtendWorkflowRuns = &v2ExtendWorkflowRunService{B: backends.API, Key: key}

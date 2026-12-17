@@ -8,13 +8,14 @@ package stripe
 
 import "time"
 
-// Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+// Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
 type V2BillingBillSettingCalculationTaxType string
 
 // List of values that V2BillingBillSettingCalculationTaxType can take
 const (
 	V2BillingBillSettingCalculationTaxTypeAutomatic V2BillingBillSettingCalculationTaxType = "automatic"
 	V2BillingBillSettingCalculationTaxTypeManual    V2BillingBillSettingCalculationTaxType = "manual"
+	V2BillingBillSettingCalculationTaxTypeOff       V2BillingBillSettingCalculationTaxType = "off"
 )
 
 // The interval unit for the time until due.
@@ -30,7 +31,7 @@ const (
 
 // Settings for calculating tax.
 type V2BillingBillSettingCalculationTax struct {
-	// Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+	// Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
 	Type V2BillingBillSettingCalculationTaxType `json:"type"`
 }
 

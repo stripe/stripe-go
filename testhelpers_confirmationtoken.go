@@ -386,6 +386,8 @@ type TestHelpersConfirmationTokenPaymentMethodDataUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
 
 // If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
@@ -1030,6 +1032,8 @@ type TestHelpersConfirmationTokenCreatePaymentMethodDataUSBankAccountParams stru
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
 
 // If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.

@@ -24,7 +24,7 @@ const (
 	CryptoCustomerPaymentTokenTypeUSBankAccount CryptoCustomerPaymentTokenType = "us_bank_account"
 )
 
-// Account type: `checkings` or `savings`.
+// Account type: `checking` or `savings`.
 type CryptoCustomerPaymentTokenUSBankAccountAccountType string
 
 // List of values that CryptoCustomerPaymentTokenUSBankAccountAccountType can take
@@ -71,7 +71,7 @@ type CryptoCustomerPaymentTokenCard struct {
 
 // A `us_bank_account` PaymentToken, this hash contains details of the US bank account PaymentToken.
 type CryptoCustomerPaymentTokenUSBankAccount struct {
-	// Account type: `checkings` or `savings`.
+	// Account type: `checking` or `savings`.
 	AccountType CryptoCustomerPaymentTokenUSBankAccountAccountType `json:"account_type"`
 	// The name of the bank.
 	BankName string `json:"bank_name"`

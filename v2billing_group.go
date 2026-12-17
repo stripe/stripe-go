@@ -533,7 +533,7 @@ type V2BillingGroup struct {
 	// Set of key-value pairs that you can attach to an object for storing additional structured information.
 	Metadata map[string]string `json:"metadata,omitempty"`
 	// The date when the billing group will next create a consolidated invoice.
-	NextBillingDate time.Time `json:"next_billing_date"`
+	NextBillingDate time.Time `json:"next_billing_date,omitempty"`
 	// String representing the object's type. Objects of the same type share the same value of the object field.
 	Object string `json:"object"`
 	// The current status of the billing group.

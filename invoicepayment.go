@@ -91,7 +91,7 @@ type InvoicePaymentStatusTransitions struct {
 
 // Invoice Payments represent payments made against invoices. Invoice Payments can
 // be accessed in two ways:
-// 1. By expanding the `payments` field on the [Invoice](https://docs.stripe.com/api#invoice) resource.
+// 1. By expanding the `payments` field on the [Invoice](https://docs.stripe.com/api/invoices/object#invoice_object-payments) resource.
 // 2. By using the Invoice Payment retrieve and list endpoints.
 //
 // Invoice Payments include the mapping between payment objects, such as Payment Intent, and Invoices.

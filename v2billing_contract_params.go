@@ -11,286 +11,313 @@ import (
 	"time"
 )
 
-// List contracts.
+// Returns a list of your contracts, with the most recently created contracts first. To get the contracts of one
+// customer, pass the customer's ID in `customer`.
+// By default, the response doesn't contain the terms or billing settings of the contracts. To get them, pass `terms`
+// or `billing_settings` in the `include` parameter.
 type V2BillingContractListParams struct {
 	Params `form:"*"`
-	// Filter by customer id.
+	// Only return contracts for this customer, for example `cus_123`.
 	Customer *string `form:"customer" json:"customer,omitempty"`
-	// Additional fields to include in the response.
+	// Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+	// include them. For example, pass `include: ["terms"]` to get the terms.
 	Include []*string `form:"include" json:"include,omitempty"`
-	// The limit for the number of results per page.
+	// The maximum number of contracts to return on one page.
 	Limit *int64 `form:"limit" json:"limit,omitempty"`
 }
 
-// Configuration for determining the billing cycle anchor by calendar fields.
+// Calendar values for the anchor, for example `{day_of_month: 1}` to bill on the first day of each month. Required
+// when `type` is `config`.
 type V2BillingContractBillingCycleAnchorConfigParams struct {
-	// Day of month (1-31).
+	// The day of the month to bill on, from 1 to 31. In months with fewer days, Stripe bills on the last day of the
+	// month. For example, `31` bills on February 28 in a non-leap year.
 	DayOfMonth *int64 `form:"day_of_month" json:"day_of_month"`
-	// Hour of day in UTC (0-23).
+	// The hour of the day to bill at, from 0 to 23, in UTC.
 	Hour *int64 `form:"hour" json:"hour,omitempty"`
-	// Minute of hour (0-59).
+	// The minute of the hour to bill at, from 0 to 59.
 	Minute *int64 `form:"minute" json:"minute,omitempty"`
-	// Month of year (1-12).
+	// The month of the year to bill on, from 1 (January) to 12 (December). Use this for yearly prices.
 	MonthOfYear *int64 `form:"month_of_year" json:"month_of_year,omitempty"`
-	// Second of minute (0-59).
+	// The second of the minute to bill at, from 0 to 59.
 	Second *int64 `form:"second" json:"second,omitempty"`
 }
 
-// The billing cycle anchor for the contract. If not provided, defaults to the pricing line start time.
-// It is only at the top-level of the contract with no option to override at the pricing line level.
+// The reference time that sets the billing times of the contract's recurring prices. For example, use `{type:
+// "config", config: {day_of_month: 1}}` to bill on the first day of each month. If you omit it, each recurring price
+// term bills from its own start time. The anchor applies to all `recurring_price` terms of the contract.
 type V2BillingContractBillingCycleAnchorParams struct {
-	// Configuration for determining the billing cycle anchor by calendar fields.
+	// Calendar values for the anchor, for example `{day_of_month: 1}` to bill on the first day of each month. Required
+	// when `type` is `config`.
 	Config *V2BillingContractBillingCycleAnchorConfigParams `form:"config" json:"config,omitempty"`
-	// A specific timestamp to use as the billing cycle anchor.
+	// The exact anchor time. It must be within one billing interval of the contract's start. Required when `type` is
+	// `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of billing cycle anchor.
+	// How you set the anchor: `timestamp` for an exact time, or `config` for calendar values.
 	Type *string `form:"type" json:"type"`
 }
 
-// Tax calculation settings.
-type V2BillingContractBillingSettingsBillSettingsDetailsCalculationTaxParams struct {
-	// The type of tax calculation.
-	Type *string `form:"type" json:"type"`
-}
-
-// Calculation settings.
-type V2BillingContractBillingSettingsBillSettingsDetailsCalculationParams struct {
-	// Tax calculation settings.
-	Tax *V2BillingContractBillingSettingsBillSettingsDetailsCalculationTaxParams `form:"tax" json:"tax,omitempty"`
-}
-
-// How long the customer has to pay the invoice before it's past due.
-type V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueParams struct {
-	// The interval unit.
+// How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+// 30}` gives the customer 30 days. You can set this only when `collection_method` is `send_invoice`.
+type V2BillingContractBillingSettingsInvoiceTimeUntilDueParams struct {
+	// The unit of time: `day`, `week`, `month`, or `year`.
 	Interval *string `form:"interval" json:"interval"`
-	// The number of intervals.
+	// The number of units. For example, `30` with an `interval` of `day` is 30 days.
 	IntervalCount *int64 `form:"interval_count" json:"interval_count"`
 }
 
-// Invoice settings.
-type V2BillingContractBillingSettingsBillSettingsDetailsInvoiceParams struct {
-	// How long the customer has to pay the invoice before it's past due.
-	TimeUntilDue *V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueParams `form:"time_until_due" json:"time_until_due,omitempty"`
+// How Stripe calculates tax on the contract's invoices. For example, use `{type: "automatic"}` to let Stripe Tax
+// calculate tax. Defaults to `off` when omitted.
+type V2BillingContractBillingSettingsTaxParams struct {
+	// How Stripe calculates tax. Use `automatic` to let Stripe Tax calculate tax based on the customer's information.
+	Type *string `form:"type" json:"type"`
 }
 
-// The bill settings details configures invoice and tax settings for the contract.
-type V2BillingContractBillingSettingsBillSettingsDetailsParams struct {
-	// The tax calculation settings to update.
-	Calculation *V2BillingContractBillingSettingsBillSettingsDetailsCalculationParams `form:"calculation" json:"calculation,omitempty"`
-	// The invoice settings to update.
-	Invoice *V2BillingContractBillingSettingsBillSettingsDetailsInvoiceParams `form:"invoice" json:"invoice,omitempty"`
-}
-
-// The billing profile details configures who is charged for the contract.
-type V2BillingContractBillingSettingsBillingProfileDetailsParams struct {
-	// The customer who pays for the contract invoice.
-	Customer *string `form:"customer" json:"customer,omitempty"`
-	// The default payment method to charge for the contract.
-	DefaultPaymentMethod *string `form:"default_payment_method" json:"default_payment_method,omitempty"`
-}
-
-// The collection settings details configures how payments are collected on the contract.
-type V2BillingContractBillingSettingsCollectionSettingsDetailsParams struct {
-	// How payment is collected for the contract. An omitted value leaves the
-	// collection method unchanged.
-	CollectionMethod *string `form:"collection_method" json:"collection_method,omitempty"`
-	// The payment method configuration.
-	PaymentMethodConfiguration *string `form:"payment_method_configuration" json:"payment_method_configuration,omitempty"`
-}
-
-// The billing settings for the contract.
+// The billing settings for the contract. In the flat format, omitting these settings
+// or collection_method defaults collection_method to charge_automatically.
 type V2BillingContractBillingSettingsParams struct {
-	// The billing profile details configures who is charged for the contract.
-	BillingProfileDetails *V2BillingContractBillingSettingsBillingProfileDetailsParams `form:"billing_profile_details" json:"billing_profile_details,omitempty"`
-	// The bill settings to update (tax calculation type and/or invoice time until due).
-	BillSettingsDetails *V2BillingContractBillingSettingsBillSettingsDetailsParams `form:"bill_settings_details" json:"bill_settings_details,omitempty"`
-	// The collection settings details configures how payments are collected on the contract.
-	CollectionSettingsDetails *V2BillingContractBillingSettingsCollectionSettingsDetailsParams `form:"collection_settings_details" json:"collection_settings_details,omitempty"`
+	// How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method, so the
+	// contract or the customer must have a default payment method. With `send_invoice`, Stripe emails the invoice and the
+	// customer pays it by the due date. Defaults to `charge_automatically`.
+	CollectionMethod *string `form:"collection_method" json:"collection_method,omitempty"`
+	// The ID of the payment method to charge for the contract's invoices, for example `pm_123`. To fall back to the
+	// customer's default payment method, set this to `null` or an empty string. Omitted values stay unchanged.
+	DefaultPaymentMethod *string `form:"default_payment_method" json:"default_payment_method,omitempty"`
+	// How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+	// 30}` gives the customer 30 days. You can set this only when `collection_method` is `send_invoice`.
+	InvoiceTimeUntilDue *V2BillingContractBillingSettingsInvoiceTimeUntilDueParams `form:"invoice_time_until_due" json:"invoice_time_until_due,omitempty"`
+	// The ID of a payment method configuration, for example `pmc_123`. It controls which payment methods the customer can
+	// use to pay invoices. To fall back to the customer's setting or your account's default, set this to `null` or an
+	// empty string.
+	PaymentMethodConfiguration *string `form:"payment_method_configuration" json:"payment_method_configuration,omitempty"`
+	// How Stripe calculates tax on the contract's invoices. For example, use `{type: "automatic"}` to let Stripe Tax
+	// calculate tax. Defaults to `off` when omitted.
+	Tax *V2BillingContractBillingSettingsTaxParams `form:"tax" json:"tax,omitempty"`
 }
 
-// Term selectors. Each ID or lookup key resolves to one fixed term ID.
-// Omitted or empty selects all charge-bearing terms. Override terms cannot be targets.
+// The terms that the rule names, by ID or `lookup_key`. For example, `[{type: "lookup_key", lookup_key: "seats"}]`.
+// Each entry must name a `recurring_price` or `scheduled_fee` term. A pricing override can't apply to another pricing
+// override. If you omit it, the rule selects all `recurring_price` and `scheduled_fee` terms.
 type V2BillingContractTermPricingOverrideCriterionTermParams struct {
-	// Select this term by its stable ID.
+	// The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
 	ID *string `form:"id" json:"id,omitempty"`
-	// Select this term by its unique lookup key.
+	// The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Whether the selector uses a term ID or lookup key.
+	// How you identify the term: `id` or `lookup_key`.
 	Type *string `form:"type" json:"type"`
 }
 
-// Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override applies to all recurring and scheduled_fee terms.
+// Rules that choose which terms the override applies to. For example, `[{type: "include", terms: [{type:
+// "lookup_key", lookup_key: "seats"}]}]` applies the override to the term with the lookup key `seats` only. If you
+// omit it, the override applies to all `recurring_price` and `scheduled_fee` terms on the contract. You can't change
+// it after you create the term.
 type V2BillingContractTermPricingOverrideCriterionParams struct {
-	// Term selectors. Each ID or lookup key resolves to one fixed term ID.
-	// Omitted or empty selects all charge-bearing terms. Override terms cannot be targets.
+	// The terms that the rule names, by ID or `lookup_key`. For example, `[{type: "lookup_key", lookup_key: "seats"}]`.
+	// Each entry must name a `recurring_price` or `scheduled_fee` term. A pricing override can't apply to another pricing
+	// override. If you omit it, the rule selects all `recurring_price` and `scheduled_fee` terms.
 	Terms []*V2BillingContractTermPricingOverrideCriterionTermParams `form:"terms" json:"terms,omitempty"`
-	// Whether to include or exclude the selected recurring or scheduled_fee terms.
+	// Whether the rule selects terms (`include`) or removes them from the selection (`exclude`).
 	Type *string `form:"type" json:"type"`
 }
 
-// The exclusive end. Omitted means open-ended.
+// When the override stops changing prices. For example, to give a discount for the first three months, set a
+// timestamp three months after `starts_at`. If you omit it, the override is open-ended.
 type V2BillingContractTermPricingOverrideEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is multiply.
+// How much to multiply the price by. Required when `type` is `multiply`. You can't change it after you create the
+// term.
 type V2BillingContractTermPricingOverrideMultiplyParams struct {
-	// The multiplier, for example 0.85 for a 15% discount.
+	// The number to multiply the original price by, as a decimal string. For example, `"0.85"` gives 15% off, `"1.1"`
+	// adds 10%, and `"0"` makes the item free. Must not be negative.
 	Factor *decimal.Decimal `form:"factor" json:"factor"`
 }
 
-// Replacement pricing tiers.
+// The price tiers, from the lowest quantity to the highest. Leave out `up_to` on the last tier.
 type V2BillingContractTermPricingOverrideOverwriteTierParams struct {
-	// Flat amount in minor currency units.
+	// A fixed amount for the tier in the smallest currency unit, as a decimal string. With `graduated`, Stripe adds the
+	// flat amount of each tier that the quantity reaches. With `volume`, Stripe adds only the flat amount of the selected
+	// tier. Must not be negative.
 	FlatAmountDecimal *decimal.Decimal `form:"flat_amount_decimal" json:"flat_amount_decimal,omitempty"`
-	// Per-unit amount in minor currency units.
+	// The price of each unit in this tier in the smallest currency unit, as a decimal string. Must not be negative.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal,omitempty"`
-	// Inclusive whole-number upper bound. Omitted for an unbounded final tier.
+	// The largest quantity in this tier, as a positive whole number. The tier includes this quantity. Leave it out on the
+	// last tier, which has no upper limit.
 	UpTo *int64 `form:"up_to" json:"up_to,string,omitempty"`
 }
 
-// Required when type is overwrite.
+// The new price. Required when `type` is `overwrite`. You can't change it after you create the term.
 type V2BillingContractTermPricingOverrideOverwriteParams struct {
-	// Whether the replacement pricing is per unit or tiered.
+	// How the new price calculates the amount. With `per_unit`, each unit costs `unit_amount_decimal`. With `tiered`, the
+	// price depends on the quantity, as set in `tiers`.
 	BillingScheme *string `form:"billing_scheme" json:"billing_scheme,omitempty"`
-	// Replacement pricing tiers.
+	// The price tiers, from the lowest quantity to the highest. Leave out `up_to` on the last tier.
 	Tiers []*V2BillingContractTermPricingOverrideOverwriteTierParams `form:"tiers" json:"tiers,omitempty"`
-	// How the pricing tiers are applied.
+	// How Stripe uses `tiers`: `graduated` or `volume`. Required when `billing_scheme` is `tiered`. For more information,
+	// see [tiered pricing](https://docs.stripe.com/docs/subscriptions/pricing-models/tiered-pricing).
 	TiersMode *string `form:"tiers_mode" json:"tiers_mode,omitempty"`
-	// The replacement per-unit amount in minor currency units.
+	// The new price of one unit in the smallest currency unit, as a decimal string. For example, `"1500"` in `usd` is
+	// $15.00 per unit. Must not be negative.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal,omitempty"`
 }
 
-// The inclusive start of the validity window.
+// When the override starts to change prices. Use `now` or `timestamp`.
 type V2BillingContractTermPricingOverrideStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is pricing_override.
+// Details of the pricing override. Required when `type` is `pricing_override`.
 type V2BillingContractTermPricingOverrideParams struct {
-	// Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override applies to all recurring and scheduled_fee terms.
+	// Rules that choose which terms the override applies to. For example, `[{type: "include", terms: [{type:
+	// "lookup_key", lookup_key: "seats"}]}]` applies the override to the term with the lookup key `seats` only. If you
+	// omit it, the override applies to all `recurring_price` and `scheduled_fee` terms on the contract. You can't change
+	// it after you create the term.
 	Criteria []*V2BillingContractTermPricingOverrideCriterionParams `form:"criteria" json:"criteria,omitempty"`
-	// The exclusive end. Omitted means open-ended.
+	// When the override stops changing prices. For example, to give a discount for the first three months, set a
+	// timestamp three months after `starts_at`. If you omit it, the override is open-ended.
 	EndsAt *V2BillingContractTermPricingOverrideEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// Required when type is multiply.
+	// How much to multiply the price by. Required when `type` is `multiply`. You can't change it after you create the
+	// term.
 	Multiply *V2BillingContractTermPricingOverrideMultiplyParams `form:"multiply" json:"multiply,omitempty"`
-	// Required when type is overwrite.
+	// The new price. Required when `type` is `overwrite`. You can't change it after you create the term.
 	Overwrite *V2BillingContractTermPricingOverrideOverwriteParams `form:"overwrite" json:"overwrite,omitempty"`
-	// Lower numbers win; defaults to 50.
+	// Decides which override wins when more than one override applies to the same term at the same time. Lower numbers
+	// win, so `1` wins over `50`. Must be from 0 to 100. If you omit it, Stripe treats the override as having the lowest
+	// priority: it loses to any override that has a priority. Overrides don't combine: only the winning override changes
+	// the price. You can't change it after you create the term.
 	Priority *int64 `form:"priority" json:"priority,omitempty"`
-	// The inclusive start of the validity window.
+	// When the override starts to change prices. Use `now` or `timestamp`.
 	StartsAt *V2BillingContractTermPricingOverrideStartsAtParams `form:"starts_at" json:"starts_at"`
-	// The pricing operation. Exactly one matching pricing payload is required.
+	// How the override changes the price: `multiply` or `overwrite`. You must also send the attribute with the same name.
+	// You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
 }
 
-// The exclusive end. Omitted means open-ended.
+// When the term ends. If you omit it, the term is open-ended and continues until you manually end it or cancel the
+// contract.
 type V2BillingContractTermRecurringPriceEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// The inclusive start of the term.
+// When the term starts. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 type V2BillingContractTermRecurringPriceStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is recurring_price.
+// Details of the recurring price. Required when `type` is `recurring_price`.
 type V2BillingContractTermRecurringPriceParams struct {
-	// The exclusive end. Omitted means open-ended.
+	// When the term ends. If you omit it, the term is open-ended and continues until you manually end it or cancel the
+	// contract.
 	EndsAt *V2BillingContractTermRecurringPriceEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// The V1 recurring Price.
+	// The ID of a recurring price, for example `price_123`. The price sets the amount and the billing interval, such as
+	// $20 per seat each month. The price must support the contract's currency. You can't change the price after you
+	// create the term. To bill a different price, add a new term and end this one.
 	Price *string `form:"price" json:"price"`
-	// Initial licensed quantity. Defaults to 1; must be omitted for metered Prices.
+	// The number of units, for example `"50"` for 50 seats. Defaults to `"1"`.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// The inclusive start of the term.
+	// When the term starts. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	StartsAt *V2BillingContractTermRecurringPriceStartsAtParams `form:"starts_at" json:"starts_at"`
 }
 
-// A finite bill date. Resolved once per request, including on idempotent retries.
+// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 type V2BillingContractTermScheduledFeeBillScheduleCustomBillAtParams struct {
 	// The timestamp at which the entry should be billed. Required if `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the bill_at.
+	// How to set the bill time. Use `now` to bill at the current time, or `timestamp` to bill at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Between one and ten installments. Empty schedules are allowed only on update.
+// The payments, from 1 to 10. Each payment has an amount and a bill time.
 type V2BillingContractTermScheduledFeeBillScheduleCustomParams struct {
-	// A finite bill date. Resolved once per request, including on idempotent retries.
+	// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+	// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 	BillAt *V2BillingContractTermScheduledFeeBillScheduleCustomBillAtParams `form:"bill_at" json:"bill_at"`
-	// Positive installment quantity. Defaults to 1 when omitted.
+	// The number of units, as a decimal string. Must be greater than zero. Defaults to `"1"`.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// Positive unit price in minor units of the contract's currency, before multiplying by quantity.
+	// The price of one unit in the smallest currency unit, as a decimal string. For example, `"250000"` in `usd` is
+	// $2,500.00. Must be greater than zero.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal"`
 }
 
-// Explicit bill dates and amounts.
+// The payments of the fee, with the amount and bill time of each.
 type V2BillingContractTermScheduledFeeBillScheduleParams struct {
-	// Between one and ten installments. Empty schedules are allowed only on update.
+	// The payments, from 1 to 10. Each payment has an amount and a bill time.
 	Custom []*V2BillingContractTermScheduledFeeBillScheduleCustomParams `form:"custom" json:"custom,omitempty"`
-	// The type of schedule.
+	// The kind of schedule. Use `custom` and list each payment in `custom`.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite exclusive end; must be after starts_at. Never is not supported.
+// The exclusive end of the service period. Must be after `starts_at`.
 type V2BillingContractTermScheduledFeeServicePeriodEndsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite inclusive start of the service period.
+// The inclusive start of the service period.
 type V2BillingContractTermScheduledFeeServicePeriodStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Informational service period, independent of bill dates.
+// The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+// this period on the invoice and uses it for revenue recognition.
 type V2BillingContractTermScheduledFeeServicePeriodParams struct {
-	// The finite exclusive end; must be after starts_at. Never is not supported.
+	// The exclusive end of the service period. Must be after `starts_at`.
 	EndsAt *V2BillingContractTermScheduledFeeServicePeriodEndsAtParams `form:"ends_at" json:"ends_at"`
-	// The finite inclusive start of the service period.
+	// The inclusive start of the service period.
 	StartsAt *V2BillingContractTermScheduledFeeServicePeriodStartsAtParams `form:"starts_at" json:"starts_at"`
 }
 
-// Required when type is scheduled_fee.
+// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 type V2BillingContractTermScheduledFeeParams struct {
-	// Explicit bill dates and amounts.
+	// The payments of the fee, with the amount and bill time of each.
 	BillSchedule *V2BillingContractTermScheduledFeeBillScheduleParams `form:"bill_schedule" json:"bill_schedule"`
-	// The V1 Product being billed.
+	// The ID of the product to bill, for example `prod_123`. You can't change the product after you create the term.
 	Product *string `form:"product" json:"product"`
-	// Informational service period, independent of bill dates.
+	// The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+	// this period on the invoice and uses it for revenue recognition.
 	ServicePeriod *V2BillingContractTermScheduledFeeServicePeriodParams `form:"service_period" json:"service_period,omitempty"`
 }
 
-// Terms to create with the contract.
+// The terms of the agreement. Each term is one part of the deal. For example, to bill 50 seats at a monthly price for
+// one year with 20% off the first three months, send two terms: a `recurring_price` term with a `quantity` of `"50"`
+// that ends one year after it starts, and a `pricing_override` term of type `multiply` with a `factor` of `"0.8"`
+// that ends three months after it starts. You can add, change, and remove terms later with the Update contract
+// endpoint.
 type V2BillingContractTermParams struct {
-	// Lookup key unique across all term types on the contract.
+	// Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
+	// You can use it instead of the term ID to refer to the term in later requests, such as in an `update_term` action or
+	// in pricing override `criteria`. You can't change it after you create the term.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Set of key-value pairs attached to the term.
+	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// Required when type is pricing_override.
+	// Details of the pricing override. Required when `type` is `pricing_override`.
 	PricingOverride *V2BillingContractTermPricingOverrideParams `form:"pricing_override" json:"pricing_override,omitempty"`
-	// Required when type is recurring_price.
+	// Details of the recurring price. Required when `type` is `recurring_price`.
 	RecurringPrice *V2BillingContractTermRecurringPriceParams `form:"recurring_price" json:"recurring_price,omitempty"`
-	// Required when type is scheduled_fee.
+	// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 	ScheduledFee *V2BillingContractTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
-	// The term type. Production types require exactly one matching payload.
+	// The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
+	// send `scheduled_fee`. You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
 }
 
@@ -303,25 +330,47 @@ func (p *V2BillingContractTermParams) AddMetadata(key string, value string) {
 	p.Metadata[key] = value
 }
 
-// Create a draft contract.
+// Creates a contract in `draft` status.
+// A contract records what you agreed to sell a customer: which prices they pay, how much, and for how long. You
+// describe the agreement with `terms`, and each term is one part of the deal. For example, a contract can have three
+// terms: a `recurring_price` term that bills 50 seats of a monthly price for one year, a `scheduled_fee` term that
+// bills a one-time setup fee, and a `pricing_override` term of type `multiply` that gives the customer 20% off for
+// the first three months.
+// A draft contract doesn't bill the customer. You can review it, change it, or delete it. When it's ready, activate
+// it to start billing.
 type V2BillingContractParams struct {
 	Params `form:"*"`
-	// Apply all term actions atomically.
+	// Changes to the contract's terms. Stripe applies all actions together: if one action fails, Stripe applies none of
+	// them. For example, to add 10 seats and end a pricing override term early in one request, send two `update_term`
+	// actions: one that sets the seat term's `recurring_price.quantity` to the new total, and one that sets the pricing
+	// override term's `pricing_override.ends_at` to `{type: "now"}`.
 	Actions []*V2BillingContractActionParams `form:"actions" json:"actions,omitempty"`
-	// The billing cycle anchor for the contract. If not provided, defaults to the pricing line start time.
-	// It is only at the top-level of the contract with no option to override at the pricing line level.
+	// The reference time that sets the billing times of the contract's recurring prices. For example, use `{type:
+	// "config", config: {day_of_month: 1}}` to bill on the first day of each month. If you omit it, each recurring price
+	// term bills from its own start time. The anchor applies to all `recurring_price` terms of the contract.
 	BillingCycleAnchor *V2BillingContractBillingCycleAnchorParams `form:"billing_cycle_anchor" json:"billing_cycle_anchor,omitempty"`
-	// The billing settings to update on the contract.
+	// The billing settings for the contract. In the flat format, omitting these settings
+	// or collection_method defaults collection_method to charge_automatically.
 	BillingSettings *V2BillingContractBillingSettingsParams `form:"billing_settings" json:"billing_settings,omitempty"`
-	// The unique user-provided contract number. This can only be changed while the contract is in draft.
+	// Your own reference number for the contract, for example `C-2026-0001`. It must be unique among your `draft` and
+	// `active` contracts. When a contract ends or is canceled, you can use its number again. Maximum length of 200
+	// characters.
 	ContractNumber *string `form:"contract_number" json:"contract_number,omitempty"`
-	// Currency of the contract.
+	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase, for example
+	// `usd`. All prices on the contract must support this currency. You can't change it later.
 	Currency *string `form:"currency" json:"currency,omitempty"`
-	// Additional fields to include in the response.
+	// The contract's customer ID, for example `cus_123`.
+	Customer *string `form:"customer" json:"customer,omitempty"`
+	// Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+	// include them. For example, pass `include: ["terms"]` to get the terms.
 	Include []*string `form:"include" json:"include,omitempty"`
-	// Set of key-value pairs that you can attach to an object.
+	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object. To remove a key, set its value to `null`. Omitted keys stay unchanged.
 	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
-	// Terms to create with the contract.
+	// The terms of the agreement. Each term is one part of the deal. For example, to bill 50 seats at a monthly price for
+	// one year with 20% off the first three months, send two terms: a `recurring_price` term with a `quantity` of `"50"`
+	// that ends one year after it starts, and a `pricing_override` term of type `multiply` with a `factor` of `"0.8"`
+	// that ends three months after it starts. You can add, change, and remove terms later with the Update contract
+	// endpoint.
 	Terms []*V2BillingContractTermParams `form:"terms" json:"terms,omitempty"`
 }
 
@@ -334,189 +383,226 @@ func (p *V2BillingContractParams) AddMetadata(key string, value *string) {
 	p.Metadata[key] = value
 }
 
-// Term selectors. Each ID or lookup key resolves to one fixed term ID.
-// Omitted or empty selects all charge-bearing terms. Override terms cannot be targets.
+// The terms that the rule names, by ID or `lookup_key`. For example, `[{type: "lookup_key", lookup_key: "seats"}]`.
+// Each entry must name a `recurring_price` or `scheduled_fee` term. A pricing override can't apply to another pricing
+// override. If you omit it, the rule selects all `recurring_price` and `scheduled_fee` terms.
 type V2BillingContractActionAddTermPricingOverrideCriterionTermParams struct {
-	// Select this term by its stable ID.
+	// The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
 	ID *string `form:"id" json:"id,omitempty"`
-	// Select this term by its unique lookup key.
+	// The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Whether the selector uses a term ID or lookup key.
+	// How you identify the term: `id` or `lookup_key`.
 	Type *string `form:"type" json:"type"`
 }
 
-// Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override applies to all recurring and scheduled_fee terms.
+// Rules that choose which terms the override applies to. For example, `[{type: "include", terms: [{type:
+// "lookup_key", lookup_key: "seats"}]}]` applies the override to the term with the lookup key `seats` only. If you
+// omit it, the override applies to all `recurring_price` and `scheduled_fee` terms on the contract. You can't change
+// it after you create the term.
 type V2BillingContractActionAddTermPricingOverrideCriterionParams struct {
-	// Term selectors. Each ID or lookup key resolves to one fixed term ID.
-	// Omitted or empty selects all charge-bearing terms. Override terms cannot be targets.
+	// The terms that the rule names, by ID or `lookup_key`. For example, `[{type: "lookup_key", lookup_key: "seats"}]`.
+	// Each entry must name a `recurring_price` or `scheduled_fee` term. A pricing override can't apply to another pricing
+	// override. If you omit it, the rule selects all `recurring_price` and `scheduled_fee` terms.
 	Terms []*V2BillingContractActionAddTermPricingOverrideCriterionTermParams `form:"terms" json:"terms,omitempty"`
-	// Whether to include or exclude the selected recurring or scheduled_fee terms.
+	// Whether the rule selects terms (`include`) or removes them from the selection (`exclude`).
 	Type *string `form:"type" json:"type"`
 }
 
-// The exclusive end. Omitted means open-ended.
+// When the override stops changing prices. For example, to give a discount for the first three months, set a
+// timestamp three months after `starts_at`. If you omit it, the override has no end date.
 type V2BillingContractActionAddTermPricingOverrideEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is multiply.
+// How much to multiply the price by. Required when `type` is `multiply`. You can't change it after you create the
+// term.
 type V2BillingContractActionAddTermPricingOverrideMultiplyParams struct {
-	// The multiplier, for example 0.85 for a 15% discount.
+	// The number to multiply the original price by, as a decimal string. For example, `"0.85"` gives 15% off, `"1.1"`
+	// adds 10%, and `"0"` makes the item free. Must not be negative.
 	Factor *decimal.Decimal `form:"factor" json:"factor"`
 }
 
-// Replacement pricing tiers.
+// The price tiers, from the lowest quantity to the highest. Leave out `up_to` on the last tier.
 type V2BillingContractActionAddTermPricingOverrideOverwriteTierParams struct {
-	// Flat amount in minor currency units.
+	// A fixed amount for the tier in the smallest currency unit, as a decimal string. With `graduated`, Stripe adds the
+	// flat amount of each tier that the quantity reaches. With `volume`, Stripe adds only the flat amount of the selected
+	// tier. Must not be negative.
 	FlatAmountDecimal *decimal.Decimal `form:"flat_amount_decimal" json:"flat_amount_decimal,omitempty"`
-	// Per-unit amount in minor currency units.
+	// The price of each unit in this tier in the smallest currency unit, as a decimal string. Must not be negative.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal,omitempty"`
-	// Inclusive whole-number upper bound. Omitted for an unbounded final tier.
+	// The largest quantity in this tier, as a positive whole number. The tier includes this quantity. Leave it out on the
+	// last tier, which has no upper limit.
 	UpTo *int64 `form:"up_to" json:"up_to,string,omitempty"`
 }
 
-// Required when type is overwrite.
+// The new price. Required when `type` is `overwrite`. You can't change it after you create the term.
 type V2BillingContractActionAddTermPricingOverrideOverwriteParams struct {
-	// Whether the replacement pricing is per unit or tiered.
+	// How the new price calculates the amount. With `per_unit`, each unit costs `unit_amount_decimal`. With `tiered`, the
+	// price depends on the quantity, as set in `tiers`.
 	BillingScheme *string `form:"billing_scheme" json:"billing_scheme,omitempty"`
-	// Replacement pricing tiers.
+	// The price tiers, from the lowest quantity to the highest. Leave out `up_to` on the last tier.
 	Tiers []*V2BillingContractActionAddTermPricingOverrideOverwriteTierParams `form:"tiers" json:"tiers,omitempty"`
-	// How the pricing tiers are applied.
+	// How Stripe uses `tiers`: `graduated` or `volume`. Required when `billing_scheme` is `tiered`. For more information,
+	// see [tiered pricing](https://docs.stripe.com/docs/subscriptions/pricing-models/tiered-pricing).
 	TiersMode *string `form:"tiers_mode" json:"tiers_mode,omitempty"`
-	// The replacement per-unit amount in minor currency units.
+	// The new price of one unit in the smallest currency unit, as a decimal string. For example, `"1500"` in `usd` is
+	// $15.00 per unit. Must not be negative.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal,omitempty"`
 }
 
-// The inclusive start of the validity window.
+// When the override starts to change prices. Use `now` or `timestamp`.
 type V2BillingContractActionAddTermPricingOverrideStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is pricing_override.
+// Details of the pricing override. Required when `type` is `pricing_override`.
 type V2BillingContractActionAddTermPricingOverrideParams struct {
-	// Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override applies to all recurring and scheduled_fee terms.
+	// Rules that choose which terms the override applies to. For example, `[{type: "include", terms: [{type:
+	// "lookup_key", lookup_key: "seats"}]}]` applies the override to the term with the lookup key `seats` only. If you
+	// omit it, the override applies to all `recurring_price` and `scheduled_fee` terms on the contract. You can't change
+	// it after you create the term.
 	Criteria []*V2BillingContractActionAddTermPricingOverrideCriterionParams `form:"criteria" json:"criteria,omitempty"`
-	// The exclusive end. Omitted means open-ended.
+	// When the override stops changing prices. For example, to give a discount for the first three months, set a
+	// timestamp three months after `starts_at`. If you omit it, the override has no end date.
 	EndsAt *V2BillingContractActionAddTermPricingOverrideEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// Required when type is multiply.
+	// How much to multiply the price by. Required when `type` is `multiply`. You can't change it after you create the
+	// term.
 	Multiply *V2BillingContractActionAddTermPricingOverrideMultiplyParams `form:"multiply" json:"multiply,omitempty"`
-	// Required when type is overwrite.
+	// The new price. Required when `type` is `overwrite`. You can't change it after you create the term.
 	Overwrite *V2BillingContractActionAddTermPricingOverrideOverwriteParams `form:"overwrite" json:"overwrite,omitempty"`
-	// Lower numbers win; defaults to 50.
+	// Decides which override wins when more than one override applies to the same term at the same time. Lower numbers
+	// win, so `1` wins over `50`. Must be from 0 to 100. If you omit it, Stripe treats the override as having the lowest
+	// priority: it loses to any override that has a priority. Overrides don't combine: only the winning override changes
+	// the price. You can't change it after you create the term.
 	Priority *int64 `form:"priority" json:"priority,omitempty"`
-	// The inclusive start of the validity window.
+	// When the override starts to change prices. Use `now` or `timestamp`.
 	StartsAt *V2BillingContractActionAddTermPricingOverrideStartsAtParams `form:"starts_at" json:"starts_at"`
-	// The pricing operation. Exactly one matching pricing payload is required.
+	// How the override changes the price: `multiply` or `overwrite`. You must also send the attribute with the same name.
+	// You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
 }
 
-// The exclusive end. Omitted means open-ended.
+// When the term ends. If you omit it, the term is open-ended and continues until you manually end it or cancel the
+// contract.
 type V2BillingContractActionAddTermRecurringPriceEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// The inclusive start of the term.
+// When the term starts. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 type V2BillingContractActionAddTermRecurringPriceStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is recurring_price.
+// Details of the recurring price. Required when `type` is `recurring_price`.
 type V2BillingContractActionAddTermRecurringPriceParams struct {
-	// The exclusive end. Omitted means open-ended.
+	// When the term ends. If you omit it, the term is open-ended and continues until you manually end it or cancel the
+	// contract.
 	EndsAt *V2BillingContractActionAddTermRecurringPriceEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// The V1 recurring Price.
+	// The ID of a recurring price, for example `price_123`. The price sets the amount and the billing interval, such as
+	// $20 per seat each month. The price must support the contract's currency. You can't change the price after you
+	// create the term. To bill a different price, add a new term and end this one.
 	Price *string `form:"price" json:"price"`
-	// Initial licensed quantity. Defaults to 1; must be omitted for metered Prices.
+	// The number of units, for example `"50"` for 50 seats. Defaults to `"1"`.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// The inclusive start of the term.
+	// When the term starts. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	StartsAt *V2BillingContractActionAddTermRecurringPriceStartsAtParams `form:"starts_at" json:"starts_at"`
 }
 
-// A finite bill date. Resolved once per request, including on idempotent retries.
+// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 type V2BillingContractActionAddTermScheduledFeeBillScheduleCustomBillAtParams struct {
 	// The timestamp at which the entry should be billed. Required if `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the bill_at.
+	// How to set the bill time. Use `now` to bill at the current time, or `timestamp` to bill at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Between one and ten installments. Empty schedules are allowed only on update.
+// The payments, from 1 to 10. Each payment has an amount and a bill time.
 type V2BillingContractActionAddTermScheduledFeeBillScheduleCustomParams struct {
-	// A finite bill date. Resolved once per request, including on idempotent retries.
+	// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+	// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 	BillAt *V2BillingContractActionAddTermScheduledFeeBillScheduleCustomBillAtParams `form:"bill_at" json:"bill_at"`
-	// Positive installment quantity. Defaults to 1 when omitted.
+	// The number of units, as a decimal string. Must be greater than zero. Defaults to `"1"`.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// Positive unit price in minor units of the contract's currency, before multiplying by quantity.
+	// The price of one unit in the smallest currency unit, as a decimal string. For example, `"250000"` in `usd` is
+	// $2,500.00. Must be greater than zero.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal"`
 }
 
-// Explicit bill dates and amounts.
+// The payments of the fee, with the amount and bill time of each.
 type V2BillingContractActionAddTermScheduledFeeBillScheduleParams struct {
-	// Between one and ten installments. Empty schedules are allowed only on update.
+	// The payments, from 1 to 10. Each payment has an amount and a bill time.
 	Custom []*V2BillingContractActionAddTermScheduledFeeBillScheduleCustomParams `form:"custom" json:"custom,omitempty"`
-	// The type of schedule.
+	// The kind of schedule. Use `custom` and list each payment in `custom`.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite exclusive end; must be after starts_at. Never is not supported.
+// The exclusive end of the service period. Must be after `starts_at`.
 type V2BillingContractActionAddTermScheduledFeeServicePeriodEndsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite inclusive start of the service period.
+// The inclusive start of the service period.
 type V2BillingContractActionAddTermScheduledFeeServicePeriodStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Informational service period, independent of bill dates.
+// The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+// this period on the invoice and uses it for revenue recognition.
 type V2BillingContractActionAddTermScheduledFeeServicePeriodParams struct {
-	// The finite exclusive end; must be after starts_at. Never is not supported.
+	// The exclusive end of the service period. Must be after `starts_at`.
 	EndsAt *V2BillingContractActionAddTermScheduledFeeServicePeriodEndsAtParams `form:"ends_at" json:"ends_at"`
-	// The finite inclusive start of the service period.
+	// The inclusive start of the service period.
 	StartsAt *V2BillingContractActionAddTermScheduledFeeServicePeriodStartsAtParams `form:"starts_at" json:"starts_at"`
 }
 
-// Required when type is scheduled_fee.
+// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 type V2BillingContractActionAddTermScheduledFeeParams struct {
-	// Explicit bill dates and amounts.
+	// The payments of the fee, with the amount and bill time of each.
 	BillSchedule *V2BillingContractActionAddTermScheduledFeeBillScheduleParams `form:"bill_schedule" json:"bill_schedule"`
-	// The V1 Product being billed.
+	// The ID of the product to bill, for example `prod_123`. You can't change the product after you create the term.
 	Product *string `form:"product" json:"product"`
-	// Informational service period, independent of bill dates.
+	// The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+	// this period on the invoice and uses it for revenue recognition.
 	ServicePeriod *V2BillingContractActionAddTermScheduledFeeServicePeriodParams `form:"service_period" json:"service_period,omitempty"`
 }
 
-// Prepend a term, preserving relative order among additions in this request.
+// A new term to add.
 type V2BillingContractActionAddTermParams struct {
-	// Lookup key unique across all term types on the contract.
+	// Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
+	// You can use it instead of the term ID to refer to the term in later requests, such as in an `update_term` action or
+	// in pricing override `criteria`. You can't change it after you create the term.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Set of key-value pairs attached to the term.
+	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// Required when type is pricing_override.
+	// Details of the pricing override. Required when `type` is `pricing_override`.
 	PricingOverride *V2BillingContractActionAddTermPricingOverrideParams `form:"pricing_override" json:"pricing_override,omitempty"`
-	// Required when type is recurring_price.
+	// Details of the recurring price. Required when `type` is `recurring_price`.
 	RecurringPrice *V2BillingContractActionAddTermRecurringPriceParams `form:"recurring_price" json:"recurring_price,omitempty"`
-	// Required when type is scheduled_fee.
+	// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 	ScheduledFee *V2BillingContractActionAddTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
-	// The term type. Production types require exactly one matching payload.
+	// The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
+	// send `scheduled_fee`. You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
 }
 
@@ -529,152 +615,176 @@ func (p *V2BillingContractActionAddTermParams) AddMetadata(key string, value str
 	p.Metadata[key] = value
 }
 
-// Select a term by ID or its unique lookup key.
+// The term to remove, by ID or `lookup_key`. On a `draft` contract, you can remove any `recurring_price`,
+// `pricing_override`, or `scheduled_fee` term. On an `active` contract, you can remove a `recurring_price` or
+// `pricing_override` term only before it starts, and a `scheduled_fee` term only before its first bill time.
 type V2BillingContractActionRemoveTermTermParams struct {
-	// Select this term by its stable ID.
+	// The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
 	ID *string `form:"id" json:"id,omitempty"`
-	// Select this term by its unique lookup key.
+	// The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Whether the selector uses a term ID or lookup key.
+	// How you identify the term: `id` or `lookup_key`.
 	Type *string `form:"type" json:"type"`
 }
 
-// Remove a term that has not started.
+// A term to remove. On a `draft` contract, you can remove any `recurring_price`, `pricing_override`, or
+// `scheduled_fee` term. On an `active` contract, you can remove a `recurring_price` or `pricing_override` term only
+// before it starts, and a `scheduled_fee` term only before its first bill time.
 type V2BillingContractActionRemoveTermParams struct {
-	// Select a term by ID or its unique lookup key.
+	// The term to remove, by ID or `lookup_key`. On a `draft` contract, you can remove any `recurring_price`,
+	// `pricing_override`, or `scheduled_fee` term. On an `active` contract, you can remove a `recurring_price` or
+	// `pricing_override` term only before it starts, and a `scheduled_fee` term only before its first bill time.
 	Term *V2BillingContractActionRemoveTermTermParams `form:"term" json:"term"`
 }
 
-// Omission leaves the end unchanged; never requests an open end.
+// A new end time. For example, use `{type: "now"}` to end a pricing override term early, or `{type: "never"}` to
+// remove its end date.
 type V2BillingContractActionUpdateTermPricingOverrideEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// Can change only before the override starts. Accepts timestamp or now.
+// A new start time: `now` or `timestamp`. You can change it only before the override starts.
 type V2BillingContractActionUpdateTermPricingOverrideStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Only validity dates can change; pricing, criteria, and priority are immutable.
+// Changes to a `pricing_override` term. You can change only its dates. To change the price, criteria, or priority
+// of an override that hasn't started, remove it and add a new one. For an override that has started, set its
+// `ends_at` to `{type: "now"}` and add a new override.
 type V2BillingContractActionUpdateTermPricingOverrideParams struct {
-	// Omission leaves the end unchanged; never requests an open end.
+	// A new end time. For example, use `{type: "now"}` to end a pricing override term early, or `{type: "never"}` to
+	// remove its end date.
 	EndsAt *V2BillingContractActionUpdateTermPricingOverrideEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// Can change only before the override starts. Accepts timestamp or now.
+	// A new start time: `now` or `timestamp`. You can change it only before the override starts.
 	StartsAt *V2BillingContractActionUpdateTermPricingOverrideStartsAtParams `form:"starts_at" json:"starts_at,omitempty"`
 }
 
-// Omission leaves the end unchanged; never requests an open end.
+// A new end time. For example, use `{type: "now"}` to end the term at the current time, or `{type: "never"}` to
+// remove its end date.
 type V2BillingContractActionUpdateTermRecurringPriceEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// Reschedule an unstarted term in place.
+// A new start time. You can change it only before the term starts.
 type V2BillingContractActionUpdateTermRecurringPriceStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Must match the existing term's type.
+// Changes to a `recurring_price` term.
 type V2BillingContractActionUpdateTermRecurringPriceParams struct {
-	// Omission leaves the end unchanged; never requests an open end.
+	// A new end time. For example, use `{type: "now"}` to end the term at the current time, or `{type: "never"}` to
+	// remove its end date.
 	EndsAt *V2BillingContractActionUpdateTermRecurringPriceEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// Update an active term's licensed quantity at the contract's current clock time,
-	// or an unstarted term's initial quantity, preserving its ID. Ended terms cannot change quantity.
+	// The new number of units, for example `"60"` for 60 seats. For a term that has started, the new quantity takes
+	// effect at the current time, and Stripe prorates the change. For a term that hasn't started, this changes its
+	// starting quantity. You can't change the quantity of a term that has ended.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// Reschedule an unstarted term in place.
+	// A new start time. You can change it only before the term starts.
 	StartsAt *V2BillingContractActionUpdateTermRecurringPriceStartsAtParams `form:"starts_at" json:"starts_at,omitempty"`
 }
 
-// A finite bill date. Resolved once per request, including on idempotent retries.
+// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 type V2BillingContractActionUpdateTermScheduledFeeBillScheduleCustomBillAtParams struct {
 	// The timestamp at which the entry should be billed. Required if `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the bill_at.
+	// How to set the bill time. Use `now` to bill at the current time, or `timestamp` to bill at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Full replacement of up to ten unbilled installments. An explicit empty array cancels all of them.
+// Up to 10 payments that replace all unbilled payments. Payments that Stripe already billed stay unchanged. To cancel
+// all unbilled payments, send an empty list.
 type V2BillingContractActionUpdateTermScheduledFeeBillScheduleCustomParams struct {
-	// A finite bill date. Resolved once per request, including on idempotent retries.
+	// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+	// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 	BillAt *V2BillingContractActionUpdateTermScheduledFeeBillScheduleCustomBillAtParams `form:"bill_at" json:"bill_at"`
-	// Positive installment quantity. Defaults to 1 when omitted.
+	// The number of units, as a decimal string. Must be greater than zero. Defaults to `"1"`.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// Positive unit price in minor units of the contract's currency, before multiplying by quantity.
+	// The price of one unit in the smallest currency unit, as a decimal string. For example, `"250000"` in `usd` is
+	// $2,500.00. Must be greater than zero.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal"`
 }
 
-// Replace remaining unbilled installments. Billed entries remain immutable.
+// A new list of the payments that Stripe hasn't billed yet. It replaces all unbilled payments. Payments that Stripe
+// already billed can't change.
 type V2BillingContractActionUpdateTermScheduledFeeBillScheduleParams struct {
-	// Full replacement of up to ten unbilled installments. An explicit empty array cancels all of them.
+	// Up to 10 payments that replace all unbilled payments. Payments that Stripe already billed stay unchanged. To cancel
+	// all unbilled payments, send an empty list.
 	Custom []*V2BillingContractActionUpdateTermScheduledFeeBillScheduleCustomParams `form:"custom" json:"custom,omitempty"`
-	// The type of schedule.
+	// The kind of schedule. Use `custom` and list each payment in `custom`.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite exclusive end; must be after starts_at. Never is not supported.
+// The exclusive end of the service period. Must be after `starts_at`.
 type V2BillingContractActionUpdateTermScheduledFeeServicePeriodEndsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite inclusive start of the service period.
+// The inclusive start of the service period.
 type V2BillingContractActionUpdateTermScheduledFeeServicePeriodStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Informational service period; cannot change historical billing.
+// A new service period.
 type V2BillingContractActionUpdateTermScheduledFeeServicePeriodParams struct {
-	// The finite exclusive end; must be after starts_at. Never is not supported.
+	// The exclusive end of the service period. Must be after `starts_at`.
 	EndsAt *V2BillingContractActionUpdateTermScheduledFeeServicePeriodEndsAtParams `form:"ends_at" json:"ends_at"`
-	// The finite inclusive start of the service period.
+	// The inclusive start of the service period.
 	StartsAt *V2BillingContractActionUpdateTermScheduledFeeServicePeriodStartsAtParams `form:"starts_at" json:"starts_at"`
 }
 
-// Must match the existing term's type.
+// Changes to a `scheduled_fee` term.
 type V2BillingContractActionUpdateTermScheduledFeeParams struct {
-	// Replace remaining unbilled installments. Billed entries remain immutable.
+	// A new list of the payments that Stripe hasn't billed yet. It replaces all unbilled payments. Payments that Stripe
+	// already billed can't change.
 	BillSchedule *V2BillingContractActionUpdateTermScheduledFeeBillScheduleParams `form:"bill_schedule" json:"bill_schedule,omitempty"`
-	// Informational service period; cannot change historical billing.
+	// A new service period.
 	ServicePeriod *V2BillingContractActionUpdateTermScheduledFeeServicePeriodParams `form:"service_period" json:"service_period,omitempty"`
 }
 
-// Select a term by ID or its unique lookup key.
+// The term to update, by ID or `lookup_key`.
 type V2BillingContractActionUpdateTermTermParams struct {
-	// Select this term by its stable ID.
+	// The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
 	ID *string `form:"id" json:"id,omitempty"`
-	// Select this term by its unique lookup key.
+	// The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Whether the selector uses a term ID or lookup key.
+	// How you identify the term: `id` or `lookup_key`.
 	Type *string `form:"type" json:"type"`
 }
 
-// Edit a term without changing its display position.
+// Changes to an existing term.
 type V2BillingContractActionUpdateTermParams struct {
-	// Metadata changes to apply immediately.
+	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object. To remove a key, set its value to `null`. Omitted keys stay unchanged.
 	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
-	// Only validity dates can change; pricing, criteria, and priority are immutable.
+	// Changes to a `pricing_override` term. You can change only its dates. To change the price, criteria, or priority
+	// of an override that hasn't started, remove it and add a new one. For an override that has started, set its
+	// `ends_at` to `{type: "now"}` and add a new override.
 	PricingOverride *V2BillingContractActionUpdateTermPricingOverrideParams `form:"pricing_override" json:"pricing_override,omitempty"`
-	// Must match the existing term's type.
+	// Changes to a `recurring_price` term.
 	RecurringPrice *V2BillingContractActionUpdateTermRecurringPriceParams `form:"recurring_price" json:"recurring_price,omitempty"`
-	// Must match the existing term's type.
+	// Changes to a `scheduled_fee` term.
 	ScheduledFee *V2BillingContractActionUpdateTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
-	// Select a term by ID or its unique lookup key.
+	// The term to update, by ID or `lookup_key`.
 	Term *V2BillingContractActionUpdateTermTermParams `form:"term" json:"term"`
 }
 
@@ -687,322 +797,364 @@ func (p *V2BillingContractActionUpdateTermParams) AddMetadata(key string, value 
 	p.Metadata[key] = value
 }
 
-// Apply all term actions atomically.
+// Changes to the contract's terms. Stripe applies all actions together: if one action fails, Stripe applies none of
+// them. For example, to add 10 seats and end a pricing override term early in one request, send two `update_term`
+// actions: one that sets the seat term's `recurring_price.quantity` to the new total, and one that sets the pricing
+// override term's `pricing_override.ends_at` to `{type: "now"}`.
 type V2BillingContractActionParams struct {
-	// Prepend a term, preserving relative order among additions in this request.
+	// A new term to add.
 	AddTerm *V2BillingContractActionAddTermParams `form:"add_term" json:"add_term,omitempty"`
-	// Remove a term that has not started.
+	// A term to remove. On a `draft` contract, you can remove any `recurring_price`, `pricing_override`, or
+	// `scheduled_fee` term. On an `active` contract, you can remove a `recurring_price` or `pricing_override` term only
+	// before it starts, and a `scheduled_fee` term only before its first bill time.
 	RemoveTerm *V2BillingContractActionRemoveTermParams `form:"remove_term" json:"remove_term,omitempty"`
-	// The action type. Exactly one matching payload is required.
+	// The kind of change: `add_term`, `update_term`, or `remove_term`. You must also send the attribute with the same
+	// name.
 	Type *string `form:"type" json:"type"`
-	// Edit a term without changing its display position.
+	// Changes to an existing term.
 	UpdateTerm *V2BillingContractActionUpdateTermParams `form:"update_term" json:"update_term,omitempty"`
 }
 
-// Activate a draft contract.
+// Activates a `draft` contract so that it starts billing the customer.
+// After activation, the contract status changes to `active` and Stripe creates invoices on the schedule that the
+// contract's terms define. You can only activate a contract in `draft` status, and the contract must have at least
+// one `recurring_price` or `scheduled_fee` term.
 type V2BillingContractActivateParams struct {
 	Params `form:"*"`
-	// Additional fields to include in the response.
+	// Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+	// include them. For example, pass `include: ["terms"]` to get the terms.
 	Include []*string `form:"include" json:"include,omitempty"`
 }
 
-// Select a term by ID or its unique lookup key.
+// The term that this setting applies to, by ID or `lookup_key`.
 type V2BillingContractCancelTermTermParams struct {
-	// Select this term by its stable ID.
+	// The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
 	ID *string `form:"id" json:"id,omitempty"`
-	// Select this term by its unique lookup key.
+	// The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Whether the selector uses a term ID or lookup key.
+	// How you identify the term: `id` or `lookup_key`.
 	Type *string `form:"type" json:"type"`
 }
 
-// Per-term proration overrides.
+// Proration settings for specific terms. Each entry overrides the top-level `proration_behavior` for one term. For
+// example, set `proration_behavior: "none"` for a term to not give a credit for that term only.
 type V2BillingContractCancelTermParams struct {
-	// Falls back to the contract cancellation's top-level proration behavior.
+	// Whether Stripe prorates charges for partial service periods of this term: `prorated` or `none`. If you omit it,
+	// Stripe uses the top-level `proration_behavior` of the request.
 	ProrationBehavior *string `form:"proration_behavior" json:"proration_behavior,omitempty"`
-	// Select a term by ID or its unique lookup key.
+	// The term that this setting applies to, by ID or `lookup_key`.
 	Term *V2BillingContractCancelTermTermParams `form:"term" json:"term"`
 }
 
-// Cancel an active contract.
+// Cancels an `active` contract. The contract status changes to `canceled`, and the contract stops billing.
+// By default, Stripe prorates partial service periods when the cancellation takes effect. For example, it credits the
+// unused part of a period that the customer already paid for. Use `proration_behavior` to turn off proration for the
+// whole contract or for specific terms.
 type V2BillingContractCancelParams struct {
 	Params `form:"*"`
-	// Additional fields to include in the response.
+	// Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+	// include them. For example, pass `include: ["terms"]` to get the terms.
 	Include []*string `form:"include" json:"include,omitempty"`
-	// Top-level proration behavior for the cancellation. Defaults to `prorated` if not set.
+	// Whether Stripe prorates charges for partial service periods when the cancellation takes effect. With `prorated`,
+	// Stripe credits the unused part of a period that the customer already paid for. With `none`, Stripe doesn't create
+	// debits or credits. Defaults to `prorated`. To specify per-term proration behavior, use `terms`.
 	ProrationBehavior *string `form:"proration_behavior" json:"proration_behavior,omitempty"`
-	// Per-term proration overrides.
+	// Proration settings for specific terms. Each entry overrides the top-level `proration_behavior` for one term. For
+	// example, set `proration_behavior: "none"` for a term to not give a credit for that term only.
 	Terms []*V2BillingContractCancelTermParams `form:"terms" json:"terms,omitempty"`
 }
 
-// Configuration for determining the billing cycle anchor by calendar fields.
+// Calendar values for the anchor, for example `{day_of_month: 1}` to bill on the first day of each month. Required
+// when `type` is `config`.
 type V2BillingContractCreateBillingCycleAnchorConfigParams struct {
-	// Day of month (1-31).
+	// The day of the month to bill on, from 1 to 31. In months with fewer days, Stripe bills on the last day of the
+	// month. For example, `31` bills on February 28 in a non-leap year.
 	DayOfMonth *int64 `form:"day_of_month" json:"day_of_month"`
-	// Hour of day in UTC (0-23).
+	// The hour of the day to bill at, from 0 to 23, in UTC.
 	Hour *int64 `form:"hour" json:"hour,omitempty"`
-	// Minute of hour (0-59).
+	// The minute of the hour to bill at, from 0 to 59.
 	Minute *int64 `form:"minute" json:"minute,omitempty"`
-	// Month of year (1-12).
+	// The month of the year to bill on, from 1 (January) to 12 (December). Use this for yearly prices.
 	MonthOfYear *int64 `form:"month_of_year" json:"month_of_year,omitempty"`
-	// Second of minute (0-59).
+	// The second of the minute to bill at, from 0 to 59.
 	Second *int64 `form:"second" json:"second,omitempty"`
 }
 
-// The billing cycle anchor for the contract. If not provided, defaults to the pricing line start time.
-// It is only at the top-level of the contract with no option to override at the pricing line level.
+// The reference time that sets the billing times of the contract's recurring prices. For example, use `{type:
+// "config", config: {day_of_month: 1}}` to bill on the first day of each month. If you omit it, each recurring price
+// term bills from its own start time. The anchor applies to all `recurring_price` terms of the contract.
 type V2BillingContractCreateBillingCycleAnchorParams struct {
-	// Configuration for determining the billing cycle anchor by calendar fields.
+	// Calendar values for the anchor, for example `{day_of_month: 1}` to bill on the first day of each month. Required
+	// when `type` is `config`.
 	Config *V2BillingContractCreateBillingCycleAnchorConfigParams `form:"config" json:"config,omitempty"`
-	// A specific timestamp to use as the billing cycle anchor.
+	// The exact anchor time. It must be within one billing interval of the contract's start. Required when `type` is
+	// `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of billing cycle anchor.
+	// How you set the anchor: `timestamp` for an exact time, or `config` for calendar values.
 	Type *string `form:"type" json:"type"`
 }
 
-// Tax calculation settings.
-type V2BillingContractCreateBillingSettingsBillSettingsDetailsCalculationTaxParams struct {
-	// The type of tax calculation.
-	Type *string `form:"type" json:"type"`
-}
-
-// Calculation settings.
-type V2BillingContractCreateBillingSettingsBillSettingsDetailsCalculationParams struct {
-	// Tax calculation settings.
-	Tax *V2BillingContractCreateBillingSettingsBillSettingsDetailsCalculationTaxParams `form:"tax" json:"tax,omitempty"`
-}
-
-// How long the customer has to pay the invoice before it's past due.
-type V2BillingContractCreateBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueParams struct {
-	// The interval unit.
+// How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+// 30}` gives the customer 30 days. You can set this only when `collection_method` is `send_invoice`.
+type V2BillingContractCreateBillingSettingsInvoiceTimeUntilDueParams struct {
+	// The unit of time: `day`, `week`, `month`, or `year`.
 	Interval *string `form:"interval" json:"interval"`
-	// The number of intervals.
+	// The number of units. For example, `30` with an `interval` of `day` is 30 days.
 	IntervalCount *int64 `form:"interval_count" json:"interval_count"`
 }
 
-// Invoice settings.
-type V2BillingContractCreateBillingSettingsBillSettingsDetailsInvoiceParams struct {
-	// How long the customer has to pay the invoice before it's past due.
-	TimeUntilDue *V2BillingContractCreateBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueParams `form:"time_until_due" json:"time_until_due,omitempty"`
+// How Stripe calculates tax on the contract's invoices. For example, use `{type: "automatic"}` to let Stripe Tax
+// calculate tax. Defaults to `off` when omitted.
+type V2BillingContractCreateBillingSettingsTaxParams struct {
+	// How Stripe calculates tax. Use `automatic` to let Stripe Tax calculate tax based on the customer's information.
+	Type *string `form:"type" json:"type"`
 }
 
-// The bill settings details configures invoice and tax settings for the contract.
-type V2BillingContractCreateBillingSettingsBillSettingsDetailsParams struct {
-	// Calculation settings.
-	Calculation *V2BillingContractCreateBillingSettingsBillSettingsDetailsCalculationParams `form:"calculation" json:"calculation,omitempty"`
-	// Invoice settings.
-	Invoice *V2BillingContractCreateBillingSettingsBillSettingsDetailsInvoiceParams `form:"invoice" json:"invoice,omitempty"`
-}
-
-// The billing profile details configures who is charged for the contract.
-type V2BillingContractCreateBillingSettingsBillingProfileDetailsParams struct {
-	// The customer who pays for the contract invoice.
-	Customer *string `form:"customer" json:"customer"`
-	// The default payment method for the contract.
-	DefaultPaymentMethod *string `form:"default_payment_method" json:"default_payment_method,omitempty"`
-}
-
-// The collection settings details configures how payments are collected on the contract.
-type V2BillingContractCreateBillingSettingsCollectionSettingsDetailsParams struct {
-	// How payment is collected for the contract.
-	CollectionMethod *string `form:"collection_method" json:"collection_method"`
-	// The payment method configuration.
-	PaymentMethodConfiguration *string `form:"payment_method_configuration" json:"payment_method_configuration,omitempty"`
-}
-
-// The billing settings for the contract.
+// The billing settings for the contract. In the flat format, omitting these settings
+// or collection_method defaults collection_method to charge_automatically.
 type V2BillingContractCreateBillingSettingsParams struct {
-	// The billing profile details configures who is charged for the contract.
-	BillingProfileDetails *V2BillingContractCreateBillingSettingsBillingProfileDetailsParams `form:"billing_profile_details" json:"billing_profile_details"`
-	// The bill settings details configures invoice and tax settings for the contract.
-	BillSettingsDetails *V2BillingContractCreateBillingSettingsBillSettingsDetailsParams `form:"bill_settings_details" json:"bill_settings_details,omitempty"`
-	// The collection settings details configures how payments are collected on the contract.
-	CollectionSettingsDetails *V2BillingContractCreateBillingSettingsCollectionSettingsDetailsParams `form:"collection_settings_details" json:"collection_settings_details"`
+	// How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method, so the
+	// contract or the customer must have a default payment method. With `send_invoice`, Stripe emails the invoice and the
+	// customer pays it by the due date. Defaults to `charge_automatically`.
+	CollectionMethod *string `form:"collection_method" json:"collection_method,omitempty"`
+	// The ID of the payment method to charge for the contract's invoices, for example `pm_123`. It must belong to the
+	// contract's customer. If you omit it, Stripe uses the customer's default payment method.
+	DefaultPaymentMethod *string `form:"default_payment_method" json:"default_payment_method,omitempty"`
+	// How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+	// 30}` gives the customer 30 days. You can set this only when `collection_method` is `send_invoice`.
+	InvoiceTimeUntilDue *V2BillingContractCreateBillingSettingsInvoiceTimeUntilDueParams `form:"invoice_time_until_due" json:"invoice_time_until_due,omitempty"`
+	// The ID of a payment method configuration, for example `pmc_123`. It controls which payment methods the customer can
+	// use to pay invoices.
+	PaymentMethodConfiguration *string `form:"payment_method_configuration" json:"payment_method_configuration,omitempty"`
+	// How Stripe calculates tax on the contract's invoices. For example, use `{type: "automatic"}` to let Stripe Tax
+	// calculate tax. Defaults to `off` when omitted.
+	Tax *V2BillingContractCreateBillingSettingsTaxParams `form:"tax" json:"tax,omitempty"`
 }
 
-// Term selectors. Each ID or lookup key resolves to one fixed term ID.
-// Omitted or empty selects all charge-bearing terms. Override terms cannot be targets.
+// The terms that the rule names, by ID or `lookup_key`. For example, `[{type: "lookup_key", lookup_key: "seats"}]`.
+// Each entry must name a `recurring_price` or `scheduled_fee` term. A pricing override can't apply to another pricing
+// override. If you omit it, the rule selects all `recurring_price` and `scheduled_fee` terms.
 type V2BillingContractCreateTermPricingOverrideCriterionTermParams struct {
-	// Select this term by its stable ID.
+	// The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
 	ID *string `form:"id" json:"id,omitempty"`
-	// Select this term by its unique lookup key.
+	// The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Whether the selector uses a term ID or lookup key.
+	// How you identify the term: `id` or `lookup_key`.
 	Type *string `form:"type" json:"type"`
 }
 
-// Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override applies to all recurring and scheduled_fee terms.
+// Rules that choose which terms the override applies to. For example, `[{type: "include", terms: [{type:
+// "lookup_key", lookup_key: "seats"}]}]` applies the override to the term with the lookup key `seats` only. If you
+// omit it, the override applies to all `recurring_price` and `scheduled_fee` terms on the contract. You can't change
+// it after you create the term.
 type V2BillingContractCreateTermPricingOverrideCriterionParams struct {
-	// Term selectors. Each ID or lookup key resolves to one fixed term ID.
-	// Omitted or empty selects all charge-bearing terms. Override terms cannot be targets.
+	// The terms that the rule names, by ID or `lookup_key`. For example, `[{type: "lookup_key", lookup_key: "seats"}]`.
+	// Each entry must name a `recurring_price` or `scheduled_fee` term. A pricing override can't apply to another pricing
+	// override. If you omit it, the rule selects all `recurring_price` and `scheduled_fee` terms.
 	Terms []*V2BillingContractCreateTermPricingOverrideCriterionTermParams `form:"terms" json:"terms,omitempty"`
-	// Whether to include or exclude the selected recurring or scheduled_fee terms.
+	// Whether the rule selects terms (`include`) or removes them from the selection (`exclude`).
 	Type *string `form:"type" json:"type"`
 }
 
-// The exclusive end. Omitted means open-ended.
+// When the override stops changing prices. For example, to give a discount for the first three months, set a
+// timestamp three months after `starts_at`. If you omit it, the override is open-ended.
 type V2BillingContractCreateTermPricingOverrideEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is multiply.
+// How much to multiply the price by. Required when `type` is `multiply`. You can't change it after you create the
+// term.
 type V2BillingContractCreateTermPricingOverrideMultiplyParams struct {
-	// The multiplier, for example 0.85 for a 15% discount.
+	// The number to multiply the original price by, as a decimal string. For example, `"0.85"` gives 15% off, `"1.1"`
+	// adds 10%, and `"0"` makes the item free. Must not be negative.
 	Factor *decimal.Decimal `form:"factor" json:"factor"`
 }
 
-// Replacement pricing tiers.
+// The price tiers, from the lowest quantity to the highest. Leave out `up_to` on the last tier.
 type V2BillingContractCreateTermPricingOverrideOverwriteTierParams struct {
-	// Flat amount in minor currency units.
+	// A fixed amount for the tier in the smallest currency unit, as a decimal string. With `graduated`, Stripe adds the
+	// flat amount of each tier that the quantity reaches. With `volume`, Stripe adds only the flat amount of the selected
+	// tier. Must not be negative.
 	FlatAmountDecimal *decimal.Decimal `form:"flat_amount_decimal" json:"flat_amount_decimal,omitempty"`
-	// Per-unit amount in minor currency units.
+	// The price of each unit in this tier in the smallest currency unit, as a decimal string. Must not be negative.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal,omitempty"`
-	// Inclusive whole-number upper bound. Omitted for an unbounded final tier.
+	// The largest quantity in this tier, as a positive whole number. The tier includes this quantity. Leave it out on the
+	// last tier, which has no upper limit.
 	UpTo *int64 `form:"up_to" json:"up_to,string,omitempty"`
 }
 
-// Required when type is overwrite.
+// The new price. Required when `type` is `overwrite`. You can't change it after you create the term.
 type V2BillingContractCreateTermPricingOverrideOverwriteParams struct {
-	// Whether the replacement pricing is per unit or tiered.
+	// How the new price calculates the amount. With `per_unit`, each unit costs `unit_amount_decimal`. With `tiered`, the
+	// price depends on the quantity, as set in `tiers`.
 	BillingScheme *string `form:"billing_scheme" json:"billing_scheme,omitempty"`
-	// Replacement pricing tiers.
+	// The price tiers, from the lowest quantity to the highest. Leave out `up_to` on the last tier.
 	Tiers []*V2BillingContractCreateTermPricingOverrideOverwriteTierParams `form:"tiers" json:"tiers,omitempty"`
-	// How the pricing tiers are applied.
+	// How Stripe uses `tiers`: `graduated` or `volume`. Required when `billing_scheme` is `tiered`. For more information,
+	// see [tiered pricing](https://docs.stripe.com/docs/subscriptions/pricing-models/tiered-pricing).
 	TiersMode *string `form:"tiers_mode" json:"tiers_mode,omitempty"`
-	// The replacement per-unit amount in minor currency units.
+	// The new price of one unit in the smallest currency unit, as a decimal string. For example, `"1500"` in `usd` is
+	// $15.00 per unit. Must not be negative.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal,omitempty"`
 }
 
-// The inclusive start of the validity window.
+// When the override starts to change prices. Use `now` or `timestamp`.
 type V2BillingContractCreateTermPricingOverrideStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is pricing_override.
+// Details of the pricing override. Required when `type` is `pricing_override`.
 type V2BillingContractCreateTermPricingOverrideParams struct {
-	// Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override applies to all recurring and scheduled_fee terms.
+	// Rules that choose which terms the override applies to. For example, `[{type: "include", terms: [{type:
+	// "lookup_key", lookup_key: "seats"}]}]` applies the override to the term with the lookup key `seats` only. If you
+	// omit it, the override applies to all `recurring_price` and `scheduled_fee` terms on the contract. You can't change
+	// it after you create the term.
 	Criteria []*V2BillingContractCreateTermPricingOverrideCriterionParams `form:"criteria" json:"criteria,omitempty"`
-	// The exclusive end. Omitted means open-ended.
+	// When the override stops changing prices. For example, to give a discount for the first three months, set a
+	// timestamp three months after `starts_at`. If you omit it, the override is open-ended.
 	EndsAt *V2BillingContractCreateTermPricingOverrideEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// Required when type is multiply.
+	// How much to multiply the price by. Required when `type` is `multiply`. You can't change it after you create the
+	// term.
 	Multiply *V2BillingContractCreateTermPricingOverrideMultiplyParams `form:"multiply" json:"multiply,omitempty"`
-	// Required when type is overwrite.
+	// The new price. Required when `type` is `overwrite`. You can't change it after you create the term.
 	Overwrite *V2BillingContractCreateTermPricingOverrideOverwriteParams `form:"overwrite" json:"overwrite,omitempty"`
-	// Lower numbers win; defaults to 50.
+	// Decides which override wins when more than one override applies to the same term at the same time. Lower numbers
+	// win, so `1` wins over `50`. Must be from 0 to 100. If you omit it, Stripe treats the override as having the lowest
+	// priority: it loses to any override that has a priority. Overrides don't combine: only the winning override changes
+	// the price. You can't change it after you create the term.
 	Priority *int64 `form:"priority" json:"priority,omitempty"`
-	// The inclusive start of the validity window.
+	// When the override starts to change prices. Use `now` or `timestamp`.
 	StartsAt *V2BillingContractCreateTermPricingOverrideStartsAtParams `form:"starts_at" json:"starts_at"`
-	// The pricing operation. Exactly one matching pricing payload is required.
+	// How the override changes the price: `multiply` or `overwrite`. You must also send the attribute with the same name.
+	// You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
 }
 
-// The exclusive end. Omitted means open-ended.
+// When the term ends. If you omit it, the term is open-ended and continues until you manually end it or cancel the
+// contract.
 type V2BillingContractCreateTermRecurringPriceEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// The inclusive start of the term.
+// When the term starts. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 type V2BillingContractCreateTermRecurringPriceStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is recurring_price.
+// Details of the recurring price. Required when `type` is `recurring_price`.
 type V2BillingContractCreateTermRecurringPriceParams struct {
-	// The exclusive end. Omitted means open-ended.
+	// When the term ends. If you omit it, the term is open-ended and continues until you manually end it or cancel the
+	// contract.
 	EndsAt *V2BillingContractCreateTermRecurringPriceEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// The V1 recurring Price.
+	// The ID of a recurring price, for example `price_123`. The price sets the amount and the billing interval, such as
+	// $20 per seat each month. The price must support the contract's currency. You can't change the price after you
+	// create the term. To bill a different price, add a new term and end this one.
 	Price *string `form:"price" json:"price"`
-	// Initial licensed quantity. Defaults to 1; must be omitted for metered Prices.
+	// The number of units, for example `"50"` for 50 seats. Defaults to `"1"`.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// The inclusive start of the term.
+	// When the term starts. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	StartsAt *V2BillingContractCreateTermRecurringPriceStartsAtParams `form:"starts_at" json:"starts_at"`
 }
 
-// A finite bill date. Resolved once per request, including on idempotent retries.
+// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 type V2BillingContractCreateTermScheduledFeeBillScheduleCustomBillAtParams struct {
 	// The timestamp at which the entry should be billed. Required if `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the bill_at.
+	// How to set the bill time. Use `now` to bill at the current time, or `timestamp` to bill at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Between one and ten installments. Empty schedules are allowed only on update.
+// The payments, from 1 to 10. Each payment has an amount and a bill time.
 type V2BillingContractCreateTermScheduledFeeBillScheduleCustomParams struct {
-	// A finite bill date. Resolved once per request, including on idempotent retries.
+	// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+	// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 	BillAt *V2BillingContractCreateTermScheduledFeeBillScheduleCustomBillAtParams `form:"bill_at" json:"bill_at"`
-	// Positive installment quantity. Defaults to 1 when omitted.
+	// The number of units, as a decimal string. Must be greater than zero. Defaults to `"1"`.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// Positive unit price in minor units of the contract's currency, before multiplying by quantity.
+	// The price of one unit in the smallest currency unit, as a decimal string. For example, `"250000"` in `usd` is
+	// $2,500.00. Must be greater than zero.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal"`
 }
 
-// Explicit bill dates and amounts.
+// The payments of the fee, with the amount and bill time of each.
 type V2BillingContractCreateTermScheduledFeeBillScheduleParams struct {
-	// Between one and ten installments. Empty schedules are allowed only on update.
+	// The payments, from 1 to 10. Each payment has an amount and a bill time.
 	Custom []*V2BillingContractCreateTermScheduledFeeBillScheduleCustomParams `form:"custom" json:"custom,omitempty"`
-	// The type of schedule.
+	// The kind of schedule. Use `custom` and list each payment in `custom`.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite exclusive end; must be after starts_at. Never is not supported.
+// The exclusive end of the service period. Must be after `starts_at`.
 type V2BillingContractCreateTermScheduledFeeServicePeriodEndsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite inclusive start of the service period.
+// The inclusive start of the service period.
 type V2BillingContractCreateTermScheduledFeeServicePeriodStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Informational service period, independent of bill dates.
+// The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+// this period on the invoice and uses it for revenue recognition.
 type V2BillingContractCreateTermScheduledFeeServicePeriodParams struct {
-	// The finite exclusive end; must be after starts_at. Never is not supported.
+	// The exclusive end of the service period. Must be after `starts_at`.
 	EndsAt *V2BillingContractCreateTermScheduledFeeServicePeriodEndsAtParams `form:"ends_at" json:"ends_at"`
-	// The finite inclusive start of the service period.
+	// The inclusive start of the service period.
 	StartsAt *V2BillingContractCreateTermScheduledFeeServicePeriodStartsAtParams `form:"starts_at" json:"starts_at"`
 }
 
-// Required when type is scheduled_fee.
+// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 type V2BillingContractCreateTermScheduledFeeParams struct {
-	// Explicit bill dates and amounts.
+	// The payments of the fee, with the amount and bill time of each.
 	BillSchedule *V2BillingContractCreateTermScheduledFeeBillScheduleParams `form:"bill_schedule" json:"bill_schedule"`
-	// The V1 Product being billed.
+	// The ID of the product to bill, for example `prod_123`. You can't change the product after you create the term.
 	Product *string `form:"product" json:"product"`
-	// Informational service period, independent of bill dates.
+	// The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+	// this period on the invoice and uses it for revenue recognition.
 	ServicePeriod *V2BillingContractCreateTermScheduledFeeServicePeriodParams `form:"service_period" json:"service_period,omitempty"`
 }
 
-// Terms to create with the contract.
+// The terms of the agreement. Each term is one part of the deal. For example, to bill 50 seats at a monthly price for
+// one year with 20% off the first three months, send two terms: a `recurring_price` term with a `quantity` of `"50"`
+// that ends one year after it starts, and a `pricing_override` term of type `multiply` with a `factor` of `"0.8"`
+// that ends three months after it starts. You can add, change, and remove terms later with the Update contract
+// endpoint.
 type V2BillingContractCreateTermParams struct {
-	// Lookup key unique across all term types on the contract.
+	// Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
+	// You can use it instead of the term ID to refer to the term in later requests, such as in an `update_term` action or
+	// in pricing override `criteria`. You can't change it after you create the term.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Set of key-value pairs attached to the term.
+	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// Required when type is pricing_override.
+	// Details of the pricing override. Required when `type` is `pricing_override`.
 	PricingOverride *V2BillingContractCreateTermPricingOverrideParams `form:"pricing_override" json:"pricing_override,omitempty"`
-	// Required when type is recurring_price.
+	// Details of the recurring price. Required when `type` is `recurring_price`.
 	RecurringPrice *V2BillingContractCreateTermRecurringPriceParams `form:"recurring_price" json:"recurring_price,omitempty"`
-	// Required when type is scheduled_fee.
+	// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 	ScheduledFee *V2BillingContractCreateTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
-	// The term type. Production types require exactly one matching payload.
+	// The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
+	// send `scheduled_fee`. You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
 }
 
@@ -1015,24 +1167,42 @@ func (p *V2BillingContractCreateTermParams) AddMetadata(key string, value string
 	p.Metadata[key] = value
 }
 
-// Create a draft contract.
+// Creates a contract in `draft` status.
+// A contract records what you agreed to sell a customer: which prices they pay, how much, and for how long. You
+// describe the agreement with `terms`, and each term is one part of the deal. For example, a contract can have three
+// terms: a `recurring_price` term that bills 50 seats of a monthly price for one year, a `scheduled_fee` term that
+// bills a one-time setup fee, and a `pricing_override` term of type `multiply` that gives the customer 20% off for
+// the first three months.
+// A draft contract doesn't bill the customer. You can review it, change it, or delete it. When it's ready, activate
+// it to start billing.
 type V2BillingContractCreateParams struct {
 	Params `form:"*"`
-	// The billing cycle anchor for the contract. If not provided, defaults to the pricing line start time.
-	// It is only at the top-level of the contract with no option to override at the pricing line level.
+	// The reference time that sets the billing times of the contract's recurring prices. For example, use `{type:
+	// "config", config: {day_of_month: 1}}` to bill on the first day of each month. If you omit it, each recurring price
+	// term bills from its own start time. The anchor applies to all `recurring_price` terms of the contract.
 	BillingCycleAnchor *V2BillingContractCreateBillingCycleAnchorParams `form:"billing_cycle_anchor" json:"billing_cycle_anchor,omitempty"`
-	// The billing settings for the contract.
+	// The billing settings for the contract. In the flat format, omitting these settings
+	// or collection_method defaults collection_method to charge_automatically.
 	BillingSettings *V2BillingContractCreateBillingSettingsParams `form:"billing_settings" json:"billing_settings,omitempty"`
-	// A unique user-provided contract number e.g. C-2026-0001.
-	// Maximum length of 200 characters.
+	// Your own reference number for the contract, for example `C-2026-0001`. It must be unique among your `draft` and
+	// `active` contracts. When a contract ends or is canceled, you can use its number again. Maximum length of 200
+	// characters.
 	ContractNumber *string `form:"contract_number" json:"contract_number"`
-	// Currency of the contract.
+	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase, for example
+	// `usd`. All prices on the contract must support this currency. You can't change it later.
 	Currency *string `form:"currency" json:"currency"`
-	// Additional fields to include in the response.
+	// The contract's customer ID, for example `cus_123`.
+	Customer *string `form:"customer" json:"customer"`
+	// Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+	// include them. For example, pass `include: ["terms"]` to get the terms.
 	Include []*string `form:"include" json:"include,omitempty"`
-	// Set of key-value pairs that you can attach to an object.
+	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// Terms to create with the contract.
+	// The terms of the agreement. Each term is one part of the deal. For example, to bill 50 seats at a monthly price for
+	// one year with 20% off the first three months, send two terms: a `recurring_price` term with a `quantity` of `"50"`
+	// that ends one year after it starts, and a `pricing_override` term of type `multiply` with a `factor` of `"0.8"`
+	// that ends three months after it starts. You can add, change, and remove terms later with the Update contract
+	// endpoint.
 	Terms []*V2BillingContractCreateTermParams `form:"terms" json:"terms,omitempty"`
 }
 
@@ -1045,201 +1215,242 @@ func (p *V2BillingContractCreateParams) AddMetadata(key string, value string) {
 	p.Metadata[key] = value
 }
 
-// Delete a draft contract.
+// Permanently deletes a contract. You can delete a contract only when its status is `draft`. You can't undo this.
+// To stop billing an `active` contract, cancel it instead.
 type V2BillingContractDeleteParams struct {
 	Params `form:"*"`
 }
 
-// Retrieve a contract.
+// Retrieves a contract by its ID.
+// By default, the response doesn't contain the contract's terms. To get them, pass `terms` in the `include`
+// parameter.
 type V2BillingContractRetrieveParams struct {
 	Params `form:"*"`
-	// Additional fields to include in the response.
+	// Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+	// include them. For example, pass `include: ["terms"]` to get the terms.
 	Include []*string `form:"include" json:"include,omitempty"`
 }
 
-// Term selectors. Each ID or lookup key resolves to one fixed term ID.
-// Omitted or empty selects all charge-bearing terms. Override terms cannot be targets.
+// The terms that the rule names, by ID or `lookup_key`. For example, `[{type: "lookup_key", lookup_key: "seats"}]`.
+// Each entry must name a `recurring_price` or `scheduled_fee` term. A pricing override can't apply to another pricing
+// override. If you omit it, the rule selects all `recurring_price` and `scheduled_fee` terms.
 type V2BillingContractUpdateActionAddTermPricingOverrideCriterionTermParams struct {
-	// Select this term by its stable ID.
+	// The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
 	ID *string `form:"id" json:"id,omitempty"`
-	// Select this term by its unique lookup key.
+	// The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Whether the selector uses a term ID or lookup key.
+	// How you identify the term: `id` or `lookup_key`.
 	Type *string `form:"type" json:"type"`
 }
 
-// Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override applies to all recurring and scheduled_fee terms.
+// Rules that choose which terms the override applies to. For example, `[{type: "include", terms: [{type:
+// "lookup_key", lookup_key: "seats"}]}]` applies the override to the term with the lookup key `seats` only. If you
+// omit it, the override applies to all `recurring_price` and `scheduled_fee` terms on the contract. You can't change
+// it after you create the term.
 type V2BillingContractUpdateActionAddTermPricingOverrideCriterionParams struct {
-	// Term selectors. Each ID or lookup key resolves to one fixed term ID.
-	// Omitted or empty selects all charge-bearing terms. Override terms cannot be targets.
+	// The terms that the rule names, by ID or `lookup_key`. For example, `[{type: "lookup_key", lookup_key: "seats"}]`.
+	// Each entry must name a `recurring_price` or `scheduled_fee` term. A pricing override can't apply to another pricing
+	// override. If you omit it, the rule selects all `recurring_price` and `scheduled_fee` terms.
 	Terms []*V2BillingContractUpdateActionAddTermPricingOverrideCriterionTermParams `form:"terms" json:"terms,omitempty"`
-	// Whether to include or exclude the selected recurring or scheduled_fee terms.
+	// Whether the rule selects terms (`include`) or removes them from the selection (`exclude`).
 	Type *string `form:"type" json:"type"`
 }
 
-// The exclusive end. Omitted means open-ended.
+// When the override stops changing prices. For example, to give a discount for the first three months, set a
+// timestamp three months after `starts_at`. If you omit it, the override has no end date.
 type V2BillingContractUpdateActionAddTermPricingOverrideEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is multiply.
+// How much to multiply the price by. Required when `type` is `multiply`. You can't change it after you create the
+// term.
 type V2BillingContractUpdateActionAddTermPricingOverrideMultiplyParams struct {
-	// The multiplier, for example 0.85 for a 15% discount.
+	// The number to multiply the original price by, as a decimal string. For example, `"0.85"` gives 15% off, `"1.1"`
+	// adds 10%, and `"0"` makes the item free. Must not be negative.
 	Factor *decimal.Decimal `form:"factor" json:"factor"`
 }
 
-// Replacement pricing tiers.
+// The price tiers, from the lowest quantity to the highest. Leave out `up_to` on the last tier.
 type V2BillingContractUpdateActionAddTermPricingOverrideOverwriteTierParams struct {
-	// Flat amount in minor currency units.
+	// A fixed amount for the tier in the smallest currency unit, as a decimal string. With `graduated`, Stripe adds the
+	// flat amount of each tier that the quantity reaches. With `volume`, Stripe adds only the flat amount of the selected
+	// tier. Must not be negative.
 	FlatAmountDecimal *decimal.Decimal `form:"flat_amount_decimal" json:"flat_amount_decimal,omitempty"`
-	// Per-unit amount in minor currency units.
+	// The price of each unit in this tier in the smallest currency unit, as a decimal string. Must not be negative.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal,omitempty"`
-	// Inclusive whole-number upper bound. Omitted for an unbounded final tier.
+	// The largest quantity in this tier, as a positive whole number. The tier includes this quantity. Leave it out on the
+	// last tier, which has no upper limit.
 	UpTo *int64 `form:"up_to" json:"up_to,string,omitempty"`
 }
 
-// Required when type is overwrite.
+// The new price. Required when `type` is `overwrite`. You can't change it after you create the term.
 type V2BillingContractUpdateActionAddTermPricingOverrideOverwriteParams struct {
-	// Whether the replacement pricing is per unit or tiered.
+	// How the new price calculates the amount. With `per_unit`, each unit costs `unit_amount_decimal`. With `tiered`, the
+	// price depends on the quantity, as set in `tiers`.
 	BillingScheme *string `form:"billing_scheme" json:"billing_scheme,omitempty"`
-	// Replacement pricing tiers.
+	// The price tiers, from the lowest quantity to the highest. Leave out `up_to` on the last tier.
 	Tiers []*V2BillingContractUpdateActionAddTermPricingOverrideOverwriteTierParams `form:"tiers" json:"tiers,omitempty"`
-	// How the pricing tiers are applied.
+	// How Stripe uses `tiers`: `graduated` or `volume`. Required when `billing_scheme` is `tiered`. For more information,
+	// see [tiered pricing](https://docs.stripe.com/docs/subscriptions/pricing-models/tiered-pricing).
 	TiersMode *string `form:"tiers_mode" json:"tiers_mode,omitempty"`
-	// The replacement per-unit amount in minor currency units.
+	// The new price of one unit in the smallest currency unit, as a decimal string. For example, `"1500"` in `usd` is
+	// $15.00 per unit. Must not be negative.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal,omitempty"`
 }
 
-// The inclusive start of the validity window.
+// When the override starts to change prices. Use `now` or `timestamp`.
 type V2BillingContractUpdateActionAddTermPricingOverrideStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is pricing_override.
+// Details of the pricing override. Required when `type` is `pricing_override`.
 type V2BillingContractUpdateActionAddTermPricingOverrideParams struct {
-	// Optional criteria selecting recurring or scheduled_fee terms. If omitted, the override applies to all recurring and scheduled_fee terms.
+	// Rules that choose which terms the override applies to. For example, `[{type: "include", terms: [{type:
+	// "lookup_key", lookup_key: "seats"}]}]` applies the override to the term with the lookup key `seats` only. If you
+	// omit it, the override applies to all `recurring_price` and `scheduled_fee` terms on the contract. You can't change
+	// it after you create the term.
 	Criteria []*V2BillingContractUpdateActionAddTermPricingOverrideCriterionParams `form:"criteria" json:"criteria,omitempty"`
-	// The exclusive end. Omitted means open-ended.
+	// When the override stops changing prices. For example, to give a discount for the first three months, set a
+	// timestamp three months after `starts_at`. If you omit it, the override has no end date.
 	EndsAt *V2BillingContractUpdateActionAddTermPricingOverrideEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// Required when type is multiply.
+	// How much to multiply the price by. Required when `type` is `multiply`. You can't change it after you create the
+	// term.
 	Multiply *V2BillingContractUpdateActionAddTermPricingOverrideMultiplyParams `form:"multiply" json:"multiply,omitempty"`
-	// Required when type is overwrite.
+	// The new price. Required when `type` is `overwrite`. You can't change it after you create the term.
 	Overwrite *V2BillingContractUpdateActionAddTermPricingOverrideOverwriteParams `form:"overwrite" json:"overwrite,omitempty"`
-	// Lower numbers win; defaults to 50.
+	// Decides which override wins when more than one override applies to the same term at the same time. Lower numbers
+	// win, so `1` wins over `50`. Must be from 0 to 100. If you omit it, Stripe treats the override as having the lowest
+	// priority: it loses to any override that has a priority. Overrides don't combine: only the winning override changes
+	// the price. You can't change it after you create the term.
 	Priority *int64 `form:"priority" json:"priority,omitempty"`
-	// The inclusive start of the validity window.
+	// When the override starts to change prices. Use `now` or `timestamp`.
 	StartsAt *V2BillingContractUpdateActionAddTermPricingOverrideStartsAtParams `form:"starts_at" json:"starts_at"`
-	// The pricing operation. Exactly one matching pricing payload is required.
+	// How the override changes the price: `multiply` or `overwrite`. You must also send the attribute with the same name.
+	// You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
 }
 
-// The exclusive end. Omitted means open-ended.
+// When the term ends. If you omit it, the term is open-ended and continues until you manually end it or cancel the
+// contract.
 type V2BillingContractUpdateActionAddTermRecurringPriceEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// The inclusive start of the term.
+// When the term starts. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 type V2BillingContractUpdateActionAddTermRecurringPriceStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Required when type is recurring_price.
+// Details of the recurring price. Required when `type` is `recurring_price`.
 type V2BillingContractUpdateActionAddTermRecurringPriceParams struct {
-	// The exclusive end. Omitted means open-ended.
+	// When the term ends. If you omit it, the term is open-ended and continues until you manually end it or cancel the
+	// contract.
 	EndsAt *V2BillingContractUpdateActionAddTermRecurringPriceEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// The V1 recurring Price.
+	// The ID of a recurring price, for example `price_123`. The price sets the amount and the billing interval, such as
+	// $20 per seat each month. The price must support the contract's currency. You can't change the price after you
+	// create the term. To bill a different price, add a new term and end this one.
 	Price *string `form:"price" json:"price"`
-	// Initial licensed quantity. Defaults to 1; must be omitted for metered Prices.
+	// The number of units, for example `"50"` for 50 seats. Defaults to `"1"`.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// The inclusive start of the term.
+	// When the term starts. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	StartsAt *V2BillingContractUpdateActionAddTermRecurringPriceStartsAtParams `form:"starts_at" json:"starts_at"`
 }
 
-// A finite bill date. Resolved once per request, including on idempotent retries.
+// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 type V2BillingContractUpdateActionAddTermScheduledFeeBillScheduleCustomBillAtParams struct {
 	// The timestamp at which the entry should be billed. Required if `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the bill_at.
+	// How to set the bill time. Use `now` to bill at the current time, or `timestamp` to bill at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Between one and ten installments. Empty schedules are allowed only on update.
+// The payments, from 1 to 10. Each payment has an amount and a bill time.
 type V2BillingContractUpdateActionAddTermScheduledFeeBillScheduleCustomParams struct {
-	// A finite bill date. Resolved once per request, including on idempotent retries.
+	// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+	// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 	BillAt *V2BillingContractUpdateActionAddTermScheduledFeeBillScheduleCustomBillAtParams `form:"bill_at" json:"bill_at"`
-	// Positive installment quantity. Defaults to 1 when omitted.
+	// The number of units, as a decimal string. Must be greater than zero. Defaults to `"1"`.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// Positive unit price in minor units of the contract's currency, before multiplying by quantity.
+	// The price of one unit in the smallest currency unit, as a decimal string. For example, `"250000"` in `usd` is
+	// $2,500.00. Must be greater than zero.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal"`
 }
 
-// Explicit bill dates and amounts.
+// The payments of the fee, with the amount and bill time of each.
 type V2BillingContractUpdateActionAddTermScheduledFeeBillScheduleParams struct {
-	// Between one and ten installments. Empty schedules are allowed only on update.
+	// The payments, from 1 to 10. Each payment has an amount and a bill time.
 	Custom []*V2BillingContractUpdateActionAddTermScheduledFeeBillScheduleCustomParams `form:"custom" json:"custom,omitempty"`
-	// The type of schedule.
+	// The kind of schedule. Use `custom` and list each payment in `custom`.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite exclusive end; must be after starts_at. Never is not supported.
+// The exclusive end of the service period. Must be after `starts_at`.
 type V2BillingContractUpdateActionAddTermScheduledFeeServicePeriodEndsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite inclusive start of the service period.
+// The inclusive start of the service period.
 type V2BillingContractUpdateActionAddTermScheduledFeeServicePeriodStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Informational service period, independent of bill dates.
+// The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+// this period on the invoice and uses it for revenue recognition.
 type V2BillingContractUpdateActionAddTermScheduledFeeServicePeriodParams struct {
-	// The finite exclusive end; must be after starts_at. Never is not supported.
+	// The exclusive end of the service period. Must be after `starts_at`.
 	EndsAt *V2BillingContractUpdateActionAddTermScheduledFeeServicePeriodEndsAtParams `form:"ends_at" json:"ends_at"`
-	// The finite inclusive start of the service period.
+	// The inclusive start of the service period.
 	StartsAt *V2BillingContractUpdateActionAddTermScheduledFeeServicePeriodStartsAtParams `form:"starts_at" json:"starts_at"`
 }
 
-// Required when type is scheduled_fee.
+// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 type V2BillingContractUpdateActionAddTermScheduledFeeParams struct {
-	// Explicit bill dates and amounts.
+	// The payments of the fee, with the amount and bill time of each.
 	BillSchedule *V2BillingContractUpdateActionAddTermScheduledFeeBillScheduleParams `form:"bill_schedule" json:"bill_schedule"`
-	// The V1 Product being billed.
+	// The ID of the product to bill, for example `prod_123`. You can't change the product after you create the term.
 	Product *string `form:"product" json:"product"`
-	// Informational service period, independent of bill dates.
+	// The period that the fee pays for, for example the year of onboarding support that a setup fee covers. Stripe shows
+	// this period on the invoice and uses it for revenue recognition.
 	ServicePeriod *V2BillingContractUpdateActionAddTermScheduledFeeServicePeriodParams `form:"service_period" json:"service_period,omitempty"`
 }
 
-// Prepend a term, preserving relative order among additions in this request.
+// A new term to add.
 type V2BillingContractUpdateActionAddTermParams struct {
-	// Lookup key unique across all term types on the contract.
+	// Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
+	// You can use it instead of the term ID to refer to the term in later requests, such as in an `update_term` action or
+	// in pricing override `criteria`. You can't change it after you create the term.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Set of key-value pairs attached to the term.
+	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// Required when type is pricing_override.
+	// Details of the pricing override. Required when `type` is `pricing_override`.
 	PricingOverride *V2BillingContractUpdateActionAddTermPricingOverrideParams `form:"pricing_override" json:"pricing_override,omitempty"`
-	// Required when type is recurring_price.
+	// Details of the recurring price. Required when `type` is `recurring_price`.
 	RecurringPrice *V2BillingContractUpdateActionAddTermRecurringPriceParams `form:"recurring_price" json:"recurring_price,omitempty"`
-	// Required when type is scheduled_fee.
+	// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 	ScheduledFee *V2BillingContractUpdateActionAddTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
-	// The term type. Production types require exactly one matching payload.
+	// The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
+	// send `scheduled_fee`. You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
 }
 
@@ -1252,152 +1463,176 @@ func (p *V2BillingContractUpdateActionAddTermParams) AddMetadata(key string, val
 	p.Metadata[key] = value
 }
 
-// Select a term by ID or its unique lookup key.
+// The term to remove, by ID or `lookup_key`. On a `draft` contract, you can remove any `recurring_price`,
+// `pricing_override`, or `scheduled_fee` term. On an `active` contract, you can remove a `recurring_price` or
+// `pricing_override` term only before it starts, and a `scheduled_fee` term only before its first bill time.
 type V2BillingContractUpdateActionRemoveTermTermParams struct {
-	// Select this term by its stable ID.
+	// The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
 	ID *string `form:"id" json:"id,omitempty"`
-	// Select this term by its unique lookup key.
+	// The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Whether the selector uses a term ID or lookup key.
+	// How you identify the term: `id` or `lookup_key`.
 	Type *string `form:"type" json:"type"`
 }
 
-// Remove a term that has not started.
+// A term to remove. On a `draft` contract, you can remove any `recurring_price`, `pricing_override`, or
+// `scheduled_fee` term. On an `active` contract, you can remove a `recurring_price` or `pricing_override` term only
+// before it starts, and a `scheduled_fee` term only before its first bill time.
 type V2BillingContractUpdateActionRemoveTermParams struct {
-	// Select a term by ID or its unique lookup key.
+	// The term to remove, by ID or `lookup_key`. On a `draft` contract, you can remove any `recurring_price`,
+	// `pricing_override`, or `scheduled_fee` term. On an `active` contract, you can remove a `recurring_price` or
+	// `pricing_override` term only before it starts, and a `scheduled_fee` term only before its first bill time.
 	Term *V2BillingContractUpdateActionRemoveTermTermParams `form:"term" json:"term"`
 }
 
-// Omission leaves the end unchanged; never requests an open end.
+// A new end time. For example, use `{type: "now"}` to end a pricing override term early, or `{type: "never"}` to
+// remove its end date.
 type V2BillingContractUpdateActionUpdateTermPricingOverrideEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// Can change only before the override starts. Accepts timestamp or now.
+// A new start time: `now` or `timestamp`. You can change it only before the override starts.
 type V2BillingContractUpdateActionUpdateTermPricingOverrideStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Only validity dates can change; pricing, criteria, and priority are immutable.
+// Changes to a `pricing_override` term. You can change only its dates. To change the price, criteria, or priority
+// of an override that hasn't started, remove it and add a new one. For an override that has started, set its
+// `ends_at` to `{type: "now"}` and add a new override.
 type V2BillingContractUpdateActionUpdateTermPricingOverrideParams struct {
-	// Omission leaves the end unchanged; never requests an open end.
+	// A new end time. For example, use `{type: "now"}` to end a pricing override term early, or `{type: "never"}` to
+	// remove its end date.
 	EndsAt *V2BillingContractUpdateActionUpdateTermPricingOverrideEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// Can change only before the override starts. Accepts timestamp or now.
+	// A new start time: `now` or `timestamp`. You can change it only before the override starts.
 	StartsAt *V2BillingContractUpdateActionUpdateTermPricingOverrideStartsAtParams `form:"starts_at" json:"starts_at,omitempty"`
 }
 
-// Omission leaves the end unchanged; never requests an open end.
+// A new end time. For example, use `{type: "now"}` to end the term at the current time, or `{type: "never"}` to
+// remove its end date.
 type V2BillingContractUpdateActionUpdateTermRecurringPriceEndsAtParams struct {
-	// The timestamp when the item ends. Required if `type` is `timestamp`.
+	// The end time. The term stops immediately before this time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the ends_at.
+	// How to set the end time. Use `timestamp` to end at a specific time, `now` to end at the current time, or `never`
+	// for no end date.
 	Type *string `form:"type" json:"type"`
 }
 
-// Reschedule an unstarted term in place.
+// A new start time. You can change it only before the term starts.
 type V2BillingContractUpdateActionUpdateTermRecurringPriceStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Must match the existing term's type.
+// Changes to a `recurring_price` term.
 type V2BillingContractUpdateActionUpdateTermRecurringPriceParams struct {
-	// Omission leaves the end unchanged; never requests an open end.
+	// A new end time. For example, use `{type: "now"}` to end the term at the current time, or `{type: "never"}` to
+	// remove its end date.
 	EndsAt *V2BillingContractUpdateActionUpdateTermRecurringPriceEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
-	// Update an active term's licensed quantity at the contract's current clock time,
-	// or an unstarted term's initial quantity, preserving its ID. Ended terms cannot change quantity.
+	// The new number of units, for example `"60"` for 60 seats. For a term that has started, the new quantity takes
+	// effect at the current time, and Stripe prorates the change. For a term that hasn't started, this changes its
+	// starting quantity. You can't change the quantity of a term that has ended.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// Reschedule an unstarted term in place.
+	// A new start time. You can change it only before the term starts.
 	StartsAt *V2BillingContractUpdateActionUpdateTermRecurringPriceStartsAtParams `form:"starts_at" json:"starts_at,omitempty"`
 }
 
-// A finite bill date. Resolved once per request, including on idempotent retries.
+// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 type V2BillingContractUpdateActionUpdateTermScheduledFeeBillScheduleCustomBillAtParams struct {
 	// The timestamp at which the entry should be billed. Required if `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the bill_at.
+	// How to set the bill time. Use `now` to bill at the current time, or `timestamp` to bill at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Full replacement of up to ten unbilled installments. An explicit empty array cancels all of them.
+// Up to 10 payments that replace all unbilled payments. Payments that Stripe already billed stay unchanged. To cancel
+// all unbilled payments, send an empty list.
 type V2BillingContractUpdateActionUpdateTermScheduledFeeBillScheduleCustomParams struct {
-	// A finite bill date. Resolved once per request, including on idempotent retries.
+	// When Stripe bills this payment. Use type `now` to bill at the current time, or provide a specific timestamp.
+	// Stripe sets the time once per request, so a retry with the same idempotency key keeps the same time.
 	BillAt *V2BillingContractUpdateActionUpdateTermScheduledFeeBillScheduleCustomBillAtParams `form:"bill_at" json:"bill_at"`
-	// Positive installment quantity. Defaults to 1 when omitted.
+	// The number of units, as a decimal string. Must be greater than zero. Defaults to `"1"`.
 	Quantity *decimal.Decimal `form:"quantity" json:"quantity,omitempty"`
-	// Positive unit price in minor units of the contract's currency, before multiplying by quantity.
+	// The price of one unit in the smallest currency unit, as a decimal string. For example, `"250000"` in `usd` is
+	// $2,500.00. Must be greater than zero.
 	UnitAmountDecimal *decimal.Decimal `form:"unit_amount_decimal" json:"unit_amount_decimal"`
 }
 
-// Replace remaining unbilled installments. Billed entries remain immutable.
+// A new list of the payments that Stripe hasn't billed yet. It replaces all unbilled payments. Payments that Stripe
+// already billed can't change.
 type V2BillingContractUpdateActionUpdateTermScheduledFeeBillScheduleParams struct {
-	// Full replacement of up to ten unbilled installments. An explicit empty array cancels all of them.
+	// Up to 10 payments that replace all unbilled payments. Payments that Stripe already billed stay unchanged. To cancel
+	// all unbilled payments, send an empty list.
 	Custom []*V2BillingContractUpdateActionUpdateTermScheduledFeeBillScheduleCustomParams `form:"custom" json:"custom,omitempty"`
-	// The type of schedule.
+	// The kind of schedule. Use `custom` and list each payment in `custom`.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite exclusive end; must be after starts_at. Never is not supported.
+// The exclusive end of the service period. Must be after `starts_at`.
 type V2BillingContractUpdateActionUpdateTermScheduledFeeServicePeriodEndsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// The finite inclusive start of the service period.
+// The inclusive start of the service period.
 type V2BillingContractUpdateActionUpdateTermScheduledFeeServicePeriodStartsAtParams struct {
-	// The timestamp when the item starts. Required if `type` is `timestamp`.
+	// The start time. Required when `type` is `timestamp`.
 	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
-	// The type of the starts_at.
+	// How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
 	Type *string `form:"type" json:"type"`
 }
 
-// Informational service period; cannot change historical billing.
+// A new service period.
 type V2BillingContractUpdateActionUpdateTermScheduledFeeServicePeriodParams struct {
-	// The finite exclusive end; must be after starts_at. Never is not supported.
+	// The exclusive end of the service period. Must be after `starts_at`.
 	EndsAt *V2BillingContractUpdateActionUpdateTermScheduledFeeServicePeriodEndsAtParams `form:"ends_at" json:"ends_at"`
-	// The finite inclusive start of the service period.
+	// The inclusive start of the service period.
 	StartsAt *V2BillingContractUpdateActionUpdateTermScheduledFeeServicePeriodStartsAtParams `form:"starts_at" json:"starts_at"`
 }
 
-// Must match the existing term's type.
+// Changes to a `scheduled_fee` term.
 type V2BillingContractUpdateActionUpdateTermScheduledFeeParams struct {
-	// Replace remaining unbilled installments. Billed entries remain immutable.
+	// A new list of the payments that Stripe hasn't billed yet. It replaces all unbilled payments. Payments that Stripe
+	// already billed can't change.
 	BillSchedule *V2BillingContractUpdateActionUpdateTermScheduledFeeBillScheduleParams `form:"bill_schedule" json:"bill_schedule,omitempty"`
-	// Informational service period; cannot change historical billing.
+	// A new service period.
 	ServicePeriod *V2BillingContractUpdateActionUpdateTermScheduledFeeServicePeriodParams `form:"service_period" json:"service_period,omitempty"`
 }
 
-// Select a term by ID or its unique lookup key.
+// The term to update, by ID or `lookup_key`.
 type V2BillingContractUpdateActionUpdateTermTermParams struct {
-	// Select this term by its stable ID.
+	// The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
 	ID *string `form:"id" json:"id,omitempty"`
-	// Select this term by its unique lookup key.
+	// The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
 	LookupKey *string `form:"lookup_key" json:"lookup_key,omitempty"`
-	// Whether the selector uses a term ID or lookup key.
+	// How you identify the term: `id` or `lookup_key`.
 	Type *string `form:"type" json:"type"`
 }
 
-// Edit a term without changing its display position.
+// Changes to an existing term.
 type V2BillingContractUpdateActionUpdateTermParams struct {
-	// Metadata changes to apply immediately.
+	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object. To remove a key, set its value to `null`. Omitted keys stay unchanged.
 	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
-	// Only validity dates can change; pricing, criteria, and priority are immutable.
+	// Changes to a `pricing_override` term. You can change only its dates. To change the price, criteria, or priority
+	// of an override that hasn't started, remove it and add a new one. For an override that has started, set its
+	// `ends_at` to `{type: "now"}` and add a new override.
 	PricingOverride *V2BillingContractUpdateActionUpdateTermPricingOverrideParams `form:"pricing_override" json:"pricing_override,omitempty"`
-	// Must match the existing term's type.
+	// Changes to a `recurring_price` term.
 	RecurringPrice *V2BillingContractUpdateActionUpdateTermRecurringPriceParams `form:"recurring_price" json:"recurring_price,omitempty"`
-	// Must match the existing term's type.
+	// Changes to a `scheduled_fee` term.
 	ScheduledFee *V2BillingContractUpdateActionUpdateTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
-	// Select a term by ID or its unique lookup key.
+	// The term to update, by ID or `lookup_key`.
 	Term *V2BillingContractUpdateActionUpdateTermTermParams `form:"term" json:"term"`
 }
 
@@ -1410,89 +1645,84 @@ func (p *V2BillingContractUpdateActionUpdateTermParams) AddMetadata(key string, 
 	p.Metadata[key] = value
 }
 
-// Apply all term actions atomically.
+// Changes to the contract's terms. Stripe applies all actions together: if one action fails, Stripe applies none of
+// them. For example, to add 10 seats and end a pricing override term early in one request, send two `update_term`
+// actions: one that sets the seat term's `recurring_price.quantity` to the new total, and one that sets the pricing
+// override term's `pricing_override.ends_at` to `{type: "now"}`.
 type V2BillingContractUpdateActionParams struct {
-	// Prepend a term, preserving relative order among additions in this request.
+	// A new term to add.
 	AddTerm *V2BillingContractUpdateActionAddTermParams `form:"add_term" json:"add_term,omitempty"`
-	// Remove a term that has not started.
+	// A term to remove. On a `draft` contract, you can remove any `recurring_price`, `pricing_override`, or
+	// `scheduled_fee` term. On an `active` contract, you can remove a `recurring_price` or `pricing_override` term only
+	// before it starts, and a `scheduled_fee` term only before its first bill time.
 	RemoveTerm *V2BillingContractUpdateActionRemoveTermParams `form:"remove_term" json:"remove_term,omitempty"`
-	// The action type. Exactly one matching payload is required.
+	// The kind of change: `add_term`, `update_term`, or `remove_term`. You must also send the attribute with the same
+	// name.
 	Type *string `form:"type" json:"type"`
-	// Edit a term without changing its display position.
+	// Changes to an existing term.
 	UpdateTerm *V2BillingContractUpdateActionUpdateTermParams `form:"update_term" json:"update_term,omitempty"`
 }
 
-// Tax calculation settings.
-type V2BillingContractUpdateBillingSettingsBillSettingsDetailsCalculationTaxParams struct {
-	// The type of tax calculation.
-	Type *string `form:"type" json:"type"`
-}
-
-// The tax calculation settings to update.
-type V2BillingContractUpdateBillingSettingsBillSettingsDetailsCalculationParams struct {
-	// Tax calculation settings.
-	Tax *V2BillingContractUpdateBillingSettingsBillSettingsDetailsCalculationTaxParams `form:"tax" json:"tax,omitempty"`
-}
-
-// How long the customer has to pay the invoice before it's past due.
-type V2BillingContractUpdateBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueParams struct {
-	// The interval unit.
+// How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+// 30}` gives the customer 30 days. You can set this only when `collection_method` is `send_invoice`.
+type V2BillingContractUpdateBillingSettingsInvoiceTimeUntilDueParams struct {
+	// The unit of time: `day`, `week`, `month`, or `year`.
 	Interval *string `form:"interval" json:"interval"`
-	// The number of intervals.
+	// The number of units. For example, `30` with an `interval` of `day` is 30 days.
 	IntervalCount *int64 `form:"interval_count" json:"interval_count"`
 }
 
-// The invoice settings to update.
-type V2BillingContractUpdateBillingSettingsBillSettingsDetailsInvoiceParams struct {
-	// How long the customer has to pay the invoice before it's past due.
-	TimeUntilDue *V2BillingContractUpdateBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueParams `form:"time_until_due" json:"time_until_due,omitempty"`
+// How Stripe calculates tax on the contract's invoices. For example, use `{type: "automatic"}` to let Stripe Tax
+// calculate tax.
+type V2BillingContractUpdateBillingSettingsTaxParams struct {
+	// How Stripe calculates tax. Use `automatic` to let Stripe Tax calculate tax based on the customer's information.
+	Type *string `form:"type" json:"type"`
 }
 
-// The bill settings to update (tax calculation type and/or invoice time until due).
-type V2BillingContractUpdateBillingSettingsBillSettingsDetailsParams struct {
-	// The tax calculation settings to update.
-	Calculation *V2BillingContractUpdateBillingSettingsBillSettingsDetailsCalculationParams `form:"calculation" json:"calculation,omitempty"`
-	// The invoice settings to update.
-	Invoice *V2BillingContractUpdateBillingSettingsBillSettingsDetailsInvoiceParams `form:"invoice" json:"invoice,omitempty"`
-}
-
-// The billing profile details to update.
-type V2BillingContractUpdateBillingSettingsBillingProfileDetailsParams struct {
-	// The default payment method to charge for the contract.
-	DefaultPaymentMethod *string `form:"default_payment_method" json:"default_payment_method,omitempty"`
-}
-
-// The collection settings details to update on the contract.
-type V2BillingContractUpdateBillingSettingsCollectionSettingsDetailsParams struct {
-	// How payment is collected for the contract. An omitted value leaves the
-	// collection method unchanged.
-	CollectionMethod *string `form:"collection_method" json:"collection_method,omitempty"`
-	// The payment method configuration.
-	PaymentMethodConfiguration *string `form:"payment_method_configuration" json:"payment_method_configuration,omitempty"`
-}
-
-// The billing settings to update on the contract.
+// Changes to how Stripe calculates and collects the contract's invoices. Omitted settings stay unchanged.
 type V2BillingContractUpdateBillingSettingsParams struct {
-	// The billing profile details to update.
-	BillingProfileDetails *V2BillingContractUpdateBillingSettingsBillingProfileDetailsParams `form:"billing_profile_details" json:"billing_profile_details,omitempty"`
-	// The bill settings to update (tax calculation type and/or invoice time until due).
-	BillSettingsDetails *V2BillingContractUpdateBillingSettingsBillSettingsDetailsParams `form:"bill_settings_details" json:"bill_settings_details,omitempty"`
-	// The collection settings details to update on the contract.
-	CollectionSettingsDetails *V2BillingContractUpdateBillingSettingsCollectionSettingsDetailsParams `form:"collection_settings_details" json:"collection_settings_details,omitempty"`
+	// How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method. With
+	// `send_invoice`, Stripe emails the invoice and the customer pays it by the due date.
+	CollectionMethod *string `form:"collection_method" json:"collection_method,omitempty"`
+	// The ID of the payment method to charge for the contract's invoices, for example `pm_123`. To fall back to the
+	// customer's default payment method, set this to `null` or an empty string. Omitted values stay unchanged.
+	DefaultPaymentMethod *string `form:"default_payment_method" json:"default_payment_method,omitempty"`
+	// How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+	// 30}` gives the customer 30 days. You can set this only when `collection_method` is `send_invoice`.
+	InvoiceTimeUntilDue *V2BillingContractUpdateBillingSettingsInvoiceTimeUntilDueParams `form:"invoice_time_until_due" json:"invoice_time_until_due,omitempty"`
+	// The ID of a payment method configuration, for example `pmc_123`. It controls which payment methods the customer can
+	// use to pay invoices. To fall back to the customer's setting or your account's default, set this to `null` or an
+	// empty string.
+	PaymentMethodConfiguration *string `form:"payment_method_configuration" json:"payment_method_configuration,omitempty"`
+	// How Stripe calculates tax on the contract's invoices. For example, use `{type: "automatic"}` to let Stripe Tax
+	// calculate tax.
+	Tax *V2BillingContractUpdateBillingSettingsTaxParams `form:"tax" json:"tax,omitempty"`
 }
 
-// Update a draft or active contract.
+// Updates a `draft` or `active` contract.
+// You can change the contract's details (such as `metadata` or `billing_settings`) and change its terms with
+// `actions`. For example, you can add a recurring price term, change a seat quantity, or end a pricing override term
+// early. Stripe applies all actions in one request together: if one action fails, Stripe applies none of them.
+// Updating a term is more limited than adding one. You can change some attributes of a term but not others. For
+// example, you can change the `quantity` of a `recurring_price` term, but not its `price`. For details, see
+// `update_term`.
+// Stripe prorates changes to an `active` contract. You can't update a contract that is `ended` or `canceled`.
 type V2BillingContractUpdateParams struct {
 	Params `form:"*"`
-	// Apply all term actions atomically.
+	// Changes to the contract's terms. Stripe applies all actions together: if one action fails, Stripe applies none of
+	// them. For example, to add 10 seats and end a pricing override term early in one request, send two `update_term`
+	// actions: one that sets the seat term's `recurring_price.quantity` to the new total, and one that sets the pricing
+	// override term's `pricing_override.ends_at` to `{type: "now"}`.
 	Actions []*V2BillingContractUpdateActionParams `form:"actions" json:"actions,omitempty"`
-	// The billing settings to update on the contract.
+	// Changes to how Stripe calculates and collects the contract's invoices. Omitted settings stay unchanged.
 	BillingSettings *V2BillingContractUpdateBillingSettingsParams `form:"billing_settings" json:"billing_settings,omitempty"`
-	// The unique user-provided contract number. This can only be changed while the contract is in draft.
+	// Your own reference number for the contract, for example `C-2026-0001`. You can change it only while the contract is
+	// a `draft`. It must be unique among your `draft` and `active` contracts. Maximum length of 200 characters.
 	ContractNumber *string `form:"contract_number" json:"contract_number,omitempty"`
-	// Additional fields to include in the response.
+	// Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+	// include them. For example, pass `include: ["terms"]` to get the terms.
 	Include []*string `form:"include" json:"include,omitempty"`
-	// Set of key-value pairs.
+	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object. To remove a key, set its value to `null`. Omitted keys stay unchanged.
 	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
 }
 

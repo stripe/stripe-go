@@ -70,6 +70,109 @@ type V2PaymentsOffSessionPaymentAmountDetailsParams struct {
 	Tax *V2PaymentsOffSessionPaymentAmountDetailsTaxParams `form:"tax" json:"tax,omitempty"`
 }
 
+// Settings for automatic tax calculation. You can only use this parameter with `items`.
+type V2PaymentsOffSessionPaymentAutomaticTaxParams struct {
+	// Whether to automatically calculate taxes for this OffSessionPayment.
+	Enabled *bool `form:"enabled" json:"enabled"`
+}
+
+// Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes)
+// and an optional performance location.
+type V2PaymentsOffSessionPaymentItemOneTimePriceItemPriceDataProductDataTaxDetailsParams struct {
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance),
+	// this is required, optional, or not supported.
+	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
+	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
+	TaxCode *string `form:"tax_code" json:"tax_code,omitempty"`
+}
+
+// Data used to generate a new [Product](https://docs.stripe.com/api/products) object inline.
+// Provide exactly one of `product` or `product_data`.
+type V2PaymentsOffSessionPaymentItemOneTimePriceItemPriceDataProductDataParams struct {
+	// The product's description, meant to be displayable to the customer.
+	// Use this field to optionally store a long form explanation of the product being sold for your own rendering purposes.
+	Description *string `form:"description" json:"description,omitempty"`
+	// A list of URLs of images for this product, meant to be displayable to the customer.
+	Images []*string `form:"images" json:"images,omitempty"`
+	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the product.
+	// This can be useful for storing additional information about the product in a structured format.
+	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
+	// The product's name, meant to be displayable to the customer.
+	Name *string `form:"name" json:"name"`
+	// Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes)
+	// and an optional performance location.
+	TaxDetails *V2PaymentsOffSessionPaymentItemOneTimePriceItemPriceDataProductDataTaxDetailsParams `form:"tax_details" json:"tax_details,omitempty"`
+	// A label that represents units of this product, such as seats or licenses.
+	UnitLabel *string `form:"unit_label" json:"unit_label,omitempty"`
+}
+
+// AddMetadata adds a new key-value pair to the Metadata.
+func (p *V2PaymentsOffSessionPaymentItemOneTimePriceItemPriceDataProductDataParams) AddMetadata(key string, value string) {
+	if p.Metadata == nil {
+		p.Metadata = make(map[string]string)
+	}
+
+	p.Metadata[key] = value
+}
+
+// Data used to generate a new one-time [Price](https://docs.stripe.com/api/prices) object inline.
+// Provide exactly one of `price` or `price_data`.
+type V2PaymentsOffSessionPaymentItemOneTimePriceItemPriceDataParams struct {
+	// The ID of the [Product](https://docs.stripe.com/api/products) that this
+	// [Price](https://docs.stripe.com/api/prices) will belong to.
+	// Provide exactly one of `product` or `product_data`.
+	Product *string `form:"product" json:"product,omitempty"`
+	// Data used to generate a new [Product](https://docs.stripe.com/api/products) object inline.
+	// Provide exactly one of `product` or `product_data`.
+	ProductData *V2PaymentsOffSessionPaymentItemOneTimePriceItemPriceDataProductDataParams `form:"product_data" json:"product_data,omitempty"`
+	// Specifies whether the price is considered inclusive of taxes or exclusive of taxes.
+	// One of `inclusive`, `exclusive`, or `unspecified`.
+	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
+	// The amount to charge per unit and its currency. Specify `value` as a non-negative integer in
+	// the currency's minor unit (for example, `100` for USD 1.00).
+	UnitAmount *Amount `form:"unit_amount" json:"unit_amount"`
+}
+
+// The list of one-time prices and quantities the customer will purchase. Contains 1 to 10 items.
+type V2PaymentsOffSessionPaymentItemOneTimePriceItemParams struct {
+	// The ID of an existing one-time [Price](https://docs.stripe.com/api/prices).
+	// Provide exactly one of `price` or `price_data`.
+	Price *string `form:"price" json:"price,omitempty"`
+	// Data used to generate a new one-time [Price](https://docs.stripe.com/api/prices) object inline.
+	// Provide exactly one of `price` or `price_data`.
+	PriceData *V2PaymentsOffSessionPaymentItemOneTimePriceItemPriceDataParams `form:"price_data" json:"price_data,omitempty"`
+	// Quantity for this item.
+	Quantity *int64 `form:"quantity" json:"quantity"`
+}
+
+// Configuration for the one-time price item.
+type V2PaymentsOffSessionPaymentItemOneTimePriceParams struct {
+	// A description of this item group.
+	Description *string `form:"description" json:"description,omitempty"`
+	// The list of one-time prices and quantities the customer will purchase. Contains 1 to 10 items.
+	Items []*V2PaymentsOffSessionPaymentItemOneTimePriceItemParams `form:"items" json:"items"`
+	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to this item group.
+	// This can be useful for storing additional information about the item group in a structured format.
+	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
+}
+
+// AddMetadata adds a new key-value pair to the Metadata.
+func (p *V2PaymentsOffSessionPaymentItemOneTimePriceParams) AddMetadata(key string, value string) {
+	if p.Metadata == nil {
+		p.Metadata = make(map[string]string)
+	}
+
+	p.Metadata[key] = value
+}
+
+// A list of items the customer will purchase. Provide exactly one of `raw_amount` or `items`.
+type V2PaymentsOffSessionPaymentItemParams struct {
+	// Configuration for the one-time price item.
+	OneTimePrice *V2PaymentsOffSessionPaymentItemOneTimePriceParams `form:"one_time_price" json:"one_time_price"`
+	// The type of item. Currently, only `one_time_price` is supported.
+	Type *string `form:"type" json:"type"`
+}
+
 // Provides industry-specific information about the payment.
 type V2PaymentsOffSessionPaymentPaymentDetailsParams struct {
 	// A unique value to identify the customer. This field is applicable only for card payments. For card payments, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks.
@@ -91,12 +194,28 @@ type V2PaymentsOffSessionPaymentPaymentMethodDataBillingDetailsParams struct {
 	Phone *string `form:"phone" json:"phone,omitempty"`
 }
 
+// The network token credential to use with the card.
+type V2PaymentsOffSessionPaymentPaymentMethodDataCardNetworkTokenParams struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth *string `form:"exp_month" json:"exp_month"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear *string `form:"exp_year" json:"exp_year"`
+	// The full network token number.
+	Number *string `form:"number" json:"number"`
+	// The tokenization method used to generate the network token.
+	TokenizationMethod *string `form:"tokenization_method" json:"tokenization_method"`
+}
+
 // Contains card details that can be used to create a card PaymentMethod for PCI compliant users.
 type V2PaymentsOffSessionPaymentPaymentMethodDataCardParams struct {
 	// The card expiration month.
 	ExpMonth *string `form:"exp_month" json:"exp_month"`
 	// The card expiration year.
 	ExpYear *string `form:"exp_year" json:"exp_year"`
+	// The last four digits of the underlying card number.
+	Last4 *string `form:"last4" json:"last4,omitempty"`
+	// The network token credential to use with the card.
+	NetworkToken *V2PaymentsOffSessionPaymentPaymentMethodDataCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 	// The card number.
 	Number *string `form:"number" json:"number,omitempty"`
 }
@@ -122,6 +241,8 @@ type V2PaymentsOffSessionPaymentPaymentMethodOptionsCardParams struct {
 	// Note that you should pass in a Network Transaction ID if you have one, regardless of whether this is a
 	// Customer-Initiated Transaction (CIT) or a Merchant-Initiated Transaction (MIT).
 	NetworkTransactionID *string `form:"network_transaction_id" json:"network_transaction_id,omitempty"`
+	// Indicates whether the saved card is used for a recurring or unscheduled payment.
+	StoredCredentialUsage *string `form:"stored_credential_usage" json:"stored_credential_usage"`
 }
 
 // Payment method options for the off-session payment.
@@ -136,12 +257,18 @@ type V2PaymentsOffSessionPaymentPaymentsOrchestrationParams struct {
 	Enabled *bool `form:"enabled" json:"enabled"`
 }
 
-// Details about the OffSessionPayment retries.
-type V2PaymentsOffSessionPaymentRetryDetailsParams struct {
+// The amount to collect without itemization. Provide exactly one of `raw_amount` or `items`.
+type V2PaymentsOffSessionPaymentRawAmountParams struct {
+	// The amount to collect and its currency.
+	Amount *Amount `form:"amount" json:"amount"`
+}
+
+// Retry configuration for this OffSessionPayment.
+type V2PaymentsOffSessionPaymentRetriesParams struct {
+	// Whether Stripe should retry failed payment attempts.
+	Enabled *bool `form:"enabled" json:"enabled"`
 	// The pre-configured retry policy to use for the payment.
 	RetryPolicy *string `form:"retry_policy" json:"retry_policy,omitempty"`
-	// Indicates the strategy for how you want Stripe to retry the payment.
-	RetryStrategy *string `form:"retry_strategy" json:"retry_strategy,omitempty"`
 }
 
 // The data that automatically creates a Transfer after the payment finalizes. Learn more about the use case for [connected accounts](https://docs.stripe.com/payments/connected-accounts).
@@ -162,26 +289,35 @@ type V2PaymentsOffSessionPaymentTransferDataParams struct {
 // Creates an OffSessionPayment object.
 type V2PaymentsOffSessionPaymentParams struct {
 	Params `form:"*"`
-	// Amount intended to be collected by this payment.
-	Amount *Amount `form:"amount" json:"amount,omitempty"`
 	// Provides industry-specific information about the amount.
 	AmountDetails *V2PaymentsOffSessionPaymentAmountDetailsParams `form:"amount_details" json:"amount_details,omitempty"`
 	// The amount of the application fee (if any) that will be requested to be applied to the
 	// payment and transferred to the application owner's Stripe account.
 	ApplicationFeeAmount *Amount `form:"application_fee_amount" json:"application_fee_amount,omitempty"`
-	// The frequency of the underlying payment.
-	Cadence *string `form:"cadence" json:"cadence,omitempty"`
+	// Settings for automatic tax calculation. You can only use this parameter with `items`.
+	AutomaticTax *V2PaymentsOffSessionPaymentAutomaticTaxParams `form:"automatic_tax" json:"automatic_tax,omitempty"`
+	// Three-letter ISO currency code, in lowercase.
+	Currency *string `form:"currency" json:"currency,omitempty"`
 	// ID of the Customer to which this OffSessionPayment belongs.
+	// Provide exactly one of customer or customer_account.
 	Customer *string `form:"customer" json:"customer,omitempty"`
-	// An arbitrary string attached to the object. Often useful for displaying to users.
+	// ID of the Account representing the customer to which this OffSessionPayment belongs.
+	// Provide exactly one of customer or customer_account.
+	// Payment methods attached to other Accounts cannot be used with this OffSessionPayment.
+	CustomerAccount *string `form:"customer_account" json:"customer_account,omitempty"`
+	// An arbitrary string attached to the payment. Set to null to clear the description.
 	Description *string `form:"description" json:"description,omitempty"`
+	// ID of the FuturePaymentContext associated with this OffSessionPayment. Provide `items` when you set this parameter.
+	FuturePaymentContext *string `form:"future_payment_context" json:"future_payment_context,omitempty"`
 	// Additional fields to include in the response.
 	Include []*string `form:"include" json:"include,omitempty"`
+	// A list of items the customer will purchase. Provide exactly one of `raw_amount` or `items`.
+	Items []*V2PaymentsOffSessionPaymentItemParams `form:"items" json:"items,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can
 	// attach to an object. This can be useful for storing additional information about
 	// the object in a structured format. Learn more about
 	// [storing information in metadata](https://docs.stripe.com/payments/payment-intents#storing-information-in-metadata).
-	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
+	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
 	// The account (if any) for which the funds of the OffSessionPayment are intended.
 	OnBehalfOf *string `form:"on_behalf_of" json:"on_behalf_of,omitempty"`
 	// Provides industry-specific information about the payment.
@@ -194,8 +330,10 @@ type V2PaymentsOffSessionPaymentParams struct {
 	PaymentMethodOptions *V2PaymentsOffSessionPaymentPaymentMethodOptionsParams `form:"payment_method_options" json:"payment_method_options,omitempty"`
 	// Details about the payments orchestration configuration.
 	PaymentsOrchestration *V2PaymentsOffSessionPaymentPaymentsOrchestrationParams `form:"payments_orchestration" json:"payments_orchestration,omitempty"`
-	// Details about the OffSessionPayment retries.
-	RetryDetails *V2PaymentsOffSessionPaymentRetryDetailsParams `form:"retry_details" json:"retry_details,omitempty"`
+	// The amount to collect without itemization. Provide exactly one of `raw_amount` or `items`.
+	RawAmount *V2PaymentsOffSessionPaymentRawAmountParams `form:"raw_amount" json:"raw_amount,omitempty"`
+	// Retry configuration for this OffSessionPayment.
+	Retries *V2PaymentsOffSessionPaymentRetriesParams `form:"retries" json:"retries,omitempty"`
 	// Text that appears on the customer's statement as the statement descriptor for a
 	// non-card charge. This value overrides the account's default statement descriptor.
 	// For information about requirements, including the 22-character limit, see the
@@ -214,15 +352,15 @@ type V2PaymentsOffSessionPaymentParams struct {
 }
 
 // AddMetadata adds a new key-value pair to the Metadata.
-func (p *V2PaymentsOffSessionPaymentParams) AddMetadata(key string, value string) {
+func (p *V2PaymentsOffSessionPaymentParams) AddMetadata(key string, value *string) {
 	if p.Metadata == nil {
-		p.Metadata = make(map[string]string)
+		p.Metadata = make(map[string]*string)
 	}
 
 	p.Metadata[key] = value
 }
 
-// Cancel an OffSessionPayment that has previously been created.
+// Cancels an OffSessionPayment in `pending_initial_attempt`, `pending_retry`, or `paused` status.
 type V2PaymentsOffSessionPaymentCancelParams struct {
 	Params `form:"*"`
 }
@@ -294,6 +432,109 @@ type V2PaymentsOffSessionPaymentCreateAmountDetailsParams struct {
 	Tax *V2PaymentsOffSessionPaymentCreateAmountDetailsTaxParams `form:"tax" json:"tax,omitempty"`
 }
 
+// Settings for automatic tax calculation. You can only use this parameter with `items`.
+type V2PaymentsOffSessionPaymentCreateAutomaticTaxParams struct {
+	// Whether to automatically calculate taxes for this OffSessionPayment.
+	Enabled *bool `form:"enabled" json:"enabled"`
+}
+
+// Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes)
+// and an optional performance location.
+type V2PaymentsOffSessionPaymentCreateItemOneTimePriceItemPriceDataProductDataTaxDetailsParams struct {
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance),
+	// this is required, optional, or not supported.
+	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
+	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
+	TaxCode *string `form:"tax_code" json:"tax_code,omitempty"`
+}
+
+// Data used to generate a new [Product](https://docs.stripe.com/api/products) object inline.
+// Provide exactly one of `product` or `product_data`.
+type V2PaymentsOffSessionPaymentCreateItemOneTimePriceItemPriceDataProductDataParams struct {
+	// The product's description, meant to be displayable to the customer.
+	// Use this field to optionally store a long form explanation of the product being sold for your own rendering purposes.
+	Description *string `form:"description" json:"description,omitempty"`
+	// A list of URLs of images for this product, meant to be displayable to the customer.
+	Images []*string `form:"images" json:"images,omitempty"`
+	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the product.
+	// This can be useful for storing additional information about the product in a structured format.
+	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
+	// The product's name, meant to be displayable to the customer.
+	Name *string `form:"name" json:"name"`
+	// Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes)
+	// and an optional performance location.
+	TaxDetails *V2PaymentsOffSessionPaymentCreateItemOneTimePriceItemPriceDataProductDataTaxDetailsParams `form:"tax_details" json:"tax_details,omitempty"`
+	// A label that represents units of this product, such as seats or licenses.
+	UnitLabel *string `form:"unit_label" json:"unit_label,omitempty"`
+}
+
+// AddMetadata adds a new key-value pair to the Metadata.
+func (p *V2PaymentsOffSessionPaymentCreateItemOneTimePriceItemPriceDataProductDataParams) AddMetadata(key string, value string) {
+	if p.Metadata == nil {
+		p.Metadata = make(map[string]string)
+	}
+
+	p.Metadata[key] = value
+}
+
+// Data used to generate a new one-time [Price](https://docs.stripe.com/api/prices) object inline.
+// Provide exactly one of `price` or `price_data`.
+type V2PaymentsOffSessionPaymentCreateItemOneTimePriceItemPriceDataParams struct {
+	// The ID of the [Product](https://docs.stripe.com/api/products) that this
+	// [Price](https://docs.stripe.com/api/prices) will belong to.
+	// Provide exactly one of `product` or `product_data`.
+	Product *string `form:"product" json:"product,omitempty"`
+	// Data used to generate a new [Product](https://docs.stripe.com/api/products) object inline.
+	// Provide exactly one of `product` or `product_data`.
+	ProductData *V2PaymentsOffSessionPaymentCreateItemOneTimePriceItemPriceDataProductDataParams `form:"product_data" json:"product_data,omitempty"`
+	// Specifies whether the price is considered inclusive of taxes or exclusive of taxes.
+	// One of `inclusive`, `exclusive`, or `unspecified`.
+	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
+	// The amount to charge per unit and its currency. Specify `value` as a non-negative integer in
+	// the currency's minor unit (for example, `100` for USD 1.00).
+	UnitAmount *Amount `form:"unit_amount" json:"unit_amount"`
+}
+
+// The list of one-time prices and quantities the customer will purchase. Contains 1 to 10 items.
+type V2PaymentsOffSessionPaymentCreateItemOneTimePriceItemParams struct {
+	// The ID of an existing one-time [Price](https://docs.stripe.com/api/prices).
+	// Provide exactly one of `price` or `price_data`.
+	Price *string `form:"price" json:"price,omitempty"`
+	// Data used to generate a new one-time [Price](https://docs.stripe.com/api/prices) object inline.
+	// Provide exactly one of `price` or `price_data`.
+	PriceData *V2PaymentsOffSessionPaymentCreateItemOneTimePriceItemPriceDataParams `form:"price_data" json:"price_data,omitempty"`
+	// Quantity for this item.
+	Quantity *int64 `form:"quantity" json:"quantity"`
+}
+
+// Configuration for the one-time price item.
+type V2PaymentsOffSessionPaymentCreateItemOneTimePriceParams struct {
+	// A description of this item group.
+	Description *string `form:"description" json:"description,omitempty"`
+	// The list of one-time prices and quantities the customer will purchase. Contains 1 to 10 items.
+	Items []*V2PaymentsOffSessionPaymentCreateItemOneTimePriceItemParams `form:"items" json:"items"`
+	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to this item group.
+	// This can be useful for storing additional information about the item group in a structured format.
+	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
+}
+
+// AddMetadata adds a new key-value pair to the Metadata.
+func (p *V2PaymentsOffSessionPaymentCreateItemOneTimePriceParams) AddMetadata(key string, value string) {
+	if p.Metadata == nil {
+		p.Metadata = make(map[string]string)
+	}
+
+	p.Metadata[key] = value
+}
+
+// A list of items the customer will purchase. Provide exactly one of `raw_amount` or `items`.
+type V2PaymentsOffSessionPaymentCreateItemParams struct {
+	// Configuration for the one-time price item.
+	OneTimePrice *V2PaymentsOffSessionPaymentCreateItemOneTimePriceParams `form:"one_time_price" json:"one_time_price"`
+	// The type of item. Currently, only `one_time_price` is supported.
+	Type *string `form:"type" json:"type"`
+}
+
 // Provides industry-specific information about the payment.
 type V2PaymentsOffSessionPaymentCreatePaymentDetailsParams struct {
 	// A unique value to identify the customer. This field is applicable only for card payments. For card payments, this field is truncated to 25 alphanumeric characters, excluding spaces, before being sent to card networks.
@@ -315,12 +556,28 @@ type V2PaymentsOffSessionPaymentCreatePaymentMethodDataBillingDetailsParams stru
 	Phone *string `form:"phone" json:"phone,omitempty"`
 }
 
+// The network token credential to use with the card.
+type V2PaymentsOffSessionPaymentCreatePaymentMethodDataCardNetworkTokenParams struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth *string `form:"exp_month" json:"exp_month"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear *string `form:"exp_year" json:"exp_year"`
+	// The full network token number.
+	Number *string `form:"number" json:"number"`
+	// The tokenization method used to generate the network token.
+	TokenizationMethod *string `form:"tokenization_method" json:"tokenization_method"`
+}
+
 // Contains card details that can be used to create a card PaymentMethod for PCI compliant users.
 type V2PaymentsOffSessionPaymentCreatePaymentMethodDataCardParams struct {
 	// The card expiration month.
 	ExpMonth *string `form:"exp_month" json:"exp_month"`
 	// The card expiration year.
 	ExpYear *string `form:"exp_year" json:"exp_year"`
+	// The last four digits of the underlying card number.
+	Last4 *string `form:"last4" json:"last4,omitempty"`
+	// The network token credential to use with the card.
+	NetworkToken *V2PaymentsOffSessionPaymentCreatePaymentMethodDataCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 	// The card number.
 	Number *string `form:"number" json:"number,omitempty"`
 }
@@ -346,6 +603,8 @@ type V2PaymentsOffSessionPaymentCreatePaymentMethodOptionsCardParams struct {
 	// Note that you should pass in a Network Transaction ID if you have one, regardless of whether this is a
 	// Customer-Initiated Transaction (CIT) or a Merchant-Initiated Transaction (MIT).
 	NetworkTransactionID *string `form:"network_transaction_id" json:"network_transaction_id,omitempty"`
+	// Indicates whether the saved card is used for a recurring or unscheduled payment.
+	StoredCredentialUsage *string `form:"stored_credential_usage" json:"stored_credential_usage"`
 }
 
 // Payment method options for the off-session payment.
@@ -360,12 +619,18 @@ type V2PaymentsOffSessionPaymentCreatePaymentsOrchestrationParams struct {
 	Enabled *bool `form:"enabled" json:"enabled"`
 }
 
-// Details about the OffSessionPayment retries.
-type V2PaymentsOffSessionPaymentCreateRetryDetailsParams struct {
+// The amount to collect without itemization. Provide exactly one of `raw_amount` or `items`.
+type V2PaymentsOffSessionPaymentCreateRawAmountParams struct {
+	// The amount to collect and its currency.
+	Amount *Amount `form:"amount" json:"amount"`
+}
+
+// Retry configuration for this OffSessionPayment.
+type V2PaymentsOffSessionPaymentCreateRetriesParams struct {
+	// Whether Stripe should retry failed payment attempts.
+	Enabled *bool `form:"enabled" json:"enabled"`
 	// The pre-configured retry policy to use for the payment.
 	RetryPolicy *string `form:"retry_policy" json:"retry_policy,omitempty"`
-	// Indicates the strategy for how you want Stripe to retry the payment.
-	RetryStrategy *string `form:"retry_strategy" json:"retry_strategy,omitempty"`
 }
 
 // The data that automatically creates a Transfer after the payment finalizes. Learn more about the use case for [connected accounts](https://docs.stripe.com/payments/connected-accounts).
@@ -386,21 +651,30 @@ type V2PaymentsOffSessionPaymentCreateTransferDataParams struct {
 // Creates an OffSessionPayment object.
 type V2PaymentsOffSessionPaymentCreateParams struct {
 	Params `form:"*"`
-	// Amount intended to be collected by this payment.
-	Amount *Amount `form:"amount" json:"amount"`
 	// Provides industry-specific information about the amount.
 	AmountDetails *V2PaymentsOffSessionPaymentCreateAmountDetailsParams `form:"amount_details" json:"amount_details,omitempty"`
 	// The amount of the application fee (if any) that will be requested to be applied to the
 	// payment and transferred to the application owner's Stripe account.
 	ApplicationFeeAmount *Amount `form:"application_fee_amount" json:"application_fee_amount,omitempty"`
-	// The frequency of the underlying payment.
-	Cadence *string `form:"cadence" json:"cadence"`
+	// Settings for automatic tax calculation. You can only use this parameter with `items`.
+	AutomaticTax *V2PaymentsOffSessionPaymentCreateAutomaticTaxParams `form:"automatic_tax" json:"automatic_tax,omitempty"`
+	// Three-letter ISO currency code, in lowercase.
+	Currency *string `form:"currency" json:"currency,omitempty"`
 	// ID of the Customer to which this OffSessionPayment belongs.
-	Customer *string `form:"customer" json:"customer"`
+	// Provide exactly one of customer or customer_account.
+	Customer *string `form:"customer" json:"customer,omitempty"`
+	// ID of the Account representing the customer to which this OffSessionPayment belongs.
+	// Provide exactly one of customer or customer_account.
+	// Payment methods attached to other Accounts cannot be used with this OffSessionPayment.
+	CustomerAccount *string `form:"customer_account" json:"customer_account,omitempty"`
 	// An arbitrary string attached to the object. Often useful for displaying to users.
 	Description *string `form:"description" json:"description,omitempty"`
+	// ID of the FuturePaymentContext associated with this OffSessionPayment. Provide `items` when you set this parameter.
+	FuturePaymentContext *string `form:"future_payment_context" json:"future_payment_context,omitempty"`
 	// Additional fields to include in the response.
 	Include []*string `form:"include" json:"include,omitempty"`
+	// A list of items the customer will purchase. Provide exactly one of `raw_amount` or `items`.
+	Items []*V2PaymentsOffSessionPaymentCreateItemParams `form:"items" json:"items,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can
 	// attach to an object. This can be useful for storing additional information about
 	// the object in a structured format. Learn more about
@@ -418,8 +692,10 @@ type V2PaymentsOffSessionPaymentCreateParams struct {
 	PaymentMethodOptions *V2PaymentsOffSessionPaymentCreatePaymentMethodOptionsParams `form:"payment_method_options" json:"payment_method_options,omitempty"`
 	// Details about the payments orchestration configuration.
 	PaymentsOrchestration *V2PaymentsOffSessionPaymentCreatePaymentsOrchestrationParams `form:"payments_orchestration" json:"payments_orchestration,omitempty"`
-	// Details about the OffSessionPayment retries.
-	RetryDetails *V2PaymentsOffSessionPaymentCreateRetryDetailsParams `form:"retry_details" json:"retry_details,omitempty"`
+	// The amount to collect without itemization. Provide exactly one of `raw_amount` or `items`.
+	RawAmount *V2PaymentsOffSessionPaymentCreateRawAmountParams `form:"raw_amount" json:"raw_amount,omitempty"`
+	// Retry configuration for this OffSessionPayment.
+	Retries *V2PaymentsOffSessionPaymentCreateRetriesParams `form:"retries" json:"retries"`
 	// Text that appears on the customer's statement as the statement descriptor for a
 	// non-card charge. This value overrides the account's default statement descriptor.
 	// For information about requirements, including the 22-character limit, see the
@@ -449,4 +725,23 @@ func (p *V2PaymentsOffSessionPaymentCreateParams) AddMetadata(key string, value 
 // Retrieves the details of an OffSessionPayment that has previously been created.
 type V2PaymentsOffSessionPaymentRetrieveParams struct {
 	Params `form:"*"`
+}
+
+// Updates the metadata and description of an OffSessionPayment in any status.
+type V2PaymentsOffSessionPaymentUpdateParams struct {
+	Params `form:"*"`
+	// An arbitrary string attached to the payment. Set to null to clear the description.
+	Description *string `form:"description" json:"description,omitempty"`
+	// Set of key-value pairs attached to the payment. Existing keys are preserved unless
+	// explicitly changed. Set an individual key to null to remove it.
+	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
+}
+
+// AddMetadata adds a new key-value pair to the Metadata.
+func (p *V2PaymentsOffSessionPaymentUpdateParams) AddMetadata(key string, value *string) {
+	if p.Metadata == nil {
+		p.Metadata = make(map[string]*string)
+	}
+
+	p.Metadata[key] = value
 }

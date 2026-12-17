@@ -277,6 +277,16 @@ const (
 	RadarPaymentEvaluationPaymentDetailsMoneyMovementDetailsUSBankAccountPaymentTypeRecurring RadarPaymentEvaluationPaymentDetailsMoneyMovementDetailsUSBankAccountPaymentType = "recurring"
 )
 
+// Type of the inline payment method details.
+type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType string
+
+// List of values that RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType can take
+const (
+	RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsTypeCard    RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType = "card"
+	RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsTypeCashApp RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType = "cashapp"
+	RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsTypePaypal  RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType = "paypal"
+)
+
 // Recommended action for this payment based on its evaluated signals and rules.
 type RadarPaymentEvaluationRecommendedAction string
 
@@ -300,6 +310,24 @@ const (
 	RadarPaymentEvaluationRequestedSignalEarlyFraudWarning   RadarPaymentEvaluationRequestedSignal = "early_fraud_warning"
 	RadarPaymentEvaluationRequestedSignalFraudulentDispute   RadarPaymentEvaluationRequestedSignal = "fraudulent_dispute"
 	RadarPaymentEvaluationRequestedSignalFraudulentPayment   RadarPaymentEvaluationRequestedSignal = "fraudulent_payment"
+)
+
+// Card data to report on the Payment Record.
+type RadarPaymentEvaluationRulesDependenciesCard string
+
+// List of values that RadarPaymentEvaluationRulesDependenciesCard can take
+const (
+	RadarPaymentEvaluationRulesDependenciesCardChecks       RadarPaymentEvaluationRulesDependenciesCard = "checks"
+	RadarPaymentEvaluationRulesDependenciesCardThreeDSecure RadarPaymentEvaluationRulesDependenciesCard = "three_d_secure"
+)
+
+// Whether rule evaluation is final. If `requires_dependencies`, report the data listed in `dependencies` on the Payment Record, then evaluate the Payment Record again.
+type RadarPaymentEvaluationRulesStatus string
+
+// List of values that RadarPaymentEvaluationRulesStatus can take
+const (
+	RadarPaymentEvaluationRulesStatusComplete             RadarPaymentEvaluationRulesStatus = "complete"
+	RadarPaymentEvaluationRulesStatusRequiresDependencies RadarPaymentEvaluationRulesStatus = "requires_dependencies"
 )
 
 // Risk level of this signal, based on the score.
@@ -482,14 +510,40 @@ type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCardParams struct {
 	Number *string `form:"number" json:"number,omitempty"`
 }
 
+// Inline Cash App Pay details.
+type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCashAppParams struct {
+	// A unique and immutable identifier assigned by Cash App to every buyer.
+	BuyerID *string `form:"buyer_id" json:"buyer_id"`
+	// A public identifier for buyers using Cash App.
+	Cashtag *string `form:"cashtag" json:"cashtag,omitempty"`
+}
+
+// Inline PayPal details.
+type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsPaypalParams struct {
+	// Two-letter ISO code representing the buyer's country.
+	Country *string `form:"country" json:"country,omitempty"`
+	// PayPal account owner's email.
+	PayerEmail *string `form:"payer_email" json:"payer_email"`
+	// PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+	PayerID *string `form:"payer_id" json:"payer_id"`
+	// PayPal account owner's full name.
+	PayerName *string `form:"payer_name" json:"payer_name,omitempty"`
+}
+
 // Details about the payment method to use for the payment.
 type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsParams struct {
 	// Billing information associated with the payment evaluation.
 	BillingDetails *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsBillingDetailsParams `form:"billing_details" json:"billing_details,omitempty"`
 	// Masked/raw PAN card details to use as an alternative to a payment_method token.
 	Card *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCardParams `form:"card" json:"card,omitempty"`
+	// Inline Cash App Pay details.
+	CashApp *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCashAppParams `form:"cashapp" json:"cashapp,omitempty"`
 	// ID of the payment method used in this payment evaluation.
 	PaymentMethod *string `form:"payment_method" json:"payment_method"`
+	// Inline PayPal details.
+	Paypal *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsPaypalParams `form:"paypal" json:"paypal,omitempty"`
+	// Type of the inline payment method details. Required when `payment_method` is omitted.
+	Type *string `form:"type" json:"type,omitempty"`
 }
 
 // Shipping details for the payment evaluation.
@@ -533,7 +587,7 @@ type RadarPaymentEvaluationParams struct {
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// Details about the payment.
 	PaymentDetails *RadarPaymentEvaluationPaymentDetailsParams `form:"payment_details" json:"payment_details"`
-	// The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
+	// The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted, defaults to requesting only `fraudulent_payment`.
 	RequestedSignals []*string `form:"requested_signals" json:"requested_signals,omitempty"`
 }
 
@@ -653,14 +707,40 @@ type RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsCardParams st
 	Number *string `form:"number" json:"number,omitempty"`
 }
 
+// Inline Cash App Pay details.
+type RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsCashAppParams struct {
+	// A unique and immutable identifier assigned by Cash App to every buyer.
+	BuyerID *string `form:"buyer_id" json:"buyer_id"`
+	// A public identifier for buyers using Cash App.
+	Cashtag *string `form:"cashtag" json:"cashtag,omitempty"`
+}
+
+// Inline PayPal details.
+type RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsPaypalParams struct {
+	// Two-letter ISO code representing the buyer's country.
+	Country *string `form:"country" json:"country,omitempty"`
+	// PayPal account owner's email.
+	PayerEmail *string `form:"payer_email" json:"payer_email"`
+	// PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+	PayerID *string `form:"payer_id" json:"payer_id"`
+	// PayPal account owner's full name.
+	PayerName *string `form:"payer_name" json:"payer_name,omitempty"`
+}
+
 // Details about the payment method to use for the payment.
 type RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsParams struct {
 	// Billing information associated with the payment evaluation.
 	BillingDetails *RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsBillingDetailsParams `form:"billing_details" json:"billing_details,omitempty"`
 	// Masked/raw PAN card details to use as an alternative to a payment_method token.
 	Card *RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsCardParams `form:"card" json:"card,omitempty"`
+	// Inline Cash App Pay details.
+	CashApp *RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsCashAppParams `form:"cashapp" json:"cashapp,omitempty"`
 	// ID of the payment method used in this payment evaluation.
 	PaymentMethod *string `form:"payment_method" json:"payment_method"`
+	// Inline PayPal details.
+	Paypal *RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsPaypalParams `form:"paypal" json:"paypal,omitempty"`
+	// Type of the inline payment method details. Required when `payment_method` is omitted.
+	Type *string `form:"type" json:"type,omitempty"`
 }
 
 // Shipping details for the payment evaluation.
@@ -704,7 +784,7 @@ type RadarPaymentEvaluationCreateParams struct {
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// Details about the payment.
 	PaymentDetails *RadarPaymentEvaluationCreatePaymentDetailsParams `form:"payment_details" json:"payment_details"`
-	// The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
+	// The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted, defaults to requesting only `fraudulent_payment`.
 	RequestedSignals []*string `form:"requested_signals" json:"requested_signals,omitempty"`
 }
 
@@ -950,14 +1030,40 @@ type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCard struct {
 	Last4 string `json:"last4"`
 }
 
+// Cash App Pay details associated with the payment evaluation.
+type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCashApp struct {
+	// A unique and immutable identifier assigned by Cash App to every buyer.
+	BuyerID string `json:"buyer_id"`
+	// A public identifier for buyers using Cash App.
+	Cashtag string `json:"cashtag"`
+}
+
+// PayPal details associated with the payment evaluation.
+type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsPaypal struct {
+	// Two-letter ISO code representing the buyer's country.
+	Country string `json:"country"`
+	// PayPal account owner's email.
+	PayerEmail string `json:"payer_email"`
+	// PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+	PayerID string `json:"payer_id"`
+	// PayPal account owner's full name.
+	PayerName string `json:"payer_name"`
+}
+
 // Details about the payment method used for the payment.
 type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetails struct {
 	// Billing information associated with the payment evaluation.
 	BillingDetails *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsBillingDetails `json:"billing_details"`
 	// Card details associated with the payment evaluation.
 	Card *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCard `json:"card,omitempty"`
+	// Cash App Pay details associated with the payment evaluation.
+	CashApp *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCashApp `json:"cashapp,omitempty"`
 	// The payment method used in this payment evaluation.
 	PaymentMethod *PaymentMethod `json:"payment_method"`
+	// PayPal details associated with the payment evaluation.
+	Paypal *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsPaypal `json:"paypal,omitempty"`
+	// Type of the inline payment method details.
+	Type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsType `json:"type,omitempty"`
 }
 
 // Shipping details for the payment evaluation.
@@ -988,12 +1094,24 @@ type RadarPaymentEvaluationPaymentDetails struct {
 	StatementDescriptor string `json:"statement_descriptor"`
 }
 
+// Data to report on the Payment Record before the rules in `pending` can be evaluated. Not present when there is nothing to report.
+type RadarPaymentEvaluationRulesDependencies struct {
+	// Card data to report on the Payment Record.
+	Card []RadarPaymentEvaluationRulesDependenciesCard `json:"card"`
+}
+
 // Details about Radar Rules associated with the payment evaluation.
 type RadarPaymentEvaluationRules struct {
+	// Data to report on the Payment Record before the rules in `pending` can be evaluated. Not present when there is nothing to report.
+	Dependencies *RadarPaymentEvaluationRulesDependencies `json:"dependencies,omitempty"`
 	// List of Radar rule tokens that matched during evaluation. Expandable to full rule objects.
 	Matched []*RadarRule `json:"matched"`
+	// List of Radar rule tokens that can't be evaluated until the data in `dependencies` is reported. Expandable to full rule objects.
+	Pending []*RadarRule `json:"pending,omitempty"`
 	// The Radar rule token selected as the decisive rule for this evaluation. Expandable to the full rule object.
 	Selected *RadarRule `json:"selected"`
+	// Whether rule evaluation is final. If `requires_dependencies`, report the data listed in `dependencies` on the Payment Record, then evaluate the Payment Record again.
+	Status RadarPaymentEvaluationRulesStatus `json:"status,omitempty"`
 }
 
 // A payment evaluation signal with evaluated_at, risk_level, and score fields.

@@ -139,6 +139,27 @@ const (
 	ConfirmationTokenPaymentMethodPreviewCardGeneratedFromPaymentMethodDetailsCardPresentWalletTypeUnknown    ConfirmationTokenPaymentMethodPreviewCardGeneratedFromPaymentMethodDetailsCardPresentWalletType = "unknown"
 )
 
+// The source integration type of the network token.
+type ConfirmationTokenPaymentMethodPreviewCardNetworkTokenSource string
+
+// List of values that ConfirmationTokenPaymentMethodPreviewCardNetworkTokenSource can take
+const (
+	ConfirmationTokenPaymentMethodPreviewCardNetworkTokenSourceStripeManaged ConfirmationTokenPaymentMethodPreviewCardNetworkTokenSource = "stripe_managed"
+	ConfirmationTokenPaymentMethodPreviewCardNetworkTokenSourceUserProvided  ConfirmationTokenPaymentMethodPreviewCardNetworkTokenSource = "user_provided"
+)
+
+// The status of the network token.
+type ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatus string
+
+// List of values that ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatus can take
+const (
+	ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatusActive       ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatus = "active"
+	ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatusFailed       ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatus = "failed"
+	ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatusInactive     ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatus = "inactive"
+	ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatusProvisioning ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatus = "provisioning"
+	ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatusRevoked      ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatus = "revoked"
+)
+
 // Status of a card based on the card issuer.
 type ConfirmationTokenPaymentMethodPreviewCardRegulatedStatus string
 
@@ -895,6 +916,22 @@ type ConfirmationTokenPaymentMethodPreviewCardGeneratedFrom struct {
 	SetupAttempt *SetupAttempt `json:"setup_attempt"`
 }
 
+// If this card has a network token credential, this contains the details of the network token credential.
+type ConfirmationTokenPaymentMethodPreviewCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4"`
+	// The source integration type of the network token.
+	Source ConfirmationTokenPaymentMethodPreviewCardNetworkTokenSource `json:"source"`
+	// The status of the network token.
+	Status ConfirmationTokenPaymentMethodPreviewCardNetworkTokenStatus `json:"status"`
+}
+
 // Contains information about card networks that can be used to process the payment.
 type ConfirmationTokenPaymentMethodPreviewCardNetworks struct {
 	// All networks available for selection via [payment_method_options.card.network](https://docs.stripe.com/api/payment_intents/confirm#confirm_payment_intent-payment_method_options-card-network).
@@ -980,6 +1017,8 @@ type ConfirmationTokenPaymentMethodPreviewCard struct {
 	Last4 string `json:"last4"`
 	// Contains information about card networks that can be used to process the payment.
 	Networks *ConfirmationTokenPaymentMethodPreviewCardNetworks `json:"networks"`
+	// If this card has a network token credential, this contains the details of the network token credential.
+	NetworkToken *ConfirmationTokenPaymentMethodPreviewCardNetworkToken `json:"network_token,omitempty"`
 	// Status of a card based on the card issuer.
 	RegulatedStatus ConfirmationTokenPaymentMethodPreviewCardRegulatedStatus `json:"regulated_status"`
 	// Contains details on how this Card may be used for 3D Secure authentication.
@@ -1438,6 +1477,8 @@ type ConfirmationTokenShipping struct {
 // to your server for confirming a PaymentIntent or SetupIntent. If the confirmation
 // is successful, values present on the ConfirmationToken are written onto the Intent.
 //
+// If unused, the ConfirmationToken expires 12 hours after creation.
+//
 // To learn more about how to use ConfirmationToken, visit the related guides:
 // - [Finalize payments on the server](https://docs.stripe.com/payments/finalize-payments-on-the-server)
 // - [Build two-step confirmation](https://docs.stripe.com/payments/build-a-two-step-confirmation).
@@ -1445,7 +1486,7 @@ type ConfirmationToken struct {
 	APIResource
 	// Time at which the object was created. Measured in seconds since the Unix epoch.
 	Created int64 `json:"created"`
-	// Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+	// Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
 	ExpiresAt int64 `json:"expires_at"`
 	// Unique identifier for the object.
 	ID string `json:"id"`

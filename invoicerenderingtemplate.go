@@ -23,6 +23,29 @@ const (
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeTitleAndLogo                  InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "title_and_logo"
 )
 
+// The type of column.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType string
+
+// List of values that InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType can take
+const (
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeAmount             InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "amount"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeCustomPlainTextCel InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "custom_plain_text_cel"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeDescription        InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "description"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeQuantity           InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "quantity"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeTax                InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "tax"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnTypeUnitPrice          InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType = "unit_price"
+)
+
+// The column visibility mode. Tax defaults to auto, following invoice tax-display rules. Merchants can override it with visible or hidden; other columns use visible or hidden.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility string
+
+// List of values that InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility can take
+const (
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibilityAuto    InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility = "auto"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibilityHidden  InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility = "hidden"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibilityVisible InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility = "visible"
+)
+
 // The status of the template, one of `active` or `archived`.
 type InvoiceRenderingTemplateStatus string
 
@@ -45,7 +68,7 @@ func (p *InvoiceRenderingTemplateListParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Controls how individual line items are displayed on the invoice, visible to customers.
+// Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line items are displayed on the invoice, visible to customers.
 type InvoiceRenderingTemplateLineItemPolicyParams struct {
 	// A CEL expression that takes a line item and returns a boolean indicating whether to display it on the invoice.
 	Display *string `form:"display" json:"display,omitempty"`
@@ -94,13 +117,108 @@ func (p *InvoiceRenderingTemplateRenderingSettingsInvoicePDFParams) AddUnsetFiel
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Configuration for a custom column. Rejected for standard columns.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnCustomPlainTextCelParams struct {
+	// A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column; omission preserves an existing column's expression.
+	CelExpression *string `form:"cel_expression" json:"cel_expression,omitempty"`
+}
+
+// An ordered list of up to ten columns, including description, quantity, unit_price, tax, and amount exactly once each. Omit for the default table. Empty strings and empty lists are rejected.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParams struct {
+	// Configuration for a custom column. Rejected for standard columns.
+	CustomPlainTextCel *InvoiceRenderingTemplateRenderingSettingsLineItemsColumnCustomPlainTextCelParams `form:"custom_plain_text_cel" json:"custom_plain_text_cel,omitempty"`
+	// A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+	Key *string `form:"key" json:"key,omitempty"`
+	// The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+	Label *string `form:"label" json:"label,omitempty"`
+	// The column type. Required for a new key; immutable for an existing key. Omit to retain the existing type.
+	Type *string `form:"type" json:"type,omitempty"`
+	// Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+	Visibility  *string                                                                    `form:"visibility" json:"visibility,omitempty"`
+	UnsetFields []InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetField `form:"-" json:"-"`
+}
+
+// InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParams.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetFieldLabel InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetField = "label"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParams) AddUnsetField(field InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Summary policies applied in order to ungrouped lines. At most ten entries.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItemParams struct {
+	// Controls how each summary group is rendered on the invoice. `all` displays the summary line item, its constituent line items, and a group subtotal. `none` displays only the summary line item. Defaults to `all`.
+	DisplayItems *string `form:"display_items" json:"display_items,omitempty"`
+	// A CEL expression that takes a line item and returns a boolean indicating whether to include it in this grouping policy. If omitted, includes all ungrouped line items.
+	Filter *string `form:"filter" json:"filter,omitempty"`
+	// A CEL expression that takes a line item and returns a string. Line items with the same result are grouped into a summary item, using that result as its group title.
+	GroupBy     *string                                                                         `form:"group_by" json:"group_by,omitempty"`
+	UnsetFields []InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItemParamsUnsetField `form:"-" json:"-"`
+}
+
+// InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItemParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItemParams.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItemParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItemParamsUnsetFieldDisplayItems InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItemParamsUnsetField = "display_items"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItemParams) AddUnsetField(field InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItemParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Rendering settings for invoice line items.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsParams struct {
+	// The complete ordered column list, up to ten columns including description, quantity, unit_price, tax, and amount exactly once each. Match existing columns by key; omitted custom columns are removed. Omit to preserve settings, or pass an empty string to restore the default table. Empty lists are rejected.
+	Columns []*InvoiceRenderingTemplateRenderingSettingsLineItemsColumnParams `form:"columns" json:"columns,omitempty"`
+	// A boolean CEL expression. Hide a line when its amount is zero and the expression is true. Maximum 1,024 characters. Omit to preserve; send an empty string to clear.
+	HiddenIfZero *string `form:"hidden_if_zero" json:"hidden_if_zero,omitempty"`
+	// Summary policies applied in order to ungrouped lines. At most ten entries. Omit to preserve; send an empty string to remove all policies.
+	SummaryItems []*InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItemParams `form:"summary_items" json:"summary_items,omitempty"`
+	UnsetFields  []InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField   `form:"-" json:"-"`
+}
+
+// InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateRenderingSettingsLineItemsParams.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetFieldColumns      InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField = "columns"
+	InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetFieldSummaryItems InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField = "summary_items"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateRenderingSettingsLineItemsParams) AddUnsetField(field InvoiceRenderingTemplateRenderingSettingsLineItemsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // Rendering settings for invoices using this template.
 type InvoiceRenderingTemplateRenderingSettingsParams struct {
 	// Rendering settings for the invoice PDF.
 	InvoicePDF *InvoiceRenderingTemplateRenderingSettingsInvoicePDFParams `form:"invoice_pdf" json:"invoice_pdf,omitempty"`
+	// Rendering settings for invoice line items.
+	LineItems   *InvoiceRenderingTemplateRenderingSettingsLineItemsParams   `form:"line_items" json:"line_items,omitempty"`
+	UnsetFields []InvoiceRenderingTemplateRenderingSettingsParamsUnsetField `form:"-" json:"-"`
 }
 
-// Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
+// InvoiceRenderingTemplateRenderingSettingsParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateRenderingSettingsParams.
+type InvoiceRenderingTemplateRenderingSettingsParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateRenderingSettingsParamsUnsetFieldLineItems InvoiceRenderingTemplateRenderingSettingsParamsUnsetField = "line_items"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateRenderingSettingsParams) AddUnsetField(field InvoiceRenderingTemplateRenderingSettingsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
 type InvoiceRenderingTemplateSummaryItemPolicyParams struct {
 	// Controls how each summary group is rendered on the invoice. `all` displays the summary line item, its constituent line items, and a group subtotal. `none` displays only the summary line item. Defaults to `all`.
 	DisplayItems *string `form:"display_items" json:"display_items,omitempty"`
@@ -115,7 +233,7 @@ type InvoiceRenderingTemplateParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
-	// Controls how individual line items are displayed on the invoice, visible to customers.
+	// Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line items are displayed on the invoice, visible to customers.
 	LineItemPolicy *InvoiceRenderingTemplateLineItemPolicyParams `form:"line_item_policy" json:"line_item_policy,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -123,7 +241,7 @@ type InvoiceRenderingTemplateParams struct {
 	Nickname *string `form:"nickname" json:"nickname,omitempty"`
 	// Rendering settings for invoices using this template.
 	RenderingSettings *InvoiceRenderingTemplateRenderingSettingsParams `form:"rendering_settings" json:"rendering_settings,omitempty"`
-	// Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
+	// Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
 	SummaryItemPolicies []*InvoiceRenderingTemplateSummaryItemPolicyParams `form:"summary_item_policies" json:"summary_item_policies,omitempty"`
 	Version             *int64                                             `form:"version" json:"version,omitempty"`
 	UnsetFields         []InvoiceRenderingTemplateParamsUnsetField         `form:"-" json:"-"`
@@ -181,7 +299,7 @@ func (p *InvoiceRenderingTemplateUnarchiveParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Controls how individual line items are displayed on the invoice, visible to customers.
+// Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line items are displayed on the invoice, visible to customers.
 type InvoiceRenderingTemplateCreateLineItemPolicyParams struct {
 	// A CEL expression that takes a line item and returns a boolean indicating whether to display it on the invoice.
 	Display *string `form:"display" json:"display,omitempty"`
@@ -230,13 +348,55 @@ func (p *InvoiceRenderingTemplateCreateRenderingSettingsInvoicePDFParams) AddUns
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Configuration for a custom column. Rejected for standard columns.
+type InvoiceRenderingTemplateCreateRenderingSettingsLineItemsColumnCustomPlainTextCelParams struct {
+	// A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column.
+	CelExpression *string `form:"cel_expression" json:"cel_expression"`
+}
+
+// An ordered list of up to ten columns, including description, quantity, unit_price, tax, and amount exactly once each. Omit for the default table. Empty strings and empty lists are rejected.
+type InvoiceRenderingTemplateCreateRenderingSettingsLineItemsColumnParams struct {
+	// Configuration for a custom column. Rejected for standard columns.
+	CustomPlainTextCel *InvoiceRenderingTemplateCreateRenderingSettingsLineItemsColumnCustomPlainTextCelParams `form:"custom_plain_text_cel" json:"custom_plain_text_cel,omitempty"`
+	// A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+	Key *string `form:"key" json:"key,omitempty"`
+	// The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+	Label *string `form:"label" json:"label,omitempty"`
+	// The standard column to display, or custom_plain_text_cel for a CEL column.
+	Type *string `form:"type" json:"type"`
+	// Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+	Visibility *string `form:"visibility" json:"visibility,omitempty"`
+}
+
+// Summary policies applied in order to ungrouped lines. At most ten entries.
+type InvoiceRenderingTemplateCreateRenderingSettingsLineItemsSummaryItemParams struct {
+	// Controls how each summary group is rendered on the invoice. `all` displays the summary line item, its constituent line items, and a group subtotal. `none` displays only the summary line item. Defaults to `all`.
+	DisplayItems *string `form:"display_items" json:"display_items,omitempty"`
+	// A CEL expression that takes a line item and returns a boolean indicating whether to include it in this grouping policy. If omitted, includes all ungrouped line items.
+	Filter *string `form:"filter" json:"filter,omitempty"`
+	// A CEL expression that takes a line item and returns a string. Line items with the same result are grouped into a summary item, using that result as its group title.
+	GroupBy *string `form:"group_by" json:"group_by,omitempty"`
+}
+
+// Rendering settings for invoice line items.
+type InvoiceRenderingTemplateCreateRenderingSettingsLineItemsParams struct {
+	// An ordered list of up to ten columns, including description, quantity, unit_price, tax, and amount exactly once each. Omit for the default table. Empty strings and empty lists are rejected.
+	Columns []*InvoiceRenderingTemplateCreateRenderingSettingsLineItemsColumnParams `form:"columns" json:"columns,omitempty"`
+	// A boolean CEL expression. Hide a line when its amount is zero and the expression is true. Maximum 1,024 characters.
+	HiddenIfZero *string `form:"hidden_if_zero" json:"hidden_if_zero,omitempty"`
+	// Summary policies applied in order to ungrouped lines. At most ten entries.
+	SummaryItems []*InvoiceRenderingTemplateCreateRenderingSettingsLineItemsSummaryItemParams `form:"summary_items" json:"summary_items,omitempty"`
+}
+
 // Rendering settings for invoices using this template.
 type InvoiceRenderingTemplateCreateRenderingSettingsParams struct {
 	// Rendering settings for the invoice PDF.
 	InvoicePDF *InvoiceRenderingTemplateCreateRenderingSettingsInvoicePDFParams `form:"invoice_pdf" json:"invoice_pdf,omitempty"`
+	// Rendering settings for invoice line items.
+	LineItems *InvoiceRenderingTemplateCreateRenderingSettingsLineItemsParams `form:"line_items" json:"line_items,omitempty"`
 }
 
-// Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
+// Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
 type InvoiceRenderingTemplateCreateSummaryItemPolicyParams struct {
 	// Controls how each summary group is rendered on the invoice. `all` displays the summary line item, its constituent line items, and a group subtotal. `none` displays only the summary line item. Defaults to `all`.
 	DisplayItems *string `form:"display_items" json:"display_items,omitempty"`
@@ -251,7 +411,7 @@ type InvoiceRenderingTemplateCreateParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
-	// Controls how individual line items are displayed on the invoice, visible to customers.
+	// Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line items are displayed on the invoice, visible to customers.
 	LineItemPolicy *InvoiceRenderingTemplateCreateLineItemPolicyParams `form:"line_item_policy" json:"line_item_policy,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -259,7 +419,7 @@ type InvoiceRenderingTemplateCreateParams struct {
 	Nickname *string `form:"nickname" json:"nickname,omitempty"`
 	// Rendering settings for invoices using this template.
 	RenderingSettings *InvoiceRenderingTemplateCreateRenderingSettingsParams `form:"rendering_settings" json:"rendering_settings,omitempty"`
-	// Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
+	// Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
 	SummaryItemPolicies []*InvoiceRenderingTemplateCreateSummaryItemPolicyParams `form:"summary_item_policies" json:"summary_item_policies,omitempty"`
 }
 
@@ -290,7 +450,7 @@ func (p *InvoiceRenderingTemplateRetrieveParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Controls how individual line items are displayed on the invoice, visible to customers.
+// Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line items are displayed on the invoice, visible to customers.
 type InvoiceRenderingTemplateUpdateLineItemPolicyParams struct {
 	// A CEL expression that takes a line item and returns a boolean indicating whether to display it on the invoice.
 	Display *string `form:"display" json:"display,omitempty"`
@@ -339,13 +499,108 @@ func (p *InvoiceRenderingTemplateUpdateRenderingSettingsInvoicePDFParams) AddUns
 	p.UnsetFields = append(p.UnsetFields, field)
 }
 
+// Configuration for a custom column. Rejected for standard columns.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnCustomPlainTextCelParams struct {
+	// A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column; omission preserves an existing column's expression.
+	CelExpression *string `form:"cel_expression" json:"cel_expression,omitempty"`
+}
+
+// The complete ordered column list, up to ten columns including description, quantity, unit_price, tax, and amount exactly once each. Match existing columns by key; omitted custom columns are removed. Omit to preserve settings, or pass an empty string to restore the default table. Empty lists are rejected.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParams struct {
+	// Configuration for a custom column. Rejected for standard columns.
+	CustomPlainTextCel *InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnCustomPlainTextCelParams `form:"custom_plain_text_cel" json:"custom_plain_text_cel,omitempty"`
+	// A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+	Key *string `form:"key" json:"key,omitempty"`
+	// The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+	Label *string `form:"label" json:"label,omitempty"`
+	// The column type. Required for a new key; immutable for an existing key. Omit to retain the existing type.
+	Type *string `form:"type" json:"type,omitempty"`
+	// Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+	Visibility  *string                                                                          `form:"visibility" json:"visibility,omitempty"`
+	UnsetFields []InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetField `form:"-" json:"-"`
+}
+
+// InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParams.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetFieldLabel InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetField = "label"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParams) AddUnsetField(field InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Summary policies applied in order to ungrouped lines. At most ten entries. Omit to preserve; send an empty string to remove all policies.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsSummaryItemParams struct {
+	// Display underlying lines with all, or only the summary with none. Defaults to all. Send an empty string to clear.
+	DisplayItems *string `form:"display_items" json:"display_items,omitempty"`
+	// A boolean CEL expression selecting eligible lines. Send an empty string to clear. Maximum 1,024 characters.
+	Filter *string `form:"filter" json:"filter,omitempty"`
+	// A string CEL expression defining group titles. Send an empty string to clear. Maximum 1,024 characters.
+	GroupBy     *string                                                                               `form:"group_by" json:"group_by,omitempty"`
+	UnsetFields []InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsSummaryItemParamsUnsetField `form:"-" json:"-"`
+}
+
+// InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsSummaryItemParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsSummaryItemParams.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsSummaryItemParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsSummaryItemParamsUnsetFieldDisplayItems InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsSummaryItemParamsUnsetField = "display_items"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsSummaryItemParams) AddUnsetField(field InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsSummaryItemParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Rendering settings for invoice line items.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParams struct {
+	// The complete ordered column list, up to ten columns including description, quantity, unit_price, tax, and amount exactly once each. Match existing columns by key; omitted custom columns are removed. Omit to preserve settings, or pass an empty string to restore the default table. Empty lists are rejected.
+	Columns []*InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsColumnParams `form:"columns" json:"columns,omitempty"`
+	// A boolean CEL expression. Hide a line when its amount is zero and the expression is true. Maximum 1,024 characters. Omit to preserve; send an empty string to clear.
+	HiddenIfZero *string `form:"hidden_if_zero" json:"hidden_if_zero,omitempty"`
+	// Summary policies applied in order to ungrouped lines. At most ten entries. Omit to preserve; send an empty string to remove all policies.
+	SummaryItems []*InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsSummaryItemParams `form:"summary_items" json:"summary_items,omitempty"`
+	UnsetFields  []InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField   `form:"-" json:"-"`
+}
+
+// InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParams.
+type InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetFieldColumns      InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField = "columns"
+	InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetFieldSummaryItems InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField = "summary_items"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParams) AddUnsetField(field InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
 // Rendering settings for invoices using this template.
 type InvoiceRenderingTemplateUpdateRenderingSettingsParams struct {
 	// Rendering settings for the invoice PDF.
 	InvoicePDF *InvoiceRenderingTemplateUpdateRenderingSettingsInvoicePDFParams `form:"invoice_pdf" json:"invoice_pdf,omitempty"`
+	// Rendering settings for invoice line items.
+	LineItems   *InvoiceRenderingTemplateUpdateRenderingSettingsLineItemsParams   `form:"line_items" json:"line_items,omitempty"`
+	UnsetFields []InvoiceRenderingTemplateUpdateRenderingSettingsParamsUnsetField `form:"-" json:"-"`
 }
 
-// Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
+// InvoiceRenderingTemplateUpdateRenderingSettingsParamsUnsetField is the list of fields that can be cleared/unset on InvoiceRenderingTemplateUpdateRenderingSettingsParams.
+type InvoiceRenderingTemplateUpdateRenderingSettingsParamsUnsetField string
+
+const (
+	InvoiceRenderingTemplateUpdateRenderingSettingsParamsUnsetFieldLineItems InvoiceRenderingTemplateUpdateRenderingSettingsParamsUnsetField = "line_items"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *InvoiceRenderingTemplateUpdateRenderingSettingsParams) AddUnsetField(field InvoiceRenderingTemplateUpdateRenderingSettingsParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
+}
+
+// Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
 type InvoiceRenderingTemplateUpdateSummaryItemPolicyParams struct {
 	// Controls how each summary group is rendered on the invoice. `all` displays the summary line item, its constituent line items, and a group subtotal. `none` displays only the summary line item. Defaults to `all`.
 	DisplayItems *string `form:"display_items" json:"display_items,omitempty"`
@@ -360,7 +615,7 @@ type InvoiceRenderingTemplateUpdateParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
-	// Controls how individual line items are displayed on the invoice, visible to customers.
+	// Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line items are displayed on the invoice, visible to customers.
 	LineItemPolicy *InvoiceRenderingTemplateUpdateLineItemPolicyParams `form:"line_item_policy" json:"line_item_policy,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
@@ -368,7 +623,7 @@ type InvoiceRenderingTemplateUpdateParams struct {
 	Nickname *string `form:"nickname" json:"nickname,omitempty"`
 	// Rendering settings for invoices using this template.
 	RenderingSettings *InvoiceRenderingTemplateUpdateRenderingSettingsParams `form:"rendering_settings" json:"rendering_settings,omitempty"`
-	// Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
+	// Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
 	SummaryItemPolicies []*InvoiceRenderingTemplateUpdateSummaryItemPolicyParams `form:"summary_item_policies" json:"summary_item_policies,omitempty"`
 	UnsetFields         []InvoiceRenderingTemplateUpdateParamsUnsetField         `form:"-" json:"-"`
 }
@@ -401,7 +656,7 @@ func (p *InvoiceRenderingTemplateUpdateParams) AddMetadata(key string, value str
 	p.Metadata[key] = value
 }
 
-// The policy that controls how individual line items are rendered
+// Deprecated: use rendering_settings.line_items.hidden_if_zero. The policy that controls how individual line items are rendered
 type InvoiceRenderingTemplateLineItemPolicy struct {
 	// A CEL expression that takes in a line item and returns a string indicating whether the line item should be 'hidden_if_zero' or 'visible'.
 	//  If 'hidden_if_zero', the line item will be hidden if the line item's amount is zero on the invoice.
@@ -430,11 +685,50 @@ type InvoiceRenderingTemplateRenderingSettingsInvoicePDF struct {
 	// The ordered invoice PDF blocks.
 	Blocks []*InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlock `json:"blocks"`
 }
-type InvoiceRenderingTemplateRenderingSettings struct {
-	InvoicePDF *InvoiceRenderingTemplateRenderingSettingsInvoicePDF `json:"invoice_pdf"`
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnCustomPlainTextCel struct {
+	// The merchant's CEL expression for this column.
+	CelExpression string `json:"cel_expression"`
 }
 
-// The policies that control how line items are grouped into summary items
+// The ordered line item columns. Null uses the default columns.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsColumn struct {
+	CustomPlainTextCel *InvoiceRenderingTemplateRenderingSettingsLineItemsColumnCustomPlainTextCel `json:"custom_plain_text_cel,omitempty"`
+	// The stable key of this column within the template.
+	Key string `json:"key"`
+	// The merchant's column heading. Null uses the standard heading in the invoice's language.
+	Label string `json:"label"`
+	// The type of column.
+	Type InvoiceRenderingTemplateRenderingSettingsLineItemsColumnType `json:"type"`
+	// The column visibility mode. Tax defaults to auto, following invoice tax-display rules. Merchants can override it with visible or hidden; other columns use visible or hidden.
+	Visibility InvoiceRenderingTemplateRenderingSettingsLineItemsColumnVisibility `json:"visibility"`
+}
+
+// The saved summary policies, applied in order. Null when unset.
+type InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItem struct {
+	// Either `all` or `none`. For all summary items created from this policy, if `all`, every line item will be shown under the summary item header. If `none`, the line items will be hidden and only the summary item header will be shown.
+	DisplayItems string `json:"display_items"`
+	// A CEL expression that takes in a line item and returns a boolean indicating whether the line item should be considered when grouping.
+	Filter string `json:"filter"`
+	// A CEL expression that takes in a line item and returns a string. Line items with the same string results are put in the same summary items. The string result will become the description of the summary item.
+	GroupBy string `json:"group_by"`
+}
+
+// Rendering settings for invoice line items.
+type InvoiceRenderingTemplateRenderingSettingsLineItems struct {
+	// The ordered line item columns. Null uses the default columns.
+	Columns []*InvoiceRenderingTemplateRenderingSettingsLineItemsColumn `json:"columns"`
+	// The saved boolean CEL expression for hiding zero-amount lines. Null when unset.
+	HiddenIfZero string `json:"hidden_if_zero"`
+	// The saved summary policies, applied in order. Null when unset.
+	SummaryItems []*InvoiceRenderingTemplateRenderingSettingsLineItemsSummaryItem `json:"summary_items"`
+}
+type InvoiceRenderingTemplateRenderingSettings struct {
+	InvoicePDF *InvoiceRenderingTemplateRenderingSettingsInvoicePDF `json:"invoice_pdf"`
+	// Rendering settings for invoice line items.
+	LineItems *InvoiceRenderingTemplateRenderingSettingsLineItems `json:"line_items,omitempty"`
+}
+
+// Deprecated: use rendering_settings.line_items.summary_items. The policies that control how line items are grouped into summary items
 type InvoiceRenderingTemplateSummaryItemPolicy struct {
 	// Either `all` or `none`. For all summary items created from this policy, if `all`, every line item will be shown under the summary item header. If `none`, the line items will be hidden and only the summary item header will be shown.
 	DisplayItems string `json:"display_items"`
@@ -452,7 +746,7 @@ type InvoiceRenderingTemplate struct {
 	Created int64 `json:"created"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// The policy that controls how individual line items are rendered
+	// Deprecated: use rendering_settings.line_items.hidden_if_zero. The policy that controls how individual line items are rendered
 	LineItemPolicy *InvoiceRenderingTemplateLineItemPolicy `json:"line_item_policy,omitempty"`
 	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
@@ -465,7 +759,7 @@ type InvoiceRenderingTemplate struct {
 	RenderingSettings *InvoiceRenderingTemplateRenderingSettings `json:"rendering_settings,omitempty"`
 	// The status of the template, one of `active` or `archived`.
 	Status InvoiceRenderingTemplateStatus `json:"status"`
-	// The policies that control how line items are grouped into summary items
+	// Deprecated: use rendering_settings.line_items.summary_items. The policies that control how line items are grouped into summary items
 	SummaryItemPolicies []*InvoiceRenderingTemplateSummaryItemPolicy `json:"summary_item_policies,omitempty"`
 	// Version of this template; version increases by one when an update on the template changes any field that controls invoice rendering
 	Version int64 `json:"version"`

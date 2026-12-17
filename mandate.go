@@ -417,6 +417,7 @@ type MandatePaymentMethodDetailsSEPADebit struct {
 	// The URL of the mandate. This URL generally contains sensitive information about the customer and should be shared with them exclusively.
 	URL string `json:"url"`
 }
+type MandatePaymentMethodDetailsSwish struct{}
 type MandatePaymentMethodDetailsTossPay struct {
 	// The buyer identifier provided by NICE for this Toss Pay account, when available.
 	BuyerID string `json:"buyer_id"`
@@ -435,6 +436,12 @@ type MandatePaymentMethodDetailsUpi struct {
 type MandatePaymentMethodDetailsUSBankAccount struct {
 	// Mandate collection method
 	CollectionMethod MandatePaymentMethodDetailsUSBankAccountCollectionMethod `json:"collection_method,omitempty"`
+}
+type MandatePaymentMethodDetailsVipps struct {
+	// HTTPS URL where the customer can manage the agreement.
+	ManagementURL string `json:"management_url,omitempty"`
+	// Product name displayed when the customer approved the agreement.
+	ProductName string `json:"product_name"`
 }
 type MandatePaymentMethodDetails struct {
 	ACSSDebit     *MandatePaymentMethodDetailsACSSDebit     `json:"acss_debit,omitempty"`
@@ -460,12 +467,14 @@ type MandatePaymentMethodDetails struct {
 	RakutenPay    *MandatePaymentMethodDetailsRakutenPay    `json:"rakuten_pay,omitempty"`
 	RevolutPay    *MandatePaymentMethodDetailsRevolutPay    `json:"revolut_pay,omitempty"`
 	SEPADebit     *MandatePaymentMethodDetailsSEPADebit     `json:"sepa_debit,omitempty"`
+	Swish         *MandatePaymentMethodDetailsSwish         `json:"swish,omitempty"`
 	TossPay       *MandatePaymentMethodDetailsTossPay       `json:"toss_pay,omitempty"`
 	TWINT         *MandatePaymentMethodDetailsTWINT         `json:"twint,omitempty"`
 	// This mandate corresponds with a specific payment method type. The `payment_method_details` includes an additional hash with the same name and contains mandate information that's specific to that payment method.
 	Type          MandatePaymentMethodDetailsType           `json:"type"`
 	Upi           *MandatePaymentMethodDetailsUpi           `json:"upi,omitempty"`
 	USBankAccount *MandatePaymentMethodDetailsUSBankAccount `json:"us_bank_account,omitempty"`
+	Vipps         *MandatePaymentMethodDetailsVipps         `json:"vipps,omitempty"`
 }
 type MandateSingleUse struct {
 	// The amount of the payment on a single use mandate.

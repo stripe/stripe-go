@@ -96,12 +96,20 @@ func (p *AccountLinkCreateParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
+// The collection options requested for this link. Present for `account_onboarding` and `account_update` links.
+type AccountLinkCollectionOptions struct {
+	// Whether the platform asked Connect Onboarding to collect external account information from the connected account. Defaults to `true` when not specified.
+	ExternalAccountCollection bool `json:"external_account_collection"`
+}
+
 // Account Links are the means by which a Connect platform grants a connected account permission to access
 // Stripe-hosted applications, such as Connect Onboarding.
 //
 // Related guide: [Connect Onboarding](https://docs.stripe.com/connect/custom/hosted-onboarding)
 type AccountLink struct {
 	APIResource
+	// The collection options requested for this link. Present for `account_onboarding` and `account_update` links.
+	CollectionOptions *AccountLinkCollectionOptions `json:"collection_options,omitempty"`
 	// Time at which the object was created. Measured in seconds since the Unix epoch.
 	Created int64 `json:"created"`
 	// The timestamp at which this account link will expire.

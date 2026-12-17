@@ -37,6 +37,18 @@ type V2CoreVaultNetworkTokenCryptogram struct {
 	Value string `json:"value"`
 }
 
+// The card underlying this network token. Present when the card network has reported at least one of its fields.
+type V2CoreVaultNetworkTokenUnderlyingCard struct {
+	// The month the underlying card expires.
+	ExpMonth string `json:"exp_month,omitempty"`
+	// The year the underlying card expires.
+	ExpYear string `json:"exp_year,omitempty"`
+	// The last four digits of the underlying card number.
+	Last4 string `json:"last4,omitempty"`
+	// The Payment Account Reference (PAR) for the underlying card.
+	PaymentAccountReference string `json:"payment_account_reference,omitempty"`
+}
+
 // A NetworkToken object represents a network token provisioned for a card.
 type V2CoreVaultNetworkToken struct {
 	APIResource
@@ -60,4 +72,6 @@ type V2CoreVaultNetworkToken struct {
 	Origin V2CoreVaultNetworkTokenOrigin `json:"origin"`
 	// Closed Enum. The status of the network token.
 	Status V2CoreVaultNetworkTokenStatus `json:"status"`
+	// The card underlying this network token. Present when the card network has reported at least one of its fields.
+	UnderlyingCard *V2CoreVaultNetworkTokenUnderlyingCard `json:"underlying_card,omitempty"`
 }

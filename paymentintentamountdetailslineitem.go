@@ -118,6 +118,8 @@ type PaymentIntentAmountDetailsLineItemTax struct {
 	// This field is mutually exclusive with the `amount_details[tax][total_tax_amount]` field.
 	TotalTaxAmount int64 `json:"total_tax_amount"`
 }
+
+// A line item of a given PaymentIntent.
 type PaymentIntentAmountDetailsLineItem struct {
 	// The discount applied on this line item represented in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). An integer greater than 0.
 	//

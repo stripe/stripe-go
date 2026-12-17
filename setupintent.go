@@ -548,7 +548,7 @@ const (
 	SetupIntentSetupDetailsBenefitFRMealVoucherEnabledNever                     SetupIntentSetupDetailsBenefitFRMealVoucherEnabled = "never"
 )
 
-// [Status](https://docs.stripe.com/payments/intents#intent-statuses) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
+// [Status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
 type SetupIntentStatus string
 
 // List of values that SetupIntentStatus can take
@@ -585,7 +585,7 @@ type SetupIntentListParams struct {
 	CreatedRange *RangeQueryParams `form:"created" json:"-"`
 	// Only return SetupIntents for the customer specified by this customer ID.
 	Customer *string `form:"customer" json:"customer,omitempty"`
-	// Only return SetupIntents for the account specified by this customer ID.
+	// Only return SetupIntents for the account representing the customer that this ID specifies.
 	CustomerAccount *string `form:"customer_account" json:"customer_account,omitempty"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -1017,6 +1017,8 @@ type SetupIntentPaymentMethodDataUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
 
 // If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
@@ -1319,6 +1321,24 @@ type SetupIntentPaymentMethodOptionsCardMandateOptionsParams struct {
 	SupportedTypes []*string `form:"supported_types" json:"supported_types,omitempty"`
 }
 
+// Network Token specific transaction options.
+type SetupIntentPaymentMethodOptionsCardNetworkTokenParams struct {
+	// The cryptogram, also known as the "token authentication verification value" (TAVV).
+	// This value is base64-encoded and is retrieved from your Token Service
+	// Provider.
+	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	// The dynamic CVC (dCVC) for an externally provisioned American Express or
+	// Discover network token. This is a 3 to 6 digit one-time value retrieved from
+	// your Token Service Provider, and is the credential those networks use in
+	// place of a cryptogram. It is not the card's CVC.
+	DynamicCVC *string `form:"dynamic_cvc" json:"dynamic_cvc,omitempty"`
+	// The Electronic Commerce Indicator (ECI) is returned by your Token Service
+	// Provider along with a cryptogram for some networks. Please note that if
+	// used alongside 3-D Secure, this ECI should still be the ECI returned by
+	// your Token Service Provider.
+	ElectronicCommerceIndicator *string `form:"electronic_commerce_indicator" json:"electronic_commerce_indicator,omitempty"`
+}
+
 // Cartes Bancaires-specific 3DS fields.
 type SetupIntentPaymentMethodOptionsCardThreeDSecureNetworkOptionsCartesBancairesParams struct {
 	// The cryptogram calculation algorithm used by the card Issuer's ACS
@@ -1380,6 +1400,8 @@ type SetupIntentPaymentMethodOptionsCardParams struct {
 	MOTO *bool `form:"moto" json:"moto,omitempty"`
 	// Selected network to process this SetupIntent on. Depends on the available networks of the card attached to the SetupIntent. Can be only set confirm-time.
 	Network *string `form:"network" json:"network,omitempty"`
+	// Network Token specific transaction options.
+	NetworkToken *SetupIntentPaymentMethodOptionsCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 	// We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
 	RequestThreeDSecure *string `form:"request_three_d_secure" json:"request_three_d_secure,omitempty"`
 	// Set to indicate the future transaction type usage for the card being set up.
@@ -1672,6 +1694,22 @@ type SetupIntentPaymentMethodOptionsUSBankAccountParams struct {
 	VerificationMethod *string `form:"verification_method" json:"verification_method,omitempty"`
 }
 
+// Details of the Vipps agreement to create.
+type SetupIntentPaymentMethodOptionsVippsMandateOptionsParams struct {
+	// Three-letter ISO currency code for the agreement, in lowercase.
+	Currency *string `form:"currency" json:"currency,omitempty"`
+	// HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+	ManagementURL *string `form:"management_url" json:"management_url,omitempty"`
+	// Product name displayed when the customer approves the agreement.
+	ProductName *string `form:"product_name" json:"product_name,omitempty"`
+}
+
+// Details of the Vipps agreement to create.
+type SetupIntentPaymentMethodOptionsVippsParams struct {
+	// Details of the Vipps agreement to create.
+	MandateOptions *SetupIntentPaymentMethodOptionsVippsMandateOptionsParams `form:"mandate_options" json:"mandate_options,omitempty"`
+}
+
 // Payment method-specific configuration for this SetupIntent.
 type SetupIntentPaymentMethodOptionsParams struct {
 	// If this is a `acss_debit` SetupIntent, this sub-hash contains details about the ACSS Debit payment method options.
@@ -1706,14 +1744,16 @@ type SetupIntentPaymentMethodOptionsParams struct {
 	Upi *SetupIntentPaymentMethodOptionsUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
 	USBankAccount *SetupIntentPaymentMethodOptionsUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// Details of the Vipps agreement to create.
+	Vipps *SetupIntentPaymentMethodOptionsVippsParams `form:"vipps" json:"vipps,omitempty"`
 }
 
 // Options to configure Radar.
 type SetupIntentRadarOptionsParams struct {
 	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	IsFreeTrial *bool `form:"is_free_trial" json:"is_free_trial,omitempty"`
+	// Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
 	IsFreeTrialTransaction *bool `form:"is_free_trial_transaction" json:"is_free_trial_transaction,omitempty"`
-	// A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-	Session *string `form:"session" json:"session,omitempty"`
 }
 
 // French meal voucher benefit details for this SetupIntent.
@@ -1753,7 +1793,7 @@ type SetupIntentSetupDetailsParams struct {
 
 // If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.
 //
-// Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`.
+// Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`.
 type SetupIntentSingleUseParams struct {
 	// Amount the customer is granting permission to collect later. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).
 	Amount *int64 `form:"amount" json:"amount"`
@@ -1805,7 +1845,7 @@ type SetupIntentParams struct {
 	MandateData *SetupIntentMandateDataParams `form:"mandate_data" json:"mandate_data,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// The Stripe account ID created for this SetupIntent.
+	// The Stripe account ID for which this SetupIntent is created.
 	OnBehalfOf *string `form:"on_behalf_of" json:"on_behalf_of,omitempty"`
 	// The ID of a PaymentMethod to attach to this SetupIntent. To unset this field to null, pass in an empty string.
 	PaymentMethod *string `form:"payment_method" json:"payment_method,omitempty"`
@@ -1824,7 +1864,7 @@ type SetupIntentParams struct {
 	SetupDetails *SetupIntentSetupDetailsParams `form:"setup_details" json:"setup_details,omitempty"`
 	// If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.
 	//
-	// Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`.
+	// Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`.
 	SingleUse *SetupIntentSingleUseParams `form:"single_use" json:"single_use,omitempty"`
 	// Indicates how the payment method is intended to be used in the future. If not provided, this value defaults to `off_session`.
 	Usage *string `form:"usage" json:"usage,omitempty"`
@@ -2258,6 +2298,8 @@ type SetupIntentConfirmPaymentMethodDataUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
 
 // If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
@@ -2446,9 +2488,9 @@ func (p *SetupIntentConfirmPaymentMethodDataParams) AddMetadata(key string, valu
 // Options to configure Radar.
 type SetupIntentConfirmRadarOptionsParams struct {
 	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	IsFreeTrial *bool `form:"is_free_trial" json:"is_free_trial,omitempty"`
+	// Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
 	IsFreeTrialTransaction *bool `form:"is_free_trial_transaction" json:"is_free_trial_transaction,omitempty"`
-	// A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-	Session *string `form:"session" json:"session,omitempty"`
 }
 
 // French meal voucher benefit details for this SetupIntent.
@@ -2983,6 +3025,8 @@ type SetupIntentCreatePaymentMethodDataUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
 
 // If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
@@ -3285,6 +3329,24 @@ type SetupIntentCreatePaymentMethodOptionsCardMandateOptionsParams struct {
 	SupportedTypes []*string `form:"supported_types" json:"supported_types,omitempty"`
 }
 
+// Network Token specific transaction options.
+type SetupIntentCreatePaymentMethodOptionsCardNetworkTokenParams struct {
+	// The cryptogram, also known as the "token authentication verification value" (TAVV).
+	// This value is base64-encoded and is retrieved from your Token Service
+	// Provider.
+	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	// The dynamic CVC (dCVC) for an externally provisioned American Express or
+	// Discover network token. This is a 3 to 6 digit one-time value retrieved from
+	// your Token Service Provider, and is the credential those networks use in
+	// place of a cryptogram. It is not the card's CVC.
+	DynamicCVC *string `form:"dynamic_cvc" json:"dynamic_cvc,omitempty"`
+	// The Electronic Commerce Indicator (ECI) is returned by your Token Service
+	// Provider along with a cryptogram for some networks. Please note that if
+	// used alongside 3-D Secure, this ECI should still be the ECI returned by
+	// your Token Service Provider.
+	ElectronicCommerceIndicator *string `form:"electronic_commerce_indicator" json:"electronic_commerce_indicator,omitempty"`
+}
+
 // Cartes Bancaires-specific 3DS fields.
 type SetupIntentCreatePaymentMethodOptionsCardThreeDSecureNetworkOptionsCartesBancairesParams struct {
 	// The cryptogram calculation algorithm used by the card Issuer's ACS
@@ -3346,6 +3408,8 @@ type SetupIntentCreatePaymentMethodOptionsCardParams struct {
 	MOTO *bool `form:"moto" json:"moto,omitempty"`
 	// Selected network to process this SetupIntent on. Depends on the available networks of the card attached to the SetupIntent. Can be only set confirm-time.
 	Network *string `form:"network" json:"network,omitempty"`
+	// Network Token specific transaction options.
+	NetworkToken *SetupIntentCreatePaymentMethodOptionsCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 	// We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
 	RequestThreeDSecure *string `form:"request_three_d_secure" json:"request_three_d_secure,omitempty"`
 	// Set to indicate the future transaction type usage for the card being set up.
@@ -3638,6 +3702,22 @@ type SetupIntentCreatePaymentMethodOptionsUSBankAccountParams struct {
 	VerificationMethod *string `form:"verification_method" json:"verification_method,omitempty"`
 }
 
+// Details of the Vipps agreement to create.
+type SetupIntentCreatePaymentMethodOptionsVippsMandateOptionsParams struct {
+	// Three-letter ISO currency code for the agreement, in lowercase.
+	Currency *string `form:"currency" json:"currency,omitempty"`
+	// HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+	ManagementURL *string `form:"management_url" json:"management_url,omitempty"`
+	// Product name displayed when the customer approves the agreement.
+	ProductName *string `form:"product_name" json:"product_name,omitempty"`
+}
+
+// Details of the Vipps agreement to create.
+type SetupIntentCreatePaymentMethodOptionsVippsParams struct {
+	// Details of the Vipps agreement to create.
+	MandateOptions *SetupIntentCreatePaymentMethodOptionsVippsMandateOptionsParams `form:"mandate_options" json:"mandate_options,omitempty"`
+}
+
 // Payment method-specific configuration for this SetupIntent.
 type SetupIntentCreatePaymentMethodOptionsParams struct {
 	// If this is a `acss_debit` SetupIntent, this sub-hash contains details about the ACSS Debit payment method options.
@@ -3672,14 +3752,16 @@ type SetupIntentCreatePaymentMethodOptionsParams struct {
 	Upi *SetupIntentCreatePaymentMethodOptionsUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
 	USBankAccount *SetupIntentCreatePaymentMethodOptionsUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// Details of the Vipps agreement to create.
+	Vipps *SetupIntentCreatePaymentMethodOptionsVippsParams `form:"vipps" json:"vipps,omitempty"`
 }
 
 // Options to configure Radar.
 type SetupIntentCreateRadarOptionsParams struct {
 	// Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+	IsFreeTrial *bool `form:"is_free_trial" json:"is_free_trial,omitempty"`
+	// Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
 	IsFreeTrialTransaction *bool `form:"is_free_trial_transaction" json:"is_free_trial_transaction,omitempty"`
-	// A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-	Session *string `form:"session" json:"session,omitempty"`
 }
 
 // French meal voucher benefit details for this SetupIntent.
@@ -3719,7 +3801,7 @@ type SetupIntentCreateSetupDetailsParams struct {
 
 // If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.
 //
-// Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`.
+// Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`.
 type SetupIntentCreateSingleUseParams struct {
 	// Amount the customer is granting permission to collect later. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).
 	Amount *int64 `form:"amount" json:"amount"`
@@ -3769,7 +3851,7 @@ type SetupIntentCreateParams struct {
 	MandateData *SetupIntentCreateMandateDataParams `form:"mandate_data" json:"mandate_data,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// The Stripe account ID created for this SetupIntent.
+	// The Stripe account ID for which this SetupIntent is created.
 	OnBehalfOf *string `form:"on_behalf_of" json:"on_behalf_of,omitempty"`
 	// The ID of a PaymentMethod to attach to this SetupIntent.
 	PaymentMethod *string `form:"payment_method" json:"payment_method,omitempty"`
@@ -3788,7 +3870,7 @@ type SetupIntentCreateParams struct {
 	SetupDetails *SetupIntentCreateSetupDetailsParams `form:"setup_details" json:"setup_details,omitempty"`
 	// If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.
 	//
-	// Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`.
+	// Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`.
 	SingleUse *SetupIntentCreateSingleUseParams `form:"single_use" json:"single_use,omitempty"`
 	// Indicates how the payment method is intended to be used in the future. If not provided, this value defaults to `off_session`.
 	Usage *string `form:"usage" json:"usage,omitempty"`
@@ -4221,6 +4303,8 @@ type SetupIntentUpdatePaymentMethodDataUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
 
 // If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
@@ -4523,6 +4607,24 @@ type SetupIntentUpdatePaymentMethodOptionsCardMandateOptionsParams struct {
 	SupportedTypes []*string `form:"supported_types" json:"supported_types,omitempty"`
 }
 
+// Network Token specific transaction options.
+type SetupIntentUpdatePaymentMethodOptionsCardNetworkTokenParams struct {
+	// The cryptogram, also known as the "token authentication verification value" (TAVV).
+	// This value is base64-encoded and is retrieved from your Token Service
+	// Provider.
+	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	// The dynamic CVC (dCVC) for an externally provisioned American Express or
+	// Discover network token. This is a 3 to 6 digit one-time value retrieved from
+	// your Token Service Provider, and is the credential those networks use in
+	// place of a cryptogram. It is not the card's CVC.
+	DynamicCVC *string `form:"dynamic_cvc" json:"dynamic_cvc,omitempty"`
+	// The Electronic Commerce Indicator (ECI) is returned by your Token Service
+	// Provider along with a cryptogram for some networks. Please note that if
+	// used alongside 3-D Secure, this ECI should still be the ECI returned by
+	// your Token Service Provider.
+	ElectronicCommerceIndicator *string `form:"electronic_commerce_indicator" json:"electronic_commerce_indicator,omitempty"`
+}
+
 // Cartes Bancaires-specific 3DS fields.
 type SetupIntentUpdatePaymentMethodOptionsCardThreeDSecureNetworkOptionsCartesBancairesParams struct {
 	// The cryptogram calculation algorithm used by the card Issuer's ACS
@@ -4584,6 +4686,8 @@ type SetupIntentUpdatePaymentMethodOptionsCardParams struct {
 	MOTO *bool `form:"moto" json:"moto,omitempty"`
 	// Selected network to process this SetupIntent on. Depends on the available networks of the card attached to the SetupIntent. Can be only set confirm-time.
 	Network *string `form:"network" json:"network,omitempty"`
+	// Network Token specific transaction options.
+	NetworkToken *SetupIntentUpdatePaymentMethodOptionsCardNetworkTokenParams `form:"network_token" json:"network_token,omitempty"`
 	// We strongly recommend that you rely on our SCA Engine to automatically prompt your customers for authentication based on risk level and [other requirements](https://docs.stripe.com/strong-customer-authentication). However, if you wish to request 3D Secure based on logic from your own fraud engine, provide this option. If not provided, this value defaults to `automatic`. Read our guide on [manually requesting 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow#manual-three-ds) for more information on how this configuration interacts with Radar and our SCA Engine.
 	RequestThreeDSecure *string `form:"request_three_d_secure" json:"request_three_d_secure,omitempty"`
 	// Set to indicate the future transaction type usage for the card being set up.
@@ -4876,6 +4980,22 @@ type SetupIntentUpdatePaymentMethodOptionsUSBankAccountParams struct {
 	VerificationMethod *string `form:"verification_method" json:"verification_method,omitempty"`
 }
 
+// Details of the Vipps agreement to create.
+type SetupIntentUpdatePaymentMethodOptionsVippsMandateOptionsParams struct {
+	// Three-letter ISO currency code for the agreement, in lowercase.
+	Currency *string `form:"currency" json:"currency,omitempty"`
+	// HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+	ManagementURL *string `form:"management_url" json:"management_url,omitempty"`
+	// Product name displayed when the customer approves the agreement.
+	ProductName *string `form:"product_name" json:"product_name,omitempty"`
+}
+
+// Details of the Vipps agreement to create.
+type SetupIntentUpdatePaymentMethodOptionsVippsParams struct {
+	// Details of the Vipps agreement to create.
+	MandateOptions *SetupIntentUpdatePaymentMethodOptionsVippsMandateOptionsParams `form:"mandate_options" json:"mandate_options,omitempty"`
+}
+
 // Payment method-specific configuration for this SetupIntent.
 type SetupIntentUpdatePaymentMethodOptionsParams struct {
 	// If this is a `acss_debit` SetupIntent, this sub-hash contains details about the ACSS Debit payment method options.
@@ -4910,6 +5030,8 @@ type SetupIntentUpdatePaymentMethodOptionsParams struct {
 	Upi *SetupIntentUpdatePaymentMethodOptionsUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
 	USBankAccount *SetupIntentUpdatePaymentMethodOptionsUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
+	// Details of the Vipps agreement to create.
+	Vipps *SetupIntentUpdatePaymentMethodOptionsVippsParams `form:"vipps" json:"vipps,omitempty"`
 }
 
 // French meal voucher benefit details for this SetupIntent.
@@ -5065,6 +5187,24 @@ type SetupIntentNextActionRedirectToURL struct {
 	// The URL you must redirect your customer to in order to authenticate.
 	URL string `json:"url"`
 }
+type SetupIntentNextActionSwishAwaitAuthorization struct{}
+type SetupIntentNextActionSwishHandleRedirectOrDisplayQRCodeQRCode struct {
+	// The raw data string used to generate QR code, it should be used together with QR code library.
+	Data string `json:"data"`
+	// The timestamp at which the QR code expires.
+	ExpiresAt int64 `json:"expires_at"`
+	// The image_url_png string used to render QR code
+	ImageURLPNG string `json:"image_url_png"`
+	// The image_url_svg string used to render QR code
+	ImageURLSVG string `json:"image_url_svg"`
+}
+type SetupIntentNextActionSwishHandleRedirectOrDisplayQRCode struct {
+	// The URL to the hosted Swish instructions page, which allows customers to view the QR code.
+	HostedInstructionsURL string `json:"hosted_instructions_url"`
+	// The url for mobile redirect based auth (for internal use only and not typically available in standard API requests).
+	MobileAuthURL string                                                         `json:"mobile_auth_url"`
+	QRCode        *SetupIntentNextActionSwishHandleRedirectOrDisplayQRCodeQRCode `json:"qr_code"`
+}
 type SetupIntentNextActionUpiHandleRedirectOrDisplayQRCodeQRCode struct {
 	// The date (unix timestamp) when the QR code expires.
 	ExpiresAt int64 `json:"expires_at"`
@@ -5097,6 +5237,8 @@ type SetupIntentNextAction struct {
 	CashAppHandleRedirectOrDisplayQRCode *SetupIntentNextActionCashAppHandleRedirectOrDisplayQRCode `json:"cashapp_handle_redirect_or_display_qr_code,omitempty"`
 	PixDisplayQRCode                     *SetupIntentNextActionPixDisplayQRCode                     `json:"pix_display_qr_code,omitempty"`
 	RedirectToURL                        *SetupIntentNextActionRedirectToURL                        `json:"redirect_to_url,omitempty"`
+	SwishAwaitAuthorization              *SetupIntentNextActionSwishAwaitAuthorization              `json:"swish_await_authorization,omitempty"`
+	SwishHandleRedirectOrDisplayQRCode   *SetupIntentNextActionSwishHandleRedirectOrDisplayQRCode   `json:"swish_handle_redirect_or_display_qr_code,omitempty"`
 	// Type of the next action to perform. Refer to the other child attributes under `next_action` for available values. Examples include: `redirect_to_url`, `use_stripe_sdk`, `alipay_handle_redirect`, `oxxo_display_details`, or `verify_with_microdeposits`.
 	Type                             SetupIntentNextActionType                              `json:"type"`
 	UpiHandleRedirectOrDisplayQRCode *SetupIntentNextActionUpiHandleRedirectOrDisplayQRCode `json:"upi_handle_redirect_or_display_qr_code,omitempty"`
@@ -5306,6 +5448,17 @@ type SetupIntentPaymentMethodOptionsUSBankAccount struct {
 	// Bank account verification method. The default value is `automatic`.
 	VerificationMethod SetupIntentPaymentMethodOptionsUSBankAccountVerificationMethod `json:"verification_method,omitempty"`
 }
+type SetupIntentPaymentMethodOptionsVippsMandateOptions struct {
+	// Three-letter ISO currency code for the agreement, in lowercase.
+	Currency Currency `json:"currency,omitempty"`
+	// HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+	ManagementURL string `json:"management_url,omitempty"`
+	// Product name displayed when the customer approves the agreement.
+	ProductName string `json:"product_name,omitempty"`
+}
+type SetupIntentPaymentMethodOptionsVipps struct {
+	MandateOptions *SetupIntentPaymentMethodOptionsVippsMandateOptions `json:"mandate_options,omitempty"`
+}
 
 // Payment method-specific configuration for this SetupIntent.
 type SetupIntentPaymentMethodOptions struct {
@@ -5325,14 +5478,7 @@ type SetupIntentPaymentMethodOptions struct {
 	StripeBalance *SetupIntentPaymentMethodOptionsStripeBalance `json:"stripe_balance,omitempty"`
 	Upi           *SetupIntentPaymentMethodOptionsUpi           `json:"upi,omitempty"`
 	USBankAccount *SetupIntentPaymentMethodOptionsUSBankAccount `json:"us_bank_account,omitempty"`
-}
-
-// Options to configure Radar.
-type SetupIntentRadarOptions struct {
-	// The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-	IsFreeTrialTransaction bool `json:"is_free_trial_transaction,omitempty"`
-	// A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-	Session string `json:"session,omitempty"`
+	Vipps         *SetupIntentPaymentMethodOptionsVipps         `json:"vipps,omitempty"`
 }
 
 // Redaction status of this SetupIntent. If the SetupIntent isn't redacted, this field is null.
@@ -5361,7 +5507,7 @@ type SetupIntentSetupDetails struct {
 //
 // Create a SetupIntent when you're ready to collect your customer's payment credentials.
 // Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-// The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+// The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
 // you through the setup process.
 //
 // Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -5439,14 +5585,12 @@ type SetupIntent struct {
 	PaymentMethodOptions *SetupIntentPaymentMethodOptions `json:"payment_method_options"`
 	// The list of payment method types (e.g. card) that this SetupIntent is allowed to set up. A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
 	PaymentMethodTypes []string `json:"payment_method_types"`
-	// Options to configure Radar.
-	RadarOptions *SetupIntentRadarOptions `json:"radar_options,omitempty"`
 	// Redaction status of this SetupIntent. If the SetupIntent isn't redacted, this field is null.
 	Redaction    *SetupIntentRedaction    `json:"redaction,omitempty"`
 	SetupDetails *SetupIntentSetupDetails `json:"setup_details,omitempty"`
 	// ID of the single_use Mandate generated by the SetupIntent.
 	SingleUseMandate *Mandate `json:"single_use_mandate"`
-	// [Status](https://docs.stripe.com/payments/intents#intent-statuses) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
+	// [Status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) of this SetupIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `canceled`, or `succeeded`.
 	Status SetupIntentStatus `json:"status"`
 	// Indicates how the payment method is intended to be used in the future.
 	//

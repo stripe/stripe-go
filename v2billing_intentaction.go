@@ -150,7 +150,7 @@ type V2BillingIntentActionDeactivateType string
 // List of values that V2BillingIntentActionDeactivateType can take
 const (
 	V2BillingIntentActionDeactivateTypePricingPlanSubscriptionDetails V2BillingIntentActionDeactivateType = "pricing_plan_subscription_details"
-	V2BillingIntentActionDeactivateTypeV1SubscriptionDetails          V2BillingIntentActionDeactivateType = "v1_subscription_details"
+	V2BillingIntentActionDeactivateTypeSubscriptionDetails            V2BillingIntentActionDeactivateType = "subscription_details"
 )
 
 // Allows users to override the collect at behavior.
@@ -214,7 +214,7 @@ type V2BillingIntentActionModifyType string
 // List of values that V2BillingIntentActionModifyType can take
 const (
 	V2BillingIntentActionModifyTypePricingPlanSubscriptionDetails V2BillingIntentActionModifyType = "pricing_plan_subscription_details"
-	V2BillingIntentActionModifyTypeV1SubscriptionDetails          V2BillingIntentActionModifyType = "v1_subscription_details"
+	V2BillingIntentActionModifyTypeSubscriptionDetails            V2BillingIntentActionModifyType = "subscription_details"
 )
 
 // When the remove action takes effect.
@@ -287,7 +287,7 @@ type V2BillingIntentActionSubscribeType string
 // List of values that V2BillingIntentActionSubscribeType can take
 const (
 	V2BillingIntentActionSubscribeTypePricingPlanSubscriptionDetails V2BillingIntentActionSubscribeType = "pricing_plan_subscription_details"
-	V2BillingIntentActionSubscribeTypeV1SubscriptionDetails          V2BillingIntentActionSubscribeType = "v1_subscription_details"
+	V2BillingIntentActionSubscribeTypeSubscriptionDetails            V2BillingIntentActionSubscribeType = "subscription_details"
 )
 
 // Type of the Billing Intent Action.
@@ -617,7 +617,7 @@ type V2BillingIntentActionSubscribePricingPlanSubscriptionDetails struct {
 }
 
 // A list of up to 20 subscription items, each with an attached price.
-type V2BillingIntentActionSubscribeV1SubscriptionDetailsItem struct {
+type V2BillingIntentActionSubscribeSubscriptionDetailsItem struct {
 	// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata,omitempty"`
 	// The ID of the price object.
@@ -626,15 +626,18 @@ type V2BillingIntentActionSubscribeV1SubscriptionDetailsItem struct {
 	Quantity int64 `json:"quantity,omitempty"`
 }
 
-// Details for subscribing to a V1 subscription.
-type V2BillingIntentActionSubscribeV1SubscriptionDetails struct {
+// Details for subscribing to a subscription.
+type V2BillingIntentActionSubscribeSubscriptionDetails struct {
 	// The subscription's description, meant to be displayable to the customer.
 	// Use this field to optionally store an explanation of the subscription for rendering in Stripe surfaces and certain local payment methods UIs.
 	Description string `json:"description,omitempty"`
 	// A list of up to 20 subscription items, each with an attached price.
-	Items []*V2BillingIntentActionSubscribeV1SubscriptionDetailsItem `json:"items"`
+	Items []*V2BillingIntentActionSubscribeSubscriptionDetailsItem `json:"items"`
 	// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata,omitempty"`
+	// The ID of the created Subscription. This is only present once the
+	// Billing Intent is committed and the Subscription is created.
+	Subscription string `json:"subscription,omitempty"`
 }
 
 // Details for a subscribe action.
@@ -645,10 +648,10 @@ type V2BillingIntentActionSubscribe struct {
 	EffectiveAt *V2BillingIntentActionSubscribeEffectiveAt `json:"effective_at"`
 	// Details for subscribing to a Pricing Plan.
 	PricingPlanSubscriptionDetails *V2BillingIntentActionSubscribePricingPlanSubscriptionDetails `json:"pricing_plan_subscription_details,omitempty"`
+	// Details for subscribing to a subscription.
+	SubscriptionDetails *V2BillingIntentActionSubscribeSubscriptionDetails `json:"subscription_details,omitempty"`
 	// Type of the action details.
 	Type V2BillingIntentActionSubscribeType `json:"type"`
-	// Details for subscribing to a V1 subscription.
-	V1SubscriptionDetails *V2BillingIntentActionSubscribeV1SubscriptionDetails `json:"v1_subscription_details,omitempty"`
 }
 
 // A Billing Intent Action represents a specific operation within a Billing Intent, such as subscribing to a Pricing Plan,

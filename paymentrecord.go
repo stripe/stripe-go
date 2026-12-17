@@ -17,6 +17,17 @@ const (
 	PaymentRecordCustomerPresenceOnSession  PaymentRecordCustomerPresence = "on_session"
 )
 
+// The type of failure that occurred
+type PaymentRecordFailureDetailsType string
+
+// List of values that PaymentRecordFailureDetailsType can take
+const (
+	PaymentRecordFailureDetailsTypeAuthenticationFailed         PaymentRecordFailureDetailsType = "authentication_failed"
+	PaymentRecordFailureDetailsTypeAuthorizationFailed          PaymentRecordFailureDetailsType = "authorization_failed"
+	PaymentRecordFailureDetailsTypeAuthorizationPartiallyFailed PaymentRecordFailureDetailsType = "authorization_partially_failed"
+	PaymentRecordFailureDetailsTypeCaptureFailed                PaymentRecordFailureDetailsType = "capture_failed"
+)
+
 // Type of entity that holds the account. This can be either `individual` or `company`.
 type PaymentRecordPaymentMethodDetailsACHDebitAccountHolderType string
 
@@ -45,7 +56,7 @@ const (
 	PaymentRecordPaymentMethodDetailsBancontactPreferredLanguageNL PaymentRecordPaymentMethodDetailsBancontactPreferredLanguage = "nl"
 )
 
-// Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+// Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
 type PaymentRecordPaymentMethodDetailsCardBrand string
 
 // List of values that PaymentRecordPaymentMethodDetailsCardBrand can take
@@ -145,7 +156,7 @@ const (
 	PaymentRecordPaymentMethodDetailsCardNetworkVisa            PaymentRecordPaymentMethodDetailsCardNetwork = "visa"
 )
 
-// The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring` or `unscheduled`.
+// The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring`, `unscheduled`, or `installment`.
 type PaymentRecordPaymentMethodDetailsCardStoredCredentialUsage string
 
 // List of values that PaymentRecordPaymentMethodDetailsCardStoredCredentialUsage can take
@@ -1193,6 +1204,14 @@ type PaymentRecordReportPaymentAttemptPaymentMethodDetailsCardThreeDSecureParams
 type PaymentRecordReportPaymentAttemptPaymentMethodDetailsCardParams struct {
 	// Verification checks performed on the card.
 	Checks *PaymentRecordReportPaymentAttemptPaymentMethodDetailsCardChecksParams `form:"checks" json:"checks,omitempty"`
+	// The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+	MCC *string `form:"mcc" json:"mcc,omitempty"`
+	// Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+	Network *string `form:"network" json:"network,omitempty"`
+	// Advice code from the card network for the failed payment.
+	NetworkAdviceCode *string `form:"network_advice_code" json:"network_advice_code,omitempty"`
+	// Decline code from the card network for the failed payment.
+	NetworkDeclineCode *string `form:"network_decline_code" json:"network_decline_code,omitempty"`
 	// Populated if this transaction used 3D Secure authentication.
 	ThreeDSecure *PaymentRecordReportPaymentAttemptPaymentMethodDetailsCardThreeDSecureParams `form:"three_d_secure" json:"three_d_secure,omitempty"`
 }
@@ -1244,6 +1263,8 @@ type PaymentRecordReportPaymentAttemptParams struct {
 	Params `form:"*"`
 	// Information about the payment attempt cancelation.
 	Canceled *PaymentRecordReportPaymentAttemptCanceledParams `form:"canceled" json:"canceled,omitempty"`
+	// Indicates whether the customer was present in your checkout flow during this payment.
+	CustomerPresence *string `form:"customer_presence" json:"customer_presence,omitempty"`
 	// An arbitrary string attached to the object. Often useful for displaying to users.
 	Description *string `form:"description" json:"description,omitempty"`
 	// Specifies which fields in the response should be expanded.
@@ -1451,7 +1472,7 @@ func (p *PaymentRecordReportPaymentAttemptInformationalParams) AddMetadata(key s
 	p.Metadata[key] = value
 }
 
-// A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) representing how much of this payment to refund. Can refund only up to the remaining, unrefunded amount of the payment.
+// The amount to refund, as an object with `currency` and a positive integer `value` in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). Can refund only up to the remaining, unrefunded amount of the payment.
 type PaymentRecordReportRefundAmountParams struct {
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency *string `form:"currency" json:"currency"`
@@ -1492,7 +1513,7 @@ type PaymentRecordReportRefundRefundedParams struct {
 //	was refunded.
 type PaymentRecordReportRefundParams struct {
 	Params `form:"*"`
-	// A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) representing how much of this payment to refund. Can refund only up to the remaining, unrefunded amount of the payment.
+	// The amount to refund, as an object with `currency` and a positive integer `value` in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). Can refund only up to the remaining, unrefunded amount of the payment.
 	Amount *PaymentRecordReportRefundAmountParams `form:"amount" json:"amount,omitempty"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -1663,6 +1684,14 @@ type PaymentRecordReportPaymentPaymentMethodDetailsCardThreeDSecureParams struct
 type PaymentRecordReportPaymentPaymentMethodDetailsCardParams struct {
 	// Verification checks performed on the card.
 	Checks *PaymentRecordReportPaymentPaymentMethodDetailsCardChecksParams `form:"checks" json:"checks,omitempty"`
+	// The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+	MCC *string `form:"mcc" json:"mcc,omitempty"`
+	// Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+	Network *string `form:"network" json:"network,omitempty"`
+	// Advice code from the card network for the failed payment.
+	NetworkAdviceCode *string `form:"network_advice_code" json:"network_advice_code,omitempty"`
+	// Decline code from the card network for the failed payment.
+	NetworkDeclineCode *string `form:"network_decline_code" json:"network_decline_code,omitempty"`
 	// Populated if this transaction used 3D Secure authentication.
 	ThreeDSecure *PaymentRecordReportPaymentPaymentMethodDetailsCardThreeDSecureParams `form:"three_d_secure" json:"three_d_secure,omitempty"`
 }
@@ -1886,6 +1915,22 @@ type PaymentRecordDisputeDetails struct {
 	Reinstated map[string]*PaymentRecordDisputeDetailsReinstated `json:"reinstated"`
 	// Total amounts withdrawn across all disputes, keyed by currency, with each value containing the total for that currency. Reinstatements are not subtracted from these totals.
 	Withdrawn map[string]*PaymentRecordDisputeDetailsWithdrawn `json:"withdrawn"`
+}
+
+// Information about why the latest payment attempt failed.
+type PaymentRecordFailureDetails struct {
+	// For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+	Code string `json:"code"`
+	// The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+	DeclineCode string `json:"decline_code,omitempty"`
+	// A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+	Message string `json:"message"`
+	// The raw decline code reported by the processor.
+	ProcessorDeclineCode string `json:"processor_decline_code,omitempty"`
+	// The raw message reported by the processor.
+	ProcessorMessage string `json:"processor_message,omitempty"`
+	// The type of failure that occurred
+	Type PaymentRecordFailureDetailsType `json:"type,omitempty"`
 }
 type PaymentRecordPaymentMethodDetailsACHCreditTransfer struct {
 	// Account number to transfer funds to.
@@ -2133,7 +2178,7 @@ type PaymentRecordPaymentMethodDetailsCardWallet struct {
 type PaymentRecordPaymentMethodDetailsCard struct {
 	// The authorization code of the payment.
 	AuthorizationCode string `json:"authorization_code"`
-	// Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+	// Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
 	Brand PaymentRecordPaymentMethodDetailsCardBrand `json:"brand"`
 	// When using manual capture, a future timestamp at which the charge will be automatically refunded if uncaptured.
 	CaptureBefore int64 `json:"capture_before,omitempty"`
@@ -2161,6 +2206,8 @@ type PaymentRecordPaymentMethodDetailsCard struct {
 	Issuer string `json:"issuer,omitempty"`
 	// The last four digits of the card.
 	Last4 string `json:"last4"`
+	// The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+	MCC string `json:"mcc,omitempty"`
 	// True if this payment was marked as MOTO and out of scope for SCA.
 	MOTO bool `json:"moto,omitempty"`
 	// Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
@@ -2173,7 +2220,7 @@ type PaymentRecordPaymentMethodDetailsCard struct {
 	NetworkToken *PaymentRecordPaymentMethodDetailsCardNetworkToken `json:"network_token,omitempty"`
 	// This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.
 	NetworkTransactionID string `json:"network_transaction_id"`
-	// The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring` or `unscheduled`.
+	// The transaction type that was passed for an off-session, Merchant-Initiated transaction, one of `recurring`, `unscheduled`, or `installment`.
 	StoredCredentialUsage PaymentRecordPaymentMethodDetailsCardStoredCredentialUsage `json:"stored_credential_usage"`
 	// Populated if this transaction used 3D Secure authentication.
 	ThreeDSecure *PaymentRecordPaymentMethodDetailsCardThreeDSecure `json:"three_d_secure"`
@@ -2951,6 +2998,26 @@ type PaymentRecordPaymentMethodDetailsUSBankAccount struct {
 	// The routing number for the bank account.
 	RoutingNumber string `json:"routing_number"`
 }
+
+// Internal card details
+type PaymentRecordPaymentMethodDetailsVippsCard struct {
+	// Brand of the card used in the transaction
+	Brand string `json:"brand"`
+	// Two-letter ISO code representing the country of the card
+	Country string `json:"country"`
+	// Two digit number representing the card's expiration month
+	ExpMonth int64 `json:"exp_month"`
+	// Two digit number representing the card's expiration year
+	ExpYear int64 `json:"exp_year"`
+	// The last 4 digits of the card
+	Last4 string `json:"last4"`
+}
+type PaymentRecordPaymentMethodDetailsVipps struct {
+	// Internal card details
+	Card *PaymentRecordPaymentMethodDetailsVippsCard `json:"card"`
+	// The order reference that will be displayed to customers in the Vipps application
+	Reference string `json:"reference"`
+}
 type PaymentRecordPaymentMethodDetailsWeChat struct{}
 type PaymentRecordPaymentMethodDetailsWeChatPay struct {
 	// Uniquely identifies this particular WeChat Pay account. You can use this attribute to check whether two WeChat accounts are the same.
@@ -3057,6 +3124,7 @@ type PaymentRecordPaymentMethodDetails struct {
 	Type          string                                          `json:"type"`
 	Upi           *PaymentRecordPaymentMethodDetailsUpi           `json:"upi,omitempty"`
 	USBankAccount *PaymentRecordPaymentMethodDetailsUSBankAccount `json:"us_bank_account,omitempty"`
+	Vipps         *PaymentRecordPaymentMethodDetailsVipps         `json:"vipps,omitempty"`
 	WeChat        *PaymentRecordPaymentMethodDetailsWeChat        `json:"wechat,omitempty"`
 	WeChatPay     *PaymentRecordPaymentMethodDetailsWeChatPay     `json:"wechat_pay,omitempty"`
 	Zip           *PaymentRecordPaymentMethodDetailsZip           `json:"zip,omitempty"`
@@ -3156,6 +3224,8 @@ type PaymentRecord struct {
 	Description string `json:"description"`
 	// Summary information about disputes associated with this Payment Record.
 	DisputeDetails *PaymentRecordDisputeDetails `json:"dispute_details,omitempty"`
+	// Information about why the latest payment attempt failed.
+	FailureDetails *PaymentRecordFailureDetails `json:"failure_details,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
 	// ID of the latest Payment Attempt Record attached to this Payment Record.

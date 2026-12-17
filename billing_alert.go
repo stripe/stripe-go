@@ -286,7 +286,7 @@ func (p *BillingAlertActivateParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Archives this alert, removing it from the list view and APIs. This is non-reversible.
+// Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
 type BillingAlertArchiveParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.

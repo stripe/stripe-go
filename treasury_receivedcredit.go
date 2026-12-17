@@ -25,7 +25,7 @@ const (
 	TreasuryReceivedCreditInitiatingPaymentMethodDetailsBalancePayments TreasuryReceivedCreditInitiatingPaymentMethodDetailsBalance = "payments"
 )
 
-// The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+// The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
 type TreasuryReceivedCreditInitiatingPaymentMethodDetailsFinancialAccountNetwork string
 
 // List of values that TreasuryReceivedCreditInitiatingPaymentMethodDetailsFinancialAccountNetwork can take
@@ -156,7 +156,7 @@ type TreasuryReceivedCreditInitiatingPaymentMethodDetailsBillingDetails struct {
 type TreasuryReceivedCreditInitiatingPaymentMethodDetailsFinancialAccount struct {
 	// The FinancialAccount ID.
 	ID string `json:"id"`
-	// The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+	// The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
 	Network TreasuryReceivedCreditInitiatingPaymentMethodDetailsFinancialAccountNetwork `json:"network"`
 }
 type TreasuryReceivedCreditInitiatingPaymentMethodDetailsUSBankAccount struct {

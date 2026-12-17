@@ -8,9 +8,19 @@ package stripe
 
 import "github.com/shopspring/decimal"
 
+// Details about ATM activity to simulate on the refund Transaction. Omitted or null fields fall back to the original Transaction's `atm_data`. Only allowed when the original Transaction's `merchant_data.category` is `automated_cash_disburse`.
+type TestHelpersIssuingTransactionRefundAtmDataParams struct {
+	// The ATM location to simulate, such as a street address or branch descriptor.
+	LocationDescriptor *string `form:"location_descriptor" json:"location_descriptor,omitempty"`
+	// The ATM institution or operator name, label, or identifier to simulate.
+	NameDescriptor *string `form:"name_descriptor" json:"name_descriptor,omitempty"`
+}
+
 // Refund a Transaction in a sandbox.
 type TestHelpersIssuingTransactionRefundParams struct {
 	Params `form:"*"`
+	// Details about ATM activity to simulate on the refund Transaction. Omitted or null fields fall back to the original Transaction's `atm_data`. Only allowed when the original Transaction's `merchant_data.category` is `automated_cash_disburse`.
+	AtmData *TestHelpersIssuingTransactionRefundAtmDataParams `form:"atm_data" json:"atm_data,omitempty"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// The total amount to attempt to refund. This amount is in the provided currency, or defaults to the cards currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
@@ -20,6 +30,14 @@ type TestHelpersIssuingTransactionRefundParams struct {
 // AddExpand appends a new field to expand.
 func (p *TestHelpersIssuingTransactionRefundParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
+}
+
+// Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+type TestHelpersIssuingTransactionCreateForceCaptureAtmDataParams struct {
+	// The ATM location to simulate, such as a street address or branch descriptor.
+	LocationDescriptor *string `form:"location_descriptor" json:"location_descriptor,omitempty"`
+	// The ATM institution or operator name, label, or identifier to simulate.
+	NameDescriptor *string `form:"name_descriptor" json:"name_descriptor,omitempty"`
 }
 
 // Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
@@ -201,6 +219,8 @@ type TestHelpersIssuingTransactionCreateForceCaptureParams struct {
 	Params `form:"*"`
 	// The total amount to attempt to capture. This amount is in the provided currency, or defaults to the cards currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
 	Amount *int64 `form:"amount" json:"amount"`
+	// Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+	AtmData *TestHelpersIssuingTransactionCreateForceCaptureAtmDataParams `form:"atm_data" json:"atm_data,omitempty"`
 	// Card associated with this transaction.
 	Card *string `form:"card" json:"card"`
 	// The currency of the capture. If not provided, defaults to the currency of the card. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
@@ -222,6 +242,14 @@ type TestHelpersIssuingTransactionCreateForceCaptureParams struct {
 // AddExpand appends a new field to expand.
 func (p *TestHelpersIssuingTransactionCreateForceCaptureParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
+}
+
+// Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+type TestHelpersIssuingTransactionCreateUnlinkedRefundAtmDataParams struct {
+	// The ATM location to simulate, such as a street address or branch descriptor.
+	LocationDescriptor *string `form:"location_descriptor" json:"location_descriptor,omitempty"`
+	// The ATM institution or operator name, label, or identifier to simulate.
+	NameDescriptor *string `form:"name_descriptor" json:"name_descriptor,omitempty"`
 }
 
 // Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
@@ -387,6 +415,8 @@ type TestHelpersIssuingTransactionCreateUnlinkedRefundParams struct {
 	Params `form:"*"`
 	// The total amount to attempt to refund. This amount is in the provided currency, or defaults to the cards currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
 	Amount *int64 `form:"amount" json:"amount"`
+	// Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+	AtmData *TestHelpersIssuingTransactionCreateUnlinkedRefundAtmDataParams `form:"atm_data" json:"atm_data,omitempty"`
 	// Card associated with this unlinked refund transaction.
 	Card *string `form:"card" json:"card"`
 	// The currency of the unlinked refund. If not provided, defaults to the currency of the card. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).

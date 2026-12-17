@@ -18,7 +18,7 @@ type V2BillingBillSettingListParams struct {
 
 // Settings for calculating tax.
 type V2BillingBillSettingCalculationTaxParams struct {
-	// Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+	// Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
 	Type *string `form:"type" json:"type"`
 }
 
@@ -66,7 +66,7 @@ type V2BillingBillSettingParams struct {
 
 // Settings for calculating tax.
 type V2BillingBillSettingCreateCalculationTaxParams struct {
-	// Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+	// Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
 	Type *string `form:"type" json:"type"`
 }
 
@@ -115,7 +115,7 @@ type V2BillingBillSettingRetrieveParams struct {
 
 // Settings for calculating tax.
 type V2BillingBillSettingUpdateCalculationTaxParams struct {
-	// Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+	// Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
 	Type *string `form:"type" json:"type"`
 }
 

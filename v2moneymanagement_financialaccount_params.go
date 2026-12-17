@@ -56,7 +56,8 @@ type V2MoneyManagementFinancialAccountParams struct {
 	DisplayName *string `form:"display_name" json:"display_name,omitempty"`
 	// Sparse flow setting updates. Omitting a field leaves its current value unchanged.
 	FlowSettings *V2MoneyManagementFinancialAccountFlowSettingsParams `form:"flow_settings" json:"flow_settings,omitempty"`
-	// Forwarding settings for a closed FinancialAccount. Post-close forwarding updates are not yet implemented.
+	// Forwarding settings to update after the FinancialAccount is closed.
+	// Settings omitted from the request retain their current values.
 	ForwardingSettings *V2MoneyManagementFinancialAccountForwardingSettingsParams `form:"forwarding_settings" json:"forwarding_settings,omitempty"`
 	// Additional fields to include in the response.
 	Include []*string `form:"include" json:"include,omitempty"`
@@ -104,7 +105,8 @@ type V2MoneyManagementFinancialAccountFlowSettingsParams struct {
 	ReceivedDebits *V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsParams `form:"received_debits" json:"received_debits,omitempty"`
 }
 
-// Forwarding settings for a closed FinancialAccount. Post-close forwarding updates are not yet implemented.
+// Forwarding settings to update after the FinancialAccount is closed.
+// Settings omitted from the request retain their current values.
 type V2MoneyManagementFinancialAccountForwardingSettingsParams struct {
 	// ID of the FinancialAccount that supplies funds to cover negative balances
 	// during or after this FinancialAccount's closure.
@@ -217,7 +219,8 @@ type V2MoneyManagementFinancialAccountUpdateFlowSettingsParams struct {
 	ReceivedDebits *V2MoneyManagementFinancialAccountUpdateFlowSettingsReceivedDebitsParams `form:"received_debits" json:"received_debits,omitempty"`
 }
 
-// Forwarding settings for a closed FinancialAccount. Post-close forwarding updates are not yet implemented.
+// Forwarding settings to update after the FinancialAccount is closed.
+// Settings omitted from the request retain their current values.
 type V2MoneyManagementFinancialAccountUpdateForwardingSettingsParams struct {
 	// ID of the FinancialAccount that supplies funds to cover negative balances
 	// during or after this FinancialAccount's closure.
@@ -255,7 +258,8 @@ type V2MoneyManagementFinancialAccountUpdateParams struct {
 	DisplayName *string `form:"display_name" json:"display_name,omitempty"`
 	// Sparse flow setting updates. Omitting a field leaves its current value unchanged.
 	FlowSettings *V2MoneyManagementFinancialAccountUpdateFlowSettingsParams `form:"flow_settings" json:"flow_settings,omitempty"`
-	// Forwarding settings for a closed FinancialAccount. Post-close forwarding updates are not yet implemented.
+	// Forwarding settings to update after the FinancialAccount is closed.
+	// Settings omitted from the request retain their current values.
 	ForwardingSettings *V2MoneyManagementFinancialAccountUpdateForwardingSettingsParams `form:"forwarding_settings" json:"forwarding_settings,omitempty"`
 	// Set of key-value pairs that you can attach to the FinancialAccount. Individual keys can be unset by posting
 	// null to them.

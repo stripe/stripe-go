@@ -29,7 +29,7 @@ func (c v2MoneyManagementOutboundTransferService) Create(ctx context.Context, pa
 	return outboundtransfer, err
 }
 
-// Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundPayment create or list response.
+// Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer create or list response.
 func (c v2MoneyManagementOutboundTransferService) Retrieve(ctx context.Context, id string, params *V2MoneyManagementOutboundTransferRetrieveParams) (*V2MoneyManagementOutboundTransfer, error) {
 	if params == nil {
 		params = &V2MoneyManagementOutboundTransferRetrieveParams{}

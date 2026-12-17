@@ -113,7 +113,7 @@ type TreasuryDebitReversalLinkedFlows struct {
 	IssuingDispute string `json:"issuing_dispute"`
 }
 type TreasuryDebitReversalStatusTransitions struct {
-	// Timestamp describing when the DebitReversal changed status to `completed`.
+	// Timestamp describing when the DebitReversal reached its final status.
 	CompletedAt int64 `json:"completed_at"`
 }
 

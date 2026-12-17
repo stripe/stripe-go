@@ -334,7 +334,7 @@ func (p *V2BillingIntentActionSubscribePricingPlanSubscriptionDetailsParams) Add
 }
 
 // A list of up to 20 subscription items, each with an attached price.
-type V2BillingIntentActionSubscribeV1SubscriptionDetailsItemParams struct {
+type V2BillingIntentActionSubscribeSubscriptionDetailsItemParams struct {
 	// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// The ID of the price object.
@@ -344,7 +344,7 @@ type V2BillingIntentActionSubscribeV1SubscriptionDetailsItemParams struct {
 }
 
 // AddMetadata adds a new key-value pair to the Metadata.
-func (p *V2BillingIntentActionSubscribeV1SubscriptionDetailsItemParams) AddMetadata(key string, value string) {
+func (p *V2BillingIntentActionSubscribeSubscriptionDetailsItemParams) AddMetadata(key string, value string) {
 	if p.Metadata == nil {
 		p.Metadata = make(map[string]string)
 	}
@@ -352,19 +352,19 @@ func (p *V2BillingIntentActionSubscribeV1SubscriptionDetailsItemParams) AddMetad
 	p.Metadata[key] = value
 }
 
-// Details for subscribing to a v1 subscription.
-type V2BillingIntentActionSubscribeV1SubscriptionDetailsParams struct {
+// Details for subscribing to a subscription.
+type V2BillingIntentActionSubscribeSubscriptionDetailsParams struct {
 	// The subscription's description, meant to be displayable to the customer.
 	// Use this field to optionally store an explanation of the subscription for rendering in Stripe surfaces and certain local payment methods UIs.
 	Description *string `form:"description" json:"description,omitempty"`
 	// A list of up to 20 subscription items, each with an attached price.
-	Items []*V2BillingIntentActionSubscribeV1SubscriptionDetailsItemParams `form:"items" json:"items"`
+	Items []*V2BillingIntentActionSubscribeSubscriptionDetailsItemParams `form:"items" json:"items"`
 	// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 }
 
 // AddMetadata adds a new key-value pair to the Metadata.
-func (p *V2BillingIntentActionSubscribeV1SubscriptionDetailsParams) AddMetadata(key string, value string) {
+func (p *V2BillingIntentActionSubscribeSubscriptionDetailsParams) AddMetadata(key string, value string) {
 	if p.Metadata == nil {
 		p.Metadata = make(map[string]string)
 	}
@@ -380,10 +380,10 @@ type V2BillingIntentActionSubscribeParams struct {
 	EffectiveAt *V2BillingIntentActionSubscribeEffectiveAtParams `form:"effective_at" json:"effective_at,omitempty"`
 	// Details for subscribing to a pricing plan.
 	PricingPlanSubscriptionDetails *V2BillingIntentActionSubscribePricingPlanSubscriptionDetailsParams `form:"pricing_plan_subscription_details" json:"pricing_plan_subscription_details,omitempty"`
+	// Details for subscribing to a subscription.
+	SubscriptionDetails *V2BillingIntentActionSubscribeSubscriptionDetailsParams `form:"subscription_details" json:"subscription_details,omitempty"`
 	// Type of the action details.
 	Type *string `form:"type" json:"type"`
-	// Details for subscribing to a v1 subscription.
-	V1SubscriptionDetails *V2BillingIntentActionSubscribeV1SubscriptionDetailsParams `form:"v1_subscription_details" json:"v1_subscription_details,omitempty"`
 }
 
 // Actions to be performed by this Billing Intent.
@@ -1032,7 +1032,7 @@ func (p *V2BillingIntentCreateActionSubscribePricingPlanSubscriptionDetailsParam
 }
 
 // A list of up to 20 subscription items, each with an attached price.
-type V2BillingIntentCreateActionSubscribeV1SubscriptionDetailsItemParams struct {
+type V2BillingIntentCreateActionSubscribeSubscriptionDetailsItemParams struct {
 	// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// The ID of the price object.
@@ -1042,7 +1042,7 @@ type V2BillingIntentCreateActionSubscribeV1SubscriptionDetailsItemParams struct 
 }
 
 // AddMetadata adds a new key-value pair to the Metadata.
-func (p *V2BillingIntentCreateActionSubscribeV1SubscriptionDetailsItemParams) AddMetadata(key string, value string) {
+func (p *V2BillingIntentCreateActionSubscribeSubscriptionDetailsItemParams) AddMetadata(key string, value string) {
 	if p.Metadata == nil {
 		p.Metadata = make(map[string]string)
 	}
@@ -1050,19 +1050,19 @@ func (p *V2BillingIntentCreateActionSubscribeV1SubscriptionDetailsItemParams) Ad
 	p.Metadata[key] = value
 }
 
-// Details for subscribing to a v1 subscription.
-type V2BillingIntentCreateActionSubscribeV1SubscriptionDetailsParams struct {
+// Details for subscribing to a subscription.
+type V2BillingIntentCreateActionSubscribeSubscriptionDetailsParams struct {
 	// The subscription's description, meant to be displayable to the customer.
 	// Use this field to optionally store an explanation of the subscription for rendering in Stripe surfaces and certain local payment methods UIs.
 	Description *string `form:"description" json:"description,omitempty"`
 	// A list of up to 20 subscription items, each with an attached price.
-	Items []*V2BillingIntentCreateActionSubscribeV1SubscriptionDetailsItemParams `form:"items" json:"items"`
+	Items []*V2BillingIntentCreateActionSubscribeSubscriptionDetailsItemParams `form:"items" json:"items"`
 	// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 }
 
 // AddMetadata adds a new key-value pair to the Metadata.
-func (p *V2BillingIntentCreateActionSubscribeV1SubscriptionDetailsParams) AddMetadata(key string, value string) {
+func (p *V2BillingIntentCreateActionSubscribeSubscriptionDetailsParams) AddMetadata(key string, value string) {
 	if p.Metadata == nil {
 		p.Metadata = make(map[string]string)
 	}
@@ -1078,10 +1078,10 @@ type V2BillingIntentCreateActionSubscribeParams struct {
 	EffectiveAt *V2BillingIntentCreateActionSubscribeEffectiveAtParams `form:"effective_at" json:"effective_at,omitempty"`
 	// Details for subscribing to a pricing plan.
 	PricingPlanSubscriptionDetails *V2BillingIntentCreateActionSubscribePricingPlanSubscriptionDetailsParams `form:"pricing_plan_subscription_details" json:"pricing_plan_subscription_details,omitempty"`
+	// Details for subscribing to a subscription.
+	SubscriptionDetails *V2BillingIntentCreateActionSubscribeSubscriptionDetailsParams `form:"subscription_details" json:"subscription_details,omitempty"`
 	// Type of the action details.
 	Type *string `form:"type" json:"type"`
-	// Details for subscribing to a v1 subscription.
-	V1SubscriptionDetails *V2BillingIntentCreateActionSubscribeV1SubscriptionDetailsParams `form:"v1_subscription_details" json:"v1_subscription_details,omitempty"`
 }
 
 // Actions to be performed by this Billing Intent.
