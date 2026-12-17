@@ -150,7 +150,7 @@ type ReportingReportRunParameters struct {
 // where you can retrieve your results. For an overview, see
 // [API Access to Reports](https://docs.stripe.com/reporting/statements/api).
 //
-// Note that certain report types can only be run based on your live-mode data (not test-mode
+// Certain report types can only be run based on your live-mode data (not sandbox
 // data), and will error when queried without a [live-mode API key](https://docs.stripe.com/keys#test-live-modes).
 type ReportingReportRun struct {
 	APIResource

@@ -56,7 +56,7 @@ func (c Client) Get(id string, params *stripe.InvoiceParams) (*stripe.Invoice, e
 	return invoice, err
 }
 
-// Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/billing/invoices/workflow#finalized),
+// Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/invoicing/integration/workflow-transitions#finalized),
 // you can no longer change most of its details, including monetary values and collection_method. For most invoices,
 // this also includes description.
 //
@@ -67,7 +67,7 @@ func Update(id string, params *stripe.InvoiceParams) (*stripe.Invoice, error) {
 	return getC().Update(id, params)
 }
 
-// Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/billing/invoices/workflow#finalized),
+// Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/invoicing/integration/workflow-transitions#finalized),
 // you can no longer change most of its details, including monetary values and collection_method. For most invoices,
 // this also includes description.
 //
@@ -257,14 +257,14 @@ func (c Client) RemoveLines(id string, params *stripe.InvoiceRemoveLinesParams) 
 
 // Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
 //
-// Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+// Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
 func SendInvoice(id string, params *stripe.InvoiceSendInvoiceParams) (*stripe.Invoice, error) {
 	return getC().SendInvoice(id, params)
 }
 
 // Stripe will automatically send invoices to customers according to your [subscriptions settings](https://dashboard.stripe.com/account/billing/automatic). However, if you'd like to manually send an invoice to your customer out of the normal schedule, you can do so. When sending invoices that have already been paid, there will be no reference to the payment in the email.
 //
-// Requests made in test-mode result in no emails being sent, despite sending an invoice.sent event.
+// Requests made in a sandbox result in no emails being sent, despite sending an invoice.sent event.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

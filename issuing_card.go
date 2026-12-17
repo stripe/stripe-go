@@ -67,11 +67,12 @@ type IssuingCardShippingCarrier string
 
 // List of values that IssuingCardShippingCarrier can take
 const (
-	IssuingCardShippingCarrierCorreos   IssuingCardShippingCarrier = "correos"
-	IssuingCardShippingCarrierDHL       IssuingCardShippingCarrier = "dhl"
-	IssuingCardShippingCarrierFedEx     IssuingCardShippingCarrier = "fedex"
-	IssuingCardShippingCarrierRoyalMail IssuingCardShippingCarrier = "royal_mail"
-	IssuingCardShippingCarrierUSPS      IssuingCardShippingCarrier = "usps"
+	IssuingCardShippingCarrierAustraliaPost IssuingCardShippingCarrier = "australia_post"
+	IssuingCardShippingCarrierCorreos       IssuingCardShippingCarrier = "correos"
+	IssuingCardShippingCarrierDHL           IssuingCardShippingCarrier = "dhl"
+	IssuingCardShippingCarrierFedEx         IssuingCardShippingCarrier = "fedex"
+	IssuingCardShippingCarrierRoyalMail     IssuingCardShippingCarrier = "royal_mail"
+	IssuingCardShippingCarrierUSPS          IssuingCardShippingCarrier = "usps"
 )
 
 // Shipment service, such as `standard` or `express`.
@@ -319,7 +320,7 @@ type IssuingCardParams struct {
 	Shipping *IssuingCardShippingParams `form:"shipping" json:"shipping,omitempty"`
 	// Rules that control spending for this card. Refer to our [documentation](https://docs.stripe.com/issuing/controls/spending-controls) for more details.
 	SpendingControls *IssuingCardSpendingControlsParams `form:"spending_controls" json:"spending_controls,omitempty"`
-	// Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
+	// Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
 	Status *string `form:"status" json:"status,omitempty"`
 	// The type of card to issue. Possible values are `physical` or `virtual`.
 	Type        *string                       `form:"type" json:"type,omitempty"`
@@ -600,7 +601,7 @@ type IssuingCardUpdateParams struct {
 	Shipping *IssuingCardUpdateShippingParams `form:"shipping" json:"shipping,omitempty"`
 	// Rules that control spending for this card. Refer to our [documentation](https://docs.stripe.com/issuing/controls/spending-controls) for more details.
 	SpendingControls *IssuingCardUpdateSpendingControlsParams `form:"spending_controls" json:"spending_controls,omitempty"`
-	// Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
+	// Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
 	Status      *string                             `form:"status" json:"status,omitempty"`
 	UnsetFields []IssuingCardUpdateParamsUnsetField `form:"-" json:"-"`
 }
@@ -683,7 +684,7 @@ type IssuingCardShipping struct {
 	Name string `json:"name"`
 	// The phone number of the receiver of the shipment. Our courier partners will use this number to contact you in the event of card delivery issues. For individual shipments to the EU/UK, if this field is empty, we will provide them with the phone number provided when the cardholder was initially created.
 	PhoneNumber string `json:"phone_number"`
-	// Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. The default value for standard shipping service is false and for express and priority services is true.
+	// Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. Defaults to `false` for `standard`, `express`, and `priority` shipping; set it to `true` to require a signature for `express` or `priority` shipments.
 	RequireSignature bool `json:"require_signature"`
 	// Shipment service, such as `standard` or `express`.
 	Service IssuingCardShippingService `json:"service"`
@@ -778,7 +779,7 @@ type IssuingCard struct {
 	LatestFraudWarning *IssuingCardLatestFraudWarning `json:"latest_fraud_warning"`
 	// Rules that control the lifecycle of this card, such as automatic cancellation. Refer to our [documentation](https://docs.stripe.com/issuing/controls/lifecycle-controls) for more details.
 	LifecycleControls *IssuingCardLifecycleControls `json:"lifecycle_controls"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

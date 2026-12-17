@@ -17,7 +17,7 @@ type v1TestHelpersIssuingAuthorizationService struct {
 	Key string
 }
 
-// Create a test-mode authorization.
+// Create an Authorization in a sandbox.
 func (c v1TestHelpersIssuingAuthorizationService) Create(ctx context.Context, params *TestHelpersIssuingAuthorizationCreateParams) (*IssuingAuthorization, error) {
 	if params == nil {
 		params = &TestHelpersIssuingAuthorizationCreateParams{}
@@ -29,7 +29,7 @@ func (c v1TestHelpersIssuingAuthorizationService) Create(ctx context.Context, pa
 	return authorization, err
 }
 
-// Capture a test-mode authorization.
+// Capture an Authorization in a sandbox.
 func (c v1TestHelpersIssuingAuthorizationService) Capture(ctx context.Context, id string, params *TestHelpersIssuingAuthorizationCaptureParams) (*IssuingAuthorization, error) {
 	if params == nil {
 		params = &TestHelpersIssuingAuthorizationCaptureParams{}
@@ -42,7 +42,7 @@ func (c v1TestHelpersIssuingAuthorizationService) Capture(ctx context.Context, i
 	return authorization, err
 }
 
-// Expire a test-mode Authorization.
+// Expire an Authorization in a sandbox.
 func (c v1TestHelpersIssuingAuthorizationService) Expire(ctx context.Context, id string, params *TestHelpersIssuingAuthorizationExpireParams) (*IssuingAuthorization, error) {
 	if params == nil {
 		params = &TestHelpersIssuingAuthorizationExpireParams{}
@@ -67,7 +67,7 @@ func (c v1TestHelpersIssuingAuthorizationService) FinalizeAmount(ctx context.Con
 	return authorization, err
 }
 
-// Increment a test-mode Authorization.
+// Increment an Authorization in a sandbox.
 func (c v1TestHelpersIssuingAuthorizationService) Increment(ctx context.Context, id string, params *TestHelpersIssuingAuthorizationIncrementParams) (*IssuingAuthorization, error) {
 	if params == nil {
 		params = &TestHelpersIssuingAuthorizationIncrementParams{}
@@ -80,7 +80,7 @@ func (c v1TestHelpersIssuingAuthorizationService) Increment(ctx context.Context,
 	return authorization, err
 }
 
-// Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+// Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
 func (c v1TestHelpersIssuingAuthorizationService) Respond(ctx context.Context, id string, params *TestHelpersIssuingAuthorizationRespondParams) (*IssuingAuthorization, error) {
 	if params == nil {
 		params = &TestHelpersIssuingAuthorizationRespondParams{}
@@ -93,7 +93,7 @@ func (c v1TestHelpersIssuingAuthorizationService) Respond(ctx context.Context, i
 	return authorization, err
 }
 
-// Reverse a test-mode Authorization.
+// Reverse an Authorization in a sandbox.
 func (c v1TestHelpersIssuingAuthorizationService) Reverse(ctx context.Context, id string, params *TestHelpersIssuingAuthorizationReverseParams) (*IssuingAuthorization, error) {
 	if params == nil {
 		params = &TestHelpersIssuingAuthorizationReverseParams{}

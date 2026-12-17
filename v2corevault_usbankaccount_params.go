@@ -76,7 +76,7 @@ type V2CoreVaultUSBankAccountRetrieveParams struct {
 	Params `form:"*"`
 }
 
-// Update a USBankAccount object. This is limited to supplying a previously empty routing_number field.
+// Update a USBankAccount object. This is limited to supplying a previously empty `routing_number` or `fedwire_routing_number` field.
 type V2CoreVaultUSBankAccountUpdateParams struct {
 	Params `form:"*"`
 	// The bank account's Fedwire routing number can be provided for update if it was empty previously.

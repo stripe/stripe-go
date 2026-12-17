@@ -65,6 +65,8 @@ type ReservePlanRollingRelease struct {
 
 // ReservePlans are used to automatically place holds on a merchant's funds until the plan expires. It takes a portion of each incoming Charge (including those resulting from a Transfer from a platform account).
 type ReservePlan struct {
+	// The amount, in the smallest unit of the plan's currency, at or above which the plan pauses collection. Stripe compares the threshold with the amount in the plan's destination balance in that currency. The plan stays `active` and resumes collection when the balance falls below the threshold. Omitted if no threshold is set. The plan may briefly collect above the threshold while the collection status update propagates.
+	CollectionThreshold int64 `json:"collection_threshold,omitempty"`
 	// Time at which the object was created. Measured in seconds since the Unix epoch.
 	Created int64 `json:"created"`
 	// Indicates which party created this ReservePlan.
@@ -78,7 +80,7 @@ type ReservePlan struct {
 	FixedRelease *ReservePlanFixedRelease `json:"fixed_release,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode      bool                      `json:"livemode"`
 	ManualRelease *ReservePlanManualRelease `json:"manual_release,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

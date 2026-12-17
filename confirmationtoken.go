@@ -408,6 +408,7 @@ const (
 	ConfirmationTokenPaymentMethodPreviewTypeUpi              ConfirmationTokenPaymentMethodPreviewType = "upi"
 	ConfirmationTokenPaymentMethodPreviewTypeUSBankAccount    ConfirmationTokenPaymentMethodPreviewType = "us_bank_account"
 	ConfirmationTokenPaymentMethodPreviewTypeWeChatPay        ConfirmationTokenPaymentMethodPreviewType = "wechat_pay"
+	ConfirmationTokenPaymentMethodPreviewTypeWero             ConfirmationTokenPaymentMethodPreviewType = "wero"
 	ConfirmationTokenPaymentMethodPreviewTypeZip              ConfirmationTokenPaymentMethodPreviewType = "zip"
 )
 
@@ -1108,6 +1109,7 @@ type ConfirmationTokenPaymentMethodPreviewUSBankAccount struct {
 	StatusDetails *ConfirmationTokenPaymentMethodPreviewUSBankAccountStatusDetails `json:"status_details"`
 }
 type ConfirmationTokenPaymentMethodPreviewWeChatPay struct{}
+type ConfirmationTokenPaymentMethodPreviewWero struct{}
 type ConfirmationTokenPaymentMethodPreviewZip struct{}
 
 // Payment details collected by the Payment Element, used to create a PaymentMethod when a PaymentIntent or SetupIntent is confirmed with this ConfirmationToken.
@@ -1177,6 +1179,7 @@ type ConfirmationTokenPaymentMethodPreview struct {
 	Upi           *ConfirmationTokenPaymentMethodPreviewUpi           `json:"upi,omitempty"`
 	USBankAccount *ConfirmationTokenPaymentMethodPreviewUSBankAccount `json:"us_bank_account,omitempty"`
 	WeChatPay     *ConfirmationTokenPaymentMethodPreviewWeChatPay     `json:"wechat_pay,omitempty"`
+	Wero          *ConfirmationTokenPaymentMethodPreviewWero          `json:"wero,omitempty"`
 	Zip           *ConfirmationTokenPaymentMethodPreviewZip           `json:"zip,omitempty"`
 }
 
@@ -1193,6 +1196,8 @@ type ConfirmationTokenShipping struct {
 // to your server for confirming a PaymentIntent or SetupIntent. If the confirmation
 // is successful, values present on the ConfirmationToken are written onto the Intent.
 //
+// If unused, the ConfirmationToken expires 12 hours after creation.
+//
 // To learn more about how to use ConfirmationToken, visit the related guides:
 // - [Finalize payments on the server](https://docs.stripe.com/payments/finalize-payments-on-the-server)
 // - [Build two-step confirmation](https://docs.stripe.com/payments/build-a-two-step-confirmation).
@@ -1200,11 +1205,11 @@ type ConfirmationToken struct {
 	APIResource
 	// Time at which the object was created. Measured in seconds since the Unix epoch.
 	Created int64 `json:"created"`
-	// Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+	// Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
 	ExpiresAt int64 `json:"expires_at"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Data used for generating a Mandate.
 	MandateData *ConfirmationTokenMandateData `json:"mandate_data,omitempty"`

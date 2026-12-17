@@ -577,7 +577,7 @@ func (p *TerminalConfigurationVerifoneV660pParams) AddUnsetField(field TerminalC
 
 // Credentials for a WPA-Enterprise WiFi network using the EAP-PEAP authentication method.
 type TerminalConfigurationWifiEnterpriseEapPeapParams struct {
-	// A File ID representing a PEM file containing the server certificate
+	// A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
 	CaCertificateFile *string `form:"ca_certificate_file" json:"ca_certificate_file,omitempty"`
 	// Password for connecting to the WiFi network
 	Password *string `form:"password" json:"password"`
@@ -1139,7 +1139,7 @@ func (p *TerminalConfigurationUpdateVerifoneV660pParams) AddUnsetField(field Ter
 
 // Credentials for a WPA-Enterprise WiFi network using the EAP-PEAP authentication method.
 type TerminalConfigurationUpdateWifiEnterpriseEapPeapParams struct {
-	// A File ID representing a PEM file containing the server certificate
+	// A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
 	CaCertificateFile *string `form:"ca_certificate_file" json:"ca_certificate_file,omitempty"`
 	// Password for connecting to the WiFi network
 	Password *string `form:"password" json:"password"`
@@ -1744,7 +1744,7 @@ func (p *TerminalConfigurationCreateVerifoneV660pParams) AddUnsetField(field Ter
 
 // Credentials for a WPA-Enterprise WiFi network using the EAP-PEAP authentication method.
 type TerminalConfigurationCreateWifiEnterpriseEapPeapParams struct {
-	// A File ID representing a PEM file containing the server certificate
+	// A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
 	CaCertificateFile *string `form:"ca_certificate_file" json:"ca_certificate_file,omitempty"`
 	// Password for connecting to the WiFi network
 	Password *string `form:"password" json:"password"`
@@ -2101,7 +2101,7 @@ type TerminalConfigurationVerifoneV660p struct {
 	Splashscreen *File `json:"splashscreen,omitempty"`
 }
 type TerminalConfigurationWifiEnterpriseEapPeap struct {
-	// A File ID representing a PEM file containing the server certificate
+	// A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
 	CaCertificateFile string `json:"ca_certificate_file,omitempty"`
 	// Password for connecting to the WiFi network
 	Password string `json:"password"`
@@ -2148,7 +2148,7 @@ type TerminalConfiguration struct {
 	ID string `json:"id"`
 	// Whether this Configuration is the default for your account
 	IsAccountDefault bool `json:"is_account_default"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String indicating the name of the Configuration object, set by the user
 	Name string `json:"name"`

@@ -196,7 +196,7 @@ type ProductCatalogTrialOffer struct {
 	EndBehavior *ProductCatalogTrialOfferEndBehavior `json:"end_behavior"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// A brief description of the trial offer, hidden from customers.
 	Nickname string `json:"nickname"`

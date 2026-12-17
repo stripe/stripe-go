@@ -135,6 +135,7 @@ const (
 	ErrorCodeBankAccountUnusable                                         ErrorCode = "bank_account_unusable"
 	ErrorCodeBankAccountUnverified                                       ErrorCode = "bank_account_unverified"
 	ErrorCodeBankAccountVerificationFailed                               ErrorCode = "bank_account_verification_failed"
+	ErrorCodeBillingCycleAnchorInvalidTimestamp                          ErrorCode = "billing_cycle_anchor_invalid_timestamp"
 	ErrorCodeBillingInvalidMandate                                       ErrorCode = "billing_invalid_mandate"
 	ErrorCodeBitcoinUpgradeRequired                                      ErrorCode = "bitcoin_upgrade_required"
 	ErrorCodeCapabilityNotActive                                         ErrorCode = "capability_not_active"

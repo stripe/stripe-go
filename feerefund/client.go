@@ -30,9 +30,8 @@ type Client struct {
 // You can optionally refund only part of an application fee.
 // You can do so multiple times, until the entire fee has been refunded.
 //
-// Once entirely refunded, an application fee can't be refunded again.
-// This method will raise an error when called on an already-refunded application fee,
-// or when trying to refund more money than is left on an application fee.
+// Once entirely refunded, an application fee can't be refunded further.
+// This method raises an error when you pass an amount greater than what's left on the application fee.
 func New(params *stripe.FeeRefundParams) (*stripe.FeeRefund, error) {
 	return getC().New(params)
 }
@@ -43,9 +42,8 @@ func New(params *stripe.FeeRefundParams) (*stripe.FeeRefund, error) {
 // You can optionally refund only part of an application fee.
 // You can do so multiple times, until the entire fee has been refunded.
 //
-// Once entirely refunded, an application fee can't be refunded again.
-// This method will raise an error when called on an already-refunded application fee,
-// or when trying to refund more money than is left on an application fee.
+// Once entirely refunded, an application fee can't be refunded further.
+// This method raises an error when you pass an amount greater than what's left on the application fee.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
