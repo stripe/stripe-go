@@ -581,7 +581,7 @@ const (
 	QuotePreviewInvoiceShippingCostTaxTaxabilityReasonZeroRated            QuotePreviewInvoiceShippingCostTaxTaxabilityReason = "zero_rated"
 )
 
-// The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+// The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
 type QuotePreviewInvoiceStatus string
 
 // List of values that QuotePreviewInvoiceStatus can take
@@ -1316,7 +1316,7 @@ type QuotePreviewInvoice struct {
 	StartingBalance int64 `json:"starting_balance"`
 	// Extra information about an invoice for the customer's credit card statement.
 	StatementDescriptor string `json:"statement_descriptor"`
-	// The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+	// The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
 	Status            QuotePreviewInvoiceStatus             `json:"status"`
 	StatusDetails     *QuotePreviewInvoiceStatusDetails     `json:"status_details,omitempty"`
 	StatusTransitions *QuotePreviewInvoiceStatusTransitions `json:"status_transitions"`

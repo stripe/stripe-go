@@ -124,6 +124,8 @@ const (
 	IssuingCardShippingLatestTrackingEventEventTypeOutForDelivery    IssuingCardShippingLatestTrackingEventEventType = "out_for_delivery"
 	IssuingCardShippingLatestTrackingEventEventTypeProcessing        IssuingCardShippingLatestTrackingEventEventType = "processing"
 	IssuingCardShippingLatestTrackingEventEventTypeReceived          IssuingCardShippingLatestTrackingEventEventType = "received"
+	IssuingCardShippingLatestTrackingEventEventTypeRerouted          IssuingCardShippingLatestTrackingEventEventType = "rerouted"
+	IssuingCardShippingLatestTrackingEventEventTypeReturningToSender IssuingCardShippingLatestTrackingEventEventType = "returning_to_sender"
 )
 
 // Shipment service, such as `standard` or `express`.
@@ -148,6 +150,21 @@ const (
 	IssuingCardShippingStatusReturned  IssuingCardShippingStatus = "returned"
 	IssuingCardShippingStatusShipped   IssuingCardShippingStatus = "shipped"
 	IssuingCardShippingStatusSubmitted IssuingCardShippingStatus = "submitted"
+)
+
+// What the carrier reported.
+type IssuingCardShippingTrackingEventEventType string
+
+// List of values that IssuingCardShippingTrackingEventEventType can take
+const (
+	IssuingCardShippingTrackingEventEventTypeArrivedAtFacility IssuingCardShippingTrackingEventEventType = "arrived_at_facility"
+	IssuingCardShippingTrackingEventEventTypeDeliveryInferred  IssuingCardShippingTrackingEventEventType = "delivery_inferred"
+	IssuingCardShippingTrackingEventEventTypeDepartedFacility  IssuingCardShippingTrackingEventEventType = "departed_facility"
+	IssuingCardShippingTrackingEventEventTypeOutForDelivery    IssuingCardShippingTrackingEventEventType = "out_for_delivery"
+	IssuingCardShippingTrackingEventEventTypeProcessing        IssuingCardShippingTrackingEventEventType = "processing"
+	IssuingCardShippingTrackingEventEventTypeReceived          IssuingCardShippingTrackingEventEventType = "received"
+	IssuingCardShippingTrackingEventEventTypeRerouted          IssuingCardShippingTrackingEventEventType = "rerouted"
+	IssuingCardShippingTrackingEventEventTypeReturningToSender IssuingCardShippingTrackingEventEventType = "returning_to_sender"
 )
 
 // Packaging options.
@@ -282,12 +299,12 @@ func (p *IssuingCardListParams) AddExpand(f string) {
 
 // The crypto wallet to attach this card to for Bridge integration.
 type IssuingCardCryptoWalletParams struct {
-	// The public address of the crypto wallet.
+	// Updates the public address of the card's crypto wallet. Omit to keep the current address.
 	Address *string `form:"address" json:"address,omitempty"`
-	// The blockchain network the wallet is on.
+	// Updates the blockchain network of the card's crypto wallet. Omit to keep the current chain.
 	Chain *string `form:"chain" json:"chain,omitempty"`
-	// Updates the crypto wallet's funding currency for subsequent card movements. This doesn't convert existing balances or change the wallet's address, chain, or type.
-	Currency *string `form:"currency" json:"currency"`
+	// Updates the crypto wallet's funding currency for subsequent card movements. This doesn't convert existing balances or change the wallet's type.
+	Currency *string `form:"currency" json:"currency,omitempty"`
 	// The type of crypto wallet.
 	Type *string `form:"type" json:"type,omitempty"`
 }
@@ -377,7 +394,7 @@ type IssuingCardParams struct {
 	Params `form:"*"`
 	// The [Cardholder](https://docs.stripe.com/api#issuing_cardholder_object) object with which the card will be associated.
 	Cardholder *string `form:"cardholder" json:"cardholder,omitempty"`
-	// Updates the cryptocurrency used to fund this card's existing crypto wallet.
+	// The crypto wallet to attach this card to for Bridge integration.
 	CryptoWallet *IssuingCardCryptoWalletParams `form:"crypto_wallet" json:"crypto_wallet,omitempty"`
 	// The currency for the card.
 	Currency *string `form:"currency" json:"currency,omitempty"`
@@ -409,7 +426,7 @@ type IssuingCardParams struct {
 	Shipping *IssuingCardShippingParams `form:"shipping" json:"shipping,omitempty"`
 	// Rules that control spending for this card. Refer to our [documentation](https://docs.stripe.com/issuing/controls/spending-controls) for more details.
 	SpendingControls *IssuingCardSpendingControlsParams `form:"spending_controls" json:"spending_controls,omitempty"`
-	// Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
+	// Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
 	Status *string `form:"status" json:"status,omitempty"`
 	// The type of card to issue. Possible values are `physical` or `virtual`.
 	Type        *string                       `form:"type" json:"type,omitempty"`
@@ -620,10 +637,14 @@ func (p *IssuingCardRetrieveParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Updates the cryptocurrency used to fund this card's existing crypto wallet.
+// Updates this card's existing crypto wallet.
 type IssuingCardUpdateCryptoWalletParams struct {
-	// Updates the crypto wallet's funding currency for subsequent card movements. This doesn't convert existing balances or change the wallet's address, chain, or type.
-	Currency *string `form:"currency" json:"currency"`
+	// Updates the public address of the card's crypto wallet. Omit to keep the current address.
+	Address *string `form:"address" json:"address,omitempty"`
+	// Updates the blockchain network of the card's crypto wallet. Omit to keep the current chain.
+	Chain *string `form:"chain" json:"chain,omitempty"`
+	// Updates the crypto wallet's funding currency for subsequent card movements. This doesn't convert existing balances or change the wallet's type.
+	Currency *string `form:"currency" json:"currency,omitempty"`
 }
 
 // The desired new PIN for this card.
@@ -699,7 +720,7 @@ type IssuingCardUpdateParams struct {
 	Params `form:"*"`
 	// Reason why the `status` of this card is `canceled`.
 	CancellationReason *string `form:"cancellation_reason" json:"cancellation_reason,omitempty"`
-	// Updates the cryptocurrency used to fund this card's existing crypto wallet.
+	// Updates this card's existing crypto wallet.
 	CryptoWallet *IssuingCardUpdateCryptoWalletParams `form:"crypto_wallet" json:"crypto_wallet,omitempty"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -716,7 +737,7 @@ type IssuingCardUpdateParams struct {
 	Shipping *IssuingCardUpdateShippingParams `form:"shipping" json:"shipping,omitempty"`
 	// Rules that control spending for this card. Refer to our [documentation](https://docs.stripe.com/issuing/controls/spending-controls) for more details.
 	SpendingControls *IssuingCardUpdateSpendingControlsParams `form:"spending_controls" json:"spending_controls,omitempty"`
-	// Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
+	// Dictates whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. If this card is being canceled because it was lost or stolen, this information should be provided as `cancellation_reason`.
 	Status      *string                             `form:"status" json:"status,omitempty"`
 	UnsetFields []IssuingCardUpdateParamsUnsetField `form:"-" json:"-"`
 }
@@ -839,6 +860,28 @@ type IssuingCardShippingLatestTrackingEvent struct {
 	OccurredAt int64 `json:"occurred_at"`
 }
 
+// Where the carrier reports the event occurred, when known.
+type IssuingCardShippingTrackingEventLocation struct {
+	// City of the carrier facility, when the carrier reports one.
+	City string `json:"city"`
+	// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+	Country string `json:"country"`
+	// ZIP or postal code of the carrier facility. For `delivery_inferred`, the destination postal code.
+	PostalCode string `json:"postal_code"`
+	// State, county, province, or region of the carrier facility, when the carrier reports one.
+	State string `json:"state"`
+}
+
+// Up to 50 of the most recent tracking events the carrier reported for the current shipment, newest first. Null when there are none. Only returned when expanded.
+type IssuingCardShippingTrackingEvent struct {
+	// What the carrier reported.
+	EventType IssuingCardShippingTrackingEventEventType `json:"event_type"`
+	// Where the carrier reports the event occurred, when known.
+	Location *IssuingCardShippingTrackingEventLocation `json:"location"`
+	// Time at which the carrier reports the event occurred.
+	OccurredAt int64 `json:"occurred_at"`
+}
+
 // Where and how the card will be shipped.
 type IssuingCardShipping struct {
 	Address *Address `json:"address"`
@@ -860,7 +903,7 @@ type IssuingCardShipping struct {
 	Name string `json:"name"`
 	// The phone number of the receiver of the shipment. Our courier partners will use this number to contact you in the event of card delivery issues. For individual shipments to the EU/UK, if this field is empty, we will provide them with the phone number provided when the cardholder was initially created.
 	PhoneNumber string `json:"phone_number"`
-	// Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. The default value for standard shipping service is false and for express and priority services is true.
+	// Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. Defaults to `false` for `standard`, `express`, and `priority` shipping; set it to `true` to require a signature for `express` or `priority` shipments.
 	RequireSignature bool `json:"require_signature"`
 	// Shipment service, such as `standard` or `express`.
 	Service IssuingCardShippingService `json:"service"`
@@ -868,6 +911,8 @@ type IssuingCardShipping struct {
 	ShippedAt int64 `json:"shipped_at"`
 	// The delivery status of the card.
 	Status IssuingCardShippingStatus `json:"status"`
+	// Up to 50 of the most recent tracking events the carrier reported for the current shipment, newest first. Null when there are none. Only returned when expanded.
+	TrackingEvents []*IssuingCardShippingTrackingEvent `json:"tracking_events,omitempty"`
 	// A tracking number for a card shipment.
 	TrackingNumber string `json:"tracking_number"`
 	// A link to the shipping carrier's site where you can view detailed information about a card shipment.

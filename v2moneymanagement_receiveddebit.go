@@ -395,8 +395,6 @@ type V2MoneyManagementReceivedDebit struct {
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value of the object field.
 	Object string `json:"object"`
-	// A link to the Stripe-hosted receipt for this ReceivedDebit.
-	ReceiptURL string `json:"receipt_url,omitempty"`
 	// The time at which the scheduled ReceivedDebit is expected to settle.
 	// Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
 	// Only present when status is `scheduled`.

@@ -34,11 +34,13 @@ type V2MoneyManagementCurrencyConversionToParams struct {
 // Create a new Currency Conversion in a Financial Account or the payments balance.
 type V2MoneyManagementCurrencyConversionParams struct {
 	Params `form:"*"`
-	// The ID of the Financial Account in which the Currency Conversion should be created. If omitted, it will be created in the payments balance.
+	// The type of balance to use for the conversion. Defaults to `financial_account`.
+	BalanceType *string `form:"balance_type" json:"balance_type,omitempty"`
+	// The ID of the Financial Account in which the Currency Conversion should be created. Required when `balance_type` is `financial_account` (the default). Must not be provided when `balance_type` is `payments`.
 	FinancialAccount *string `form:"financial_account" json:"financial_account,omitempty"`
 	// The source currency to debit, optionally including an amount. Either `from` or `to` must contain a specific amount (but not both).
 	From *V2MoneyManagementCurrencyConversionFromParams `form:"from" json:"from,omitempty"`
-	// The ID of the [FX Quote](https://docs.stripe.com/api/fx_quotes) to use.
+	// The ID of the [FX Quote](https://docs.stripe.com/api/fx_quotes) to use to lock the exchange rate.
 	FxQuote *string `form:"fx_quote" json:"fx_quote,omitempty"`
 	// The destination currency to credit, optionally including an amount.
 	To *V2MoneyManagementCurrencyConversionToParams `form:"to" json:"to,omitempty"`
@@ -63,11 +65,13 @@ type V2MoneyManagementCurrencyConversionCreateToParams struct {
 // Create a new Currency Conversion in a Financial Account or the payments balance.
 type V2MoneyManagementCurrencyConversionCreateParams struct {
 	Params `form:"*"`
-	// The ID of the Financial Account in which the Currency Conversion should be created. If omitted, it will be created in the payments balance.
+	// The type of balance to use for the conversion. Defaults to `financial_account`.
+	BalanceType *string `form:"balance_type" json:"balance_type,omitempty"`
+	// The ID of the Financial Account in which the Currency Conversion should be created. Required when `balance_type` is `financial_account` (the default). Must not be provided when `balance_type` is `payments`.
 	FinancialAccount *string `form:"financial_account" json:"financial_account,omitempty"`
 	// The source currency to debit, optionally including an amount. Either `from` or `to` must contain a specific amount (but not both).
 	From *V2MoneyManagementCurrencyConversionCreateFromParams `form:"from" json:"from"`
-	// The ID of the [FX Quote](https://docs.stripe.com/api/fx_quotes) to use.
+	// The ID of the [FX Quote](https://docs.stripe.com/api/fx_quotes) to use to lock the exchange rate.
 	FxQuote *string `form:"fx_quote" json:"fx_quote,omitempty"`
 	// The destination currency to credit, optionally including an amount.
 	To *V2MoneyManagementCurrencyConversionCreateToParams `form:"to" json:"to"`

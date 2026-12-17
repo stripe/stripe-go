@@ -193,7 +193,7 @@ type V2MoneyManagementOutboundTransferToPayoutMethodOptions struct {
 
 // To which payout method the OutboundTransfer was sent.
 type V2MoneyManagementOutboundTransferTo struct {
-	// The monetary amount being credited to the destination.
+	// The monetary amount being credited to the payout method.
 	Credited Amount `json:"credited"`
 	// The payout method which the OutboundTransfer uses to send payout.
 	PayoutMethod string `json:"payout_method"`
@@ -239,8 +239,6 @@ type V2MoneyManagementOutboundTransfer struct {
 	Metadata map[string]string `json:"metadata,omitempty"`
 	// String representing the object's type. Objects of the same type share the same value of the object field.
 	Object string `json:"object"`
-	// A link to the Stripe-hosted receipt for this OutboundTransfer. The receipt link remains active for 60 days from the OutboundTransfer creation date. After this period, the link will expire and the receipt url value will be null.
-	ReceiptURL string `json:"receipt_url,omitempty"`
 	// The recipient verification id for this OutboundTransfer. Only required for countries with regulatory mandates to verify recipient names before OutboundTransfer creation.
 	RecipientVerification string `json:"recipient_verification,omitempty"`
 	// The description that appears on the receiving end for an OutboundTransfer (for example, bank statement for external bank transfer). It will default to `STRIPE` if not set on the account settings.

@@ -394,12 +394,12 @@ type TaxCalculationLineItemPerformanceLocationDetailsParams struct {
 
 // A list of items the customer is purchasing. You can pass up to 100 line items, or 1,000 if your account has an increased limit.
 type TaxCalculationLineItemParams struct {
-	// A positive integer representing the line item's total price in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
+	// A non-negative integer representing the line item's total price in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
 	// If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
 	Amount *int64 `form:"amount" json:"amount"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// Details of the performance location for this line item. Use this to specify an address directly instead of a tax location ID.
 	PerformanceLocationDetails *TaxCalculationLineItemPerformanceLocationDetailsParams `form:"performance_location_details" json:"performance_location_details,omitempty"`
@@ -432,7 +432,7 @@ type TaxCalculationShipFromDetailsParams struct {
 
 // Shipping cost details to be used for the calculation.
 type TaxCalculationShippingCostParams struct {
-	// A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) representing the shipping charge. If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
+	// A non-negative integer in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) representing the shipping charge. If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
 	Amount *int64 `form:"amount" json:"amount,omitempty"`
 	// If provided, the [shipping rate](https://docs.stripe.com/api/shipping_rates/object)'s `amount`, `tax_code` and `tax_behavior` are used. If you provide a shipping rate, then you cannot pass the `amount`, `tax_code`, or `tax_behavior` parameters.
 	ShippingRate *string `form:"shipping_rate" json:"shipping_rate,omitempty"`
@@ -484,12 +484,12 @@ type TaxCalculationCreateLineItemPerformanceLocationDetailsParams struct {
 
 // A list of items the customer is purchasing. You can pass up to 100 line items, or 1,000 if your account has an increased limit.
 type TaxCalculationCreateLineItemParams struct {
-	// A positive integer representing the line item's total price in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
+	// A non-negative integer representing the line item's total price in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
 	// If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
 	Amount *int64 `form:"amount" json:"amount"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// Details of the performance location for this line item. Use this to specify an address directly instead of a tax location ID.
 	PerformanceLocationDetails *TaxCalculationCreateLineItemPerformanceLocationDetailsParams `form:"performance_location_details" json:"performance_location_details,omitempty"`
@@ -522,7 +522,7 @@ type TaxCalculationCreateShipFromDetailsParams struct {
 
 // Shipping cost details to be used for the calculation.
 type TaxCalculationCreateShippingCostParams struct {
-	// A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) representing the shipping charge. If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
+	// A non-negative integer in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) representing the shipping charge. If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
 	Amount *int64 `form:"amount" json:"amount,omitempty"`
 	// If provided, the [shipping rate](https://docs.stripe.com/api/shipping_rates/object)'s `amount`, `tax_code` and `tax_behavior` are used. If you provide a shipping rate, then you cannot pass the `amount`, `tax_code`, or `tax_behavior` parameters.
 	ShippingRate *string `form:"shipping_rate" json:"shipping_rate,omitempty"`

@@ -33,7 +33,7 @@ type V2MoneyManagementOutboundSetupIntentPayoutMethodDataApplePayParams struct {
 type V2MoneyManagementOutboundSetupIntentPayoutMethodDataBankAccountParams struct {
 	// The account number or IBAN of the bank account.
 	AccountNumber *string `form:"account_number" json:"account_number"`
-	// Closed Enum. The type of the bank account (checking or savings).
+	// Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
 	BankAccountType *string `form:"bank_account_type" json:"bank_account_type,omitempty"`
 	// The branch number of the bank account, if present.
 	BranchNumber *string `form:"branch_number" json:"branch_number,omitempty"`
@@ -123,6 +123,26 @@ type V2MoneyManagementOutboundSetupIntentParams struct {
 	UsageIntent *string `form:"usage_intent" json:"usage_intent,omitempty"`
 }
 
+// Create an OutboundSetupIntent object.
+type V2MoneyManagementOutboundSetupIntentCreateFromFinancialConnectionsParams struct {
+	Params `form:"*"`
+	// Used to create a US Bank Account directly from a Financial Connections Account.
+	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
+	// Specify which type of outbound money movement this credential should be set up for (payment | transfer).
+	// If not provided, defaults to payment.
+	UsageIntent *string `form:"usage_intent" json:"usage_intent,omitempty"`
+}
+
+// Create an OutboundSetupIntent object from a bank account token.
+type V2MoneyManagementOutboundSetupIntentCreateFromTokenParams struct {
+	Params `form:"*"`
+	// Used to reference the token the user wants to create an OSI off of.
+	Token *string `form:"token" json:"token"`
+	// Specify which type of outbound money movement this credential should be set up for (payment | transfer).
+	// If not provided, defaults to payment.
+	UsageIntent *string `form:"usage_intent" json:"usage_intent,omitempty"`
+}
+
 // Cancel an OutboundSetupIntent object.
 type V2MoneyManagementOutboundSetupIntentCancelParams struct {
 	Params `form:"*"`
@@ -148,7 +168,7 @@ type V2MoneyManagementOutboundSetupIntentCreatePayoutMethodDataApplePayParams st
 type V2MoneyManagementOutboundSetupIntentCreatePayoutMethodDataBankAccountParams struct {
 	// The account number or IBAN of the bank account.
 	AccountNumber *string `form:"account_number" json:"account_number"`
-	// Closed Enum. The type of the bank account (checking or savings).
+	// Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
 	BankAccountType *string `form:"bank_account_type" json:"bank_account_type,omitempty"`
 	// The branch number of the bank account, if present.
 	BranchNumber *string `form:"branch_number" json:"branch_number,omitempty"`
@@ -246,7 +266,7 @@ type V2MoneyManagementOutboundSetupIntentRetrieveParams struct {
 type V2MoneyManagementOutboundSetupIntentUpdatePayoutMethodDataBankAccountParams struct {
 	// The account number or IBAN of the bank account.
 	AccountNumber *string `form:"account_number" json:"account_number"`
-	// Closed Enum. The type of the bank account (checking or savings).
+	// Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
 	BankAccountType *string `form:"bank_account_type" json:"bank_account_type,omitempty"`
 	// The branch number of the bank account, if present.
 	BranchNumber *string `form:"branch_number" json:"branch_number,omitempty"`

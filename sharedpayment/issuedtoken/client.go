@@ -22,12 +22,12 @@ type Client struct {
 	Key string
 }
 
-// Creates a new SharedPaymentIssuedToken object
+// Creates a SharedPaymentIssuedToken.
 func New(params *stripe.SharedPaymentIssuedTokenParams) (*stripe.SharedPaymentIssuedToken, error) {
 	return getC().New(params)
 }
 
-// Creates a new SharedPaymentIssuedToken object
+// Creates a SharedPaymentIssuedToken.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

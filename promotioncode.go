@@ -73,7 +73,7 @@ type PromotionCodeParams struct {
 	Params `form:"*"`
 	// Whether the promotion code is currently active. A promotion code can only be reactivated when the coupon is still valid and the promotion code is otherwise redeemable.
 	Active *bool `form:"active" json:"active,omitempty"`
-	// The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-).
+	// The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
 	//
 	// If left blank, we will generate one automatically.
 	Code *string `form:"code" json:"code,omitempty"`
@@ -83,7 +83,7 @@ type PromotionCodeParams struct {
 	CustomerAccount *string `form:"customer_account" json:"customer_account,omitempty"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
-	// The timestamp at which this promotion code will expire. If the coupon has specified a `redeems_by`, then this value cannot be after the coupon's `redeems_by`.
+	// The timestamp at which this promotion code will expire. If the coupon has specified a `redeem_by`, then this value cannot be after the coupon's `redeem_by`.
 	ExpiresAt *int64 `form:"expires_at" json:"expires_at,omitempty"`
 	// A positive integer specifying the number of times the promotion code can be redeemed. If the coupon has specified a `max_redemptions`, then this value cannot be greater than the coupon's `max_redemptions`.
 	MaxRedemptions *int64 `form:"max_redemptions" json:"max_redemptions,omitempty"`
@@ -153,7 +153,7 @@ type PromotionCodeCreateParams struct {
 	Params `form:"*"`
 	// Whether the promotion code is currently active.
 	Active *bool `form:"active" json:"active,omitempty"`
-	// The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-).
+	// The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
 	//
 	// If left blank, we will generate one automatically.
 	Code *string `form:"code" json:"code,omitempty"`
@@ -163,7 +163,7 @@ type PromotionCodeCreateParams struct {
 	CustomerAccount *string `form:"customer_account" json:"customer_account,omitempty"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
-	// The timestamp at which this promotion code will expire. If the coupon has specified a `redeems_by`, then this value cannot be after the coupon's `redeems_by`.
+	// The timestamp at which this promotion code will expire. If the coupon has specified a `redeem_by`, then this value cannot be after the coupon's `redeem_by`.
 	ExpiresAt *int64 `form:"expires_at" json:"expires_at,omitempty"`
 	// A positive integer specifying the number of times the promotion code can be redeemed. If the coupon has specified a `max_redemptions`, then this value cannot be greater than the coupon's `max_redemptions`.
 	MaxRedemptions *int64 `form:"max_redemptions" json:"max_redemptions,omitempty"`
@@ -285,7 +285,7 @@ type PromotionCode struct {
 	APIResource
 	// Whether the promotion code is currently active. A promotion code is only active if the coupon is also valid.
 	Active bool `json:"active"`
-	// The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for each customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-).
+	// The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for each customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_).
 	Code string `json:"code"`
 	// Time at which the object was created. Measured in seconds since the Unix epoch.
 	Created int64 `json:"created"`

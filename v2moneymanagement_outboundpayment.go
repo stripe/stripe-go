@@ -362,7 +362,7 @@ type V2MoneyManagementOutboundPaymentToPayoutMethodOptions struct {
 
 // To which payout method the OutboundPayment was sent.
 type V2MoneyManagementOutboundPaymentTo struct {
-	// The monetary amount being credited to the destination.
+	// The monetary amount being credited to the payout method.
 	Credited Amount `json:"credited"`
 	// The payout method which the OutboundPayment uses to send payout.
 	PayoutMethod string `json:"payout_method,omitempty"`
@@ -490,8 +490,6 @@ type V2MoneyManagementOutboundPayment struct {
 	PayoutIntent string `json:"payout_intent,omitempty"`
 	// The purpose of the OutboundPayment.
 	Purpose V2MoneyManagementOutboundPaymentPurpose `json:"purpose,omitempty"`
-	// A link to the Stripe-hosted receipt for this OutboundPayment. The receipt link remains active for 60 days from the OutboundPayment creation date. After this period, the link will expire and the receipt url value will be null.
-	ReceiptURL string `json:"receipt_url,omitempty"`
 	// Details about the OutboundPayment notification settings for recipient.
 	RecipientNotification *V2MoneyManagementOutboundPaymentRecipientNotification `json:"recipient_notification"`
 	// The ID of the RecipientVerification for this OutboundPayment. Required where recipient-name verification is mandated before creating an OutboundPayment.

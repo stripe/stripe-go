@@ -1035,7 +1035,7 @@ type ChargePaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -1930,7 +1930,7 @@ type ChargeCapturePaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -2996,7 +2996,7 @@ type ChargeUpdatePaymentDetailsCarRentalDatumDriverDateOfBirthParams struct {
 	Day *int64 `form:"day" json:"day"`
 	// Month of birth (1-12).
 	Month *int64 `form:"month" json:"month"`
-	// Year of birth (must be greater than 1900).
+	// Year of birth (1900 or later).
 	Year *int64 `form:"year" json:"year"`
 }
 
@@ -4079,6 +4079,14 @@ type ChargePaymentMethodDetailsCardMulticapture struct {
 
 // If this card has network token credentials, this contains the details of the network token credentials.
 type ChargePaymentMethodDetailsCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month,omitempty"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year,omitempty"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4,omitempty"`
 	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
 	Used bool `json:"used"`
 }
@@ -4139,6 +4147,14 @@ type ChargePaymentMethodDetailsCardWalletLinkFundingSourceCardChecks struct {
 
 // If this card has network token credentials, this contains the details of the network token credentials.
 type ChargePaymentMethodDetailsCardWalletLinkFundingSourceCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month,omitempty"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year,omitempty"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4,omitempty"`
 	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
 	Used bool `json:"used"`
 }
@@ -4731,6 +4747,14 @@ type ChargePaymentMethodDetailsLinkFundingSourceCardChecks struct {
 
 // If this card has network token credentials, this contains the details of the network token credentials.
 type ChargePaymentMethodDetailsLinkFundingSourceCardNetworkToken struct {
+	// Two-digit number representing the network token's expiration month.
+	ExpMonth int64 `json:"exp_month,omitempty"`
+	// Four-digit number representing the network token's expiration year.
+	ExpYear int64 `json:"exp_year,omitempty"`
+	// Uniquely identifies this particular network token number.
+	Fingerprint string `json:"fingerprint,omitempty"`
+	// The last four digits of the network token.
+	Last4 string `json:"last4,omitempty"`
 	// Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
 	Used bool `json:"used"`
 }
@@ -5074,6 +5098,8 @@ type ChargePaymentMethodDetailsSwish struct {
 	Fingerprint string `json:"fingerprint"`
 	// ID of the [location](https://docs.stripe.com/api/terminal/locations) that this transaction's reader is assigned to.
 	Location string `json:"location,omitempty"`
+	// ID of the mandate used for this payment, if any.
+	Mandate string `json:"mandate,omitempty"`
 	// Payer bank reference number for the payment
 	PaymentReference string `json:"payment_reference"`
 	// ID of the [reader](https://docs.stripe.com/api/terminal/readers) this transaction was made on.
@@ -5118,6 +5144,36 @@ type ChargePaymentMethodDetailsUSBankAccount struct {
 	PaymentReference string `json:"payment_reference"`
 	// Routing number of the bank account.
 	RoutingNumber string `json:"routing_number"`
+}
+
+// Internal card details
+type ChargePaymentMethodDetailsVippsCard struct {
+	// Brand of the card used in the transaction
+	Brand string `json:"brand"`
+	// Two-letter ISO code representing the country of the card
+	Country string `json:"country"`
+	// Two digit number representing the card's expiration month
+	ExpMonth int64 `json:"exp_month"`
+	// Two digit number representing the card's expiration year
+	ExpYear int64 `json:"exp_year"`
+	// The last 4 digits of the card
+	Last4 string `json:"last4"`
+}
+
+// Information about the multicapture capability of the payment method.
+type ChargePaymentMethodDetailsVippsMulticapture struct {
+	// Indicates whether multicapture is supported. Can be `available` or `unavailable`.
+	Status string `json:"status"`
+}
+type ChargePaymentMethodDetailsVipps struct {
+	// Internal card details
+	Card *ChargePaymentMethodDetailsVippsCard `json:"card"`
+	// ID of the multi-use Mandate created by, or used to make, this Vipps payment.
+	Mandate string `json:"mandate,omitempty"`
+	// Information about the multicapture capability of the payment method.
+	Multicapture *ChargePaymentMethodDetailsVippsMulticapture `json:"multicapture,omitempty"`
+	// The order reference that will be displayed to customers in the Vipps application
+	Reference string `json:"reference"`
 }
 type ChargePaymentMethodDetailsWeChat struct{}
 type ChargePaymentMethodDetailsWeChatPay struct {
@@ -5217,6 +5273,7 @@ type ChargePaymentMethodDetails struct {
 	Type          ChargePaymentMethodDetailsType           `json:"type"`
 	Upi           *ChargePaymentMethodDetailsUpi           `json:"upi,omitempty"`
 	USBankAccount *ChargePaymentMethodDetailsUSBankAccount `json:"us_bank_account,omitempty"`
+	Vipps         *ChargePaymentMethodDetailsVipps         `json:"vipps,omitempty"`
 	WeChat        *ChargePaymentMethodDetailsWeChat        `json:"wechat,omitempty"`
 	WeChatPay     *ChargePaymentMethodDetailsWeChatPay     `json:"wechat_pay,omitempty"`
 	Zip           *ChargePaymentMethodDetailsZip           `json:"zip,omitempty"`

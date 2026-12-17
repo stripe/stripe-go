@@ -46,7 +46,19 @@ func (c Client) Get(id string, params *stripe.V2PaymentsOffSessionPaymentParams)
 	return offsessionpayment, err
 }
 
-// Cancel an OffSessionPayment that has previously been created.
+// Updates the metadata and description of an OffSessionPayment in any status.
+//
+// Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
+//
+// [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
+func (c Client) Update(id string, params *stripe.V2PaymentsOffSessionPaymentParams) (*stripe.V2PaymentsOffSessionPayment, error) {
+	path := stripe.FormatURLPath("/v2/payments/off_session_payments/%s", id)
+	offsessionpayment := &stripe.V2PaymentsOffSessionPayment{}
+	err := c.B.Call(http.MethodPost, path, c.Key, params, offsessionpayment)
+	return offsessionpayment, err
+}
+
+// Cancels an OffSessionPayment in `pending_initial_attempt`, `pending_retry`, or `paused` status.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

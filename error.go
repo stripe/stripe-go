@@ -140,6 +140,7 @@ const (
 	ErrorCodeBankAccountUnusable                                         ErrorCode = "bank_account_unusable"
 	ErrorCodeBankAccountUnverified                                       ErrorCode = "bank_account_unverified"
 	ErrorCodeBankAccountVerificationFailed                               ErrorCode = "bank_account_verification_failed"
+	ErrorCodeBillingCycleAnchorInvalidTimestamp                          ErrorCode = "billing_cycle_anchor_invalid_timestamp"
 	ErrorCodeBillingInvalidMandate                                       ErrorCode = "billing_invalid_mandate"
 	ErrorCodeBitcoinUpgradeRequired                                      ErrorCode = "bitcoin_upgrade_required"
 	ErrorCodeCapabilityNotActive                                         ErrorCode = "capability_not_active"
@@ -771,7 +772,7 @@ func (e *FinancialAccountNotOpenError) canRetry() bool {
 }
 
 // FxQuoteExpiredError is the Go struct corresponding to the error type "fx_quote_expired".
-// Returned when the provided FX quote has already expired.
+// The provided FX quote has already expired.
 type FxQuoteExpiredError struct {
 	APIResource
 	Code        string    `json:"code"`

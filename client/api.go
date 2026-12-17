@@ -181,6 +181,10 @@ import (
 	"github.com/stripe/stripe-go/v87/taxrate"
 	terminalconfiguration "github.com/stripe/stripe-go/v87/terminal/configuration"
 	terminalconnectiontoken "github.com/stripe/stripe-go/v87/terminal/connectiontoken"
+	terminaldeployplan "github.com/stripe/stripe-go/v87/terminal/deployplan"
+	terminaldeviceasset "github.com/stripe/stripe-go/v87/terminal/deviceasset"
+	terminaldeviceassetversion "github.com/stripe/stripe-go/v87/terminal/deviceassetversion"
+	terminaldevicedeploygroup "github.com/stripe/stripe-go/v87/terminal/devicedeploygroup"
 	terminallocation "github.com/stripe/stripe-go/v87/terminal/location"
 	terminalonboardinglink "github.com/stripe/stripe-go/v87/terminal/onboardinglink"
 	terminalreader "github.com/stripe/stripe-go/v87/terminal/reader"
@@ -280,6 +284,8 @@ import (
 	v2datareportingqueryrun "github.com/stripe/stripe-go/v87/v2/data/reporting/queryrun"
 	v2datareportrun "github.com/stripe/stripe-go/v87/v2/data/reportrun"
 	v2dataschema "github.com/stripe/stripe-go/v87/v2/data/schema"
+	v2extendextension "github.com/stripe/stripe-go/v87/v2/extend/extension"
+	v2extendextensionsversion "github.com/stripe/stripe-go/v87/v2/extend/extensions/version"
 	v2extendobjectdefinition "github.com/stripe/stripe-go/v87/v2/extend/objectdefinition"
 	v2extendobjectdefinitionsversion "github.com/stripe/stripe-go/v87/v2/extend/objectdefinitions/version"
 	v2extendworkflow "github.com/stripe/stripe-go/v87/v2/extend/workflow"
@@ -693,6 +699,14 @@ type API struct {
 	TerminalConfigurations *terminalconfiguration.Client
 	// TerminalConnectionTokens is the client used to invoke /v1/terminal/connection_tokens APIs.
 	TerminalConnectionTokens *terminalconnectiontoken.Client
+	// TerminalDeployPlans is the client used to invoke /v1/terminal/deploy_plans APIs.
+	TerminalDeployPlans *terminaldeployplan.Client
+	// TerminalDeviceAssets is the client used to invoke /v1/terminal/device_assets APIs.
+	TerminalDeviceAssets *terminaldeviceasset.Client
+	// TerminalDeviceAssetVersions is the client used to invoke /v1/terminal/device_asset_versions APIs.
+	TerminalDeviceAssetVersions *terminaldeviceassetversion.Client
+	// TerminalDeviceDeployGroups is the client used to invoke /v1/terminal/device_deploy_groups APIs.
+	TerminalDeviceDeployGroups *terminaldevicedeploygroup.Client
 	// TerminalLocations is the client used to invoke /v1/terminal/locations APIs.
 	TerminalLocations *terminallocation.Client
 	// TerminalOnboardingLinks is the client used to invoke /v1/terminal/onboarding_links APIs.
@@ -891,6 +905,10 @@ type API struct {
 	V2DataReports *v2datareport.Client
 	// V2DataSchemas is the client used to invoke /v2/data/schemas APIs.
 	V2DataSchemas *v2dataschema.Client
+	// V2ExtendExtensions is the client used to invoke /v2/extend/extensions APIs.
+	V2ExtendExtensions *v2extendextension.Client
+	// V2ExtendExtensionsVersions is the client used to invoke /v2/extend/extensions/{extension_id}/versions APIs.
+	V2ExtendExtensionsVersions *v2extendextensionsversion.Client
 	// V2ExtendObjectDefinitions is the client used to invoke /v2/extend/object_definitions APIs.
 	V2ExtendObjectDefinitions *v2extendobjectdefinition.Client
 	// V2ExtendObjectDefinitionsVersions is the client used to invoke /v2/extend/object_definitions/{object_definition_id}/versions APIs.
@@ -1213,6 +1231,10 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.TaxTransactions = &taxtransaction.Client{B: backends.API, Key: key}
 	a.TerminalConfigurations = &terminalconfiguration.Client{B: backends.API, Key: key}
 	a.TerminalConnectionTokens = &terminalconnectiontoken.Client{B: backends.API, Key: key}
+	a.TerminalDeployPlans = &terminaldeployplan.Client{B: backends.API, Key: key}
+	a.TerminalDeviceAssets = &terminaldeviceasset.Client{B: backends.API, Key: key}
+	a.TerminalDeviceAssetVersions = &terminaldeviceassetversion.Client{B: backends.API, Key: key}
+	a.TerminalDeviceDeployGroups = &terminaldevicedeploygroup.Client{B: backends.API, Key: key}
 	a.TerminalLocations = &terminallocation.Client{B: backends.API, Key: key}
 	a.TerminalOnboardingLinks = &terminalonboardinglink.Client{B: backends.API, Key: key}
 	a.TerminalReaderCollectedData = &terminalreadercollecteddata.Client{B: backends.API, Key: key}
@@ -1312,6 +1334,8 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.V2DataReportRuns = &v2datareportrun.Client{B: backends.API, Key: key}
 	a.V2DataReports = &v2datareport.Client{B: backends.API, Key: key}
 	a.V2DataSchemas = &v2dataschema.Client{B: backends.API, Key: key}
+	a.V2ExtendExtensions = &v2extendextension.Client{B: backends.API, Key: key}
+	a.V2ExtendExtensionsVersions = &v2extendextensionsversion.Client{B: backends.API, Key: key}
 	a.V2ExtendObjectDefinitions = &v2extendobjectdefinition.Client{B: backends.API, Key: key}
 	a.V2ExtendObjectDefinitionsVersions = &v2extendobjectdefinitionsversion.Client{B: backends.API, Key: key}
 	a.V2ExtendWorkflowRuns = &v2extendworkflowrun.Client{B: backends.API, Key: key}

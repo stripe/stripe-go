@@ -143,6 +143,7 @@ const (
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonRecipientCapabilityNotActive                   V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "recipient_capability_not_active"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonReviewRejected                                 V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "review_rejected"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonToDestinationInvalid                           V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "to_destination_invalid"
+	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonTransactionLimitExceeded                       V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "transaction_limit_exceeded"
 	V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReasonUnknownFailure                                 V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason = "unknown_failure"
 )
 
@@ -342,6 +343,8 @@ type V2MoneyManagementPayoutIntentNextActionConfirm struct {
 
 // Details about a failure that requires user action. Populated when `type` is `handle_failure`.
 type V2MoneyManagementPayoutIntentNextActionHandleFailure struct {
+	// A human-readable message with more detail about the failure, such as the limit that was exceeded and how to resolve it.
+	FailureMessage string `json:"failure_message,omitempty"`
 	// Open Enum. The reason for the failure.
 	FailureReason V2MoneyManagementPayoutIntentNextActionHandleFailureFailureReason `json:"failure_reason"`
 }

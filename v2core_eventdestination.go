@@ -30,6 +30,14 @@ const (
 	V2CoreEventDestinationAzureEventGridAzurePartnerTopicStatusUnknown        V2CoreEventDestinationAzureEventGridAzurePartnerTopicStatus = "unknown"
 )
 
+// The language of the filter expression.
+type V2CoreEventDestinationEventFiltersLanguage string
+
+// List of values that V2CoreEventDestinationEventFiltersLanguage can take
+const (
+	V2CoreEventDestinationEventFiltersLanguageTypescript V2CoreEventDestinationEventFiltersLanguage = "typescript"
+)
+
 // Whether to deliver as snapshot or thin events.
 type V2CoreEventDestinationEventPayload string
 
@@ -92,6 +100,21 @@ type V2CoreEventDestinationAzureEventGrid struct {
 	AzureSubscriptionID string `json:"azure_subscription_id"`
 }
 
+// The TypeScript expression. Present when language is typescript.
+type V2CoreEventDestinationEventFiltersTypescript struct {
+	// TypeScript expression evaluated against the thin event. Must return a boolean.
+	Source string `json:"source"`
+}
+
+// Filters that decide whether an event is delivered to this destination, keyed by event type.
+// An empty object means every enabled event is delivered.
+type V2CoreEventDestinationEventFilters struct {
+	// The language of the filter expression.
+	Language V2CoreEventDestinationEventFiltersLanguage `json:"language"`
+	// The TypeScript expression. Present when language is typescript.
+	Typescript *V2CoreEventDestinationEventFiltersTypescript `json:"typescript"`
+}
+
 // Present when the destination was disabled; identifies the cause, time, and provider-side object involved when available.
 type V2CoreEventDestinationStatusDetailsDisabled struct {
 	// Reason event destination has been disabled.
@@ -125,6 +148,12 @@ type V2CoreEventDestination struct {
 	Description string `json:"description"`
 	// The list of event types enabled for delivery to this destination.
 	EnabledEvents []string `json:"enabled_events"`
+	// Filters that decide whether an event is delivered to this destination, keyed by event type.
+	// An empty object means every enabled event is delivered.
+	EventFilters map[string]*V2CoreEventDestinationEventFilters `json:"event_filters"`
+	// The Stripe API version at which every expression in event_filters is compiled and evaluated.
+	// Null until the first filter is added, and retained after every filter is removed.
+	EventFiltersAPIVersion string `json:"event_filters_api_version,omitempty"`
 	// Whether to deliver as snapshot or thin events.
 	EventPayload V2CoreEventDestinationEventPayload `json:"event_payload"`
 	// Specifies which accounts' events route to this destination.

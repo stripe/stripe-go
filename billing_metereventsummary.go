@@ -43,7 +43,7 @@ func (p *BillingMeterEventSummaryListParams) AddExpand(f string) {
 //
 // Note: Meters events are aggregated asynchronously so the meter event summaries provide an eventually consistent view of the reported usage.
 type BillingMeterEventSummary struct {
-	// Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+	// Aggregated value of all the events within `start_time` (inclusive) and `end_time` (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.
 	AggregatedValue float64 `json:"aggregated_value"`
 	// Key-value pairs of dimension values for event summaries with grouping on dimensions.
 	Dimensions map[string]string `json:"dimensions,omitempty"`

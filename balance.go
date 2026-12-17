@@ -44,12 +44,22 @@ func (p *BalanceRetrieveParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
+// Funds eligible for [currency conversion](https://docs.stripe.com/api/v2/money-management/currency-conversions?api-version=preview).
+type BalanceAvailableForCurrencyConversion struct {
+	// Balance amount eligible for conversion.
+	Amount int64 `json:"amount"`
+	// Supported destination currencies.
+	ToCurrencies []Currency `json:"to_currencies"`
+}
+
 // Available funds that you can transfer or pay out automatically by Stripe or explicitly through the [Transfers API](https://docs.stripe.com/api#transfers) or [Payouts API](https://docs.stripe.com/api#payouts). You can find the available balance for each currency and payment type in the `source_types` property.
 type BalanceAmount struct {
 	// Balance amount.
 	Amount int64 `json:"amount"`
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency Currency `json:"currency"`
+	// Funds eligible for [currency conversion](https://docs.stripe.com/api/v2/money-management/currency-conversions?api-version=preview).
+	ForCurrencyConversion *BalanceAvailableForCurrencyConversion `json:"for_currency_conversion,omitempty"`
 	// Breakdown of balance by destination.
 	NetAvailable []*BalanceInstantAvailableNetAvailable `json:"net_available,omitempty"`
 	SourceTypes  map[BalanceSourceType]int64            `json:"source_types,omitempty"`

@@ -43,7 +43,7 @@ func (c v1InvoiceService) Retrieve(ctx context.Context, id string, params *Invoi
 	return invoice, err
 }
 
-// Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/billing/invoices/workflow#finalized),
+// Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/invoicing/integration/workflow-transitions#finalized),
 // you can no longer change most of its details, including monetary values and collection_method. For most invoices,
 // this also includes description.
 //

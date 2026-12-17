@@ -1181,6 +1181,26 @@ type V2CoreAccountConfigurationMerchantCapabilitiesMobilepayPaymentsParams struc
 }
 
 // Parameter to request psp_migration protection.
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Allow the merchant to process Momo payments.
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
 type V2CoreAccountConfigurationMerchantCapabilitiesMultibancoPaymentsProtectionsPspMigrationParams struct {
 	// To request a protection, pass true.
 	Requested *bool `form:"requested" json:"requested"`
@@ -1884,6 +1904,8 @@ type V2CoreAccountConfigurationMerchantCapabilitiesParams struct {
 	MbWayPayments *V2CoreAccountConfigurationMerchantCapabilitiesMbWayPaymentsParams `form:"mb_way_payments" json:"mb_way_payments,omitempty"`
 	// Allow the merchant to process MobilePay payments.
 	MobilepayPayments *V2CoreAccountConfigurationMerchantCapabilitiesMobilepayPaymentsParams `form:"mobilepay_payments" json:"mobilepay_payments,omitempty"`
+	// Allow the merchant to process Momo payments.
+	MomoPayments *V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsParams `form:"momo_payments" json:"momo_payments,omitempty"`
 	// Allow the merchant to process Multibanco payments.
 	MultibancoPayments *V2CoreAccountConfigurationMerchantCapabilitiesMultibancoPaymentsParams `form:"multibanco_payments" json:"multibanco_payments,omitempty"`
 	// Allow the merchant to process Mexican bank transfer payments.
@@ -5001,11 +5023,11 @@ type V2CoreAccountIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -7548,6 +7570,26 @@ type V2CoreAccountCreateConfigurationMerchantCapabilitiesMobilepayPaymentsParams
 }
 
 // Parameter to request psp_migration protection.
+type V2CoreAccountCreateConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountCreateConfigurationMerchantCapabilitiesMomoPaymentsProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountCreateConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Allow the merchant to process Momo payments.
+type V2CoreAccountCreateConfigurationMerchantCapabilitiesMomoPaymentsParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountCreateConfigurationMerchantCapabilitiesMomoPaymentsProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Parameter to request psp_migration protection.
 type V2CoreAccountCreateConfigurationMerchantCapabilitiesMultibancoPaymentsProtectionsPspMigrationParams struct {
 	// To request a protection, pass true.
 	Requested *bool `form:"requested" json:"requested"`
@@ -8251,6 +8293,8 @@ type V2CoreAccountCreateConfigurationMerchantCapabilitiesParams struct {
 	MbWayPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesMbWayPaymentsParams `form:"mb_way_payments" json:"mb_way_payments,omitempty"`
 	// Allow the merchant to process MobilePay payments.
 	MobilepayPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesMobilepayPaymentsParams `form:"mobilepay_payments" json:"mobilepay_payments,omitempty"`
+	// Allow the merchant to process Momo payments.
+	MomoPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesMomoPaymentsParams `form:"momo_payments" json:"momo_payments,omitempty"`
 	// Allow the merchant to process Multibanco payments.
 	MultibancoPayments *V2CoreAccountCreateConfigurationMerchantCapabilitiesMultibancoPaymentsParams `form:"multibanco_payments" json:"multibanco_payments,omitempty"`
 	// Allow the merchant to process Mexican bank transfer payments.
@@ -11360,11 +11404,11 @@ type V2CoreAccountCreateIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountCreateIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -13865,6 +13909,26 @@ type V2CoreAccountUpdateConfigurationMerchantCapabilitiesMobilepayPaymentsParams
 }
 
 // Parameter to request psp_migration protection.
+type V2CoreAccountUpdateConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationParams struct {
+	// To request a protection, pass true.
+	Requested *bool `form:"requested" json:"requested"`
+}
+
+// Protection types to request for this capability (e.g. "psp_migration").
+type V2CoreAccountUpdateConfigurationMerchantCapabilitiesMomoPaymentsProtectionsParams struct {
+	// Parameter to request psp_migration protection.
+	PspMigration *V2CoreAccountUpdateConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationParams `form:"psp_migration" json:"psp_migration"`
+}
+
+// Allow the merchant to process Momo payments.
+type V2CoreAccountUpdateConfigurationMerchantCapabilitiesMomoPaymentsParams struct {
+	// Protection types to request for this capability (e.g. "psp_migration").
+	Protections *V2CoreAccountUpdateConfigurationMerchantCapabilitiesMomoPaymentsProtectionsParams `form:"protections" json:"protections,omitempty"`
+	// To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+	Requested *bool `form:"requested" json:"requested,omitempty"`
+}
+
+// Parameter to request psp_migration protection.
 type V2CoreAccountUpdateConfigurationMerchantCapabilitiesMultibancoPaymentsProtectionsPspMigrationParams struct {
 	// To request a protection, pass true.
 	Requested *bool `form:"requested" json:"requested"`
@@ -14568,6 +14632,8 @@ type V2CoreAccountUpdateConfigurationMerchantCapabilitiesParams struct {
 	MbWayPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesMbWayPaymentsParams `form:"mb_way_payments" json:"mb_way_payments,omitempty"`
 	// Allow the merchant to process MobilePay payments.
 	MobilepayPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesMobilepayPaymentsParams `form:"mobilepay_payments" json:"mobilepay_payments,omitempty"`
+	// Allow the merchant to process Momo payments.
+	MomoPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesMomoPaymentsParams `form:"momo_payments" json:"momo_payments,omitempty"`
 	// Allow the merchant to process Multibanco payments.
 	MultibancoPayments *V2CoreAccountUpdateConfigurationMerchantCapabilitiesMultibancoPaymentsParams `form:"multibanco_payments" json:"multibanco_payments,omitempty"`
 	// Allow the merchant to process Mexican bank transfer payments.
@@ -17685,11 +17751,11 @@ type V2CoreAccountUpdateIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountUpdateIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`

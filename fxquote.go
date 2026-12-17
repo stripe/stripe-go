@@ -42,8 +42,9 @@ type FxQuoteUsageType string
 
 // List of values that FxQuoteUsageType can take
 const (
-	FxQuoteUsageTypePayment  FxQuoteUsageType = "payment"
-	FxQuoteUsageTypeTransfer FxQuoteUsageType = "transfer"
+	FxQuoteUsageTypeCurrencyConversion FxQuoteUsageType = "currency_conversion"
+	FxQuoteUsageTypePayment            FxQuoteUsageType = "payment"
+	FxQuoteUsageTypeTransfer           FxQuoteUsageType = "transfer"
 )
 
 // Returns a list of active FX quotes. The FX quotes are returned in sorted order, with the most recent FX quotes appearing first.

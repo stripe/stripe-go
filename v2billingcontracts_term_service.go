@@ -17,7 +17,7 @@ type v2BillingContractsTermService struct {
 	Key string
 }
 
-// Retrieve a term on a contract.
+// Retrieves a term of a contract by its ID.
 func (c v2BillingContractsTermService) RetrieveContractTerm(ctx context.Context, id string, params *V2BillingContractsTermRetrieveContractTermParams) (*V2BillingContractTerm, error) {
 	if params == nil {
 		params = &V2BillingContractsTermRetrieveContractTermParams{}
@@ -30,7 +30,8 @@ func (c v2BillingContractsTermService) RetrieveContractTerm(ctx context.Context,
 	return contractterm, err
 }
 
-// List the terms on a contract, optionally filtered by type.
+// Returns the terms of a contract. To list only one kind of term, set `type`. For example, set `type` to
+// `pricing_override` to list only the pricing override terms.
 func (c v2BillingContractsTermService) ListContractTerms(ctx context.Context, listParams *V2BillingContractsTermListContractTermsParams) *V2List[*V2BillingContractTerm] {
 	if listParams == nil {
 		listParams = &V2BillingContractsTermListContractTermsParams{}

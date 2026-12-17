@@ -154,6 +154,7 @@ const (
 	V2CoreAccountPersonIDNumberTypePTNif       V2CoreAccountPersonIDNumberType = "pt_nif"
 	V2CoreAccountPersonIDNumberTypePyRuc       V2CoreAccountPersonIDNumberType = "py_ruc"
 	V2CoreAccountPersonIDNumberTypeROCnp       V2CoreAccountPersonIDNumberType = "ro_cnp"
+	V2CoreAccountPersonIDNumberTypeRsJmbg      V2CoreAccountPersonIDNumberType = "rs_jmbg"
 	V2CoreAccountPersonIDNumberTypeSaTin       V2CoreAccountPersonIDNumberType = "sa_tin"
 	V2CoreAccountPersonIDNumberTypeSePIN       V2CoreAccountPersonIDNumberType = "se_pin"
 	V2CoreAccountPersonIDNumberTypeSgFin       V2CoreAccountPersonIDNumberType = "sg_fin"

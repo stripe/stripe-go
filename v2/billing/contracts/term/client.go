@@ -22,7 +22,7 @@ type Client struct {
 	Key string
 }
 
-// Retrieve a term on a contract.
+// Retrieves a term of a contract by its ID.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -36,7 +36,8 @@ func (c Client) RetrieveContractTerm(id string, params *stripe.V2BillingContract
 	return contractterm, err
 }
 
-// List the terms on a contract, optionally filtered by type.
+// Returns the terms of a contract. To list only one kind of term, set `type`. For example, set `type` to
+// `pricing_override` to list only the pricing override terms.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

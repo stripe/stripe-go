@@ -88,6 +88,8 @@ type V2MoneyManagementInboundTransferTo struct {
 type V2MoneyManagementInboundTransferTransferHistoryBankDebitFailed struct {
 	// Open Enum. The return reason for the failed InboundTransfer.
 	FailureReason V2MoneyManagementInboundTransferTransferHistoryBankDebitFailedFailureReason `json:"failure_reason"`
+	// The return code reported by the bank, such as `R01`.
+	ReturnCode string `json:"return_code,omitempty"`
 }
 
 // The InboundTransfer was submitted to the scheme for processing. The debit is still in progress and can later succeed or fail.
@@ -98,6 +100,8 @@ type V2MoneyManagementInboundTransferTransferHistoryBankDebitQueued struct{}
 
 // The InboundTransfer was returned. The original transaction has been reversed.
 type V2MoneyManagementInboundTransferTransferHistoryBankDebitReturned struct {
+	// The return code reported by the bank, such as `R02`.
+	ReturnCode string `json:"return_code,omitempty"`
 	// Open Enum. The return reason for the returned InboundTransfer.
 	ReturnReason V2MoneyManagementInboundTransferTransferHistoryBankDebitReturnedReturnReason `json:"return_reason"`
 }
@@ -149,8 +153,6 @@ type V2MoneyManagementInboundTransfer struct {
 	NetworkDetails *V2MoneyManagementInboundTransferNetworkDetails `json:"network_details,omitempty"`
 	// String representing the object's type. Objects of the same type share the same value of the object field.
 	Object string `json:"object"`
-	// A hosted transaction receipt URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
-	ReceiptURL string `json:"receipt_url,omitempty"`
 	// The statement descriptor surfaced on the payer's bank statement. Echoes the submitted value.
 	StatementDescriptor string `json:"statement_descriptor,omitempty"`
 	// A nested object containing information about the destination of the InboundTransfer.

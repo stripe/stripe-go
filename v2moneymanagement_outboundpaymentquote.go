@@ -234,7 +234,7 @@ type V2MoneyManagementOutboundPaymentQuoteToPayoutMethodOptions struct {
 
 // Details about the recipient of an OutboundPaymentQuote.
 type V2MoneyManagementOutboundPaymentQuoteTo struct {
-	// The monetary amount being credited to the destination.
+	// The monetary amount being credited to the payout method.
 	Credited Amount `json:"credited"`
 	// The payout method which the OutboundPayment uses to send payout.
 	PayoutMethod string `json:"payout_method"`

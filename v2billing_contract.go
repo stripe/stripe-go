@@ -6,41 +6,41 @@
 
 package stripe
 
-import (
-	"github.com/shopspring/decimal"
-	"time"
-)
+import "time"
 
-// The type of tax calculation.
-type V2BillingContractBillingSettingsBillSettingsDetailsCalculationTaxType string
+// How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method. With
+// `send_invoice`, Stripe emails the invoice and the customer pays it by the due date.
+type V2BillingContractBillingSettingsCollectionMethod string
 
-// List of values that V2BillingContractBillingSettingsBillSettingsDetailsCalculationTaxType can take
+// List of values that V2BillingContractBillingSettingsCollectionMethod can take
 const (
-	V2BillingContractBillingSettingsBillSettingsDetailsCalculationTaxTypeAutomatic V2BillingContractBillingSettingsBillSettingsDetailsCalculationTaxType = "automatic"
-	V2BillingContractBillingSettingsBillSettingsDetailsCalculationTaxTypeManual    V2BillingContractBillingSettingsBillSettingsDetailsCalculationTaxType = "manual"
+	V2BillingContractBillingSettingsCollectionMethodChargeAutomatically V2BillingContractBillingSettingsCollectionMethod = "charge_automatically"
+	V2BillingContractBillingSettingsCollectionMethodSendInvoice         V2BillingContractBillingSettingsCollectionMethod = "send_invoice"
 )
 
-// The interval unit.
-type V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueInterval string
+// The unit of time: `day`, `week`, `month`, or `year`.
+type V2BillingContractBillingSettingsInvoiceTimeUntilDueInterval string
 
-// List of values that V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueInterval can take
+// List of values that V2BillingContractBillingSettingsInvoiceTimeUntilDueInterval can take
 const (
-	V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueIntervalDay   V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueInterval = "day"
-	V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueIntervalMonth V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueInterval = "month"
-	V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueIntervalWeek  V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueInterval = "week"
-	V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueIntervalYear  V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueInterval = "year"
+	V2BillingContractBillingSettingsInvoiceTimeUntilDueIntervalDay   V2BillingContractBillingSettingsInvoiceTimeUntilDueInterval = "day"
+	V2BillingContractBillingSettingsInvoiceTimeUntilDueIntervalMonth V2BillingContractBillingSettingsInvoiceTimeUntilDueInterval = "month"
+	V2BillingContractBillingSettingsInvoiceTimeUntilDueIntervalWeek  V2BillingContractBillingSettingsInvoiceTimeUntilDueInterval = "week"
+	V2BillingContractBillingSettingsInvoiceTimeUntilDueIntervalYear  V2BillingContractBillingSettingsInvoiceTimeUntilDueInterval = "year"
 )
 
-// The collection method.
-type V2BillingContractBillingSettingsCollectionSettingsDetailsCollectionMethod string
+// How Stripe calculates tax. With `automatic`, Stripe Tax calculates tax automatically based on the customer's
+// information.
+type V2BillingContractBillingSettingsTaxType string
 
-// List of values that V2BillingContractBillingSettingsCollectionSettingsDetailsCollectionMethod can take
+// List of values that V2BillingContractBillingSettingsTaxType can take
 const (
-	V2BillingContractBillingSettingsCollectionSettingsDetailsCollectionMethodChargeAutomatically V2BillingContractBillingSettingsCollectionSettingsDetailsCollectionMethod = "charge_automatically"
-	V2BillingContractBillingSettingsCollectionSettingsDetailsCollectionMethodSendInvoice         V2BillingContractBillingSettingsCollectionSettingsDetailsCollectionMethod = "send_invoice"
+	V2BillingContractBillingSettingsTaxTypeAutomatic V2BillingContractBillingSettingsTaxType = "automatic"
+	V2BillingContractBillingSettingsTaxTypeManual    V2BillingContractBillingSettingsTaxType = "manual"
+	V2BillingContractBillingSettingsTaxTypeOff       V2BillingContractBillingSettingsTaxType = "off"
 )
 
-// The collection status of the contract that indicates whether there are any outstanding invoices for the contract.
+// Whether the customer is up to date with payments for the contract's invoices.
 type V2BillingContractCollectionStatus string
 
 // List of values that V2BillingContractCollectionStatus can take
@@ -51,75 +51,8 @@ const (
 	V2BillingContractCollectionStatusUnpaid  V2BillingContractCollectionStatus = "unpaid"
 )
 
-// Defines whether the price override is billed per unit or by tiers.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceBillingScheme string
-
-// List of values that V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceBillingScheme can take
-const (
-	V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceBillingSchemePerUnit V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceBillingScheme = "per_unit"
-	V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceBillingSchemeTiered  V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceBillingScheme = "tiered"
-)
-
-// Defines whether the tiered price should be graduated or volume-based.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTieringMode string
-
-// List of values that V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTieringMode can take
-const (
-	V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTieringModeGraduated V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTieringMode = "graduated"
-	V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTieringModeVolume    V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTieringMode = "volume"
-)
-
-// No upper bound to this tier.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTierUpToInf string
-
-// List of values that V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTierUpToInf can take
-const (
-	V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTierUpToInfInf V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTierUpToInf = "inf"
-)
-
-// Defines whether the tiered price should be graduated or volume-based.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTiersMode string
-
-// List of values that V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTiersMode can take
-const (
-	V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTiersModeGraduated V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTiersMode = "graduated"
-	V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTiersModeVolume    V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTiersMode = "volume"
-)
-
-// The type of override.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataType string
-
-// List of values that V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataType can take
-const (
-	V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataTypeOverwritePrice V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataType = "overwrite_price"
-)
-
-// The type of pricing.
-type V2BillingContractPricingLinesDataPricingType string
-
-// List of values that V2BillingContractPricingLinesDataPricingType can take
-const (
-	V2BillingContractPricingLinesDataPricingTypePrice V2BillingContractPricingLinesDataPricingType = "price"
-)
-
-// Whether to include or exclude items matching these criteria.
-type V2BillingContractPricingOverridesDataMultiplyPricingCriterionType string
-
-// List of values that V2BillingContractPricingOverridesDataMultiplyPricingCriterionType can take
-const (
-	V2BillingContractPricingOverridesDataMultiplyPricingCriterionTypeExclude V2BillingContractPricingOverridesDataMultiplyPricingCriterionType = "exclude"
-	V2BillingContractPricingOverridesDataMultiplyPricingCriterionTypeInclude V2BillingContractPricingOverridesDataMultiplyPricingCriterionType = "include"
-)
-
-// The type of pricing override.
-type V2BillingContractPricingOverridesDataType string
-
-// List of values that V2BillingContractPricingOverridesDataType can take
-const (
-	V2BillingContractPricingOverridesDataTypeMultiplyPricing V2BillingContractPricingOverridesDataType = "multiply_pricing"
-)
-
-// The current status of the contract.
+// The lifecycle status of the contract: `draft`, `active`, `ended`, or `canceled`. Stripe bills the customer only
+// while the contract is `active`.
 type V2BillingContractStatus string
 
 // List of values that V2BillingContractStatus can take
@@ -130,343 +63,133 @@ const (
 	V2BillingContractStatusEnded    V2BillingContractStatus = "ended"
 )
 
-// The billing cycle anchor.
+// The reference time that sets the billing times of the contract's recurring prices. For example, a monthly price with
+// an anchor on the 15th bills on the 15th of each month. If this is empty, each recurring price term anchors to its
+// own start time.
 type V2BillingContractBillingCycleAnchor struct {
-	// The billing cycle anchor as a UTC timestamp.
+	// The anchor time. Recurring prices bill at this time of day, on the same day of each interval. For example, a monthly
+	// price with an anchor on the 15th bills on the 15th of each month.
 	Timestamp time.Time `json:"timestamp"`
 }
 
-// Tax calculation settings.
-type V2BillingContractBillingSettingsBillSettingsDetailsCalculationTax struct {
-	// The type of tax calculation.
-	Type V2BillingContractBillingSettingsBillSettingsDetailsCalculationTaxType `json:"type"`
-}
-
-// Calculation settings.
-type V2BillingContractBillingSettingsBillSettingsDetailsCalculation struct {
-	// Tax calculation settings.
-	Tax *V2BillingContractBillingSettingsBillSettingsDetailsCalculationTax `json:"tax,omitempty"`
-}
-
-// The number of time units before the invoice is past due.
-type V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDue struct {
-	// The interval unit.
-	Interval V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDueInterval `json:"interval"`
-	// The number of intervals.
+// How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+// 30}` gives the customer 30 days. Applies when `collection_method` is `send_invoice`.
+type V2BillingContractBillingSettingsInvoiceTimeUntilDue struct {
+	// The unit of time: `day`, `week`, `month`, or `year`.
+	Interval V2BillingContractBillingSettingsInvoiceTimeUntilDueInterval `json:"interval"`
+	// The number of units. For example, `30` with an `interval` of `day` is 30 days.
 	IntervalCount int64 `json:"interval_count"`
 }
 
-// Invoice settings.
-type V2BillingContractBillingSettingsBillSettingsDetailsInvoice struct {
-	// The number of time units before the invoice is past due.
-	TimeUntilDue *V2BillingContractBillingSettingsBillSettingsDetailsInvoiceTimeUntilDue `json:"time_until_due,omitempty"`
+// How Stripe calculates tax on the contract's invoices.
+type V2BillingContractBillingSettingsTax struct {
+	// How Stripe calculates tax. With `automatic`, Stripe Tax calculates tax automatically based on the customer's
+	// information.
+	Type V2BillingContractBillingSettingsTaxType `json:"type"`
 }
 
-// The bill settings details configures invoice and tax settings for the contract.
-type V2BillingContractBillingSettingsBillSettingsDetails struct {
-	// Calculation settings.
-	Calculation *V2BillingContractBillingSettingsBillSettingsDetailsCalculation `json:"calculation,omitempty"`
-	// Invoice settings.
-	Invoice *V2BillingContractBillingSettingsBillSettingsDetailsInvoice `json:"invoice,omitempty"`
-}
-
-// The billing profile details configures who is charged for the contract.
-type V2BillingContractBillingSettingsBillingProfileDetails struct {
-	// The customer who pays for the contract invoice.
-	Customer string `json:"customer"`
-	// The default payment method for the contract.
-	DefaultPaymentMethod string `json:"default_payment_method,omitempty"`
-}
-
-// The collection settings details configures how payments are collected on the contract.
-type V2BillingContractBillingSettingsCollectionSettingsDetails struct {
-	// The collection method.
-	CollectionMethod V2BillingContractBillingSettingsCollectionSettingsDetailsCollectionMethod `json:"collection_method"`
-	// The payment method configuration.
-	PaymentMethodConfiguration string `json:"payment_method_configuration,omitempty"`
-}
-
-// The billing settings.
+// How Stripe creates and collects the contract's invoices, such as the payment method and the tax settings.
 type V2BillingContractBillingSettings struct {
-	// The billing profile details configures who is charged for the contract.
-	BillingProfileDetails *V2BillingContractBillingSettingsBillingProfileDetails `json:"billing_profile_details"`
-	// The bill settings details configures invoice and tax settings for the contract.
-	BillSettingsDetails *V2BillingContractBillingSettingsBillSettingsDetails `json:"bill_settings_details,omitempty"`
-	// The collection settings details configures how payments are collected on the contract.
-	CollectionSettingsDetails *V2BillingContractBillingSettingsCollectionSettingsDetails `json:"collection_settings_details"`
+	// How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method. With
+	// `send_invoice`, Stripe emails the invoice and the customer pays it by the due date.
+	CollectionMethod V2BillingContractBillingSettingsCollectionMethod `json:"collection_method"`
+	// The ID of the payment method that Stripe charges for the contract's invoices, for example `pm_123`. This is the
+	// contract's own payment method, or the customer's default payment method if the contract doesn't set one. Empty if
+	// neither is set.
+	DefaultPaymentMethod string `json:"default_payment_method,omitempty"`
+	// How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+	// 30}` gives the customer 30 days. Applies when `collection_method` is `send_invoice`.
+	InvoiceTimeUntilDue *V2BillingContractBillingSettingsInvoiceTimeUntilDue `json:"invoice_time_until_due,omitempty"`
+	// The ID of the payment method configuration that controls which payment methods the customer can use to pay
+	// invoices, for example `pmc_123`. This is the contract's own configuration, or the one that the contract inherits
+	// from the customer or your account.
+	PaymentMethodConfiguration string `json:"payment_method_configuration,omitempty"`
+	// How Stripe calculates tax on the contract's invoices.
+	Tax *V2BillingContractBillingSettingsTax `json:"tax,omitempty"`
 }
 
-// Historical timestamps of when the contract's collection status transitioned into each status.
+// The times at which `collection_status` last changed to each value.
 type V2BillingContractCollectionStatusTransitions struct {
-	// The timestamp when the contract's collection status transitioned to blocked.
+	// Time at which `collection_status` last changed to `blocked`, meaning that Stripe couldn't finalize an invoice, so
+	// payment collection required a manual action.
 	BlockedAt time.Time `json:"blocked_at,omitempty"`
-	// The timestamp when the contract's collection status transitioned to current.
+	// Time at which `collection_status` last changed to `current`, meaning that the customer paid all invoices that were
+	// due.
 	CurrentAt time.Time `json:"current_at,omitempty"`
-	// The timestamp when the contract's collection status transitioned to past due.
+	// Time at which `collection_status` last changed to `past_due`, meaning that an invoice remained unpaid after a
+	// failed payment attempt or after its due date.
 	PastDueAt time.Time `json:"past_due_at,omitempty"`
-	// The timestamp when the contract's collection status transitioned to unpaid.
+	// Time at which `collection_status` last changed to `unpaid`, meaning that all attempts to collect an invoice failed.
 	UnpaidAt time.Time `json:"unpaid_at,omitempty"`
 }
 
-// When this fee will be billed. Always contains a concrete timestamp.
-type V2BillingContractOneTimeFeesDataBillAt struct {
-	// The timestamp at which the fee will be billed.
-	Timestamp time.Time `json:"timestamp"`
-}
-
-// The one-time fees for this page.
-type V2BillingContractOneTimeFeesData struct {
-	// The amount billed for this fee.
-	Amount Amount `json:"amount"`
-	// When this fee will be billed. Always contains a concrete timestamp.
-	BillAt *V2BillingContractOneTimeFeesDataBillAt `json:"bill_at"`
-	// The id of the one-time fee.
-	ID string `json:"id"`
-	// The user-provided lookup key.
-	LookupKey string `json:"lookup_key,omitempty"`
-	// Set of key-value pairs.
-	Metadata map[string]string `json:"metadata,omitempty"`
-	// The id of the product for this fee.
-	Product string `json:"product"`
-}
-
-// The one-time fees. Only populated when `one_time_fees` is passed in the `include` parameter.
-type V2BillingContractOneTimeFees struct {
-	// The one-time fees for this page.
-	Data []*V2BillingContractOneTimeFeesData `json:"data"`
-}
-
-// Timestamp when the pricing line ends.
-type V2BillingContractPricingLinesDataEndsAt struct {
-	// The timestamp when the item ends.
-	Timestamp time.Time `json:"timestamp"`
-}
-
-// Timestamp when this override ends.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataEndsAt struct {
-	// The timestamp when the item ends.
-	Timestamp time.Time `json:"timestamp"`
-}
-
-// Each element represents a pricing tier.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTier struct {
-	// Price for the entire tier, represented as a decimal string in minor currency units.
-	FlatAmount string `json:"flat_amount,omitempty"`
-	// Price for the entire tier in minor currency units.
-	FlatAmountDecimal decimal.Decimal `json:"flat_amount_decimal,omitempty"`
-	// Per-unit price for units included in this tier, represented as a decimal string in minor currency units.
-	UnitAmount string `json:"unit_amount,omitempty"`
-	// Per-unit price for units included in this tier in minor currency units.
-	UnitAmountDecimal decimal.Decimal `json:"unit_amount_decimal,omitempty"`
-	// Up to and including this whole-number quantity is contained in the tier. If omitted, the tier has no upper bound.
-	UpTo int64 `json:"up_to,string,omitempty"`
-	// Up to and including this quantity will be contained in the tier.
-	UpToDecimal decimal.Decimal `json:"up_to_decimal,omitempty"`
-	// No upper bound to this tier.
-	UpToInf V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTierUpToInf `json:"up_to_inf,omitempty"`
-}
-
-// Details for an overwrite_price override.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePrice struct {
-	// Defines whether the price override is billed per unit or by tiers.
-	BillingScheme V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceBillingScheme `json:"billing_scheme,omitempty"`
-	// Defines whether the tiered price should be graduated or volume-based.
-	TieringMode V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTieringMode `json:"tiering_mode,omitempty"`
-	// Each element represents a pricing tier.
-	Tiers []*V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTier `json:"tiers,omitempty"`
-	// Defines whether the tiered price should be graduated or volume-based.
-	TiersMode V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePriceTiersMode `json:"tiers_mode,omitempty"`
-	// The per-unit amount to be charged, represented as a decimal string in minor currency units.
-	UnitAmount string `json:"unit_amount,omitempty"`
-}
-
-// Timestamp when this override starts.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataStartsAt struct {
-	// The timestamp when the item starts.
-	Timestamp time.Time `json:"timestamp"`
-}
-
-// The pricing line overrides.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesData struct {
-	// Timestamp when this override ends.
-	EndsAt *V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataEndsAt `json:"ends_at,omitempty"`
-	// The ID of the pricing override.
-	ID string `json:"id"`
-	// The user-provided lookup key for this override.
-	LookupKey string `json:"lookup_key,omitempty"`
-	// Set of key-value pairs.
-	Metadata map[string]string `json:"metadata,omitempty"`
-	// Details for an overwrite_price override.
-	OverwritePrice *V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataOverwritePrice `json:"overwrite_price,omitempty"`
-	// The priority of this override relative to others. Lower number = higher priority.
-	Priority int64 `json:"priority"`
-	// Timestamp when this override starts.
-	StartsAt *V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataStartsAt `json:"starts_at"`
-	// The type of override.
-	Type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesDataType `json:"type"`
-}
-
-// The overwrite_price overrides embedded directly on this pricing line.
-type V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverrides struct {
-	// The pricing line overrides.
-	Data []*V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverridesData `json:"data"`
-}
-
-// V1 price details. Present when `type` is `price`.
-type V2BillingContractPricingLinesDataPricingPriceDetails struct {
-	// The current quantity on this pricing line.
-	CurrentQuantity decimal.Decimal `json:"current_quantity"`
-	// The ID of the V1 price.
-	Price string `json:"price"`
-	// The overwrite_price overrides embedded directly on this pricing line.
-	PricingOverrides *V2BillingContractPricingLinesDataPricingPriceDetailsPricingOverrides `json:"pricing_overrides,omitempty"`
-}
-
-// The pricing configuration for the pricing line.
-type V2BillingContractPricingLinesDataPricing struct {
-	// V1 price details. Present when `type` is `price`.
-	PriceDetails *V2BillingContractPricingLinesDataPricingPriceDetails `json:"price_details,omitempty"`
-	// The type of pricing.
-	Type V2BillingContractPricingLinesDataPricingType `json:"type"`
-}
-
-// Timestamp when the pricing line starts.
-type V2BillingContractPricingLinesDataStartsAt struct {
-	// The timestamp when the item starts.
-	Timestamp time.Time `json:"timestamp"`
-}
-
-// The pricing lines for this page.
-type V2BillingContractPricingLinesData struct {
-	// Timestamp when the pricing line ends.
-	EndsAt *V2BillingContractPricingLinesDataEndsAt `json:"ends_at,omitempty"`
-	// The id of the pricing line.
-	ID string `json:"id"`
-	// The user-provided lookup key for the pricing line.
-	LookupKey string `json:"lookup_key,omitempty"`
-	// Set of key-value pairs.
-	Metadata map[string]string `json:"metadata,omitempty"`
-	// The pricing configuration for the pricing line.
-	Pricing *V2BillingContractPricingLinesDataPricing `json:"pricing"`
-	// Timestamp when the pricing line starts.
-	StartsAt *V2BillingContractPricingLinesDataStartsAt `json:"starts_at"`
-}
-
-// The pricing lines. Only populated when `pricing_lines` is passed in the `include` parameter.
-type V2BillingContractPricingLines struct {
-	// The pricing lines for this page.
-	Data []*V2BillingContractPricingLinesData `json:"data"`
-}
-
-// Resolved timestamp when the pricing override ends.
-type V2BillingContractPricingOverridesDataEndsAt struct {
-	// The timestamp when the item ends.
-	Timestamp time.Time `json:"timestamp"`
-}
-
-// Criteria determining which rates the multiply_pricing override applies to.
-type V2BillingContractPricingOverridesDataMultiplyPricingCriterion struct {
-	// Filter by pricing line IDs.
-	PricingLineIDs []string `json:"pricing_line_ids,omitempty"`
-	// Filter by pricing line lookup keys.
-	PricingLineLookupKeys []string `json:"pricing_line_lookup_keys,omitempty"`
-	// Whether to include or exclude items matching these criteria.
-	Type V2BillingContractPricingOverridesDataMultiplyPricingCriterionType `json:"type"`
-}
-
-// Details for a multiply_pricing override.
-type V2BillingContractPricingOverridesDataMultiplyPricing struct {
-	// Criteria determining which rates the multiply_pricing override applies to.
-	Criteria []*V2BillingContractPricingOverridesDataMultiplyPricingCriterion `json:"criteria"`
-	// The multiply_pricing factor, represented as a decimal string. e.g. "0.8" for a 20% reduction.
-	Factor string `json:"factor"`
-}
-
-// Resolved timestamp when the pricing override starts.
-type V2BillingContractPricingOverridesDataStartsAt struct {
-	// The timestamp when the item starts.
-	Timestamp time.Time `json:"timestamp"`
-}
-
-// The pricing overrides for this page.
-type V2BillingContractPricingOverridesData struct {
-	// Resolved timestamp when the pricing override ends.
-	EndsAt *V2BillingContractPricingOverridesDataEndsAt `json:"ends_at,omitempty"`
-	// The ID of the pricing override.
-	ID string `json:"id"`
-	// The user-provided lookup key for the pricing override.
-	LookupKey string `json:"lookup_key,omitempty"`
-	// Set of key-value pairs.
-	Metadata map[string]string `json:"metadata,omitempty"`
-	// Details for a multiply_pricing override.
-	MultiplyPricing *V2BillingContractPricingOverridesDataMultiplyPricing `json:"multiply_pricing,omitempty"`
-	// The priority of this override relative to others. Lower number = higher priority.
-	Priority int64 `json:"priority"`
-	// Resolved timestamp when the pricing override starts.
-	StartsAt *V2BillingContractPricingOverridesDataStartsAt `json:"starts_at"`
-	// The type of pricing override.
-	Type V2BillingContractPricingOverridesDataType `json:"type"`
-}
-
-// The pricing overrides. Only populated when `pricing_overrides` is passed in the `include` parameter.
-type V2BillingContractPricingOverrides struct {
-	// The pricing overrides for this page.
-	Data []*V2BillingContractPricingOverridesData `json:"data"`
-}
-
-// Historical timestamps of when the contract transitioned into each status.
+// The times at which the contract changed status, for example when it was activated.
 type V2BillingContractStatusTransitions struct {
-	// The timestamp when the contract was activated.
+	// Time at which the contract was activated and started billing. Empty while the contract is a `draft`.
 	ActivatedAt time.Time `json:"activated_at,omitempty"`
-	// The timestamp when the contract was canceled.
+	// Time at which the contract was canceled. Empty if the contract isn't canceled.
 	CanceledAt time.Time `json:"canceled_at,omitempty"`
-	// The timestamp when the contract ended.
+	// Time at which the contract ended because nothing was left to bill. Empty if the contract hasn't ended.
 	EndedAt time.Time `json:"ended_at,omitempty"`
 }
 
-// All terms in display order. Only populated when `terms` is included.
+// The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override.
+// Present only when you include `terms` in the `include` parameter. If the contract has more terms than the response
+// contains, use the List contract terms endpoint to get all terms.
 type V2BillingContractTerms struct {
-	// All terms in display order.
+	// The terms.
 	Data []*V2BillingContractTerm `json:"data"`
+	// Whether the contract has more terms than this list includes. Use the List contract terms API to get more terms.
+	HasMore bool `json:"has_more"`
 }
 
-// Contract resource representing a comprehensive sales agreement.
+// A contract is a sales agreement between you and a customer. It records what the customer buys, the price they agreed
+// to pay, and how long the agreement lasts.
+// You describe the agreement with terms. Each term is one part of the deal. For example, a recurring price term can
+// bill 50 seats at $20 per seat each month, a scheduled fee term can bill a $5,000 setup fee in two payments, and a
+// pricing override term can give 20% off the seats for the first three months.
+// A contract starts in `draft` status, where you can review and change it without billing the customer. When you
+// activate it, the status changes to `active` and billing starts. The contract becomes `ended` when nothing is left to
+// bill, or `canceled` if you cancel it first.
 type V2BillingContract struct {
 	APIResource
-	// The billing cycle anchor.
+	// The reference time that sets the billing times of the contract's recurring prices. For example, a monthly price with
+	// an anchor on the 15th bills on the 15th of each month. If this is empty, each recurring price term anchors to its
+	// own start time.
 	BillingCycleAnchor *V2BillingContractBillingCycleAnchor `json:"billing_cycle_anchor,omitempty"`
-	// The billing settings.
+	// How Stripe creates and collects the contract's invoices, such as the payment method and the tax settings.
 	BillingSettings *V2BillingContractBillingSettings `json:"billing_settings,omitempty"`
-	// The collection status of the contract that indicates whether there are any outstanding invoices for the contract.
+	// Whether the customer is up to date with payments for the contract's invoices.
 	CollectionStatus V2BillingContractCollectionStatus `json:"collection_status"`
-	// Historical timestamps of when the contract's collection status transitioned into each status.
+	// The times at which `collection_status` last changed to each value.
 	CollectionStatusTransitions *V2BillingContractCollectionStatusTransitions `json:"collection_status_transitions"`
-	// A unique user-provided contract number e.g. C-2026-0001.
+	// Your own reference number for the contract, for example `C-2026-0001`. It's unique among your `draft` and `active`
+	// contracts.
 	ContractNumber string `json:"contract_number"`
-	// Timestamp of when the contract was created.
+	// Time at which the contract was created.
 	Created time.Time `json:"created"`
-	// The currency.
+	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase, for example
+	// `usd`. All prices and amounts on the contract use this currency.
 	Currency Currency `json:"currency"`
-	// The customer id.
+	// The ID of the contract's customer, for example `cus_123`.
 	Customer string `json:"customer"`
-	// The contract id.
+	// Unique identifier for the contract, for example `cntrct_123`.
 	ID string `json:"id"`
 	// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
 	Livemode bool `json:"livemode"`
-	// Set of key-value pairs.
+	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
 	Metadata map[string]string `json:"metadata,omitempty"`
 	// String representing the object's type. Objects of the same type share the same value of the object field.
 	Object string `json:"object"`
-	// The one-time fees. Only populated when `one_time_fees` is passed in the `include` parameter.
-	OneTimeFees *V2BillingContractOneTimeFees `json:"one_time_fees,omitempty"`
-	// The pricing lines. Only populated when `pricing_lines` is passed in the `include` parameter.
-	PricingLines *V2BillingContractPricingLines `json:"pricing_lines,omitempty"`
-	// The pricing overrides. Only populated when `pricing_overrides` is passed in the `include` parameter.
-	PricingOverrides *V2BillingContractPricingOverrides `json:"pricing_overrides,omitempty"`
-	// The current status of the contract.
+	// The lifecycle status of the contract: `draft`, `active`, `ended`, or `canceled`. Stripe bills the customer only
+	// while the contract is `active`.
 	Status V2BillingContractStatus `json:"status"`
-	// Historical timestamps of when the contract transitioned into each status.
+	// The times at which the contract changed status, for example when it was activated.
 	StatusTransitions *V2BillingContractStatusTransitions `json:"status_transitions,omitempty"`
-	// All terms in display order. Only populated when `terms` is included.
+	// The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override.
+	// Present only when you include `terms` in the `include` parameter. If the contract has more terms than the response
+	// contains, use the List contract terms endpoint to get all terms.
 	Terms *V2BillingContractTerms `json:"terms,omitempty"`
+	// The test clock this contract's customer is attached to, if any.
+	TestClock string `json:"test_clock,omitempty"`
 }

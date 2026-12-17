@@ -33,6 +33,21 @@ type V2CoreEventDestinationAzureEventGridParams struct {
 	AzureSubscriptionID *string `form:"azure_subscription_id" json:"azure_subscription_id"`
 }
 
+// The TypeScript expression. Present when language is typescript.
+type V2CoreEventDestinationEventFiltersTypescriptParams struct {
+	// TypeScript expression evaluated against the thin event. Must return a boolean.
+	Source *string `form:"source" json:"source"`
+}
+
+// Filters keyed by event type. Omit this field or pass an empty object to deliver every
+// enabled event. Null is invalid.
+type V2CoreEventDestinationEventFiltersParams struct {
+	// The language of the filter expression.
+	Language *string `form:"language" json:"language"`
+	// The TypeScript expression. Present when language is typescript.
+	Typescript *V2CoreEventDestinationEventFiltersTypescriptParams `form:"typescript" json:"typescript"`
+}
+
 // Delivery target for the webhook endpoint. Live mode requires HTTPS; sandbox mode also supports HTTP.
 type V2CoreEventDestinationWebhookEndpointParams struct {
 	// The URL where Stripe sends matching events. Live mode requires HTTPS; sandbox mode also supports HTTP.
@@ -50,6 +65,13 @@ type V2CoreEventDestinationParams struct {
 	Description *string `form:"description" json:"description,omitempty"`
 	// The list of event types enabled for delivery to this destination. Event scopes are configured when the destination is created.
 	EnabledEvents []*string `form:"enabled_events" json:"enabled_events,omitempty"`
+	// Filters keyed by event type. Omit this field to leave stored filters unchanged. A null value
+	// removes the filter for that event type. Null for the whole field is invalid.
+	EventFilters map[string]*V2CoreEventDestinationEventFiltersParams `form:"event_filters" json:"event_filters,omitempty"`
+	// Stripe API version used to compile filters changed by this update. When omitted, the stored
+	// version is kept. The first filters added to a destination use the request Stripe-Version when
+	// this field is omitted.
+	EventFiltersAPIVersion *string `form:"event_filters_api_version" json:"event_filters_api_version,omitempty"`
 	// Whether to deliver as snapshot or thin events.
 	EventPayload *string `form:"event_payload" json:"event_payload,omitempty"`
 	// The account or organization scopes that can supply events. Use this with `enabled_events` to define the subscription.
@@ -66,6 +88,10 @@ type V2CoreEventDestinationParams struct {
 	Name *string `form:"name" json:"name,omitempty"`
 	// For snapshot events only, the Stripe API version used to render event objects; do not provide this for thin events.
 	SnapshotAPIVersion *string `form:"snapshot_api_version" json:"snapshot_api_version,omitempty"`
+	// The initial status of the destination. Defaults to `enabled`. A destination created as
+	// `disabled` receives no delivery attempts until it is enabled. After creation, use the enable
+	// and disable actions to change the status.
+	Status *string `form:"status" json:"status,omitempty"`
 	// The delivery transport. Chosen when the destination is created and cannot be changed by update.
 	Type *string `form:"type" json:"type,omitempty"`
 	// New delivery target for the webhook endpoint. Live mode requires HTTPS; sandbox mode also supports HTTP.
@@ -114,6 +140,21 @@ type V2CoreEventDestinationCreateAzureEventGridParams struct {
 	AzureSubscriptionID *string `form:"azure_subscription_id" json:"azure_subscription_id"`
 }
 
+// The TypeScript expression. Present when language is typescript.
+type V2CoreEventDestinationCreateEventFiltersTypescriptParams struct {
+	// TypeScript expression evaluated against the thin event. Must return a boolean.
+	Source *string `form:"source" json:"source"`
+}
+
+// Filters keyed by event type. Omit this field or pass an empty object to deliver every
+// enabled event. Null is invalid.
+type V2CoreEventDestinationCreateEventFiltersParams struct {
+	// The language of the filter expression.
+	Language *string `form:"language" json:"language"`
+	// The TypeScript expression. Present when language is typescript.
+	Typescript *V2CoreEventDestinationCreateEventFiltersTypescriptParams `form:"typescript" json:"typescript"`
+}
+
 // Delivery target for the webhook endpoint. Live mode requires HTTPS; sandbox mode also supports HTTP.
 type V2CoreEventDestinationCreateWebhookEndpointParams struct {
 	// The URL where Stripe sends matching events. Live mode requires HTTPS; sandbox mode also supports HTTP.
@@ -131,6 +172,13 @@ type V2CoreEventDestinationCreateParams struct {
 	Description *string `form:"description" json:"description,omitempty"`
 	// The list of event types enabled for delivery to this destination.
 	EnabledEvents []*string `form:"enabled_events" json:"enabled_events"`
+	// Filters keyed by event type. Omit this field or pass an empty object to deliver every
+	// enabled event. Null is invalid.
+	EventFilters map[string]*V2CoreEventDestinationCreateEventFiltersParams `form:"event_filters" json:"event_filters,omitempty"`
+	// Stripe API version used to compile every filter. Defaults to the request Stripe-Version when
+	// omitted. Only released GA versions from 2026-03-25.dahlia through the latest released GA
+	// version are accepted.
+	EventFiltersAPIVersion *string `form:"event_filters_api_version" json:"event_filters_api_version,omitempty"`
 	// Whether to deliver as snapshot or thin events.
 	EventPayload *string `form:"event_payload" json:"event_payload"`
 	// The account or organization scopes that can supply events. Use this with `enabled_events` to define the subscription.
@@ -147,6 +195,10 @@ type V2CoreEventDestinationCreateParams struct {
 	Name *string `form:"name" json:"name"`
 	// For snapshot events only, the Stripe API version used to render event objects; do not provide this for thin events.
 	SnapshotAPIVersion *string `form:"snapshot_api_version" json:"snapshot_api_version,omitempty"`
+	// The initial status of the destination. Defaults to `enabled`. A destination created as
+	// `disabled` receives no delivery attempts until it is enabled. After creation, use the enable
+	// and disable actions to change the status.
+	Status *string `form:"status" json:"status,omitempty"`
 	// The delivery transport. Chosen when the destination is created and cannot be changed by update.
 	Type *string `form:"type" json:"type"`
 	// Delivery target for the webhook endpoint. Live mode requires HTTPS; sandbox mode also supports HTTP.
@@ -174,6 +226,21 @@ type V2CoreEventDestinationRetrieveParams struct {
 	Include []*string `form:"include" json:"include,omitempty"`
 }
 
+// The TypeScript expression. Present when language is typescript.
+type V2CoreEventDestinationUpdateEventFiltersTypescriptParams struct {
+	// TypeScript expression evaluated against the thin event. Must return a boolean.
+	Source *string `form:"source" json:"source"`
+}
+
+// Filters keyed by event type. Omit this field to leave stored filters unchanged. A null value
+// removes the filter for that event type. Null for the whole field is invalid.
+type V2CoreEventDestinationUpdateEventFiltersParams struct {
+	// The language of the filter expression.
+	Language *string `form:"language" json:"language"`
+	// The TypeScript expression. Present when language is typescript.
+	Typescript *V2CoreEventDestinationUpdateEventFiltersTypescriptParams `form:"typescript" json:"typescript"`
+}
+
 // New delivery target for the webhook endpoint. Live mode requires HTTPS; sandbox mode also supports HTTP.
 type V2CoreEventDestinationUpdateWebhookEndpointParams struct {
 	// The URL where Stripe sends matching events. Live mode requires HTTPS; sandbox mode also supports HTTP.
@@ -187,6 +254,13 @@ type V2CoreEventDestinationUpdateParams struct {
 	Description *string `form:"description" json:"description,omitempty"`
 	// The list of event types enabled for delivery to this destination. Event scopes are configured when the destination is created.
 	EnabledEvents []*string `form:"enabled_events" json:"enabled_events,omitempty"`
+	// Filters keyed by event type. Omit this field to leave stored filters unchanged. A null value
+	// removes the filter for that event type. Null for the whole field is invalid.
+	EventFilters map[string]*V2CoreEventDestinationUpdateEventFiltersParams `form:"event_filters" json:"event_filters,omitempty"`
+	// Stripe API version used to compile filters changed by this update. When omitted, the stored
+	// version is kept. The first filters added to a destination use the request Stripe-Version when
+	// this field is omitted.
+	EventFiltersAPIVersion *string `form:"event_filters_api_version" json:"event_filters_api_version,omitempty"`
 	// Include the normally redacted `webhook_endpoint.url` in the response.
 	Include []*string `form:"include" json:"include,omitempty"`
 	// Metadata.

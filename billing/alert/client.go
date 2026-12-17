@@ -73,12 +73,12 @@ func (c Client) Activate(id string, params *stripe.BillingAlertActivateParams) (
 	return alert, err
 }
 
-// Archives this alert, removing it from the list view and APIs. This is non-reversible.
+// Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
 func Archive(id string, params *stripe.BillingAlertArchiveParams) (*stripe.BillingAlert, error) {
 	return getC().Archive(id, params)
 }
 
-// Archives this alert, removing it from the list view and APIs. This is non-reversible.
+// Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

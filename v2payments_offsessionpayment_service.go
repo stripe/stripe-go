@@ -41,7 +41,19 @@ func (c v2PaymentsOffSessionPaymentService) Retrieve(ctx context.Context, id str
 	return offsessionpayment, err
 }
 
-// Cancel an OffSessionPayment that has previously been created.
+// Updates the metadata and description of an OffSessionPayment in any status.
+func (c v2PaymentsOffSessionPaymentService) Update(ctx context.Context, id string, params *V2PaymentsOffSessionPaymentUpdateParams) (*V2PaymentsOffSessionPayment, error) {
+	if params == nil {
+		params = &V2PaymentsOffSessionPaymentUpdateParams{}
+	}
+	params.Context = ctx
+	path := FormatURLPath("/v2/payments/off_session_payments/%s", id)
+	offsessionpayment := &V2PaymentsOffSessionPayment{}
+	err := c.B.Call(http.MethodPost, path, c.Key, params, offsessionpayment)
+	return offsessionpayment, err
+}
+
+// Cancels an OffSessionPayment in `pending_initial_attempt`, `pending_retry`, or `paused` status.
 func (c v2PaymentsOffSessionPaymentService) Cancel(ctx context.Context, id string, params *V2PaymentsOffSessionPaymentCancelParams) (*V2PaymentsOffSessionPayment, error) {
 	if params == nil {
 		params = &V2PaymentsOffSessionPaymentCancelParams{}

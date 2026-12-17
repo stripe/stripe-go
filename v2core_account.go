@@ -2640,6 +2640,61 @@ const (
 )
 
 // The current status of the protection.
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatus string
+
+// List of values that V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatus can take
+const (
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatusActive    V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatus = "active"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatusDisrupted V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatus = "disrupted"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatusExpired   V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatus = "expired"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatusInactive  V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatus = "inactive"
+)
+
+// The status of the Capability.
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatus string
+
+// List of values that V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatus can take
+const (
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusActive      V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatus = "active"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusPending     V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatus = "pending"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusRejected    V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatus = "rejected"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusRestricted  V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatus = "restricted"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusUnsupported V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatus = "unsupported"
+)
+
+// Machine-readable code explaining the reason for the Capability to be in its current status.
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode string
+
+// List of values that V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode can take
+const (
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeDeterminingStatus               V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "determining_status"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRejectedFraud                   V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "rejected_fraud"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRejectedIncompleteVerification  V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "rejected_incomplete_verification"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRejectedListed                  V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "rejected_listed"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRejectedOther                   V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "rejected_other"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRejectedPlatformFraud           V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "rejected_platform_fraud"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRejectedPlatformOther           V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "rejected_platform_other"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRejectedPlatformTermsOfService  V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "rejected_platform_terms_of_service"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRejectedTermsOfService          V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "rejected_terms_of_service"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRequirementsPastDue             V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "requirements_past_due"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRequirementsPendingVerification V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "requirements_pending_verification"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeRestrictedOther                 V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "restricted_other"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeUnsupportedBusiness             V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "unsupported_business"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeUnsupportedCountry              V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "unsupported_country"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCodeUnsupportedEntityType           V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode = "unsupported_entity_type"
+)
+
+// Machine-readable code explaining how to make the Capability active.
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailResolution string
+
+// List of values that V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailResolution can take
+const (
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailResolutionContactStripe V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailResolution = "contact_stripe"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailResolutionNoResolution  V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailResolution = "no_resolution"
+	V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailResolutionProvideInfo   V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailResolution = "provide_info"
+)
+
+// The current status of the protection.
 type V2CoreAccountConfigurationMerchantCapabilitiesMultibancoPaymentsProtectionsPspMigrationStatus string
 
 // List of values that V2CoreAccountConfigurationMerchantCapabilitiesMultibancoPaymentsProtectionsPspMigrationStatus can take
@@ -10943,6 +10998,15 @@ const (
 	V2CoreAccountDashboardNone    V2CoreAccountDashboard = "none"
 )
 
+// The application that controls this account, relative to the caller. Null when no application controls the account.
+type V2CoreAccountDefaultsResponsibilitiesApplicationController string
+
+// List of values that V2CoreAccountDefaultsResponsibilitiesApplicationController can take
+const (
+	V2CoreAccountDefaultsResponsibilitiesApplicationControllerOther V2CoreAccountDefaultsResponsibilitiesApplicationController = "other"
+	V2CoreAccountDefaultsResponsibilitiesApplicationControllerSelf  V2CoreAccountDefaultsResponsibilitiesApplicationController = "self"
+)
+
 // Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting `losses_collector=application` requires `fees_collector=application`; legacy Custom and Express accounts can also use `application_custom` or `application_express`. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior), including application fees and pricing considerations.
 type V2CoreAccountDefaultsResponsibilitiesFeesCollector string
 
@@ -11321,7 +11385,7 @@ const (
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityHoldsCurrenciesUSD                                       V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "holds_currencies.usd"
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityIDEALPayments                                            V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "ideal_payments"
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityInboundFundingsPaperChecks                               V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "inbound_fundings.paper_checks"
-	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityInboundTransfersFinancialAccounts                        V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "inbound_transfers.financial_accounts"
+	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityInboundTransfersBankAccounts                             V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "inbound_transfers.bank_accounts"
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityJCBPayments                                              V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "jcb_payments"
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityJPBankTransferPayments                                   V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "jp_bank_transfer_payments"
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityKakaoPayPayments                                         V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "kakao_pay_payments"
@@ -11331,6 +11395,7 @@ const (
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityLinkPayments                                             V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "link_payments"
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityMbWayPayments                                            V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "mb_way_payments"
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityMobilepayPayments                                        V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "mobilepay_payments"
+	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityMomoPayments                                             V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "momo_payments"
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityMultibancoPayments                                       V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "multibanco_payments"
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityMXBankTransferPayments                                   V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "mx_bank_transfer_payments"
 	V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapabilityNaverPayPayments                                         V2CoreAccountFutureRequirementsEntryImpactRestrictsCapabilityCapability = "naver_pay_payments"
@@ -11883,6 +11948,7 @@ const (
 	V2CoreAccountIdentityIndividualIDNumberTypePTNif       V2CoreAccountIdentityIndividualIDNumberType = "pt_nif"
 	V2CoreAccountIdentityIndividualIDNumberTypePyRuc       V2CoreAccountIdentityIndividualIDNumberType = "py_ruc"
 	V2CoreAccountIdentityIndividualIDNumberTypeROCnp       V2CoreAccountIdentityIndividualIDNumberType = "ro_cnp"
+	V2CoreAccountIdentityIndividualIDNumberTypeRsJmbg      V2CoreAccountIdentityIndividualIDNumberType = "rs_jmbg"
 	V2CoreAccountIdentityIndividualIDNumberTypeSaTin       V2CoreAccountIdentityIndividualIDNumberType = "sa_tin"
 	V2CoreAccountIdentityIndividualIDNumberTypeSePIN       V2CoreAccountIdentityIndividualIDNumberType = "se_pin"
 	V2CoreAccountIdentityIndividualIDNumberTypeSgFin       V2CoreAccountIdentityIndividualIDNumberType = "sg_fin"
@@ -12293,7 +12359,7 @@ const (
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityHoldsCurrenciesUSD                                       V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "holds_currencies.usd"
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityIDEALPayments                                            V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "ideal_payments"
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityInboundFundingsPaperChecks                               V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "inbound_fundings.paper_checks"
-	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityInboundTransfersFinancialAccounts                        V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "inbound_transfers.financial_accounts"
+	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityInboundTransfersBankAccounts                             V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "inbound_transfers.bank_accounts"
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityJCBPayments                                              V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "jcb_payments"
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityJPBankTransferPayments                                   V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "jp_bank_transfer_payments"
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityKakaoPayPayments                                         V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "kakao_pay_payments"
@@ -12303,6 +12369,7 @@ const (
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityLinkPayments                                             V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "link_payments"
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityMbWayPayments                                            V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "mb_way_payments"
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityMobilepayPayments                                        V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "mobilepay_payments"
+	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityMomoPayments                                             V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "momo_payments"
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityMultibancoPayments                                       V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "multibanco_payments"
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityMXBankTransferPayments                                   V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "mx_bank_transfer_payments"
 	V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapabilityNaverPayPayments                                         V2CoreAccountRequirementsEntryImpactRestrictsCapabilityCapability = "naver_pay_payments"
@@ -13009,7 +13076,7 @@ type V2CoreAccountConfigurationCustomerAutomaticIndirectTax struct {
 	LocationSource V2CoreAccountConfigurationCustomerAutomaticIndirectTaxLocationSource `json:"location_source,omitempty"`
 }
 
-// The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty string to remove previously-defined fields.
+// The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty array to remove previously-defined fields.
 type V2CoreAccountConfigurationCustomerBillingInvoiceCustomField struct {
 	// The name of the custom field. This may be up to 40 characters.
 	Name string `json:"name"`
@@ -13027,7 +13094,7 @@ type V2CoreAccountConfigurationCustomerBillingInvoiceRendering struct {
 
 // Default invoice settings for the customer account.
 type V2CoreAccountConfigurationCustomerBillingInvoice struct {
-	// The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty string to remove previously-defined fields.
+	// The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty array to remove previously-defined fields.
 	CustomFields []*V2CoreAccountConfigurationCustomerBillingInvoiceCustomField `json:"custom_fields"`
 	// Default invoice footer.
 	Footer string `json:"footer,omitempty"`
@@ -14236,6 +14303,40 @@ type V2CoreAccountConfigurationMerchantCapabilitiesMobilepayPayments struct {
 }
 
 // Protection details for PSP migration.
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigration struct {
+	// The time until which the protection will expire, as a Unix timestamp.
+	ExpiresAt int64 `json:"expires_at,string,omitempty"`
+	// The time at which the protection was requested, as a Unix timestamp.
+	RequestedAt int64 `json:"requested_at,string"`
+	// The current status of the protection.
+	Status V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigrationStatus `json:"status"`
+}
+
+// Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtections struct {
+	// Protection details for PSP migration.
+	PspMigration *V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigration `json:"psp_migration"`
+}
+
+// Additional details about the capability's status. This value is empty when `status` is `active`.
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetail struct {
+	// Machine-readable code explaining the reason for the Capability to be in its current status.
+	Code V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailCode `json:"code"`
+	// Machine-readable code explaining how to make the Capability active.
+	Resolution V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetailResolution `json:"resolution"`
+}
+
+// Allow the merchant to process Momo payments.
+type V2CoreAccountConfigurationMerchantCapabilitiesMomoPayments struct {
+	// Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
+	Protections *V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsProtections `json:"protections"`
+	// The status of the Capability.
+	Status V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatus `json:"status"`
+	// Additional details about the capability's status. This value is empty when `status` is `active`.
+	StatusDetails []*V2CoreAccountConfigurationMerchantCapabilitiesMomoPaymentsStatusDetail `json:"status_details"`
+}
+
+// Protection details for PSP migration.
 type V2CoreAccountConfigurationMerchantCapabilitiesMultibancoPaymentsProtectionsPspMigration struct {
 	// The time until which the protection will expire, as a Unix timestamp.
 	ExpiresAt int64 `json:"expires_at,string,omitempty"`
@@ -15427,6 +15528,8 @@ type V2CoreAccountConfigurationMerchantCapabilities struct {
 	MbWayPayments *V2CoreAccountConfigurationMerchantCapabilitiesMbWayPayments `json:"mb_way_payments,omitempty"`
 	// Allow the merchant to process MobilePay payments.
 	MobilepayPayments *V2CoreAccountConfigurationMerchantCapabilitiesMobilepayPayments `json:"mobilepay_payments,omitempty"`
+	// Allow the merchant to process Momo payments.
+	MomoPayments *V2CoreAccountConfigurationMerchantCapabilitiesMomoPayments `json:"momo_payments,omitempty"`
 	// Allow the merchant to process Multibanco payments.
 	MultibancoPayments *V2CoreAccountConfigurationMerchantCapabilitiesMultibancoPayments `json:"multibanco_payments,omitempty"`
 	// Allow the merchant to process Mexican bank transfer payments.
@@ -20148,6 +20251,8 @@ type V2CoreAccountDefaultsProfile struct {
 
 // Default responsibilities held by either Stripe or the platform.
 type V2CoreAccountDefaultsResponsibilities struct {
+	// The application that controls this account, relative to the caller. Null when no application controls the account.
+	ApplicationController V2CoreAccountDefaultsResponsibilitiesApplicationController `json:"application_controller,omitempty"`
 	// Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting `losses_collector=application` requires `fees_collector=application`; legacy Custom and Express accounts can also use `application_custom` or `application_express`. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior), including application fees and pricing considerations.
 	FeesCollector V2CoreAccountDefaultsResponsibilitiesFeesCollector `json:"fees_collector,omitempty"`
 	// Controls who is responsible for payment-related negative balances on this account. The platform remains liable for negative balances on its own account. To use Stripe negative balance liability, your integration must meet [Managed Risk requirements](https://docs.stripe.com/connect/risk-management/managed-risk).
@@ -20184,7 +20289,7 @@ type V2CoreAccountFutureRequirementsAlternativeOptionEntryError struct {
 type V2CoreAccountFutureRequirementsAlternativeOptionEntryReference struct {
 	// If `inquiry` is the type, the inquiry token.
 	Inquiry string `json:"inquiry,omitempty"`
-	// If `resource` is the type, the resource token.
+	// If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
 	Resource string `json:"resource,omitempty"`
 	// The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
 	// Otherwise the type is an API resource, the token for which can be found in the "resource" field.
@@ -20213,7 +20318,7 @@ type V2CoreAccountFutureRequirementsAlternativeOption struct {
 type V2CoreAccountFutureRequirementsAlternativeOriginalEntryReference struct {
 	// If `inquiry` is the type, the inquiry token.
 	Inquiry string `json:"inquiry,omitempty"`
-	// If `resource` is the type, the resource token.
+	// If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
 	Resource string `json:"resource,omitempty"`
 	// The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
 	// Otherwise the type is an API resource, the token for which can be found in the "resource" field.
@@ -20294,7 +20399,7 @@ type V2CoreAccountFutureRequirementsEntryMinimumDeadline struct {
 type V2CoreAccountFutureRequirementsEntryReference struct {
 	// If `inquiry` is the type, the inquiry token.
 	Inquiry string `json:"inquiry,omitempty"`
-	// If `resource` is the type, the resource token.
+	// If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
 	Resource string `json:"resource,omitempty"`
 	// The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
 	// Otherwise the type is an API resource, the token for which can be found in the "resource" field.
@@ -20325,7 +20430,7 @@ type V2CoreAccountFutureRequirementsEntry struct {
 	RequestedReasons []*V2CoreAccountFutureRequirementsEntryRequestedReason `json:"requested_reasons"`
 }
 
-// The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+// The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
 type V2CoreAccountFutureRequirementsSummaryMinimumDeadline struct {
 	// The current strictest status of all requirements on the Account.
 	Status V2CoreAccountFutureRequirementsSummaryMinimumDeadlineStatus `json:"status"`
@@ -20335,7 +20440,7 @@ type V2CoreAccountFutureRequirementsSummaryMinimumDeadline struct {
 
 // An object containing an overview of requirements for the Account.
 type V2CoreAccountFutureRequirementsSummary struct {
-	// The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+	// The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
 	MinimumDeadline *V2CoreAccountFutureRequirementsSummaryMinimumDeadline `json:"minimum_deadline,omitempty"`
 }
 
@@ -20373,11 +20478,11 @@ type V2CoreAccountIdentityAttestationsOwnershipDeclaration struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountIdentityAttestationsPersonsProvided struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors bool `json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives bool `json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners bool `json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason V2CoreAccountIdentityAttestationsPersonsProvidedOwnershipExemptionReason `json:"ownership_exemption_reason,omitempty"`
@@ -21791,7 +21896,7 @@ type V2CoreAccountRequirementsAlternativeOptionEntryError struct {
 type V2CoreAccountRequirementsAlternativeOptionEntryReference struct {
 	// If `inquiry` is the type, the inquiry token.
 	Inquiry string `json:"inquiry,omitempty"`
-	// If `resource` is the type, the resource token.
+	// If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
 	Resource string `json:"resource,omitempty"`
 	// The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
 	// Otherwise the type is an API resource, the token for which can be found in the "resource" field.
@@ -21820,7 +21925,7 @@ type V2CoreAccountRequirementsAlternativeOption struct {
 type V2CoreAccountRequirementsAlternativeOriginalEntryReference struct {
 	// If `inquiry` is the type, the inquiry token.
 	Inquiry string `json:"inquiry,omitempty"`
-	// If `resource` is the type, the resource token.
+	// If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
 	Resource string `json:"resource,omitempty"`
 	// The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
 	// Otherwise the type is an API resource, the token for which can be found in the "resource" field.
@@ -21901,7 +22006,7 @@ type V2CoreAccountRequirementsEntryMinimumDeadline struct {
 type V2CoreAccountRequirementsEntryReference struct {
 	// If `inquiry` is the type, the inquiry token.
 	Inquiry string `json:"inquiry,omitempty"`
-	// If `resource` is the type, the resource token.
+	// If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
 	Resource string `json:"resource,omitempty"`
 	// The type of the reference. If the type is "inquiry", the inquiry token can be found in the "inquiry" field.
 	// Otherwise the type is an API resource, the token for which can be found in the "resource" field.
@@ -21932,7 +22037,7 @@ type V2CoreAccountRequirementsEntry struct {
 	RequestedReasons []*V2CoreAccountRequirementsEntryRequestedReason `json:"requested_reasons"`
 }
 
-// The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+// The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
 type V2CoreAccountRequirementsSummaryMinimumDeadline struct {
 	// The current strictest status of all requirements on the Account.
 	Status V2CoreAccountRequirementsSummaryMinimumDeadlineStatus `json:"status"`
@@ -21942,7 +22047,7 @@ type V2CoreAccountRequirementsSummaryMinimumDeadline struct {
 
 // An object containing an overview of requirements for the Account.
 type V2CoreAccountRequirementsSummary struct {
-	// The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+	// The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
 	MinimumDeadline *V2CoreAccountRequirementsSummaryMinimumDeadline `json:"minimum_deadline,omitempty"`
 }
 
