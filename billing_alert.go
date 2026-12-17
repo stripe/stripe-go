@@ -105,7 +105,7 @@ func (p *BillingAlertActivateParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Archives this alert, removing it from the list view and APIs. This is non-reversible.
+// Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
 type BillingAlertArchiveParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -205,7 +205,7 @@ type BillingAlert struct {
 	AlertType BillingAlertAlertType `json:"alert_type"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

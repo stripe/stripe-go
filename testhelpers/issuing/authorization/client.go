@@ -22,12 +22,12 @@ type Client struct {
 	Key string
 }
 
-// Create a test-mode authorization.
+// Create an Authorization in a sandbox.
 func New(params *stripe.TestHelpersIssuingAuthorizationParams) (*stripe.IssuingAuthorization, error) {
 	return getC().New(params)
 }
 
-// Create a test-mode authorization.
+// Create an Authorization in a sandbox.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -39,12 +39,12 @@ func (c Client) New(params *stripe.TestHelpersIssuingAuthorizationParams) (*stri
 	return authorization, err
 }
 
-// Capture a test-mode authorization.
+// Capture an Authorization in a sandbox.
 func Capture(id string, params *stripe.TestHelpersIssuingAuthorizationCaptureParams) (*stripe.IssuingAuthorization, error) {
 	return getC().Capture(id, params)
 }
 
-// Capture a test-mode authorization.
+// Capture an Authorization in a sandbox.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -57,12 +57,12 @@ func (c Client) Capture(id string, params *stripe.TestHelpersIssuingAuthorizatio
 	return authorization, err
 }
 
-// Expire a test-mode Authorization.
+// Expire an Authorization in a sandbox.
 func Expire(id string, params *stripe.TestHelpersIssuingAuthorizationExpireParams) (*stripe.IssuingAuthorization, error) {
 	return getC().Expire(id, params)
 }
 
-// Expire a test-mode Authorization.
+// Expire an Authorization in a sandbox.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -93,12 +93,12 @@ func (c Client) FinalizeAmount(id string, params *stripe.TestHelpersIssuingAutho
 	return authorization, err
 }
 
-// Increment a test-mode Authorization.
+// Increment an Authorization in a sandbox.
 func Increment(id string, params *stripe.TestHelpersIssuingAuthorizationIncrementParams) (*stripe.IssuingAuthorization, error) {
 	return getC().Increment(id, params)
 }
 
-// Increment a test-mode Authorization.
+// Increment an Authorization in a sandbox.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -111,12 +111,12 @@ func (c Client) Increment(id string, params *stripe.TestHelpersIssuingAuthorizat
 	return authorization, err
 }
 
-// Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+// Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
 func Respond(id string, params *stripe.TestHelpersIssuingAuthorizationRespondParams) (*stripe.IssuingAuthorization, error) {
 	return getC().Respond(id, params)
 }
 
-// Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+// Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
@@ -129,12 +129,12 @@ func (c Client) Respond(id string, params *stripe.TestHelpersIssuingAuthorizatio
 	return authorization, err
 }
 
-// Reverse a test-mode Authorization.
+// Reverse an Authorization in a sandbox.
 func Reverse(id string, params *stripe.TestHelpersIssuingAuthorizationReverseParams) (*stripe.IssuingAuthorization, error) {
 	return getC().Reverse(id, params)
 }
 
-// Reverse a test-mode Authorization.
+// Reverse an Authorization in a sandbox.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

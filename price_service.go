@@ -54,7 +54,7 @@ func (c v1PriceService) Update(ctx context.Context, id string, params *PriceUpda
 	return price, err
 }
 
-// Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/pricing-models#inline-pricing). For the list of inactive prices, set active to false.
+// Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing). For the list of inactive prices, set active to false.
 func (c v1PriceService) List(ctx context.Context, listParams *PriceListParams) *V1List[*Price] {
 	if listParams == nil {
 		listParams = &PriceListParams{}

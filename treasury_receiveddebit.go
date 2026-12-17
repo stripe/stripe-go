@@ -26,7 +26,7 @@ const (
 	TreasuryReceivedDebitInitiatingPaymentMethodDetailsBalancePayments TreasuryReceivedDebitInitiatingPaymentMethodDetailsBalance = "payments"
 )
 
-// The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+// The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
 type TreasuryReceivedDebitInitiatingPaymentMethodDetailsFinancialAccountNetwork string
 
 // List of values that TreasuryReceivedDebitInitiatingPaymentMethodDetailsFinancialAccountNetwork can take
@@ -127,7 +127,7 @@ type TreasuryReceivedDebitInitiatingPaymentMethodDetailsBillingDetails struct {
 type TreasuryReceivedDebitInitiatingPaymentMethodDetailsFinancialAccount struct {
 	// The FinancialAccount ID.
 	ID string `json:"id"`
-	// The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+	// The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
 	Network TreasuryReceivedDebitInitiatingPaymentMethodDetailsFinancialAccountNetwork `json:"network"`
 }
 type TreasuryReceivedDebitInitiatingPaymentMethodDetailsUSBankAccount struct {
@@ -156,7 +156,7 @@ type TreasuryReceivedDebitLinkedFlows struct {
 	InboundTransfer string `json:"inbound_transfer"`
 	// Set if the ReceivedDebit was created due to an [Issuing Authorization](https://docs.stripe.com/api#issuing_authorizations) object.
 	IssuingAuthorization string `json:"issuing_authorization"`
-	// Set if the ReceivedDebit is also viewable as an [Issuing Dispute](https://docs.stripe.com/api#issuing_disputes) object.
+	// Set if the ReceivedDebit is also viewable as an [Issuing Transaction](https://docs.stripe.com/api#issuing_transactions) object.
 	IssuingTransaction string `json:"issuing_transaction"`
 	// Set if the ReceivedDebit was created due to a [Payout](https://docs.stripe.com/api#payouts) object.
 	Payout string `json:"payout"`
@@ -195,7 +195,7 @@ type TreasuryReceivedDebit struct {
 	ID                             string                                               `json:"id"`
 	InitiatingPaymentMethodDetails *TreasuryReceivedDebitInitiatingPaymentMethodDetails `json:"initiating_payment_method_details,omitempty"`
 	LinkedFlows                    *TreasuryReceivedDebitLinkedFlows                    `json:"linked_flows"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The network used for the ReceivedDebit.
 	Network TreasuryReceivedDebitNetwork `json:"network"`

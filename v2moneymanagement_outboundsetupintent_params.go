@@ -17,7 +17,7 @@ type V2MoneyManagementOutboundSetupIntentListParams struct {
 type V2MoneyManagementOutboundSetupIntentPayoutMethodDataBankAccountParams struct {
 	// The account number or IBAN of the bank account.
 	AccountNumber *string `form:"account_number" json:"account_number"`
-	// Closed Enum. The type of the bank account (checking or savings).
+	// Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
 	BankAccountType *string `form:"bank_account_type" json:"bank_account_type,omitempty"`
 	// The branch number of the bank account, if present.
 	BranchNumber *string `form:"branch_number" json:"branch_number,omitempty"`
@@ -31,11 +31,25 @@ type V2MoneyManagementOutboundSetupIntentPayoutMethodDataBankAccountParams struc
 	SwiftCode *string `form:"swift_code" json:"swift_code,omitempty"`
 }
 
+// The type specific details of the card payout method.
+type V2MoneyManagementOutboundSetupIntentPayoutMethodDataCardParams struct {
+	// The currency of the card.
+	Currency *string `form:"currency" json:"currency,omitempty"`
+	// The expiration month of the card.
+	ExpMonth *string `form:"exp_month" json:"exp_month,omitempty"`
+	// The expiration year of the card.
+	ExpYear *string `form:"exp_year" json:"exp_year,omitempty"`
+	// The card number. This can only be passed when creating a new credential on an outbound setup intent in the requires_payout_method state.
+	Number *string `form:"number" json:"number,omitempty"`
+}
+
 // If no payout_method provided, used to create the underlying credential that is set up for outbound money movement.
 // If a payout_method provided, used to update data on the credential linked to this setup intent.
 type V2MoneyManagementOutboundSetupIntentPayoutMethodDataParams struct {
 	// The type specific details of the bank account payout method.
 	BankAccount *V2MoneyManagementOutboundSetupIntentPayoutMethodDataBankAccountParams `form:"bank_account" json:"bank_account,omitempty"`
+	// The type specific details of the card payout method.
+	Card *V2MoneyManagementOutboundSetupIntentPayoutMethodDataCardParams `form:"card" json:"card,omitempty"`
 	// Open Enum. The type of payout method to be created/updated.
 	Type *string `form:"type" json:"type"`
 }
@@ -64,7 +78,7 @@ type V2MoneyManagementOutboundSetupIntentCancelParams struct {
 type V2MoneyManagementOutboundSetupIntentCreatePayoutMethodDataBankAccountParams struct {
 	// The account number or IBAN of the bank account.
 	AccountNumber *string `form:"account_number" json:"account_number"`
-	// Closed Enum. The type of the bank account (checking or savings).
+	// Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
 	BankAccountType *string `form:"bank_account_type" json:"bank_account_type,omitempty"`
 	// The branch number of the bank account, if present.
 	BranchNumber *string `form:"branch_number" json:"branch_number,omitempty"`
@@ -78,11 +92,25 @@ type V2MoneyManagementOutboundSetupIntentCreatePayoutMethodDataBankAccountParams
 	SwiftCode *string `form:"swift_code" json:"swift_code,omitempty"`
 }
 
+// The type specific details of the card payout method.
+type V2MoneyManagementOutboundSetupIntentCreatePayoutMethodDataCardParams struct {
+	// The currency of the card.
+	Currency *string `form:"currency" json:"currency"`
+	// The expiration month of the card.
+	ExpMonth *string `form:"exp_month" json:"exp_month"`
+	// The expiration year of the card.
+	ExpYear *string `form:"exp_year" json:"exp_year"`
+	// The card number.
+	Number *string `form:"number" json:"number"`
+}
+
 // If no payout_method provided, used to create the underlying credential that is set up for outbound money movement.
 // If a payout_method provided, used to update data on the credential linked to this setup intent.
 type V2MoneyManagementOutboundSetupIntentCreatePayoutMethodDataParams struct {
 	// The type specific details of the bank account payout method.
 	BankAccount *V2MoneyManagementOutboundSetupIntentCreatePayoutMethodDataBankAccountParams `form:"bank_account" json:"bank_account,omitempty"`
+	// The type specific details of the card payout method.
+	Card *V2MoneyManagementOutboundSetupIntentCreatePayoutMethodDataCardParams `form:"card" json:"card,omitempty"`
 	// Open Enum. The type of payout method to be created.
 	Type *string `form:"type" json:"type"`
 }
@@ -110,7 +138,7 @@ type V2MoneyManagementOutboundSetupIntentRetrieveParams struct {
 type V2MoneyManagementOutboundSetupIntentUpdatePayoutMethodDataBankAccountParams struct {
 	// The account number or IBAN of the bank account.
 	AccountNumber *string `form:"account_number" json:"account_number"`
-	// Closed Enum. The type of the bank account (checking or savings).
+	// Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
 	BankAccountType *string `form:"bank_account_type" json:"bank_account_type,omitempty"`
 	// The branch number of the bank account, if present.
 	BranchNumber *string `form:"branch_number" json:"branch_number,omitempty"`
@@ -124,12 +152,26 @@ type V2MoneyManagementOutboundSetupIntentUpdatePayoutMethodDataBankAccountParams
 	SwiftCode *string `form:"swift_code" json:"swift_code,omitempty"`
 }
 
+// The type specific details of the card payout method.
+type V2MoneyManagementOutboundSetupIntentUpdatePayoutMethodDataCardParams struct {
+	// The currency of the card.
+	Currency *string `form:"currency" json:"currency,omitempty"`
+	// The expiration month of the card.
+	ExpMonth *string `form:"exp_month" json:"exp_month,omitempty"`
+	// The expiration year of the card.
+	ExpYear *string `form:"exp_year" json:"exp_year,omitempty"`
+	// The card number. This can only be passed when creating a new credential on an outbound setup intent in the requires_payout_method state.
+	Number *string `form:"number" json:"number,omitempty"`
+}
+
 // If no payout_method provided, used to create the underlying credential that is set up for outbound money movement.
 // If a payout_method provided, used to update data on the credential linked to this setup intent.
 // Only card expiry (exp_month, exp_year) can be updated in the case where payout_method is provided.
 type V2MoneyManagementOutboundSetupIntentUpdatePayoutMethodDataParams struct {
 	// The type specific details of the bank account payout method.
 	BankAccount *V2MoneyManagementOutboundSetupIntentUpdatePayoutMethodDataBankAccountParams `form:"bank_account" json:"bank_account,omitempty"`
+	// The type specific details of the card payout method.
+	Card *V2MoneyManagementOutboundSetupIntentUpdatePayoutMethodDataCardParams `form:"card" json:"card,omitempty"`
 	// Open Enum. The type of payout method to be created/updated.
 	Type *string `form:"type" json:"type"`
 }

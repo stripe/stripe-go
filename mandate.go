@@ -403,7 +403,7 @@ type Mandate struct {
 	CustomerAcceptance *MandateCustomerAcceptance `json:"customer_acceptance"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool             `json:"livemode"`
 	MultiUse *MandateMultiUse `json:"multi_use,omitempty"`
 	// String representing the object's type. Objects of the same type share the same value.

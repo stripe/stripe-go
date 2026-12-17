@@ -96,12 +96,13 @@ type V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNe
 
 // List of values that V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork can take
 const (
-	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkACH     V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "ach"
-	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkFedwire V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "fedwire"
-	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkFPS     V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "fps"
-	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkRTP     V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "rtp"
-	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkSEPA    V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "sepa"
-	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkSwift   V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "swift"
+	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkACH         V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "ach"
+	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkFedwire     V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "fedwire"
+	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkFPS         V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "fps"
+	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkRTP         V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "rtp"
+	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkSEPA        V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "sepa"
+	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkSEPAInstant V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "sepa_instant"
+	V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkSwift       V2MoneyManagementOutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetwork = "swift"
 )
 
 // The status of the tracking details for this OutboundPayment.
@@ -212,7 +213,7 @@ type V2MoneyManagementOutboundPaymentToPayoutMethodOptions struct {
 
 // To which payout method the OutboundPayment was sent.
 type V2MoneyManagementOutboundPaymentTo struct {
-	// The monetary amount being credited to the destination.
+	// The monetary amount being credited to the payout method.
 	Credited Amount `json:"credited"`
 	// The payout method which the OutboundPayment uses to send payout.
 	PayoutMethod string `json:"payout_method,omitempty"`

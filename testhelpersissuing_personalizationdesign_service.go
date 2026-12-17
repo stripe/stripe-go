@@ -17,7 +17,7 @@ type v1TestHelpersIssuingPersonalizationDesignService struct {
 	Key string
 }
 
-// Updates the status of the specified testmode personalization design object to active.
+// Updates the status of the specified personalization design object in a sandbox to active.
 func (c v1TestHelpersIssuingPersonalizationDesignService) Activate(ctx context.Context, id string, params *TestHelpersIssuingPersonalizationDesignActivateParams) (*IssuingPersonalizationDesign, error) {
 	if params == nil {
 		params = &TestHelpersIssuingPersonalizationDesignActivateParams{}
@@ -30,7 +30,7 @@ func (c v1TestHelpersIssuingPersonalizationDesignService) Activate(ctx context.C
 	return personalizationdesign, err
 }
 
-// Updates the status of the specified testmode personalization design object to inactive.
+// Updates the status of the specified personalization design object in a sandbox to inactive.
 func (c v1TestHelpersIssuingPersonalizationDesignService) Deactivate(ctx context.Context, id string, params *TestHelpersIssuingPersonalizationDesignDeactivateParams) (*IssuingPersonalizationDesign, error) {
 	if params == nil {
 		params = &TestHelpersIssuingPersonalizationDesignDeactivateParams{}
@@ -43,7 +43,7 @@ func (c v1TestHelpersIssuingPersonalizationDesignService) Deactivate(ctx context
 	return personalizationdesign, err
 }
 
-// Updates the status of the specified testmode personalization design object to rejected.
+// Updates the status of the specified personalization design object in a sandbox to rejected.
 func (c v1TestHelpersIssuingPersonalizationDesignService) Reject(ctx context.Context, id string, params *TestHelpersIssuingPersonalizationDesignRejectParams) (*IssuingPersonalizationDesign, error) {
 	if params == nil {
 		params = &TestHelpersIssuingPersonalizationDesignRejectParams{}
