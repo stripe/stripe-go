@@ -54,7 +54,7 @@ func (c v1BillingAlertService) Activate(ctx context.Context, id string, params *
 	return alert, err
 }
 
-// Archives this alert, removing it from the list view and APIs. This is non-reversible.
+// Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
 func (c v1BillingAlertService) Archive(ctx context.Context, id string, params *BillingAlertArchiveParams) (*BillingAlert, error) {
 	if params == nil {
 		params = &BillingAlertArchiveParams{}

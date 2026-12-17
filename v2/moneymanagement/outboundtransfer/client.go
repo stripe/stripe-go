@@ -34,7 +34,7 @@ func (c Client) New(params *stripe.V2MoneyManagementOutboundTransferParams) (*st
 	return outboundtransfer, err
 }
 
-// Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundPayment create or list response.
+// Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer create or list response.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

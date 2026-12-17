@@ -13,6 +13,8 @@ type V2MoneyManagementReceivedDebitListParams struct {
 	Created *RangeQueryParams `form:"created" json:"created,omitempty"`
 	// The page limit.
 	Limit *int64 `form:"limit" json:"limit,omitempty"`
+	// Filter by the SpendingMandate ID.
+	SpendingMandate *string `form:"spending_mandate" json:"spending_mandate,omitempty"`
 }
 
 // Retrieves a single ReceivedDebit by ID.

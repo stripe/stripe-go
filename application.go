@@ -8,6 +8,7 @@ package stripe
 
 import "encoding/json"
 
+// A Connect platform application.
 type Application struct {
 	Deleted bool `json:"deleted,omitempty"`
 	// Unique identifier for the object.

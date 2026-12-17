@@ -82,6 +82,7 @@ const (
 	ErrorTypeControlledByAlternateResource ErrorType = "controlled_by_alternate_resource"
 	ErrorTypeFeatureNotEnabled             ErrorType = "feature_not_enabled"
 	ErrorTypeFinancialAccountNotOpen       ErrorType = "financial_account_not_open"
+	ErrorTypeFxQuoteExpired                ErrorType = "fx_quote_expired"
 	ErrorTypeFxQuoteNeedsRefresh           ErrorType = "fx_quote_needs_refresh"
 	ErrorTypeInsufficientFunds             ErrorType = "insufficient_funds"
 	ErrorTypeInvalidPaymentMethod          ErrorType = "invalid_payment_method"
@@ -137,6 +138,7 @@ const (
 	ErrorCodeBankAccountUnusable                                         ErrorCode = "bank_account_unusable"
 	ErrorCodeBankAccountUnverified                                       ErrorCode = "bank_account_unverified"
 	ErrorCodeBankAccountVerificationFailed                               ErrorCode = "bank_account_verification_failed"
+	ErrorCodeBillingCycleAnchorInvalidTimestamp                          ErrorCode = "billing_cycle_anchor_invalid_timestamp"
 	ErrorCodeBillingInvalidMandate                                       ErrorCode = "billing_invalid_mandate"
 	ErrorCodeBitcoinUpgradeRequired                                      ErrorCode = "bitcoin_upgrade_required"
 	ErrorCodeCapabilityNotActive                                         ErrorCode = "capability_not_active"
@@ -631,13 +633,16 @@ func (e *BlockedByStripeError) canRetry() bool {
 }
 
 // CannotProceedError is the Go struct corresponding to the error type "cannot_proceed".
-// Returned when the GB Bank Account object is set as default_for_currency and cannot be archived.
+// Returned when a contract cannot be modified because the test clock its customer is attached to is
+// advancing. Retry once the clock reports that it is no longer advancing.
 type CannotProceedError struct {
 	APIResource
-	Code        string    `json:"code"`
-	DocURL      *string   `json:"doc_url,omitempty"`
-	Message     string    `json:"message"`
-	Reason      string    `json:"reason"`
+	Code    string  `json:"code"`
+	DocURL  *string `json:"doc_url,omitempty"`
+	Message string  `json:"message"`
+	Reason  string  `json:"reason"`
+	// The test clock that is advancing.
+	TestClock   string    `json:"test_clock"`
 	Type        ErrorType `json:"type"`
 	UserMessage *string   `json:"user_message,omitempty"`
 }
@@ -762,6 +767,33 @@ func (e *FinancialAccountNotOpenError) redact() error {
 
 // canRetry implements the retrier interface.
 func (e *FinancialAccountNotOpenError) canRetry() bool {
+	return false
+}
+
+// FxQuoteExpiredError is the Go struct corresponding to the error type "fx_quote_expired".
+// The provided FX quote has already expired.
+type FxQuoteExpiredError struct {
+	APIResource
+	Code        string    `json:"code"`
+	DocURL      *string   `json:"doc_url,omitempty"`
+	Message     string    `json:"message"`
+	Type        ErrorType `json:"type"`
+	UserMessage *string   `json:"user_message,omitempty"`
+}
+
+// Error serializes the error object to JSON and returns it as a string.
+func (e *FxQuoteExpiredError) Error() string {
+	ret, _ := json.Marshal(e)
+	return string(ret)
+}
+
+// redact implements the redacter interface.
+func (e *FxQuoteExpiredError) redact() error {
+	return e
+}
+
+// canRetry implements the retrier interface.
+func (e *FxQuoteExpiredError) canRetry() bool {
 	return false
 }
 

@@ -116,7 +116,7 @@ const (
 // Deletes an existing person's relationship to the account's legal entity. Any person with a relationship for an account can be deleted through the API, except if the person is the representative. If your integration is using the executive parameter, you cannot delete the only verified executive on file.
 type PersonParams struct {
 	Params `form:"*"`
-	// Unique identifier for the object.
+	// The ID of the [account](https://docs.stripe.com/api/accounts) the person is associated with.
 	Account *string `form:"-"` // Included in URL
 	// Details on the legal guardian's or authorizer's acceptance of the required Stripe agreements.
 	AdditionalTOSAcceptances *PersonAdditionalTOSAcceptancesParams `form:"additional_tos_acceptances" json:"additional_tos_acceptances,omitempty"`
@@ -425,13 +425,15 @@ func (p *PersonListParams) AddExpand(f string) {
 
 // Deletes an existing person's relationship to the account's legal entity. Any person with a relationship for an account can be deleted through the API, except if the person is the representative. If your integration is using the executive parameter, you cannot delete the only verified executive on file.
 type PersonDeleteParams struct {
-	Params  `form:"*"`
+	Params `form:"*"`
+	// The ID of the [account](https://docs.stripe.com/api/accounts) the person is associated with.
 	Account *string `form:"-"` // Included in URL
 }
 
 // Retrieves an existing person.
 type PersonRetrieveParams struct {
-	Params  `form:"*"`
+	Params `form:"*"`
+	// The ID of the [account](https://docs.stripe.com/api/accounts) the person is associated with.
 	Account *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`

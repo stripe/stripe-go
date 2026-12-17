@@ -31,7 +31,8 @@ type V2CoreBatchJobParams struct {
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// Notification suppression settings for the batch job.
 	NotificationSuppression *V2CoreBatchJobNotificationSuppressionParams `form:"notification_suppression" json:"notification_suppression,omitempty"`
-	// Allows the user to skip validation.
+	// Set to `false` to have Stripe validate your input file before executing any requests.
+	// Set to `true` to skip that file validation. Individual requests can still fail.
 	SkipValidation *bool `form:"skip_validation" json:"skip_validation,omitempty"`
 }
 
@@ -74,7 +75,8 @@ type V2CoreBatchJobCreateParams struct {
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// Notification suppression settings for the batch job.
 	NotificationSuppression *V2CoreBatchJobCreateNotificationSuppressionParams `form:"notification_suppression" json:"notification_suppression,omitempty"`
-	// Allows the user to skip validation.
+	// Set to `false` to have Stripe validate your input file before executing any requests.
+	// Set to `true` to skip that file validation. Individual requests can still fail.
 	SkipValidation *bool `form:"skip_validation" json:"skip_validation"`
 }
 

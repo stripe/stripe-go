@@ -78,10 +78,10 @@ func (p *BillingAnalyticsMeterUsageRetrieveParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// A billing meter usage event represents an aggregated view of a customer's billing meter events within a specified timeframe.
+// A billing meter usage object represents an aggregated view of a customer's billing meter events within a specified timeframe.
 type BillingAnalyticsMeterUsage struct {
 	APIResource
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

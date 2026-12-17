@@ -1,9 +1,12 @@
 package stripe
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"log"
+	"log/slog"
 	"reflect"
 	"testing"
 
@@ -527,7 +530,7 @@ func TestEventHandler_HandlerClientRetainsConfiguration(t *testing.T) {
 	var receivedContext *string
 
 	callback := func(ctx context.Context, event *V1BillingMeterErrorReportTriggeredEventNotification, client *Client) error {
-		receivedAPIKey = client.key
+		receivedAPIKey = *client.key
 		receivedContext = client.backends.config.StripeContext
 		return nil
 	}
@@ -601,6 +604,57 @@ func TestEventHandler_ValidatesWebhookSignature(t *testing.T) {
 	assert.Error(t, err)
 	// Check if error is related to signature verification
 	assert.Contains(t, err.Error(), "Stripe-Signature")
+}
+
+func TestParseEventNotification_ReturnsVerifiedNotificationWhenPayloadChangesDuringVerification(t *testing.T) {
+	client := NewClient("sk_test_1234", WithBackends(NewBackendsWithConfig(&BackendConfig{})))
+	signed := []byte(v1BillingMeterPayload())
+	replacement := bytes.Replace(signed, []byte("evt_123"), []byte("evt_789"), 1)
+	sigHeader := generateTestSignature(string(signed))
+	payload := bytes.Clone(signed)
+	overwritePayloadDuringVerification(t, payload, replacement)
+
+	notif, err := client.ParseEventNotification(payload, sigHeader, testWebhookSecret)
+
+	assert.NoError(t, err)
+	assert.Equal(t, replacement, payload)
+	assert.Equal(t, "evt_123", notif.GetEventNotification().ID)
+}
+
+func TestParseEventNotification_RejectsReplacementPayload(t *testing.T) {
+	client := NewClient("sk_test_1234", WithBackends(NewBackendsWithConfig(&BackendConfig{})))
+	signed := []byte(v1BillingMeterPayload())
+	replacement := bytes.Replace(signed, []byte("evt_123"), []byte("evt_789"), 1)
+	sigHeader := generateTestSignature(string(signed))
+
+	_, err := client.ParseEventNotification(replacement, sigHeader, testWebhookSecret)
+
+	assert.ErrorIs(t, err, ErrWebhookNoValidSignature)
+}
+
+func TestEventHandler_DispatchesVerifiedNotificationWhenPayloadChangesDuringVerification(t *testing.T) {
+	client := NewClient("sk_test_1234", WithBackends(NewBackendsWithConfig(&BackendConfig{})))
+	onUnhandled := func(ctx context.Context, notif EventNotificationContainer, client *Client, details UnhandledNotificationDetails) error {
+		return nil
+	}
+	handler := NewEventNotificationHandler(client, testWebhookSecret, onUnhandled)
+	var receivedIDs []string
+	err := handler.OnV1BillingMeterErrorReportTriggered(func(ctx context.Context, event *V1BillingMeterErrorReportTriggeredEventNotification, client *Client) error {
+		receivedIDs = append(receivedIDs, event.ID)
+		return nil
+	})
+	assert.NoError(t, err)
+
+	signed := []byte(v1BillingMeterPayload())
+	replacement := bytes.Replace(signed, []byte("evt_123"), []byte("evt_789"), 1)
+	sigHeader := generateTestSignature(string(signed))
+	payload := bytes.Clone(signed)
+	overwritePayloadDuringVerification(t, payload, replacement)
+
+	err = handler.Handle(context.TODO(), payload, sigHeader)
+
+	assert.NoError(t, err)
+	assert.Equal(t, []string{"evt_123"}, receivedIDs)
 }
 
 // Test: RegisteredEventTypes returns empty list
@@ -877,6 +931,31 @@ func TestNewEventNotificationHandler_PanicsOnEmptySecret(t *testing.T) {
 			assert.PanicsWithValue(t, "webhookSecret must be a non-empty string", func() {
 				NewEventNotificationHandler(client, secret, onUnhandled)
 			})
+		})
+	}
+}
+
+func TestPrintingEventNotificationHandlerDoesNotLeakWebhookSecret(t *testing.T) {
+	handler := NewEventNotificationHandler(NewClient("sk_test_1234"), testWebhookSecret, nil)
+	for _, tc := range []struct {
+		name  string
+		value any
+	}{
+		{"value", *handler},
+		{"pointer", handler},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			for _, verb := range []string{"%v", "%+v", "%#v", "%s", "%q"} {
+				assert.NotContains(t, fmt.Sprintf(verb, tc.value), testWebhookSecret, verb)
+			}
+
+			var output bytes.Buffer
+			log.New(&output, "", 0).Print(tc.value)
+			assert.NotContains(t, output.String(), testWebhookSecret, "log")
+			output.Reset()
+
+			slog.New(slog.NewTextHandler(&output, nil)).Info("event", "handler", tc.value)
+			assert.NotContains(t, output.String(), testWebhookSecret, "slog.TextHandler")
 		})
 	}
 }

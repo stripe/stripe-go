@@ -6,7 +6,7 @@
 
 package stripe
 
-// Type of account holder that this account belongs to.
+// Type of account holder.
 type FinancialConnectionsAuthorizationAccountHolderType string
 
 // List of values that FinancialConnectionsAuthorizationAccountHolderType can take
@@ -69,12 +69,12 @@ func (p *FinancialConnectionsAuthorizationRetrieveParams) AddExpand(f string) {
 
 // The account holder that this authorization belongs to.
 type FinancialConnectionsAuthorizationAccountHolder struct {
-	// The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+	// The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
 	Account *Account `json:"account,omitempty"`
-	// The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+	// The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
 	Customer        *Customer `json:"customer,omitempty"`
 	CustomerAccount string    `json:"customer_account,omitempty"`
-	// Type of account holder that this account belongs to.
+	// Type of account holder.
 	Type FinancialConnectionsAuthorizationAccountHolderType `json:"type"`
 }
 type FinancialConnectionsAuthorizationStatusDetailsActive struct {
@@ -103,7 +103,7 @@ type FinancialConnectionsAuthorization struct {
 	Institution *FinancialConnectionsInstitution `json:"institution,omitempty"`
 	// The name of the institution that this authorization belongs to.
 	InstitutionName string `json:"institution_name"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

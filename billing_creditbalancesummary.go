@@ -110,7 +110,7 @@ func (p *BillingCreditBalanceSummaryRetrieveParams) AddExpand(f string) {
 type BillingCreditBalanceSummaryBalanceAvailableBalanceMonetary struct {
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency Currency `json:"currency"`
-	// A positive integer representing the amount.
+	// A non-negative integer representing the amount.
 	Value int64 `json:"value"`
 }
 type BillingCreditBalanceSummaryBalanceAvailableBalance struct {
@@ -124,7 +124,7 @@ type BillingCreditBalanceSummaryBalanceAvailableBalance struct {
 type BillingCreditBalanceSummaryBalanceLedgerBalanceMonetary struct {
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency Currency `json:"currency"`
-	// A positive integer representing the amount.
+	// A non-negative integer representing the amount.
 	Value int64 `json:"value"`
 }
 type BillingCreditBalanceSummaryBalanceLedgerBalance struct {
@@ -149,7 +149,7 @@ type BillingCreditBalanceSummary struct {
 	Customer *Customer `json:"customer"`
 	// The account the balance is for.
 	CustomerAccount string `json:"customer_account"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

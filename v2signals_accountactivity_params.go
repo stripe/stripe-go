@@ -24,26 +24,12 @@ type V2SignalsAccountActivityAccountDetailsDataDefaultsParams struct {
 	Profile *V2SignalsAccountActivityAccountDetailsDataDefaultsProfileParams `form:"profile" json:"profile"`
 }
 
-// Business details for identity data.
-type V2SignalsAccountActivityAccountDetailsDataIdentityBusinessDetailsParams struct {
-	// Registered business name.
-	RegisteredName *string `form:"registered_name" json:"registered_name,omitempty"`
-}
-
-// Identity data.
-type V2SignalsAccountActivityAccountDetailsDataIdentityParams struct {
-	// Business details for identity data.
-	BusinessDetails *V2SignalsAccountActivityAccountDetailsDataIdentityBusinessDetailsParams `form:"business_details" json:"business_details"`
-}
-
-// Inline account data to evaluate without creating a v2 account.
+// Inline account data for the activity.
 type V2SignalsAccountActivityAccountDetailsDataParams struct {
 	// The account's contact email.
 	ContactEmail *string `form:"contact_email" json:"contact_email,omitempty"`
 	// Default account settings.
 	Defaults *V2SignalsAccountActivityAccountDetailsDataDefaultsParams `form:"defaults" json:"defaults,omitempty"`
-	// Identity data.
-	Identity *V2SignalsAccountActivityAccountDetailsDataIdentityParams `form:"identity" json:"identity,omitempty"`
 }
 
 // The account, customer, or inline account data associated with the activity.
@@ -52,7 +38,7 @@ type V2SignalsAccountActivityAccountDetailsParams struct {
 	Account *string `form:"account" json:"account,omitempty"`
 	// The v1 customer ID of the account, for users not yet migrated to v2 accounts.
 	Customer *string `form:"customer" json:"customer,omitempty"`
-	// Inline account data to evaluate without creating a v2 account.
+	// Inline account data for the activity.
 	Data *V2SignalsAccountActivityAccountDetailsDataParams `form:"data" json:"data,omitempty"`
 }
 
@@ -153,26 +139,12 @@ type V2SignalsAccountActivityCreateAccountDetailsDataDefaultsParams struct {
 	Profile *V2SignalsAccountActivityCreateAccountDetailsDataDefaultsProfileParams `form:"profile" json:"profile"`
 }
 
-// Business details for identity data.
-type V2SignalsAccountActivityCreateAccountDetailsDataIdentityBusinessDetailsParams struct {
-	// Registered business name.
-	RegisteredName *string `form:"registered_name" json:"registered_name,omitempty"`
-}
-
-// Identity data.
-type V2SignalsAccountActivityCreateAccountDetailsDataIdentityParams struct {
-	// Business details for identity data.
-	BusinessDetails *V2SignalsAccountActivityCreateAccountDetailsDataIdentityBusinessDetailsParams `form:"business_details" json:"business_details"`
-}
-
-// Inline account data to evaluate without creating a v2 account.
+// Inline account data for the activity.
 type V2SignalsAccountActivityCreateAccountDetailsDataParams struct {
 	// The account's contact email.
 	ContactEmail *string `form:"contact_email" json:"contact_email,omitempty"`
 	// Default account settings.
 	Defaults *V2SignalsAccountActivityCreateAccountDetailsDataDefaultsParams `form:"defaults" json:"defaults,omitempty"`
-	// Identity data.
-	Identity *V2SignalsAccountActivityCreateAccountDetailsDataIdentityParams `form:"identity" json:"identity,omitempty"`
 }
 
 // The account, customer, or inline account data associated with the activity.
@@ -181,7 +153,7 @@ type V2SignalsAccountActivityCreateAccountDetailsParams struct {
 	Account *string `form:"account" json:"account,omitempty"`
 	// The v1 customer ID of the account, for users not yet migrated to v2 accounts.
 	Customer *string `form:"customer" json:"customer,omitempty"`
-	// Inline account data to evaluate without creating a v2 account.
+	// Inline account data for the activity.
 	Data *V2SignalsAccountActivityCreateAccountDetailsDataParams `form:"data" json:"data,omitempty"`
 }
 

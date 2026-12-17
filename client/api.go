@@ -154,6 +154,10 @@ import (
 	"github.com/stripe/stripe-go/v87/taxrate"
 	terminalconfiguration "github.com/stripe/stripe-go/v87/terminal/configuration"
 	terminalconnectiontoken "github.com/stripe/stripe-go/v87/terminal/connectiontoken"
+	terminaldeployplan "github.com/stripe/stripe-go/v87/terminal/deployplan"
+	terminaldeviceasset "github.com/stripe/stripe-go/v87/terminal/deviceasset"
+	terminaldeviceassetversion "github.com/stripe/stripe-go/v87/terminal/deviceassetversion"
+	terminaldevicedeploygroup "github.com/stripe/stripe-go/v87/terminal/devicedeploygroup"
 	terminallocation "github.com/stripe/stripe-go/v87/terminal/location"
 	terminalonboardinglink "github.com/stripe/stripe-go/v87/terminal/onboardinglink"
 	terminalreader "github.com/stripe/stripe-go/v87/terminal/reader"
@@ -189,15 +193,13 @@ import (
 	treasuryreceiveddebit "github.com/stripe/stripe-go/v87/treasury/receiveddebit"
 	treasurytransaction "github.com/stripe/stripe-go/v87/treasury/transaction"
 	treasurytransactionentry "github.com/stripe/stripe-go/v87/treasury/transactionentry"
-	v2billingbillsetting "github.com/stripe/stripe-go/v87/v2/billing/billsetting"
-	v2billingbillsettingsversion "github.com/stripe/stripe-go/v87/v2/billing/billsettings/version"
-	v2billingcollectionsetting "github.com/stripe/stripe-go/v87/v2/billing/collectionsetting"
-	v2billingcollectionsettingsversion "github.com/stripe/stripe-go/v87/v2/billing/collectionsettings/version"
+	v2billingcontract "github.com/stripe/stripe-go/v87/v2/billing/contract"
+	v2billingcontractsterm "github.com/stripe/stripe-go/v87/v2/billing/contracts/term"
+	v2billingcontractstermsquantitychange "github.com/stripe/stripe-go/v87/v2/billing/contracts/terms/quantitychange"
 	v2billingmeterevent "github.com/stripe/stripe-go/v87/v2/billing/meterevent"
 	v2billingmetereventadjustment "github.com/stripe/stripe-go/v87/v2/billing/metereventadjustment"
 	v2billingmetereventsession "github.com/stripe/stripe-go/v87/v2/billing/metereventsession"
 	v2billingmetereventstream "github.com/stripe/stripe-go/v87/v2/billing/metereventstream"
-	v2billingprofile "github.com/stripe/stripe-go/v87/v2/billing/profile"
 	v2coreaccount "github.com/stripe/stripe-go/v87/v2/core/account"
 	v2coreaccountlink "github.com/stripe/stripe-go/v87/v2/core/accountlink"
 	v2coreaccountsperson "github.com/stripe/stripe-go/v87/v2/core/accounts/person"
@@ -219,6 +221,7 @@ import (
 	v2extendworkflowrun "github.com/stripe/stripe-go/v87/v2/extend/workflowrun"
 	v2iamactivitylog "github.com/stripe/stripe-go/v87/v2/iam/activitylog"
 	v2moneymanagementadjustment "github.com/stripe/stripe-go/v87/v2/moneymanagement/adjustment"
+	v2moneymanagementcurrencyconversion "github.com/stripe/stripe-go/v87/v2/moneymanagement/currencyconversion"
 	v2moneymanagementfinancialaccount "github.com/stripe/stripe-go/v87/v2/moneymanagement/financialaccount"
 	v2moneymanagementfinancialaddress "github.com/stripe/stripe-go/v87/v2/moneymanagement/financialaddress"
 	v2moneymanagementinboundtransfer "github.com/stripe/stripe-go/v87/v2/moneymanagement/inboundtransfer"
@@ -232,11 +235,13 @@ import (
 	v2moneymanagementreceivedcredit "github.com/stripe/stripe-go/v87/v2/moneymanagement/receivedcredit"
 	v2moneymanagementreceiveddebit "github.com/stripe/stripe-go/v87/v2/moneymanagement/receiveddebit"
 	v2moneymanagementrecipientverification "github.com/stripe/stripe-go/v87/v2/moneymanagement/recipientverification"
+	v2moneymanagementspendingmandate "github.com/stripe/stripe-go/v87/v2/moneymanagement/spendingmandate"
 	v2moneymanagementtesthelpersfinancialaddress "github.com/stripe/stripe-go/v87/v2/moneymanagement/testhelpers/financialaddress"
 	v2moneymanagementtransaction "github.com/stripe/stripe-go/v87/v2/moneymanagement/transaction"
 	v2moneymanagementtransactionentry "github.com/stripe/stripe-go/v87/v2/moneymanagement/transactionentry"
 	v2networkbusinessprofile "github.com/stripe/stripe-go/v87/v2/network/businessprofile"
 	v2orchestratedcommerceagreement "github.com/stripe/stripe-go/v87/v2/orchestratedcommerce/agreement"
+	v2paymentsoffsessionpayment "github.com/stripe/stripe-go/v87/v2/payments/offsessionpayment"
 	v2signalsaccountactivity "github.com/stripe/stripe-go/v87/v2/signals/accountactivity"
 	v2signalsaccountevaluation "github.com/stripe/stripe-go/v87/v2/signals/accountevaluation"
 	v2signalsaccountsignal "github.com/stripe/stripe-go/v87/v2/signals/accountsignal"
@@ -532,6 +537,14 @@ type API struct {
 	TerminalConfigurations *terminalconfiguration.Client
 	// TerminalConnectionTokens is the client used to invoke /v1/terminal/connection_tokens APIs.
 	TerminalConnectionTokens *terminalconnectiontoken.Client
+	// TerminalDeployPlans is the client used to invoke /v1/terminal/deploy_plans APIs.
+	TerminalDeployPlans *terminaldeployplan.Client
+	// TerminalDeviceAssets is the client used to invoke /v1/terminal/device_assets APIs.
+	TerminalDeviceAssets *terminaldeviceasset.Client
+	// TerminalDeviceAssetVersions is the client used to invoke /v1/terminal/device_asset_versions APIs.
+	TerminalDeviceAssetVersions *terminaldeviceassetversion.Client
+	// TerminalDeviceDeployGroups is the client used to invoke /v1/terminal/device_deploy_groups APIs.
+	TerminalDeviceDeployGroups *terminaldevicedeploygroup.Client
 	// TerminalLocations is the client used to invoke /v1/terminal/locations APIs.
 	TerminalLocations *terminallocation.Client
 	// TerminalOnboardingLinks is the client used to invoke /v1/terminal/onboarding_links APIs.
@@ -602,14 +615,12 @@ type API struct {
 	TreasuryTransactionEntries *treasurytransactionentry.Client
 	// TreasuryTransactions is the client used to invoke /v1/treasury/transactions APIs.
 	TreasuryTransactions *treasurytransaction.Client
-	// V2BillingBillSettings is the client used to invoke /v2/billing/bill_settings APIs.
-	V2BillingBillSettings *v2billingbillsetting.Client
-	// V2BillingBillSettingsVersions is the client used to invoke /v2/billing/bill_settings/{bill_setting_id}/versions APIs.
-	V2BillingBillSettingsVersions *v2billingbillsettingsversion.Client
-	// V2BillingCollectionSettings is the client used to invoke /v2/billing/collection_settings APIs.
-	V2BillingCollectionSettings *v2billingcollectionsetting.Client
-	// V2BillingCollectionSettingsVersions is the client used to invoke /v2/billing/collection_settings/{collection_setting_id}/versions APIs.
-	V2BillingCollectionSettingsVersions *v2billingcollectionsettingsversion.Client
+	// V2BillingContracts is the client used to invoke /v2/billing/contracts APIs.
+	V2BillingContracts *v2billingcontract.Client
+	// V2BillingContractsTerms is the client used to invoke term related APIs.
+	V2BillingContractsTerms *v2billingcontractsterm.Client
+	// V2BillingContractsTermsQuantityChanges is the client used to invoke quantitychange related APIs.
+	V2BillingContractsTermsQuantityChanges *v2billingcontractstermsquantitychange.Client
 	// V2BillingMeterEventAdjustments is the client used to invoke /v2/billing/meter_event_adjustments APIs.
 	V2BillingMeterEventAdjustments *v2billingmetereventadjustment.Client
 	// V2BillingMeterEvents is the client used to invoke /v2/billing/meter_events APIs.
@@ -618,8 +629,6 @@ type API struct {
 	V2BillingMeterEventSessions *v2billingmetereventsession.Client
 	// V2BillingMeterEventStreams is the client used to invoke /v2/billing/meter_event_stream APIs.
 	V2BillingMeterEventStreams *v2billingmetereventstream.Client
-	// V2BillingProfiles is the client used to invoke /v2/billing/profiles APIs.
-	V2BillingProfiles *v2billingprofile.Client
 	// V2CoreAccountLinks is the client used to invoke /v2/core/account_links APIs.
 	V2CoreAccountLinks *v2coreaccountlink.Client
 	// V2CoreAccounts is the client used to invoke /v2/core/accounts APIs.
@@ -662,6 +671,8 @@ type API struct {
 	V2IamActivityLogs *v2iamactivitylog.Client
 	// V2MoneyManagementAdjustments is the client used to invoke /v2/money_management/adjustments APIs.
 	V2MoneyManagementAdjustments *v2moneymanagementadjustment.Client
+	// V2MoneyManagementCurrencyConversions is the client used to invoke /v2/money_management/currency_conversions APIs.
+	V2MoneyManagementCurrencyConversions *v2moneymanagementcurrencyconversion.Client
 	// V2MoneyManagementFinancialAccounts is the client used to invoke /v2/money_management/financial_accounts APIs.
 	V2MoneyManagementFinancialAccounts *v2moneymanagementfinancialaccount.Client
 	// V2MoneyManagementFinancialAddresses is the client used to invoke /v2/money_management/financial_addresses APIs.
@@ -688,6 +699,8 @@ type API struct {
 	V2MoneyManagementReceivedDebits *v2moneymanagementreceiveddebit.Client
 	// V2MoneyManagementRecipientVerifications is the client used to invoke /v2/money_management/recipient_verifications APIs.
 	V2MoneyManagementRecipientVerifications *v2moneymanagementrecipientverification.Client
+	// V2MoneyManagementSpendingMandates is the client used to invoke /v2/money_management/spending_mandates APIs.
+	V2MoneyManagementSpendingMandates *v2moneymanagementspendingmandate.Client
 	// V2MoneyManagementTestHelpersFinancialAddresses is the client used to invoke financialaddress related APIs.
 	V2MoneyManagementTestHelpersFinancialAddresses *v2moneymanagementtesthelpersfinancialaddress.Client
 	// V2MoneyManagementTransactionEntries is the client used to invoke /v2/money_management/transaction_entries APIs.
@@ -698,6 +711,8 @@ type API struct {
 	V2NetworkBusinessProfiles *v2networkbusinessprofile.Client
 	// V2OrchestratedCommerceAgreements is the client used to invoke /v2/orchestrated_commerce/agreements APIs.
 	V2OrchestratedCommerceAgreements *v2orchestratedcommerceagreement.Client
+	// V2PaymentsOffSessionPayments is the client used to invoke /v2/payments/off_session_payments APIs.
+	V2PaymentsOffSessionPayments *v2paymentsoffsessionpayment.Client
 	// V2SignalsAccountActivities is the client used to invoke /v2/signals/account_activities APIs.
 	V2SignalsAccountActivities *v2signalsaccountactivity.Client
 	// V2SignalsAccountEvaluations is the client used to invoke /v2/signals/account_evaluations APIs.
@@ -865,6 +880,10 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.TaxTransactions = &taxtransaction.Client{B: backends.API, Key: key}
 	a.TerminalConfigurations = &terminalconfiguration.Client{B: backends.API, Key: key}
 	a.TerminalConnectionTokens = &terminalconnectiontoken.Client{B: backends.API, Key: key}
+	a.TerminalDeployPlans = &terminaldeployplan.Client{B: backends.API, Key: key}
+	a.TerminalDeviceAssets = &terminaldeviceasset.Client{B: backends.API, Key: key}
+	a.TerminalDeviceAssetVersions = &terminaldeviceassetversion.Client{B: backends.API, Key: key}
+	a.TerminalDeviceDeployGroups = &terminaldevicedeploygroup.Client{B: backends.API, Key: key}
 	a.TerminalLocations = &terminallocation.Client{B: backends.API, Key: key}
 	a.TerminalOnboardingLinks = &terminalonboardinglink.Client{B: backends.API, Key: key}
 	a.TerminalReaderCollectedData = &terminalreadercollecteddata.Client{B: backends.API, Key: key}
@@ -900,15 +919,13 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.TreasuryReceivedDebits = &treasuryreceiveddebit.Client{B: backends.API, Key: key}
 	a.TreasuryTransactionEntries = &treasurytransactionentry.Client{B: backends.API, Key: key}
 	a.TreasuryTransactions = &treasurytransaction.Client{B: backends.API, Key: key}
-	a.V2BillingBillSettings = &v2billingbillsetting.Client{B: backends.API, Key: key}
-	a.V2BillingBillSettingsVersions = &v2billingbillsettingsversion.Client{B: backends.API, Key: key}
-	a.V2BillingCollectionSettings = &v2billingcollectionsetting.Client{B: backends.API, Key: key}
-	a.V2BillingCollectionSettingsVersions = &v2billingcollectionsettingsversion.Client{B: backends.API, Key: key}
+	a.V2BillingContracts = &v2billingcontract.Client{B: backends.API, Key: key}
+	a.V2BillingContractsTerms = &v2billingcontractsterm.Client{B: backends.API, Key: key}
+	a.V2BillingContractsTermsQuantityChanges = &v2billingcontractstermsquantitychange.Client{B: backends.API, Key: key}
 	a.V2BillingMeterEventAdjustments = &v2billingmetereventadjustment.Client{B: backends.API, Key: key}
 	a.V2BillingMeterEvents = &v2billingmeterevent.Client{B: backends.API, Key: key}
 	a.V2BillingMeterEventSessions = &v2billingmetereventsession.Client{B: backends.API, Key: key}
 	a.V2BillingMeterEventStreams = &v2billingmetereventstream.Client{BMeterEvents: backends.MeterEvents, Key: key}
-	a.V2BillingProfiles = &v2billingprofile.Client{B: backends.API, Key: key}
 	a.V2CoreAccountLinks = &v2coreaccountlink.Client{B: backends.API, Key: key}
 	a.V2CoreAccounts = &v2coreaccount.Client{B: backends.API, Key: key}
 	a.V2CoreAccountsPersons = &v2coreaccountsperson.Client{B: backends.API, Key: key}
@@ -930,6 +947,7 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.V2ExtendWorkflows = &v2extendworkflow.Client{B: backends.API, Key: key}
 	a.V2IamActivityLogs = &v2iamactivitylog.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementAdjustments = &v2moneymanagementadjustment.Client{B: backends.API, Key: key}
+	a.V2MoneyManagementCurrencyConversions = &v2moneymanagementcurrencyconversion.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementFinancialAccounts = &v2moneymanagementfinancialaccount.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementFinancialAddresses = &v2moneymanagementfinancialaddress.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementInboundTransfers = &v2moneymanagementinboundtransfer.Client{B: backends.API, Key: key}
@@ -943,11 +961,13 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.V2MoneyManagementReceivedCredits = &v2moneymanagementreceivedcredit.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementReceivedDebits = &v2moneymanagementreceiveddebit.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementRecipientVerifications = &v2moneymanagementrecipientverification.Client{B: backends.API, Key: key}
+	a.V2MoneyManagementSpendingMandates = &v2moneymanagementspendingmandate.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementTestHelpersFinancialAddresses = &v2moneymanagementtesthelpersfinancialaddress.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementTransactionEntries = &v2moneymanagementtransactionentry.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementTransactions = &v2moneymanagementtransaction.Client{B: backends.API, Key: key}
 	a.V2NetworkBusinessProfiles = &v2networkbusinessprofile.Client{B: backends.API, Key: key}
 	a.V2OrchestratedCommerceAgreements = &v2orchestratedcommerceagreement.Client{B: backends.API, Key: key}
+	a.V2PaymentsOffSessionPayments = &v2paymentsoffsessionpayment.Client{B: backends.API, Key: key}
 	a.V2SignalsAccountActivities = &v2signalsaccountactivity.Client{B: backends.API, Key: key}
 	a.V2SignalsAccountEvaluations = &v2signalsaccountevaluation.Client{B: backends.API, Key: key}
 	a.V2SignalsAccountSignals = &v2signalsaccountsignal.Client{B: backends.API, Key: key}

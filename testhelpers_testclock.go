@@ -48,12 +48,12 @@ func (p *TestHelpersTestClockListParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
-// Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+// Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
 type TestHelpersTestClockAdvanceParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
-	// The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If there are no subscriptions in this test clock, it cannot be more than two years in the future.
+	// The time to advance the test clock. Must be after the test clock's current frozen time. Cannot be more than two intervals in the future from the shortest subscription in this test clock. If the test clock has no subscriptions, subscription schedules or other objects that bill on a recurring interval, it cannot be more than six years (72 months) in the future.
 	FrozenTime *int64 `form:"frozen_time" json:"frozen_time"`
 }
 
@@ -105,7 +105,7 @@ type TestHelpersTestClockStatusDetails struct {
 	Advancing *TestHelpersTestClockStatusDetailsAdvancing `json:"advancing,omitempty"`
 }
 
-// A test clock enables deterministic control over objects in testmode. With a test clock, you can create
+// A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create
 // objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances,
 // you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time.
 type TestHelpersTestClock struct {
@@ -119,7 +119,7 @@ type TestHelpersTestClock struct {
 	FrozenTime int64 `json:"frozen_time"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The custom name supplied at creation.
 	Name string `json:"name"`

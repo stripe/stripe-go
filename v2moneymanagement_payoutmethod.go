@@ -26,7 +26,7 @@ const (
 	V2MoneyManagementPayoutMethodAvailablePayoutSpeedStandard V2MoneyManagementPayoutMethodAvailablePayoutSpeed = "standard"
 )
 
-// The type of bank account (checking or savings).
+// The type of bank account. `futsu` and `toza` are Japan-specific types.
 type V2MoneyManagementPayoutMethodBankAccountBankAccountType string
 
 // List of values that V2MoneyManagementPayoutMethodBankAccountBankAccountType can take
@@ -117,7 +117,7 @@ type V2MoneyManagementPayoutMethodApplePay struct {
 
 // The PayoutMethodBankAccount object details.
 type V2MoneyManagementPayoutMethodBankAccount struct {
-	// The type of bank account (checking or savings).
+	// The type of bank account. `futsu` and `toza` are Japan-specific types.
 	BankAccountType V2MoneyManagementPayoutMethodBankAccountBankAccountType `json:"bank_account_type"`
 	// The name of the bank this bank account is in. This field is populated automatically by Stripe.
 	BankName string `json:"bank_name"`
