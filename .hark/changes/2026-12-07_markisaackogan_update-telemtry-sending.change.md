@@ -1,6 +1,7 @@
 ---
 title: Add HTTPStatus, Error, RequestStartMS, RetryCount, and RequestMetricID to telemetry calls
 semver_level: patch
+released_in_version: 87.3.0
 ---
 
 - The client telemetry header (`X-Stripe-Client-Telemetry`, on by default) now reports more about each request: the HTTP status, an error category (`timeout`, `connection_error`, `invalid_response` or `api_error`), the request start time, the retry count and a unique metric ID.
