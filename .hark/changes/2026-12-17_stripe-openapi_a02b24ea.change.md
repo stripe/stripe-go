@@ -3,6 +3,7 @@ title: Update generated code
 pr_url: https://github.com/stripe/stripe-go/pull/2500
 semver_level: major
 is_stripe_api_change: true
+released_in_version: 87.4.0-beta.2
 ---
 
 * Add support for new resources `V2BillingContractTermQuantityChange`, `V2BillingContractTerm`, `V2BillingContract`, `V2MoneyManagementCurrencyConversion`, `V2MoneyManagementFinancialAddressDebitSimulation`, `V2MoneyManagementSpendingMandate`, and `V2PaymentsOffSessionPayment`
