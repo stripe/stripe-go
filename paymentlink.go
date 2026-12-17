@@ -194,6 +194,7 @@ const (
 	PaymentLinkPaymentMethodTypeTWINT            PaymentLinkPaymentMethodType = "twint"
 	PaymentLinkPaymentMethodTypeUpi              PaymentLinkPaymentMethodType = "upi"
 	PaymentLinkPaymentMethodTypeUSBankAccount    PaymentLinkPaymentMethodType = "us_bank_account"
+	PaymentLinkPaymentMethodTypeVipps            PaymentLinkPaymentMethodType = "vipps"
 	PaymentLinkPaymentMethodTypeWeChatPay        PaymentLinkPaymentMethodType = "wechat_pay"
 	PaymentLinkPaymentMethodTypeWero             PaymentLinkPaymentMethodType = "wero"
 	PaymentLinkPaymentMethodTypeZip              PaymentLinkPaymentMethodType = "zip"
@@ -526,7 +527,7 @@ type PaymentLinkLineItemAdjustableQuantityParams struct {
 
 // Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes) and an optional performance location.
 type PaymentLinkLineItemPriceDataProductDataTaxDetailsParams struct {
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
 	TaxCode     *string                                                             `form:"tax_code" json:"tax_code,omitempty"`
@@ -590,7 +591,7 @@ type PaymentLinkLineItemPriceDataParams struct {
 	ProductData *PaymentLinkLineItemPriceDataProductDataParams `form:"product_data" json:"product_data,omitempty"`
 	// The recurring components of a price such as `interval` and `interval_count`.
 	Recurring *PaymentLinkLineItemPriceDataRecurringParams `form:"recurring" json:"recurring,omitempty"`
-	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
 	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
 	// A non-negative integer in cents (or local equivalent) representing how much to charge. One of `unit_amount` or `unit_amount_decimal` is required.
 	UnitAmount *int64 `form:"unit_amount" json:"unit_amount,omitempty"`
@@ -1344,7 +1345,7 @@ type PaymentLinkCreateLineItemAdjustableQuantityParams struct {
 
 // Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes) and an optional performance location.
 type PaymentLinkCreateLineItemPriceDataProductDataTaxDetailsParams struct {
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
 	TaxCode     *string                                                                   `form:"tax_code" json:"tax_code,omitempty"`
@@ -1408,7 +1409,7 @@ type PaymentLinkCreateLineItemPriceDataParams struct {
 	ProductData *PaymentLinkCreateLineItemPriceDataProductDataParams `form:"product_data" json:"product_data,omitempty"`
 	// The recurring components of a price such as `interval` and `interval_count`.
 	Recurring *PaymentLinkCreateLineItemPriceDataRecurringParams `form:"recurring" json:"recurring,omitempty"`
-	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
 	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
 	// A non-negative integer in cents (or local equivalent) representing how much to charge. One of `unit_amount` or `unit_amount_decimal` is required.
 	UnitAmount *int64 `form:"unit_amount" json:"unit_amount,omitempty"`
@@ -2882,7 +2883,7 @@ type PaymentLink struct {
 	InvoiceCreation *PaymentLinkInvoiceCreation `json:"invoice_creation"`
 	// The line items representing what is being sold.
 	LineItems *LineItemList `json:"line_items,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Settings for Managed Payments for this Payment Link and resulting [CheckoutSessions](https://docs.stripe.com/api/checkout/sessions/object), [PaymentIntents](https://docs.stripe.com/api/payment_intents/object), [Invoices](https://docs.stripe.com/api/invoices/object), and [Subscriptions](https://docs.stripe.com/api/subscriptions/object).
 	ManagedPayments *PaymentLinkManagedPayments `json:"managed_payments"`

@@ -33,7 +33,7 @@ func (p *TaxAssociationFindParams) AddExpand(f string) {
 }
 
 type TaxAssociationTaxTransactionAttemptCommitted struct {
-	// The [Tax Transaction](https://docs.stripe.com/api/tax/transaction/object)
+	// The [Tax Transaction](https://docs.stripe.com/api/tax/transactions/object)
 	Transaction string `json:"transaction"`
 }
 type TaxAssociationTaxTransactionAttemptErrored struct {

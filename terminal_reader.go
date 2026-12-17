@@ -46,6 +46,24 @@ const (
 	TerminalReaderActionCollectInputsInputTypeText      TerminalReaderActionCollectInputsInputType = "text"
 )
 
+// Whether a surcharge can be applied to this PaymentIntent.
+type TerminalReaderActionCollectPaymentMethodSurchargeStatus string
+
+// List of values that TerminalReaderActionCollectPaymentMethodSurchargeStatus can take
+const (
+	TerminalReaderActionCollectPaymentMethodSurchargeStatusAvailable   TerminalReaderActionCollectPaymentMethodSurchargeStatus = "available"
+	TerminalReaderActionCollectPaymentMethodSurchargeStatusUnavailable TerminalReaderActionCollectPaymentMethodSurchargeStatus = "unavailable"
+)
+
+// Surcharge amount to be used when confirming the PaymentIntent
+type TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollection string
+
+// List of values that TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollection can take
+const (
+	TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollectionDisabled TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollection = "disabled"
+	TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollectionEnabled  TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollection = "enabled"
+)
+
 // The type of content to print. Currently supports `image`.
 type TerminalReaderActionPrintContentType string
 
@@ -95,6 +113,39 @@ const (
 	TerminalReaderActionTypeProcessSetupIntent   TerminalReaderActionType = "process_setup_intent"
 	TerminalReaderActionTypeRefundPayment        TerminalReaderActionType = "refund_payment"
 	TerminalReaderActionTypeSetReaderDisplay     TerminalReaderActionType = "set_reader_display"
+)
+
+// The result of the update
+type TerminalReaderDeploymentDetailsCompletionStatus string
+
+// List of values that TerminalReaderDeploymentDetailsCompletionStatus can take
+const (
+	TerminalReaderDeploymentDetailsCompletionStatusDeferredBatteryInsufficient TerminalReaderDeploymentDetailsCompletionStatus = "deferred_battery_insufficient"
+	TerminalReaderDeploymentDetailsCompletionStatusDeferredUser                TerminalReaderDeploymentDetailsCompletionStatus = "deferred_user"
+	TerminalReaderDeploymentDetailsCompletionStatusFailedDownload              TerminalReaderDeploymentDetailsCompletionStatus = "failed_download"
+	TerminalReaderDeploymentDetailsCompletionStatusFailedInstall               TerminalReaderDeploymentDetailsCompletionStatus = "failed_install"
+	TerminalReaderDeploymentDetailsCompletionStatusFailedUnknown               TerminalReaderDeploymentDetailsCompletionStatus = "failed_unknown"
+	TerminalReaderDeploymentDetailsCompletionStatusPending                     TerminalReaderDeploymentDetailsCompletionStatus = "pending"
+	TerminalReaderDeploymentDetailsCompletionStatusServed                      TerminalReaderDeploymentDetailsCompletionStatus = "served"
+	TerminalReaderDeploymentDetailsCompletionStatusSuccess                     TerminalReaderDeploymentDetailsCompletionStatus = "success"
+)
+
+// The reported device health of the reader. Device health is currently available only for smart readers. `needs_attention` indicates a reported security issue. Informational only, reports can originate from unauthenticated devices, so this field should not be used to block payments or money movement.
+type TerminalReaderDeviceHealth string
+
+// List of values that TerminalReaderDeviceHealth can take
+const (
+	TerminalReaderDeviceHealthNeedsAttention   TerminalReaderDeviceHealth = "needs_attention"
+	TerminalReaderDeviceHealthNoIssuesDetected TerminalReaderDeviceHealth = "no_issues_detected"
+	TerminalReaderDeviceHealthUnavailable      TerminalReaderDeviceHealth = "unavailable"
+)
+
+// The type of condition affecting the reader's device health.
+type TerminalReaderDeviceHealthDetailType string
+
+// List of values that TerminalReaderDeviceHealthDetailType can take
+const (
+	TerminalReaderDeviceHealthDetailTypeUnrecoverableTamper TerminalReaderDeviceHealthDetailType = "unrecoverable_tamper"
 )
 
 // Device type of the reader.
@@ -182,9 +233,29 @@ func (p *TerminalReaderParams) AddMetadata(key string, value string) {
 	p.Metadata[key] = value
 }
 
+// Filters readers by deployment details
+type TerminalReaderListDeploymentDetailsParams struct {
+	// Filters readers by deployment completion status
+	CompletionStatuses []*string `form:"completion_statuses" json:"completion_statuses"`
+}
+
+// Filters readers by a device health condition type
+type TerminalReaderListDeviceHealthDetailsParams struct {
+	// Filters readers by a device health condition type.
+	Type *string `form:"type" json:"type,omitempty"`
+}
+
 // Returns a list of Reader objects.
 type TerminalReaderListParams struct {
 	ListParams `form:"*"`
+	// Filters readers by deployment details
+	DeploymentDetails *TerminalReaderListDeploymentDetailsParams `form:"deployment_details" json:"deployment_details,omitempty"`
+	// Filters readers by device deploy group
+	DeviceDeployGroup *string `form:"device_deploy_group" json:"device_deploy_group,omitempty"`
+	// Filters readers by device health
+	DeviceHealth *string `form:"device_health" json:"device_health,omitempty"`
+	// Filters readers by a device health condition type
+	DeviceHealthDetails *TerminalReaderListDeviceHealthDetailsParams `form:"device_health_details" json:"device_health_details,omitempty"`
 	// Filters readers by device type
 	DeviceType *string `form:"device_type" json:"device_type,omitempty"`
 	// Specifies which fields in the response should be expanded.
@@ -305,6 +376,8 @@ type TerminalReaderCollectPaymentMethodCollectConfigParams struct {
 	EnableCustomerCancellation *bool `form:"enable_customer_cancellation" json:"enable_customer_cancellation,omitempty"`
 	// Override showing a tipping selection screen on this transaction.
 	SkipTipping *bool `form:"skip_tipping" json:"skip_tipping,omitempty"`
+	// Surcharge notice that will be displayed to the customer on the reader screen
+	SurchargeNotice *string `form:"surcharge_notice" json:"surcharge_notice,omitempty"`
 	// Tipping configuration for this transaction.
 	Tipping *TerminalReaderCollectPaymentMethodCollectConfigTippingParams `form:"tipping" json:"tipping,omitempty"`
 }
@@ -325,10 +398,32 @@ func (p *TerminalReaderCollectPaymentMethodParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
 }
 
+// The consent information for the surcharge.
+type TerminalReaderConfirmPaymentIntentConfirmConfigSurchargeConsentParams struct {
+	// Whether to collect consent for surcharging.
+	Collection *string `form:"collection" json:"collection"`
+	// The notice to display to the customer when collecting consent for surcharging.
+	Notice *string `form:"notice" json:"notice,omitempty"`
+	// The simulated consent result. Only available for simulated readers in a sandbox with consent collection enabled.
+	SimulatedResult *string `form:"simulated_result" json:"simulated_result,omitempty"`
+}
+
+// Configure surcharge related parameters for the transaction.
+type TerminalReaderConfirmPaymentIntentConfirmConfigSurchargeParams struct {
+	// The surcharge amount to apply to the transaction in cents.
+	Amount *int64 `form:"amount" json:"amount"`
+	// The consent information for the surcharge.
+	Consent *TerminalReaderConfirmPaymentIntentConfirmConfigSurchargeConsentParams `form:"consent" json:"consent,omitempty"`
+}
+
 // Configuration overrides for this confirmation, such as surcharge settings and return URL.
 type TerminalReaderConfirmPaymentIntentConfirmConfigParams struct {
+	// Surcharge amount to use when confirming the PaymentIntent. Use `confirm_config[surcharge][amount]` instead.
+	AmountSurcharge *int64 `form:"amount_surcharge" json:"amount_surcharge,omitempty"`
 	// The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. If you'd prefer to redirect to a mobile application, you can alternatively supply an application URI scheme.
 	ReturnURL *string `form:"return_url" json:"return_url,omitempty"`
+	// Configure surcharge related parameters for the transaction.
+	Surcharge *TerminalReaderConfirmPaymentIntentConfirmConfigSurchargeParams `form:"surcharge" json:"surcharge,omitempty"`
 }
 
 // Finalizes a payment on a Reader. See [Confirming a Payment](https://docs.stripe.com/docs/terminal/payments/collect-card-payment?terminal-sdk-platform=server-driven&process=inspect#confirm-the-paymentintent) for more details.
@@ -704,8 +799,18 @@ type TerminalReaderActionCollectPaymentMethodCollectConfig struct {
 	EnableCustomerCancellation bool `json:"enable_customer_cancellation,omitempty"`
 	// Override showing a tipping selection screen on this transaction.
 	SkipTipping bool `json:"skip_tipping,omitempty"`
+	// Surcharge notice to be displayed to the cardholder on the reader screen.
+	SurchargeNotice string `json:"surcharge_notice,omitempty"`
 	// Represents a per-transaction tipping configuration
 	Tipping *TerminalReaderActionCollectPaymentMethodCollectConfigTipping `json:"tipping,omitempty"`
+}
+
+// Represents a surcharge to be displayed on the reader
+type TerminalReaderActionCollectPaymentMethodSurcharge struct {
+	// The maximum surcharge amount allowed for this PaymentIntent. Not returned when surcharge validation is disabled.
+	MaximumAmount int64 `json:"maximum_amount,omitempty"`
+	// Whether a surcharge can be applied to this PaymentIntent.
+	Status TerminalReaderActionCollectPaymentMethodSurchargeStatus `json:"status"`
 }
 
 // Represents a reader action to collect a payment method
@@ -714,6 +819,8 @@ type TerminalReaderActionCollectPaymentMethod struct {
 	Account string `json:"account,omitempty"`
 	// Represents a per-transaction override of a reader configuration
 	CollectConfig *TerminalReaderActionCollectPaymentMethodCollectConfig `json:"collect_config,omitempty"`
+	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+	Currency Currency `json:"currency,omitempty"`
 	// Most recent PaymentIntent processed by the reader.
 	PaymentIntent *PaymentIntent `json:"payment_intent"`
 	// PaymentMethod objects represent your customer's payment instruments.
@@ -722,12 +829,34 @@ type TerminalReaderActionCollectPaymentMethod struct {
 	//
 	// Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
 	PaymentMethod *PaymentMethod `json:"payment_method,omitempty"`
+	// Represents a surcharge to be displayed on the reader
+	Surcharge *TerminalReaderActionCollectPaymentMethodSurcharge `json:"surcharge,omitempty"`
+}
+
+// The consent information for the surcharge.
+type TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsent struct {
+	// Surcharge amount to be used when confirming the PaymentIntent
+	Collection TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsentCollection `json:"collection"`
+	// The notice to display to the customer when collecting consent for surcharging.
+	Notice string `json:"notice"`
+}
+
+// Configure surcharge related parameters for the transaction.
+type TerminalReaderActionConfirmPaymentIntentConfirmConfigSurcharge struct {
+	// Surcharge amount to be used when confirming the PaymentIntent
+	Amount int64 `json:"amount"`
+	// The consent information for the surcharge.
+	Consent *TerminalReaderActionConfirmPaymentIntentConfirmConfigSurchargeConsent `json:"consent,omitempty"`
 }
 
 // Represents a per-transaction override of a reader configuration
 type TerminalReaderActionConfirmPaymentIntentConfirmConfig struct {
+	// Surcharge amount to be used when confirming the PaymentIntent
+	AmountSurcharge int64 `json:"amount_surcharge,omitempty"`
 	// If the customer doesn't abandon authenticating the payment, they're redirected to this URL after completion.
 	ReturnURL string `json:"return_url,omitempty"`
+	// Configure surcharge related parameters for the transaction.
+	Surcharge *TerminalReaderActionConfirmPaymentIntentConfirmConfigSurcharge `json:"surcharge,omitempty"`
 }
 
 // Represents a reader action to confirm a payment
@@ -736,6 +865,8 @@ type TerminalReaderActionConfirmPaymentIntent struct {
 	Account string `json:"account,omitempty"`
 	// Represents a per-transaction override of a reader configuration
 	ConfirmConfig *TerminalReaderActionConfirmPaymentIntentConfirmConfig `json:"confirm_config,omitempty"`
+	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+	Currency Currency `json:"currency,omitempty"`
 	// Most recent PaymentIntent processed by the reader.
 	PaymentIntent *PaymentIntent `json:"payment_intent"`
 }
@@ -894,6 +1025,28 @@ type TerminalReaderAction struct {
 	Type TerminalReaderActionType `json:"type"`
 }
 
+// Details about the last deployment for this Reader.
+type TerminalReaderDeploymentDetails struct {
+	// The result of the update
+	CompletionStatus TerminalReaderDeploymentDetailsCompletionStatus `json:"completion_status"`
+	// The DeployPlan this reader most recently checked for updates against
+	LatestDeployPlan string `json:"latest_deploy_plan"`
+}
+
+// The reported conditions affecting the reader's device health. Empty when device health is unavailable or no conditions are reported. Informational only, reports can originate from unauthenticated devices, so this field should not be used to block payments or money movement.
+type TerminalReaderDeviceHealthDetail struct {
+	// The type of condition affecting the reader's device health.
+	Type TerminalReaderDeviceHealthDetailType `json:"type"`
+}
+
+// A description of software versions on this reader.
+type TerminalReaderSoftware struct {
+	// list of installed android apks on this reader
+	DeviceAssetVersions []*TerminalDeviceAssetVersion `json:"device_asset_versions,omitempty"`
+	// A description of software versions on this reader
+	Version string `json:"version"`
+}
+
 // A Reader represents a physical device for accepting payment details.
 //
 // Related guide: [Connecting to a reader](https://docs.stripe.com/terminal/payments/connect-reader)
@@ -902,6 +1055,14 @@ type TerminalReader struct {
 	// The most recent action performed by the reader.
 	Action  *TerminalReaderAction `json:"action"`
 	Deleted bool                  `json:"deleted,omitempty"`
+	// Details about the last deployment for this Reader.
+	DeploymentDetails *TerminalReaderDeploymentDetails `json:"deployment_details"`
+	// The DeviceDeployGroup which this reader belongs to.
+	DeviceDeployGroup *TerminalDeviceDeployGroup `json:"device_deploy_group"`
+	// The reported device health of the reader. Device health is currently available only for smart readers. `needs_attention` indicates a reported security issue. Informational only, reports can originate from unauthenticated devices, so this field should not be used to block payments or money movement.
+	DeviceHealth TerminalReaderDeviceHealth `json:"device_health"`
+	// The reported conditions affecting the reader's device health. Empty when device health is unavailable or no conditions are reported. Informational only, reports can originate from unauthenticated devices, so this field should not be used to block payments or money movement.
+	DeviceHealthDetails []*TerminalReaderDeviceHealthDetail `json:"device_health_details"`
 	// The current software version of the reader.
 	DeviceSwVersion string `json:"device_sw_version"`
 	// Device type of the reader.
@@ -912,9 +1073,11 @@ type TerminalReader struct {
 	IPAddress string `json:"ip_address"`
 	// Custom label given to the reader for easier identification.
 	Label string `json:"label"`
+	// The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+	LastReportedAt int64 `json:"last_reported_at"`
 	// The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
 	LastSeenAt int64 `json:"last_seen_at"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The location identifier of the reader.
 	Location *TerminalLocation `json:"location"`
@@ -924,6 +1087,8 @@ type TerminalReader struct {
 	Object string `json:"object"`
 	// Serial number of the reader.
 	SerialNumber string `json:"serial_number"`
+	// A description of software versions on this reader.
+	Software *TerminalReaderSoftware `json:"software"`
 	// The networking status of the reader. This value is `null` for mobile readers. We do not recommend using this field in flows that may block taking payments.
 	Status TerminalReaderStatus `json:"status"`
 }

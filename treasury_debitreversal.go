@@ -113,7 +113,7 @@ type TreasuryDebitReversalLinkedFlows struct {
 	IssuingDispute string `json:"issuing_dispute"`
 }
 type TreasuryDebitReversalStatusTransitions struct {
-	// Timestamp describing when the DebitReversal changed status to `completed`.
+	// Timestamp describing when the DebitReversal reached its final status.
 	CompletedAt int64 `json:"completed_at"`
 }
 
@@ -136,7 +136,7 @@ type TreasuryDebitReversal struct {
 	ID string `json:"id"`
 	// Other flows linked to a DebitReversal.
 	LinkedFlows *TreasuryDebitReversalLinkedFlows `json:"linked_flows"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

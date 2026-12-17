@@ -18,6 +18,7 @@ type v1TerminalOnboardingLinkService struct {
 }
 
 // Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+// The returned URL expires 30 minutes after creation.
 func (c v1TerminalOnboardingLinkService) Create(ctx context.Context, params *TerminalOnboardingLinkCreateParams) (*TerminalOnboardingLink, error) {
 	if params == nil {
 		params = &TerminalOnboardingLinkCreateParams{}

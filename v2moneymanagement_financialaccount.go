@@ -8,6 +8,17 @@ package stripe
 
 import "time"
 
+// Whether ACH debits need a matching active SpendingMandate.
+// If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+// If `optional`, ACH debits are allowed with or without one. Defaults to `optional`.
+type V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACHMandateBehavior string
+
+// List of values that V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACHMandateBehavior can take
+const (
+	V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACHMandateBehaviorOptional V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACHMandateBehavior = "optional"
+	V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACHMandateBehaviorRequired V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACHMandateBehavior = "required"
+)
+
 // Closed Enum. An enum representing the status of the FinancialAccount. This indicates whether or not the FinancialAccount can be used for any money movement flows.
 type V2MoneyManagementFinancialAccountStatus string
 
@@ -64,6 +75,30 @@ type V2MoneyManagementFinancialAccountBalance struct {
 	InboundPending map[string]Amount `json:"inbound_pending"`
 	// Balance of funds being used for pending outbound money movements.
 	OutboundPending map[string]Amount `json:"outbound_pending"`
+}
+
+// Settings for ACH received debits.
+type V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACH struct {
+	// Whether ACH received debits are enabled. Defaults to true.
+	Enabled bool `json:"enabled"`
+	// Whether ACH debits need a matching active SpendingMandate.
+	// If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+	// If `optional`, ACH debits are allowed with or without one. Defaults to `optional`.
+	MandateBehavior V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACHMandateBehavior `json:"mandate_behavior"`
+	// Account-level per-debit limit. Set to null to clear the limit.
+	TransactionLimit Amount `json:"transaction_limit,omitempty"`
+}
+
+// Settings for received debit flows.
+type V2MoneyManagementFinancialAccountFlowSettingsReceivedDebits struct {
+	// Settings for ACH received debits.
+	ACH *V2MoneyManagementFinancialAccountFlowSettingsReceivedDebitsACH `json:"ach,omitempty"`
+}
+
+// Settings that control behavior for money movement flows.
+type V2MoneyManagementFinancialAccountFlowSettings struct {
+	// Settings for received debit flows.
+	ReceivedDebits *V2MoneyManagementFinancialAccountFlowSettingsReceivedDebits `json:"received_debits,omitempty"`
 }
 
 // If the FinancialAccount's `type` is `other`, this hash identifies its actual type.
@@ -127,6 +162,8 @@ type V2MoneyManagementFinancialAccount struct {
 	Created time.Time `json:"created"`
 	// A descriptive name for the FinancialAccount, up to 50 characters long. This name appears in the Stripe Dashboard and embedded components.
 	DisplayName string `json:"display_name,omitempty"`
+	// Settings that control behavior for money movement flows.
+	FlowSettings *V2MoneyManagementFinancialAccountFlowSettings `json:"flow_settings,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
 	// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.

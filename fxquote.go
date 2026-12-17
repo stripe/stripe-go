@@ -42,8 +42,9 @@ type FxQuoteUsageType string
 
 // List of values that FxQuoteUsageType can take
 const (
-	FxQuoteUsageTypePayment  FxQuoteUsageType = "payment"
-	FxQuoteUsageTypeTransfer FxQuoteUsageType = "transfer"
+	FxQuoteUsageTypeCurrencyConversion FxQuoteUsageType = "currency_conversion"
+	FxQuoteUsageTypePayment            FxQuoteUsageType = "payment"
+	FxQuoteUsageTypeTransfer           FxQuoteUsageType = "transfer"
 )
 
 // Returns a list of active FX quotes. The FX quotes are returned in sorted order, with the most recent FX quotes appearing first.
@@ -95,7 +96,7 @@ type FxQuoteParams struct {
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// A list of three letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be [supported currencies](https://stripe.com/docs/currencies). Payout-only currencies are also supported, but only for informational quotes (`lock_duration=none`).
 	FromCurrencies []*string `form:"from_currencies" json:"from_currencies,omitempty"`
-	// The duration that you wish the quote to be locked for. The quote will be usable for the duration specified. The default is `none`. The maximum is 1 day.
+	// The duration that you wish the quote to be locked for. The quote will be usable for the duration specified. The maximum is 1 day.
 	LockDuration *string `form:"lock_duration" json:"lock_duration,omitempty"`
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies). Payout-only currencies are also supported, but only for informational quotes (`lock_duration=none`).
 	ToCurrency *string `form:"to_currency" json:"to_currency,omitempty"`
@@ -145,7 +146,7 @@ type FxQuoteCreateParams struct {
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// A list of three letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be [supported currencies](https://stripe.com/docs/currencies). Payout-only currencies are also supported, but only for informational quotes (`lock_duration=none`).
 	FromCurrencies []*string `form:"from_currencies" json:"from_currencies"`
-	// The duration that you wish the quote to be locked for. The quote will be usable for the duration specified. The default is `none`. The maximum is 1 day.
+	// The duration that you wish the quote to be locked for. The quote will be usable for the duration specified. The maximum is 1 day.
 	LockDuration *string `form:"lock_duration" json:"lock_duration"`
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies). Payout-only currencies are also supported, but only for informational quotes (`lock_duration=none`).
 	ToCurrency *string `form:"to_currency" json:"to_currency"`
@@ -230,7 +231,7 @@ type FxQuote struct {
 	Created int64 `json:"created"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The duration that the quote is locked for, from creation time. The quote will be usable for the duration specified.
 	LockDuration FxQuoteLockDuration `json:"lock_duration"`
