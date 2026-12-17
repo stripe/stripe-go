@@ -1,5 +1,6 @@
 ---
 title: Improve webhook signature verification error messages
+pr_url: https://github.com/stripe/stripe-go/pull/2482
 semver_level: patch
 released_in_version: 87.2.0
 ---

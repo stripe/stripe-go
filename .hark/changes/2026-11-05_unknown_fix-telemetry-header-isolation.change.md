@@ -1,5 +1,6 @@
 ---
 title: Honor each client's `EnableTelemetry` setting
+pr_url: https://github.com/stripe/stripe-go/pull/2490
 semver_level: patch
 released_in_version: 87.2.0
 ---

@@ -1,5 +1,6 @@
 ---
 title: Send an `Idempotency-Key` on write requests made without params
+pr_url: https://github.com/stripe/stripe-go/pull/2494
 semver_level: patch
 jira_tickets_closed:
 - RUN_DEVSDK-3666
