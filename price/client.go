@@ -73,12 +73,12 @@ func (c Client) Update(id string, params *stripe.PriceParams) (*stripe.Price, er
 	return price, err
 }
 
-// Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/pricing-models#inline-pricing). For the list of inactive prices, set active to false.
+// Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing). For the list of inactive prices, set active to false.
 func List(params *stripe.PriceListParams) *Iter {
 	return getC().List(params)
 }
 
-// Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/pricing-models#inline-pricing). For the list of inactive prices, set active to false.
+// Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing). For the list of inactive prices, set active to false.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

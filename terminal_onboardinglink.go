@@ -29,6 +29,7 @@ type TerminalOnboardingLinkLinkOptionsParams struct {
 }
 
 // Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+// The returned URL expires 30 minutes after creation.
 type TerminalOnboardingLinkParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -61,6 +62,7 @@ type TerminalOnboardingLinkCreateLinkOptionsParams struct {
 }
 
 // Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+// The returned URL expires 30 minutes after creation.
 type TerminalOnboardingLinkCreateParams struct {
 	Params `form:"*"`
 	// Specifies which fields in the response should be expanded.
@@ -102,6 +104,6 @@ type TerminalOnboardingLink struct {
 	Object   string                         `json:"object"`
 	// Stripe account ID to generate the link for.
 	OnBehalfOf string `json:"on_behalf_of"`
-	// The link passed back to the user for their onboarding.
+	// The link passed back to the user for their onboarding. This URL expires 30 minutes after creation. If it expires, create a new onboarding link.
 	RedirectURL string `json:"redirect_url"`
 }

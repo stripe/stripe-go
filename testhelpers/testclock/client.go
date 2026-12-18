@@ -74,12 +74,12 @@ func (c Client) Del(id string, params *stripe.TestHelpersTestClockParams) (*stri
 	return testclock, err
 }
 
-// Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+// Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
 func Advance(id string, params *stripe.TestHelpersTestClockAdvanceParams) (*stripe.TestHelpersTestClock, error) {
 	return getC().Advance(id, params)
 }
 
-// Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+// Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

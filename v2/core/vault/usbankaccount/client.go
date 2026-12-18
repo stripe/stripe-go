@@ -46,7 +46,7 @@ func (c Client) Get(id string, params *stripe.V2CoreVaultUSBankAccountParams) (*
 	return usbankaccount, err
 }
 
-// Update a USBankAccount object. This is limited to supplying a previously empty routing_number field.
+// Update a USBankAccount object. This is limited to supplying a previously empty `routing_number` or `fedwire_routing_number` field.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

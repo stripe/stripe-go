@@ -294,7 +294,7 @@ func (p *BillingCreditGrantUpdateParams) AddMetadata(key string, value string) {
 type BillingCreditGrantAmountMonetary struct {
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency Currency `json:"currency"`
-	// A positive integer representing the amount.
+	// A non-negative integer representing the amount.
 	Value int64 `json:"value"`
 }
 type BillingCreditGrantAmount struct {
@@ -319,7 +319,7 @@ type BillingCreditGrantApplicabilityConfig struct {
 	Scope *BillingCreditGrantApplicabilityConfigScope `json:"scope"`
 }
 
-// A credit grant is an API resource that documents the allocation of some billing credits to a customer.
+// A credit grant is an API resource that documents the allocation of billing credits to a customer you invoice for a metered subscription.
 //
 // Related guide: [Billing credits](https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits)
 type BillingCreditGrant struct {
@@ -340,7 +340,7 @@ type BillingCreditGrant struct {
 	ExpiresAt int64 `json:"expires_at"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

@@ -19,6 +19,8 @@ type TerminalLocationParams struct {
 	AddressKanji *TerminalLocationAddressKanjiParams `form:"address_kanji" json:"address_kanji,omitempty"`
 	// The ID of a configuration that will be used to customize all readers in this location.
 	ConfigurationOverrides *string `form:"configuration_overrides" json:"configuration_overrides,omitempty"`
+	// An array of device deploy groups.
+	DeviceDeployGroups []*string `form:"device_deploy_groups" json:"device_deploy_groups,omitempty"`
 	// A name for the location. Maximum length is 1000 characters.
 	DisplayName *string `form:"display_name" json:"display_name,omitempty"`
 	// The Kana variation of the name for the location (Japan only). Maximum length is 1000 characters.
@@ -39,6 +41,7 @@ type TerminalLocationParamsUnsetField string
 
 const (
 	TerminalLocationParamsUnsetFieldConfigurationOverrides TerminalLocationParamsUnsetField = "configuration_overrides"
+	TerminalLocationParamsUnsetFieldDeviceDeployGroups     TerminalLocationParamsUnsetField = "device_deploy_groups"
 	TerminalLocationParamsUnsetFieldDisplayName            TerminalLocationParamsUnsetField = "display_name"
 	TerminalLocationParamsUnsetFieldDisplayNameKana        TerminalLocationParamsUnsetField = "display_name_kana"
 	TerminalLocationParamsUnsetFieldDisplayNameKanji       TerminalLocationParamsUnsetField = "display_name_kanji"
@@ -104,6 +107,8 @@ type TerminalLocationAddressKanjiParams struct {
 // Returns a list of Location objects.
 type TerminalLocationListParams struct {
 	ListParams `form:"*"`
+	// If present, filter locations by DeviceDeployGroup ID.
+	DeviceDeployGroup *string `form:"device_deploy_group" json:"device_deploy_group,omitempty"`
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 }
@@ -177,6 +182,8 @@ type TerminalLocationUpdateParams struct {
 	AddressKanji *TerminalLocationUpdateAddressKanjiParams `form:"address_kanji" json:"address_kanji,omitempty"`
 	// The ID of a configuration that will be used to customize all readers in this location.
 	ConfigurationOverrides *string `form:"configuration_overrides" json:"configuration_overrides,omitempty"`
+	// An array of device deploy groups.
+	DeviceDeployGroups []*string `form:"device_deploy_groups" json:"device_deploy_groups,omitempty"`
 	// A name for the location.
 	DisplayName *string `form:"display_name" json:"display_name,omitempty"`
 	// The Kana variation of the name for the location (Japan only).
@@ -197,6 +204,7 @@ type TerminalLocationUpdateParamsUnsetField string
 
 const (
 	TerminalLocationUpdateParamsUnsetFieldConfigurationOverrides TerminalLocationUpdateParamsUnsetField = "configuration_overrides"
+	TerminalLocationUpdateParamsUnsetFieldDeviceDeployGroups     TerminalLocationUpdateParamsUnsetField = "device_deploy_groups"
 	TerminalLocationUpdateParamsUnsetFieldDisplayName            TerminalLocationUpdateParamsUnsetField = "display_name"
 	TerminalLocationUpdateParamsUnsetFieldDisplayNameKana        TerminalLocationUpdateParamsUnsetField = "display_name_kana"
 	TerminalLocationUpdateParamsUnsetFieldDisplayNameKanji       TerminalLocationUpdateParamsUnsetField = "display_name_kanji"
@@ -356,6 +364,10 @@ type TerminalLocation struct {
 	// The ID of a configuration that will be used to customize all readers in this location.
 	ConfigurationOverrides string `json:"configuration_overrides,omitempty"`
 	Deleted                bool   `json:"deleted,omitempty"`
+	// A hash with key as device_type, value as ID of a device deploy group.
+	DeviceDeployGroupDetails map[string]any `json:"device_deploy_group_details,omitempty"`
+	// An array of device deploy groups.
+	DeviceDeployGroups []string `json:"device_deploy_groups,omitempty"`
 	// The display name of the location.
 	DisplayName string `json:"display_name"`
 	// The Kana variation of the display name of the location.
@@ -364,7 +376,7 @@ type TerminalLocation struct {
 	DisplayNameKanji string `json:"display_name_kanji,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

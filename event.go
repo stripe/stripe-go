@@ -239,9 +239,14 @@ const (
 	EventTypeTaxSettingsUpdated                                               EventType = "tax.settings.updated"
 	EventTypeTaxRateCreated                                                   EventType = "tax_rate.created"
 	EventTypeTaxRateUpdated                                                   EventType = "tax_rate.updated"
+	EventTypeTerminalDeviceAssetVersionAppReviewApproved                      EventType = "terminal.device_asset_version.app_review_approved"
+	EventTypeTerminalDeviceAssetVersionAppReviewRejected                      EventType = "terminal.device_asset_version.app_review_rejected"
 	EventTypeTerminalReaderActionFailed                                       EventType = "terminal.reader.action_failed"
 	EventTypeTerminalReaderActionSucceeded                                    EventType = "terminal.reader.action_succeeded"
 	EventTypeTerminalReaderActionUpdated                                      EventType = "terminal.reader.action_updated"
+	EventTypeTerminalReaderDeploymentDeferred                                 EventType = "terminal.reader.deployment_deferred"
+	EventTypeTerminalReaderDeploymentFailed                                   EventType = "terminal.reader.deployment_failed"
+	EventTypeTerminalReaderDeploymentSucceeded                                EventType = "terminal.reader.deployment_succeeded"
 	EventTypeTestHelpersTestClockAdvancing                                    EventType = "test_helpers.test_clock.advancing"
 	EventTypeTestHelpersTestClockCreated                                      EventType = "test_helpers.test_clock.created"
 	EventTypeTestHelpersTestClockDeleted                                      EventType = "test_helpers.test_clock.deleted"
@@ -396,7 +401,7 @@ type Event struct {
 	Data    *EventData `json:"data"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

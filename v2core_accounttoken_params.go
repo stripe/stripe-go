@@ -22,11 +22,11 @@ type V2CoreAccountTokenIdentityAttestationsOwnershipDeclarationParams struct {
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountTokenIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -602,7 +602,10 @@ type V2CoreAccountTokenIdentityIndividualParams struct {
 	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
 	// The countries where the individual is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
 	Nationalities []*string `form:"nationalities" json:"nationalities,omitempty"`
-	// The individual's phone number.
+	// The individual's phone number. You can include a country calling code prefixed with `+`,
+	// for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+	// and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+	// the numbering rules for their country calling code, including valid prefixes and number lengths.
 	Phone *string `form:"phone" json:"phone,omitempty"`
 	// The individual's political exposure.
 	PoliticalExposure *string `form:"political_exposure" json:"political_exposure,omitempty"`
@@ -668,11 +671,11 @@ type V2CoreAccountTokenCreateIdentityAttestationsOwnershipDeclarationParams stru
 
 // Attestation that all Persons with a specific Relationship value have been provided.
 type V2CoreAccountTokenCreateIdentityAttestationsPersonsProvidedParams struct {
-	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Directors *bool `form:"directors" json:"directors,omitempty"`
-	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Executives *bool `form:"executives" json:"executives,omitempty"`
-	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+	// Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
 	Owners *bool `form:"owners" json:"owners,omitempty"`
 	// Reason for why the company is exempt from providing ownership information.
 	OwnershipExemptionReason *string `form:"ownership_exemption_reason" json:"ownership_exemption_reason,omitempty"`
@@ -1248,7 +1251,10 @@ type V2CoreAccountTokenCreateIdentityIndividualParams struct {
 	Metadata map[string]*string `form:"metadata" json:"metadata,omitempty"`
 	// The countries where the individual is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
 	Nationalities []*string `form:"nationalities" json:"nationalities,omitempty"`
-	// The individual's phone number.
+	// The individual's phone number. You can include a country calling code prefixed with `+`,
+	// for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+	// and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+	// the numbering rules for their country calling code, including valid prefixes and number lengths.
 	Phone *string `form:"phone" json:"phone,omitempty"`
 	// The individual's political exposure.
 	PoliticalExposure *string `form:"political_exposure" json:"political_exposure,omitempty"`

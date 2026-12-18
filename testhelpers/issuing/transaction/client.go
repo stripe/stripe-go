@@ -56,12 +56,12 @@ func (c Client) CreateUnlinkedRefund(params *stripe.TestHelpersIssuingTransactio
 	return transaction, err
 }
 
-// Refund a test-mode Transaction.
+// Refund a Transaction in a sandbox.
 func Refund(id string, params *stripe.TestHelpersIssuingTransactionRefundParams) (*stripe.IssuingTransaction, error) {
 	return getC().Refund(id, params)
 }
 
-// Refund a test-mode Transaction.
+// Refund a Transaction in a sandbox.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

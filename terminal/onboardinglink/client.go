@@ -23,11 +23,13 @@ type Client struct {
 }
 
 // Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+// The returned URL expires 30 minutes after creation.
 func New(params *stripe.TerminalOnboardingLinkParams) (*stripe.TerminalOnboardingLink, error) {
 	return getC().New(params)
 }
 
 // Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+// The returned URL expires 30 minutes after creation.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //
