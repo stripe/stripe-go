@@ -1,5 +1,5 @@
 ---
-title: ", [#1933](https://github.com/stripe/stripe-go/pull/1933) Remove rawrequests Post, Get, and Delete in favor of rawrequests.Client"
+title: "Remove rawrequests Post, Get, and Delete in favor of rawrequests.Client"
 pr_url: https://github.com/stripe/stripe-go/pull/1929
 released_in_version: 80.2.0
 ---
