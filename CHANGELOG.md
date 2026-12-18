@@ -615,7 +615,9 @@ This release changes the pinned API version to `2025-10-29.preview`.
 * [#2183](https://github.com/stripe/stripe-go/pull/2183) Fix URL serialization for array query parameters that affected V2 GET APIs <!-- .hark/changes/2025-10-20_prathmesh_fix-url-serializatio.change.md -->
 
 ## <a id="83-1-0-beta-2"></a>83.1.0-beta.2 - 2025-10-08
-* Contains bug fixes and improvements from [v83.0.1](https://github.com/stripe/stripe-go/blob/v83.0.1/CHANGELOG.md#8301---2025-10-08). <!-- .hark/changes/2025-10-08_unknown_contains-bug-fixes.change.md -->
+* Contains bug fixes and improvements from v83.0.1. <!-- .hark/changes/2025-10-08_unknown_contains-bug-fixes.change.md -->
+
+  See [v83.0.1](https://github.com/stripe/stripe-go/blob/v83.0.1/CHANGELOG.md#8301---2025-10-08).
 
 ## <a id="83-1-0-beta-1"></a>83.1.0-beta.1 - 2025-09-30
 This release changes the pinned API version to `2025-09-30.preview`.
