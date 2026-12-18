@@ -72,7 +72,7 @@ This release changes the pinned API version to `2026-10-28.endive`.
 * [#2457](https://github.com/stripe/stripe-go/pull/2457) Return an error for invalid empty V1 list pages <!-- .hark/changes/2026-09-30_zacchua_prevent-empty-v1-pagination.change.md -->
 * [#2465](https://github.com/stripe/stripe-go/pull/2465) Reject ASCII-whitespace-only webhook secrets <!-- .hark/changes/2026-10-02_zacchua_reject-blank-webhook-secrets.change.md -->
   - Reject webhook signing secrets made entirely of ASCII whitespace instead of using them as HMAC keys.
-* [#2468](https://github.com/stripe/stripe-go/pull/2468) Retry API error responses according to response headers and status codes ([#2466](https://github.com/stripe/stripe-go/issues/2466)) <!-- .hark/changes/2026-10-05_jar_retry-api-errors.change.md -->
+* [#2468](https://github.com/stripe/stripe-go/pull/2468) Retry API error responses according to response headers and status codes <!-- .hark/changes/2026-10-05_jar_retry-api-errors.change.md -->
 * [#2464](https://github.com/stripe/stripe-go/pull/2464) Add API v2 Search support <!-- .hark/changes/2026-10-08_jar_v2-search-support.change.md -->
 
   Adds `V2SearchList[T]` and support for auto pagination of search results.
@@ -549,8 +549,8 @@ Please review details for the breaking changes and alternatives in the [Stripe A
   ```diff
   -for c, err := range sc.V1Customers.List(ctx, nil) {
   +for c, err := range sc.V1Customers.List(ctx, nil).All(ctx) {
-  	// handle err
-  	// do something
+      // handle err
+      // do something
   }
   ```
   - For manual pagination use cases, you can access the API call's `error` by calling `list.Err()`, a page's data using `list.Data()`, and its metadata by calling `list.Meta()`.
@@ -572,7 +572,7 @@ Please review details for the breaking changes and alternatives in the [Stripe A
 * ⚠️ [#2320](https://github.com/stripe/stripe-go/pull/2320) Throw an error when using the wrong webhook parsing method <!-- .hark/changes/2026-03-24_xavdid_throw-error-using.change.md -->
 
 ### ⚠️ Breaking changes due to changes in the Stripe API
-* ⚠️ Generated changes from [#2333](https://github.com/stripe/stripe-go/pull/2333), [#2326](https://github.com/stripe/stripe-go/pull/2326), [#2323](https://github.com/stripe/stripe-go/pull/2323), [#2286](https://github.com/stripe/stripe-go/pull/2286) <!-- .hark/changes/2026-03-25_unknown_generated-changes-2333.change.md -->
+* ⚠️ Generated changes from #2333, #2326, #2323, #2286 <!-- .hark/changes/2026-03-25_unknown_generated-changes-2333.change.md -->
   * Add support for `UpiPayments` on `AccountCapabilitiesParams` and `AccountCapabilities`
   * Add support for `Upi` on `ChargePaymentMethodDetails`, `CheckoutSessionPaymentMethodOptionsParams`, `CheckoutSessionPaymentMethodOptions`, `ConfirmationTokenPaymentMethodDataParams`, `ConfirmationTokenPaymentMethodPreview`, `MandatePaymentMethodDetails`, `PaymentAttemptRecordPaymentMethodDetails`, `PaymentIntentConfirmPaymentMethodDataParams`, `PaymentIntentConfirmPaymentMethodOptionsParams`, `PaymentIntentPaymentMethodDataParams`, `PaymentIntentPaymentMethodOptionsParams`, `PaymentIntentPaymentMethodOptions`, `PaymentMethodConfigurationParams`, `PaymentMethodConfiguration`, `PaymentMethodParams`, `PaymentMethod`, `PaymentRecordPaymentMethodDetails`, `SetupAttemptPaymentMethodDetails`, `SetupIntentConfirmPaymentMethodDataParams`, `SetupIntentConfirmPaymentMethodOptionsParams`, `SetupIntentPaymentMethodDataParams`, `SetupIntentPaymentMethodOptionsParams`, and `SetupIntentPaymentMethodOptions`
   * Add support for new value `tempo` on enums `ChargePaymentMethodDetailsCrypto.Network`, `PaymentAttemptRecordPaymentMethodDetailsCrypto.Network`, and `PaymentRecordPaymentMethodDetailsCrypto.Network`
@@ -828,7 +828,7 @@ This release contains breaking changes (prefixed with ⚠️ below)
   - Read our new [language version support policy](https://docs.stripe.com/sdks/versioning?lang=go#stripe-sdk-language-version-support-policy)
      - ⚠️ In this release, we drop support for Go versions 1.18 and 1.19
      - Go 1.20 and 1.21 support is deprecated will be removed in the next scheduled major release (March 2026)
-* ⚠️ [#2119](https://github.com/stripe/stripe-go/pull/2119) , [#2115](https://github.com/stripe/stripe-go/pull/2115), [#2130](https://github.com/stripe/stripe-go/pull/2130), [#2140](https://github.com/stripe/stripe-go/pull/2140) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-17_xavdid_2115-2130-2140.change.md -->
+* ⚠️ [#2119](https://github.com/stripe/stripe-go/pull/2119) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-17_xavdid_2115-2130-2140.change.md -->
   * ⚠️ Remove support for `BalanceReport` and `PayoutReconciliationReport` on `AccountSessionComponentsParams` and `AccountSessionComponents`
   * ⚠️ Remove support for `Coupon` on `Discount`, `PromotionCodeParams`, and `PromotionCode`. Use `Discount.Source.Coupon`, `PromotionCodeParams.Promotion.Coupon` and `PromotionCode.Promotion.Coupon` instead.
   * ⚠️ Remove support for values `saturday` and `sunday` from enum `AccountSettingsPayoutsSchedule.WeeklyPayoutDays`
@@ -1283,7 +1283,7 @@ However, [a bug](https://github.com/stripe/stripe-go/pull/1940) in the `80.x.y` 
   - Update webhook event processing to accept events from any API version within the supported major release
 
 ## <a id="80-2-0"></a>80.2.0 - 2024-10-09
-* [#1929](https://github.com/stripe/stripe-go/pull/1929) , [#1933](https://github.com/stripe/stripe-go/pull/1933) Remove rawrequests Post, Get, and Delete in favor of rawrequests.Client <!-- .hark/changes/2024-10-08_jar_1933-remove-rawrequests.change.md -->
+* [#1929](https://github.com/stripe/stripe-go/pull/1929) Remove rawrequests Post, Get, and Delete in favor of rawrequests.Client <!-- .hark/changes/2024-10-08_jar_1933-remove-rawrequests.change.md -->
   * The individual `rawrequests` functions for Post, Get, and Delete methods are removed in favor of the client model which allows local configuration of backend and api key, which enables more flexible calls to new/preview/unsupported APIs.
 
 ## <a id="80-1-0"></a>80.1.0 - 2024-10-03
@@ -1892,7 +1892,6 @@ Release specs are identical.
 ## <a id="76-0-0"></a>76.0.0 - 2023-10-16
 This release changes the pinned API version to `2023-10-16`.
 
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-10-16) and carefully review the API changes before upgrading `stripe-go`. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
 * [#1753](https://github.com/stripe/stripe-go/pull/1753) Update generated code <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
   * Add support for `LegalGuardian` on `AccountPersonsRelationshipParams` and `TokenPersonRelationshipParams`
   * Add support for new values `invalid_address_highway_contract_box`, `invalid_address_private_mailbox`, `invalid_business_profile_name_denylisted`, `invalid_business_profile_name`, `invalid_company_name_denylisted`, `invalid_dob_age_over_maximum`, `invalid_product_description_length`, `invalid_product_description_url_match`, `invalid_statement_descriptor_business_mismatch`, `invalid_statement_descriptor_denylisted`, `invalid_statement_descriptor_length`, `invalid_statement_descriptor_prefix_denylisted`, `invalid_statement_descriptor_prefix_mismatch`, `invalid_tax_id_format`, `invalid_tax_id`, `invalid_url_denylisted`, `invalid_url_format`, `invalid_url_length`, `invalid_url_web_presence_detected`, `invalid_url_website_business_information_mismatch`, `invalid_url_website_empty`, `invalid_url_website_inaccessible_geoblocked`, `invalid_url_website_inaccessible_password_protected`, `invalid_url_website_inaccessible`, `invalid_url_website_incomplete_cancellation_policy`, `invalid_url_website_incomplete_customer_service_details`, `invalid_url_website_incomplete_legal_restrictions`, `invalid_url_website_incomplete_refund_policy`, `invalid_url_website_incomplete_return_policy`, `invalid_url_website_incomplete_terms_and_conditions`, `invalid_url_website_incomplete_under_construction`, `invalid_url_website_incomplete`, and `invalid_url_website_other` on enums `AccountFutureRequirementsErrorsCode`, `AccountRequirementsErrorsCode`, `BankAccountFutureRequirementsErrorsCode`, and `BankAccountRequirementsErrorsCode`
@@ -1997,10 +1996,10 @@ This release changes the pinned API version to `2023-08-16`.
     ```go
     params := &stripe.AccountParams{
               Params: stripe.Params{
-  	            Expand: []*string{stripe.String("business_profile")},
-  	            Metadata: map[string]string{
-  		            "order_id": "6735",
-  	            },
+                Expand: []*string{stripe.String("business_profile")},
+                Metadata: map[string]string{
+                  "order_id": "6735",
+                },
               },
     }
     ```
@@ -2051,8 +2050,6 @@ This release changes the pinned API version to `2023-08-16`.
   - ⚠️ Removed deprecated error code constant `ErrorCodeSepaUnsupportedAccount`, prefer `ErrorCodeSEPAUnsupportedAccount`.
   - ⚠️ Removed deprecated error code constant `ErrorCodeSkuInactive`, prefer `ErrorCodeSKUInactive`.
   - ⚠️ Removed deprecated error code constant `ErrorCodeinstantPayoutsLimitExceeded`, prefer `ErrorCodeInstantPayoutsLimitExceeded`.
-* More information is available in the [stripe-go v75 migration guide](https://github.com/stripe/stripe-go/wiki/Migration-guide-for-v75) <!-- .hark/changes/2023-08-16_unknown_more-information-available.change.md -->
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-08-16) and carefully review the API changes before upgrading `stripe-go`. <!-- .hark/changes/2023-08-16_unknown_please-read-api.change.md -->
 * ⚠️ [#1705](https://github.com/stripe/stripe-go/pull/1705) Update generated code <!-- .hark/changes/2023-08-16_stripe-openapi_update-generated-code.change.md -->
   * ⚠️Add support for new values `verification_directors_mismatch`, `verification_document_directors_mismatch`, `verification_extraneous_directors`, and `verification_missing_directors` on enums `AccountFutureRequirementsErrorsCode`, `AccountRequirementsErrorsCode`, `BankAccountFutureRequirementsErrorsCode`, and `BankAccountRequirementsErrorsCode`
   * Remove support for `AvailableOn` on `BalanceTransactionListParams`
@@ -2353,9 +2350,10 @@ Breaking changes that arose during code generation of the library that we postpo
 * [#1555](https://github.com/stripe/stripe-go/pull/1555) Removed `lineitem.Product` property that was released by mistake. <!-- .hark/changes/2022-10-12_anniel_removed-lineitem-product.change.md -->
 * [#1557](https://github.com/stripe/stripe-go/pull/1557) Removed deprecated `sku` resource <!-- .hark/changes/2022-10-17_anniel_removed-deprecated-sku.change.md -->
 * [#1566](https://github.com/stripe/stripe-go/pull/1566) Removed deprecated `EphemeralKey.AssociatedObjects` field. <!-- .hark/changes/2022-11-04_pakrym_removed-deprecated-ephemeralkey.change.md -->
-* Remove support for `TOSShownAndAccepted` on `CheckoutSessionPaymentMethodOptionsPaynowParams`. The property was mistakenly released and never worked ([#1571](https://github.com/stripe/stripe-go/pull/1571)). <!-- .hark/changes/2022-11-16_unknown_remove-support-tosshownanda.change.md -->
-* Removed `Charges` field on `PaymentIntent` and replace it with `LatestCharge`. (https://github.com/stripe/stripe-go/pull/1570) <!-- .hark/changes/2022-11-16_unknown_removed-charges-field.change.md -->
-* Removed deprecated `Amount`, `Currency`, `Description`, `Images`, `Name` properties from `CheckoutSessionLineItemParams` (https://github.com/stripe/stripe-go/pull/1570) <!-- .hark/changes/2022-11-16_unknown_removed-deprecated-amount.change.md -->
+* [#1571](https://github.com/stripe/stripe-go/pull/1571) Remove support for `TOSShownAndAccepted` on `CheckoutSessionPaymentMethodOptionsPaynowParams` <!-- .hark/changes/2022-11-16_unknown_remove-support-tosshownanda.change.md -->
+  - The property was mistakenly released and never worked.
+* [#1570](https://github.com/stripe/stripe-go/pull/1570) Removed `Charges` field on `PaymentIntent` and replace it with `LatestCharge`. <!-- .hark/changes/2022-11-16_unknown_removed-charges-field.change.md -->
+* [#1570](https://github.com/stripe/stripe-go/pull/1570) Removed deprecated `Amount`, `Currency`, `Description`, `Images`, `Name` properties from `CheckoutSessionLineItemParams` <!-- .hark/changes/2022-11-16_unknown_removed-deprecated-amount.change.md -->
 
 ## <a id="73-16-0"></a>73.16.0 - 2022-11-08
 * [#1568](https://github.com/stripe/stripe-go/pull/1568) API Updates <!-- .hark/changes/2022-11-07_pakrym_api-updates.change.md -->
@@ -2471,8 +2469,12 @@ This release includes breaking changes resulting from:
 
 "⚠️" symbol highlights breaking changes.
 
-* Cleaning up the SDK to remove deprecated/unused APIs and rename classes/methods/properties to sync with product APIs. Read more detailed description at https://github.com/stripe/stripe-go/wiki/Migration-guide-for-v73. <!-- .hark/changes/2022-08-02_unknown_cleaning-up-sdk.change.md -->
-* Moving to use the new API version "2022-08-01". To learn more about these changes to Stripe products, see https://docs.stripe.com/changelog/2022-08-01 <!-- .hark/changes/2022-08-02_unknown_moving-use-new.change.md -->
+* Cleaning up the SDK to remove deprecated/unused APIs and rename classes/methods/properties to sync with product APIs. <!-- .hark/changes/2022-08-02_unknown_cleaning-up-sdk.change.md -->
+
+  Read more detailed description at https://github.com/stripe/stripe-go/wiki/Migration-guide-for-v73.
+* Moving to use the new API version "2022-08-01". <!-- .hark/changes/2022-08-02_unknown_moving-use-new.change.md -->
+
+  To learn more about these changes to Stripe products, see https://docs.stripe.com/changelog/2022-08-01
 * [#1512](https://github.com/stripe/stripe-go/pull/1512) Next major release changes <!-- .hark/changes/2022-08-01_yejia_next-major-release.change.md -->
 * [#1513](https://github.com/stripe/stripe-go/pull/1513) API Updates <!-- .hark/changes/2022-08-02_pakrym_api-updates.change.md -->
 
@@ -2539,12 +2541,16 @@ This release includes breaking changes resulting from:
 * ⚠️ Update the Webhook `ConstructEvent,` `ConstructEventIgnoringTolerance` and `ConstructEventWithTolerance` functions to return an error when the webhook event's API version does not match the stripe-go library API version. <!-- .hark/changes/2022-08-02_unknown_update-webhook-constructeve.change.md -->
 
 ### Deprecated
-* The `SKU` resource has been deprecated. This will be replaced by https://stripe.com/docs/api/orders_v2. <!-- .hark/changes/2022-08-02_unknown_sku-resource-deprecated.change.md -->
+* The `SKU` resource has been deprecated. <!-- .hark/changes/2022-08-02_unknown_sku-resource-deprecated.change.md -->
+
+  This will be replaced by https://stripe.com/docs/api/orders_v2.
 
 ### ⚠️ Removed
 * ⚠️ Remove `AccountCapability` enum definition. This was not referenced in the library. <!-- .hark/changes/2022-08-02_unknown_remove-accountcapab-enum.change.md -->
 * ⚠️ Remove `AccountCompany.RegistrationNumber` (Note: `RegistrationNumber` is still available on `AccountCompanyParams`, but is not returned in the response) <!-- .hark/changes/2022-08-02_unknown_remove-accountcompa-registration.change.md -->
-* ⚠️ Remove `AccountParams.RequestedCapabilities` (use Capabilities instead: https://stripe.com/docs/connect/account-capabilities) <!-- .hark/changes/2022-08-02_unknown_remove-accountparam-requestedcap.change.md -->
+* ⚠️ Remove `AccountParams.RequestedCapabilities` (use Capabilities instead) <!-- .hark/changes/2022-08-02_unknown_remove-accountparam-requestedcap.change.md -->
+
+  See https://stripe.com/docs/connect/account-capabilities.
 * ⚠️ Remove `AccountRejectReason` (was only referenced in `account/client_test.go`, actual `AccountRejectParams.Reason` is `*string`) <!-- .hark/changes/2022-08-02_unknown_remove-accountrejec-only.change.md -->
 * ⚠️ Remove `AccountSettingsParams.Dashboard` and `AccountSettingsDashboardParams` (Note: `Dashboard` are still available on `AccountSettings`, but it's not available as parameters for any of the methods) <!-- .hark/changes/2022-08-02_unknown_remove-accountsetti-dashboard.change.md -->
 * ⚠️ Remove `BalanceTransactionStatus`. It was meant to be an enum, but none of the enum values were defined, so it was just an alias for string. <!-- .hark/changes/2022-08-02_unknown_remove-balancetrans-meant.change.md -->
@@ -2880,7 +2886,7 @@ This release includes breaking changes resulting from:
   * Add support for `ProrationDetails` on `InvoiceLine`
 
 ## <a id="72-90-0"></a>72.90.0 - 2022-03-01
-* [#1423](https://github.com/stripe/stripe-go/pull/1423) [#1424](https://github.com/stripe/stripe-go/pull/1424) API Updates <!-- .hark/changes/2022-03-01_richardm_1424-api-updates.change.md -->
+* [#1423](https://github.com/stripe/stripe-go/pull/1423) API Updates <!-- .hark/changes/2022-03-01_richardm_1424-api-updates.change.md -->
   * Add support for new resource `TestHelpers.TestClock`
   * Add support for `TestClock` on `CustomerParams`, `Customer`, `Invoice`, `InvoiceItem`, `QuoteParams`, `Quote`, `Subscription`, and `SubscriptionSchedule`
   * Add support for `PendingInvoiceItemsBehavior` on `InvoiceParams`
@@ -2975,7 +2981,7 @@ This release includes breaking changes resulting from:
   * Add support for `Metadata` on `BillingPortalConfiguration`
 
 ## <a id="72-78-0"></a>72.78.0 - 2021-12-09
-* [#1383](https://github.com/stripe/stripe-go/pull/1383) [#1379](https://github.com/stripe/stripe-go/pull/1379) [#1385](https://github.com/stripe/stripe-go/pull/1385) [#1386](https://github.com/stripe/stripe-go/pull/1386) Codegen-related updates <!-- .hark/changes/2021-11-30_yejia_1379-1385-1386.change.md -->
+* [#1383](https://github.com/stripe/stripe-go/pull/1383) Codegen-related updates <!-- .hark/changes/2021-11-30_yejia_1379-1385-1386.change.md -->
   * Add support for `CancellationReason` and `ReceivedAt` on `IssuingDisputeEvidenceServiceNotAsDescribed` and `IssuingDisputeEvidenceServiceNotAsDescribedParams`
   * Add support for `Created` on `IssuingDisputeListParams`
   * Add support for `Object` on `Plan`
@@ -3015,8 +3021,6 @@ This release includes breaking changes resulting from:
   * Add support for `ShippingRate` on `CheckoutSession`
 
 ## <a id="72-74-0"></a>72.74.0 - 2021-11-11
-* [#1373](https://github.com/stripe/stripe-go/pull/1373) [#1370](https://github.com/stripe/stripe-go/pull/1370) [#1369](https://github.com/stripe/stripe-go/pull/1369) Codegen-related updates <!-- .hark/changes/2021-11-11_yejia_1370-1369-codegen.change.md -->
-  - Add support for `disabled` on `CapabilityStatus`
 * [#1374](https://github.com/stripe/stripe-go/pull/1374) API Updates <!-- .hark/changes/2021-11-11_richardm_api-updates.change.md -->
   * Add support for `Expire` method on resource `Checkout.Session`
   * Add support for `Status` on `CheckoutSession`
@@ -3027,6 +3031,8 @@ This release includes breaking changes resulting from:
   - Add support for `challenge_only` option for `SetupIntentPaymentMethodOptionsCardRequestThreeDSecure`
   - Add support for `sepa_debit` on `SetupIntentPaymentMethodOptionsParams` and `SetupIntentPaymentMethodOptions`
   - Add support for `client_secret` on `SetupIntentParams`
+* [#1373](https://github.com/stripe/stripe-go/pull/1373) Codegen-related updates <!-- .hark/changes/2021-11-11_yejia_1370-1369-codegen.change.md -->
+  - Add support for `disabled` on `CapabilityStatus`
 
 ## <a id="72-73-1"></a>72.73.1 - 2021-11-04
 * [#1371](https://github.com/stripe/stripe-go/pull/1371) API Updates <!-- .hark/changes/2021-11-04_dcr_api-updates.change.md -->
@@ -3080,14 +3086,14 @@ This release includes breaking changes resulting from:
   * Add support for `ListPaymentMethods` method on resource `Customer`
 
 ## <a id="72-68-0"></a>72.68.0 - 2021-10-07
-* [#1350](https://github.com/stripe/stripe-go/pull/1350) [#1349](https://github.com/stripe/stripe-go/pull/1349) [#1347](https://github.com/stripe/stripe-go/pull/1347) [#1346](https://github.com/stripe/stripe-go/pull/1346) Codegen-related changes <!-- .hark/changes/2021-10-07_yejia_1349-1347-1346.change.md -->
-  * Add support for `Object` to `Token`
-  * Add support for `Object` on `Reversal`
 * [#1351](https://github.com/stripe/stripe-go/pull/1351) API Updates <!-- .hark/changes/2021-10-07_richardm_api-updates.change.md -->
   * Add support for `PhoneNumberCollection` on `CheckoutSessionParams` and `CheckoutSession`
   * Add support for `Phone` on `CheckoutSessionCustomerDetails`
   * Add support for new value `customer_id` on enum `RadarValueListItemType`
   * Add support for new value `bbpos_wisepos_e` on enum `TerminalReaderDeviceType`
+* [#1350](https://github.com/stripe/stripe-go/pull/1350) Codegen-related changes <!-- .hark/changes/2021-10-07_yejia_1349-1347-1346.change.md -->
+  - Add support for `Object` to `Token`
+  - Add support for `Object` on `Reversal`
 
 ## <a id="72-67-0"></a>72.67.0 - 2021-09-29
 * [#1345](https://github.com/stripe/stripe-go/pull/1345) API Updates <!-- .hark/changes/2021-09-29_dcr_api-updates.change.md -->
@@ -3173,7 +3179,7 @@ This release includes breaking changes resulting from:
 
 ## <a id="72-56-0"></a>72.56.0 - 2021-07-09
 * [#1309](https://github.com/stripe/stripe-go/pull/1309) Fix deserialization of Error on Sigma ScheduledQueryRun (warning: this might be a minor breaking change if you attempted to reference this broken field) <!-- .hark/changes/2021-07-08_richardm_fix-deserializat-error.change.md -->
-* [#1310](https://github.com/stripe/stripe-go/pull/1310) [#1283](https://github.com/stripe/stripe-go/pull/1283) API Updates <!-- .hark/changes/2021-07-09_richardm_1283-api-updates.change.md -->
+* [#1310](https://github.com/stripe/stripe-go/pull/1310) API Updates <!-- .hark/changes/2021-07-09_richardm_1283-api-updates.change.md -->
   * Add support for new resource `Quote`
   * Add support for `Quote` on `Invoice`
   * Add support for new value `quote_accept` on enum `InvoiceBillingReason`
@@ -3212,11 +3218,11 @@ This release includes breaking changes resulting from:
   * Add support for `TaxIDCollection` to `CheckoutSession` and `CheckoutSessionParams`.
 
 ## <a id="72-49-0"></a>72.49.0 - 2021-06-04
-* [#1287](https://github.com/stripe/stripe-go/pull/1287) [#1293](https://github.com/stripe/stripe-go/pull/1293) [#1290](https://github.com/stripe/stripe-go/pull/1290) codegen: 4 files <!-- .hark/changes/2021-06-04_richardm_1293-1290-codegen.change.md -->
-  * Add missing enum members to `BalanceTransactionType`, `BalanceTransactionSourceType`
-  * Add support for `FeeRefund` and `Topup` to `BalanceTransactionSource`
-  * Add support for `Object` on `BalanceTransaction` and `Transfer`
-  * Removed a redundant form-encoding conversion for `UpTo` in `PriceTierParams.AppendTo` method
+* [#1287](https://github.com/stripe/stripe-go/pull/1287) codegen: 4 files <!-- .hark/changes/2021-06-04_richardm_1293-1290-codegen.change.md -->
+  - Add missing enum members to `BalanceTransactionType`, `BalanceTransactionSourceType`
+  - Add support for `FeeRefund` and `Topup` to `BalanceTransactionSource`
+  - Add support for `Object` on `BalanceTransaction` and `Transfer`
+  - Removed a redundant form-encoding conversion for `UpTo` in `PriceTierParams.AppendTo` method
 * [#1292](https://github.com/stripe/stripe-go/pull/1292) API Updates <!-- .hark/changes/2021-06-04_richardm_api-updates.change.md -->
   * Add support for `Controller` to `Account`
 
@@ -3251,9 +3257,9 @@ This release includes breaking changes resulting from:
   * Add support for `single_member_llc` as an enum member of `AccountCompanyStructure`.
 
 ## <a id="72-43-0"></a>72.43.0 - 2021-04-19
-* [#1277](https://github.com/stripe/stripe-go/pull/1277) , [#1276](https://github.com/stripe/stripe-go/pull/1276) Codegen-related changes <!-- .hark/changes/2021-04-19_richardm_1276-codegen-related.change.md -->
-  * Add missing `Object` field to several structs.
-  * Set `path` in `usagerecordsummary.List` only once, not once per iteration.
+* [#1277](https://github.com/stripe/stripe-go/pull/1277) Codegen-related changes <!-- .hark/changes/2021-04-19_richardm_1276-codegen-related.change.md -->
+  - Add missing `Object` field to several structs.
+  - Set `path` in `usagerecordsummary.List` only once, not once per iteration.
 
 ## <a id="72-42-0"></a>72.42.0 - 2021-04-13
 * [#1275](https://github.com/stripe/stripe-go/pull/1275) Add support for ACSS debit payment method <!-- .hark/changes/2021-04-12_richardm_add-support-acss.change.md -->
@@ -3293,10 +3299,10 @@ This release includes breaking changes resulting from:
 
 ## <a id="72-38-0"></a>72.38.0 - 2021-03-16
 * [#1250](https://github.com/stripe/stripe-go/pull/1250) Support `SubscriptionTrialEndNow` on the Retrieve Upcoming Invoice API <!-- .hark/changes/2021-03-02_richardm_support-subscription-retrieve.change.md -->
-* [#1264](https://github.com/stripe/stripe-go/pull/1264) , [#1261](https://github.com/stripe/stripe-go/pull/1261) Codegen-related changes <!-- .hark/changes/2021-03-16_richardm_1261-codegen-related.change.md -->
-  * Introduce missing `Object` and `Deleted` properties to many structs
-  * Add two missing members to `CustomerBalanceTransactionType` enum
-  * Add `DomainName` to `ApplePayDomainListParams`
+* [#1264](https://github.com/stripe/stripe-go/pull/1264) Codegen-related changes <!-- .hark/changes/2021-03-16_richardm_1261-codegen-related.change.md -->
+  - Introduce missing `Object` and `Deleted` properties to many structs
+  - Add two missing members to `CustomerBalanceTransactionType` enum
+  - Add `DomainName` to `ApplePayDomainListParams`
 
 ## <a id="72-37-0"></a>72.37.0 - 2021-03-01
 * [#1257](https://github.com/stripe/stripe-go/pull/1257) Adds ErrorType idempotency_error <!-- .hark/changes/2021-03-02_brandur_adds-errortype-idempotencye.change.md -->
@@ -3901,7 +3907,7 @@ This release changes the pinned API version to `2019-10-17`.
 ## <a id="65-0-0"></a>65.0.0 - 2019-10-09
 This release changes the pinned API version to `2019-10-08`.
 
-* [#951](https://github.com/stripe/stripe-go/pull/951) Move to API version [`2019-10-08`](https://docs.stripe.com/changelog/2019-10-08) and other changes <!-- .hark/changes/2019-10-10_ob_move-api-version.change.md -->
+* [#951](https://github.com/stripe/stripe-go/pull/951) Move to API version `2019-10-08` and other changes <!-- .hark/changes/2019-10-10_ob_move-api-version.change.md -->
   * [#950](https://github.com/stripe/stripe-go/pull/950) Remove lossy "MarshalJSON" implementations
   * [#962](https://github.com/stripe/stripe-go/pull/962) Removed deprecated properties and most todos
     * Removed `GetBalanceTransaction` and `List` from the `balance` package. Prefer using `Get` and `List` in the `balancetransaction` package.
@@ -3916,12 +3922,16 @@ This release changes the pinned API version to `2019-10-08`.
   * [#960](https://github.com/stripe/stripe-go/pull/960) Remove `issuerfraudrecord` package. Prefer using `earlyfraudwarning`
   * [#968](https://github.com/stripe/stripe-go/pull/968) Rename `AccountOpener` to `Representative` and update to latest API version
 
+  See [`2019-10-08`](https://docs.stripe.com/changelog/2019-10-08).
+
 ## <a id="64-1-0"></a>64.1.0 - 2019-10-09
 * [#967](https://github.com/stripe/stripe-go/pull/967) Add `Get` method to `OrderReturn` <!-- .hark/changes/2019-10-09_richardm_add-get-method.change.md -->
 
 ## <a id="64-0-0"></a>64.0.0 - 2019-10-08
-* ~[#968](https://github.com/stripe/stripe-go/pull/968) Update to latest API version [`2019-10-08`](https://docs.stripe.com/changelog/2019-10-08)~ <!-- .hark/changes/2019-10-08_unknown_968-update-latest.change.md -->
+* ~#968 Update to latest API version `2019-10-08`~ <!-- .hark/changes/2019-10-08_unknown_968-update-latest.change.md -->
   * **Note:** This release is actually a no-op as we failed to merge the changes. Please use 65.0.0 instead.
+
+  See [`2019-10-08`](https://docs.stripe.com/changelog/2019-10-08).
 
 ## <a id="63-5-0"></a>63.5.0 - 2019-10-03
 * [#966](https://github.com/stripe/stripe-go/pull/966) Add the `Account` field to `BankAccount` <!-- .hark/changes/2019-10-03_remi_add-account-field.change.md -->
@@ -3952,7 +3962,9 @@ This release changes the pinned API version to `2019-10-08`.
 ## <a id="63-0-0"></a>63.0.0 - 2019-09-10
 This release changes the pinned API version to `2019-09-09`.
 
-* [#947](https://github.com/stripe/stripe-go/pull/947) Bump API version to [`2019-09-09`](https://docs.stripe.com/changelog/2019-09-09) <!-- .hark/changes/2019-09-10_ob_bump-api-version.change.md -->
+* [#947](https://github.com/stripe/stripe-go/pull/947) Bump API version to `2019-09-09` <!-- .hark/changes/2019-09-10_ob_bump-api-version.change.md -->
+
+  See [`2019-09-09`](https://docs.stripe.com/changelog/2019-09-09).
 
 ## <a id="62-10-0"></a>62.10.0 - 2019-09-09
 * [#945](https://github.com/stripe/stripe-go/pull/945) Changes to `Account` and `Person` to represent identity verification state <!-- .hark/changes/2019-09-09_ob_changes-account-person.change.md -->
@@ -4007,7 +4019,7 @@ This release changes the pinned API version to `2019-09-09`.
 This release changes the pinned API version to `2019-08-14`.
 
 * [#914](https://github.com/stripe/stripe-go/pull/914) Update webhook handler example to use `http.MaxBytesReader` <!-- .hark/changes/2019-08-12_brandur_update-webhook-handler.change.md -->
-* [#915](https://github.com/stripe/stripe-go/pull/915) Move to API version [`2019-08-14`](https://docs.stripe.com/changelog/2019-08-14) and other changes <!-- .hark/changes/2019-08-15_ob_move-api-version.change.md -->
+* [#915](https://github.com/stripe/stripe-go/pull/915) Move to API version `2019-08-14` and other changes <!-- .hark/changes/2019-08-15_ob_move-api-version.change.md -->
   * Pin to API version `2019-08-14`
   * Rename `AccountCapabilityPlatformPayments` to `AccountCapabilityTransfers`
   * Add `Executive` in `PersonRelationship`
@@ -4015,6 +4027,8 @@ This release changes the pinned API version to `2019-08-14`.
   * Make `OffSession` only support booleans on `PaymentIntent`
   * Remove `PaymentIntentLastPaymentError` and use `Error` instead
   * Move `DeclineCode` on `Error` to the `DeclineCode` type instead of `string`
+
+  See [`2019-08-14`](https://docs.stripe.com/changelog/2019-08-14).
 
 ## <a id="61-27-0"></a>61.27.0 - 2019-08-09
 * [#913](https://github.com/stripe/stripe-go/pull/913) Remove `SubscriptionScheduleRevision` <!-- .hark/changes/2019-08-09_ob_remove-subscription.change.md -->
@@ -4633,7 +4647,9 @@ This release changes the pinned API version to `2018-07-27`.
 * [#569](https://github.com/stripe/stripe-go/pull/569) Fix unmarshaling of expanded transaction sources in balance transactions <!-- .hark/changes/2018-06-06_brandur_fix-unmarshaling-expanded.change.md -->
 
 ## <a id="32-0-0"></a>32.0.0 - 2018-06-06
-* [#544](https://github.com/stripe/stripe-go/pull/544) **MAJOR** changes that make all fields on parameter structs pointers, and rename many fields on parameter and response structs to be consistent with naming in the REST API; we've written [a migration guide with complete details](https://github.com/stripe/stripe-go/blob/master/v32_migration_guide.md) to help with the upgrade <!-- .hark/changes/2018-06-06_brandur_major-changes-make.change.md -->
+* ⚠️ [#544](https://github.com/stripe/stripe-go/pull/544) Rename all properties in the library to match the API reference <!-- .hark/changes/2018-06-06_brandur_major-changes-make.change.md -->
+
+  See [the migration guide with complete details](https://github.com/stripe/stripe-go/blob/master/v32_migration_guide.md).
 
 ## <a id="31-0-0"></a>31.0.0 - 2018-06-06
 * [#566](https://github.com/stripe/stripe-go/pull/566) Support `DisputeParams` in `dispute.Close` <!-- .hark/changes/2018-06-06_brandur_support-disputeparam-dispute.change.md -->
@@ -4878,7 +4894,9 @@ This release changes the pinned API version to `2017-05-25`.
 
 ## <a id="20-0-0"></a>20.0.0 - 2017-04-06
 * Add support for payouts and recipient transfers <!-- .hark/changes/2017-04-06_unknown_add-support-payouts.change.md -->
-* Bump API version to 2017-04-06: https://docs.stripe.com/changelog/2017-04-06 <!-- .hark/changes/2017-04-06_unknown_bump-api-version.change.md -->
+* Bump API version to 2017-04-06 <!-- .hark/changes/2017-04-06_unknown_bump-api-version.change.md -->
+
+  See https://docs.stripe.com/changelog/2017-04-06.
 * Change the transfer resource to support its new format <!-- .hark/changes/2017-04-06_unknown_change-transfer-resource.change.md -->
 * Deprecate recipient creation <!-- .hark/changes/2017-04-06_unknown_deprecate-recipient-creation.change.md -->
 * Disputes under charges are now expandable and collapsed by default <!-- .hark/changes/2017-04-06_unknown_disputes-under-charges.change.md -->

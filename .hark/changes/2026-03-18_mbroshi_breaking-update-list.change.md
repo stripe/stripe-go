@@ -10,8 +10,8 @@ released_in_version: 85.0.0
 ```diff
 -for c, err := range sc.V1Customers.List(ctx, nil) {
 +for c, err := range sc.V1Customers.List(ctx, nil).All(ctx) {
-	// handle err
-	// do something
+    // handle err
+    // do something
 }
 ```
 - For manual pagination use cases, you can access the API call's `error` by calling `list.Err()`, a page's data using `list.Data()`, and its metadata by calling `list.Meta()`.
