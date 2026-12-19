@@ -108,6 +108,9 @@ type TestHelpersTestClockStatusDetails struct {
 // A test clock enables deterministic control over objects in a sandbox. With a test clock, you can create
 // objects at a frozen time in the past or future, and advance to a specific future time to observe webhooks and state changes. After the clock advances,
 // you can either validate the current state of your scenario (and test your assumptions), change the current state of your scenario (and test more complex scenarios), or keep advancing forward in time.
+//
+// By default, you can attach up to three customers to each test clock. If you need more customers than
+// your [test clock limit](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage#restrictions) allows, use multiple test clocks.
 type TestHelpersTestClock struct {
 	APIResource
 	// Time at which the object was created. Measured in seconds since the Unix epoch.

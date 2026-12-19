@@ -40,7 +40,7 @@ type V2CoreAccountsPersonTokenAdditionalNameParams struct {
 	Surname *string `form:"surname" json:"surname,omitempty"`
 }
 
-// Details on the Person's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+// Details on the Person's acceptance of the [Stripe Services Agreement](https://docs.stripe.com/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
 type V2CoreAccountsPersonTokenAdditionalTermsOfServiceAccountParams struct {
 	// The boolean value indicating if the terms of service have been accepted.
 	ShownAndAccepted *bool `form:"shown_and_accepted" json:"shown_and_accepted,omitempty"`
@@ -48,7 +48,7 @@ type V2CoreAccountsPersonTokenAdditionalTermsOfServiceAccountParams struct {
 
 // Attestations of accepted terms of service agreements.
 type V2CoreAccountsPersonTokenAdditionalTermsOfServiceParams struct {
-	// Details on the Person's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+	// Details on the Person's acceptance of the [Stripe Services Agreement](https://docs.stripe.com/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
 	Account *V2CoreAccountsPersonTokenAdditionalTermsOfServiceAccountParams `form:"account" json:"account,omitempty"`
 }
 
@@ -222,6 +222,14 @@ type V2CoreAccountsPersonTokenScriptAddressesParams struct {
 	Kanji *V2CoreAccountsPersonTokenScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountsPersonTokenScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountsPersonTokenScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -240,6 +248,8 @@ type V2CoreAccountsPersonTokenScriptNamesKanjiParams struct {
 
 // The script names (e.g. non-Latin characters) associated with the person.
 type V2CoreAccountsPersonTokenScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountsPersonTokenScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountsPersonTokenScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.
@@ -332,7 +342,7 @@ type V2CoreAccountsPersonTokenCreateAdditionalNameParams struct {
 	Surname *string `form:"surname" json:"surname,omitempty"`
 }
 
-// Details on the Person's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+// Details on the Person's acceptance of the [Stripe Services Agreement](https://docs.stripe.com/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
 type V2CoreAccountsPersonTokenCreateAdditionalTermsOfServiceAccountParams struct {
 	// The boolean value indicating if the terms of service have been accepted.
 	ShownAndAccepted *bool `form:"shown_and_accepted" json:"shown_and_accepted,omitempty"`
@@ -340,7 +350,7 @@ type V2CoreAccountsPersonTokenCreateAdditionalTermsOfServiceAccountParams struct
 
 // Attestations of accepted terms of service agreements.
 type V2CoreAccountsPersonTokenCreateAdditionalTermsOfServiceParams struct {
-	// Details on the Person's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+	// Details on the Person's acceptance of the [Stripe Services Agreement](https://docs.stripe.com/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
 	Account *V2CoreAccountsPersonTokenCreateAdditionalTermsOfServiceAccountParams `form:"account" json:"account,omitempty"`
 }
 
@@ -514,6 +524,14 @@ type V2CoreAccountsPersonTokenCreateScriptAddressesParams struct {
 	Kanji *V2CoreAccountsPersonTokenCreateScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountsPersonTokenCreateScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountsPersonTokenCreateScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -532,6 +550,8 @@ type V2CoreAccountsPersonTokenCreateScriptNamesKanjiParams struct {
 
 // The script names (e.g. non-Latin characters) associated with the person.
 type V2CoreAccountsPersonTokenCreateScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountsPersonTokenCreateScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountsPersonTokenCreateScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.

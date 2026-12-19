@@ -48,7 +48,7 @@ const (
 type V2MoneyManagementInboundTransferFromPaymentMethod struct {
 	// The type of PaymentMethod used to create the InboundTransfer. Clients should tolerate future values.
 	Type string `json:"type"`
-	// The destination US bank account identifier. eg "usba_***".
+	// The ID of the US bank account credential debited for this InboundTransfer, for example `usba_...`.
 	USBankAccount string `json:"us_bank_account,omitempty"`
 }
 
