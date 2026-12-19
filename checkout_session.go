@@ -2146,6 +2146,9 @@ func (p *CheckoutSessionInvoiceCreationInvoiceDataParams) AddMetadata(key string
 }
 
 // Generate a post-purchase Invoice for one-time payments.
+//
+// You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+// For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
 type CheckoutSessionInvoiceCreationParams struct {
 	// Set to `true` to enable invoice creation.
 	Enabled *bool `form:"enabled" json:"enabled,omitempty"`
@@ -3905,6 +3908,9 @@ type CheckoutSessionParams struct {
 	// The integration identifier for this Checkout Session. Multiple Checkout Sessions can have the same integration identifier.
 	IntegrationIdentifier *string `form:"integration_identifier" json:"integration_identifier,omitempty"`
 	// Generate a post-purchase Invoice for one-time payments.
+	//
+	// You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+	// For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
 	InvoiceCreation *CheckoutSessionInvoiceCreationParams `form:"invoice_creation" json:"invoice_creation,omitempty"`
 	// A list of items the customer is purchasing. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices). The parameter is required for `payment` and `subscription` mode.
 	//
@@ -4446,6 +4452,9 @@ func (p *CheckoutSessionCreateInvoiceCreationInvoiceDataParams) AddMetadata(key 
 }
 
 // Generate a post-purchase Invoice for one-time payments.
+//
+// You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+// For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
 type CheckoutSessionCreateInvoiceCreationParams struct {
 	// Set to `true` to enable invoice creation.
 	Enabled *bool `form:"enabled" json:"enabled"`
@@ -6151,6 +6160,9 @@ type CheckoutSessionCreateParams struct {
 	// The integration identifier for this Checkout Session. Multiple Checkout Sessions can have the same integration identifier.
 	IntegrationIdentifier *string `form:"integration_identifier" json:"integration_identifier,omitempty"`
 	// Generate a post-purchase Invoice for one-time payments.
+	//
+	// You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+	// For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
 	InvoiceCreation *CheckoutSessionCreateInvoiceCreationParams `form:"invoice_creation" json:"invoice_creation,omitempty"`
 	// A list of items the customer is purchasing. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices). The parameter is required for `payment` and `subscription` mode.
 	//

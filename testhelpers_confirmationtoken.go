@@ -495,7 +495,7 @@ type TestHelpersConfirmationTokenPaymentMethodDataParams struct {
 	// If this is a TWINT PaymentMethod, this hash contains details about the TWINT payment method.
 	TWINT *TestHelpersConfirmationTokenPaymentMethodDataTWINTParams `form:"twint" json:"twint,omitempty"`
 	// The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.
-	Type *string `form:"type" json:"type"`
+	Type *string `form:"type" json:"type,omitempty"`
 	// If this is a `upi` PaymentMethod, this hash contains details about the UPI payment method.
 	Upi *TestHelpersConfirmationTokenPaymentMethodDataUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
@@ -1088,7 +1088,7 @@ type TestHelpersConfirmationTokenCreatePaymentMethodDataParams struct {
 	// If this is a TWINT PaymentMethod, this hash contains details about the TWINT payment method.
 	TWINT *TestHelpersConfirmationTokenCreatePaymentMethodDataTWINTParams `form:"twint" json:"twint,omitempty"`
 	// The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.
-	Type *string `form:"type" json:"type"`
+	Type *string `form:"type" json:"type,omitempty"`
 	// If this is a `upi` PaymentMethod, this hash contains details about the UPI payment method.
 	Upi *TestHelpersConfirmationTokenCreatePaymentMethodDataUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.

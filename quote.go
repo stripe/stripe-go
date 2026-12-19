@@ -628,7 +628,7 @@ type QuoteLineActionAddItemParams struct {
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// The ID of the price object.
-	Price *string `form:"price" json:"price"`
+	Price *string `form:"price" json:"price,omitempty"`
 	// Quantity for this item.
 	Quantity *int64 `form:"quantity" json:"quantity,omitempty"`
 	// The tax rates that apply to this subscription item. When set, the `default_tax_rates` on the subscription do not apply to this `subscription_item`.
@@ -719,7 +719,7 @@ type QuoteLineActionSetItemParams struct {
 	// If an item with the `price` already exists, passing this will override the `metadata` on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// The ID of the price object.
-	Price *string `form:"price" json:"price"`
+	Price *string `form:"price" json:"price,omitempty"`
 	// If an item with the `price` already exists, passing this will override the quantity on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `quantity`.
 	Quantity *int64 `form:"quantity" json:"quantity,omitempty"`
 	// If an item with the `price` already exists, passing this will override the `tax_rates` array on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `tax_rates`.
@@ -1636,7 +1636,7 @@ type QuoteCreateLineActionAddItemParams struct {
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// The ID of the price object.
-	Price *string `form:"price" json:"price"`
+	Price *string `form:"price" json:"price,omitempty"`
 	// Quantity for this item.
 	Quantity *int64 `form:"quantity" json:"quantity,omitempty"`
 	// The tax rates that apply to this subscription item. When set, the `default_tax_rates` on the subscription do not apply to this `subscription_item`.
@@ -1727,7 +1727,7 @@ type QuoteCreateLineActionSetItemParams struct {
 	// If an item with the `price` already exists, passing this will override the `metadata` on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// The ID of the price object.
-	Price *string `form:"price" json:"price"`
+	Price *string `form:"price" json:"price,omitempty"`
 	// If an item with the `price` already exists, passing this will override the quantity on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `quantity`.
 	Quantity *int64 `form:"quantity" json:"quantity,omitempty"`
 	// If an item with the `price` already exists, passing this will override the `tax_rates` array on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `tax_rates`.
@@ -2483,7 +2483,7 @@ type QuoteUpdateLineActionAddItemParams struct {
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// The ID of the price object.
-	Price *string `form:"price" json:"price"`
+	Price *string `form:"price" json:"price,omitempty"`
 	// Quantity for this item.
 	Quantity *int64 `form:"quantity" json:"quantity,omitempty"`
 	// The tax rates that apply to this subscription item. When set, the `default_tax_rates` on the subscription do not apply to this `subscription_item`.
@@ -2574,7 +2574,7 @@ type QuoteUpdateLineActionSetItemParams struct {
 	// If an item with the `price` already exists, passing this will override the `metadata` on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `metadata`.
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// The ID of the price object.
-	Price *string `form:"price" json:"price"`
+	Price *string `form:"price" json:"price,omitempty"`
 	// If an item with the `price` already exists, passing this will override the quantity on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `quantity`.
 	Quantity *int64 `form:"quantity" json:"quantity,omitempty"`
 	// If an item with the `price` already exists, passing this will override the `tax_rates` array on the subscription item that matches that price. Otherwise, the `items` array is cleared and a single new item is added with the supplied `tax_rates`.

@@ -53,6 +53,7 @@ type V2CoreEventDestinationParams struct {
 	// Whether to deliver as snapshot or thin events.
 	EventPayload *string `form:"event_payload" json:"event_payload,omitempty"`
 	// The account or organization scopes that can supply events. Use this with `enabled_events` to define the subscription.
+	// When `event_payload` is `snapshot`, you can specify only one scope in `events_from`.
 	// `@self`: Receive events from the account that owns the event destination.
 	// `@accounts`: Receive events emitted from other accounts you manage, including your v1 and v2 accounts.
 	// `@organization_members`: Receive events from accounts directly linked to the organization.
@@ -138,6 +139,7 @@ type V2CoreEventDestinationCreateParams struct {
 	// Whether to deliver as snapshot or thin events.
 	EventPayload *string `form:"event_payload" json:"event_payload"`
 	// The account or organization scopes that can supply events. Use this with `enabled_events` to define the subscription.
+	// When `event_payload` is `snapshot`, you can specify only one scope in `events_from`.
 	// `@self`: Receive events from the account that owns the event destination.
 	// `@accounts`: Receive events emitted from other accounts you manage, including your v1 and v2 accounts.
 	// `@organization_members`: Receive events from accounts directly linked to the organization.

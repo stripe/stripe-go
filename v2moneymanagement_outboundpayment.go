@@ -79,6 +79,7 @@ type V2MoneyManagementOutboundPaymentStatusDetailsReturnedReason string
 
 // List of values that V2MoneyManagementOutboundPaymentStatusDetailsReturnedReason can take
 const (
+	V2MoneyManagementOutboundPaymentStatusDetailsReturnedReasonPayoutMethodAccountTypeIncorrect   V2MoneyManagementOutboundPaymentStatusDetailsReturnedReason = "payout_method_account_type_incorrect"
 	V2MoneyManagementOutboundPaymentStatusDetailsReturnedReasonPayoutMethodCanceledByCustomer     V2MoneyManagementOutboundPaymentStatusDetailsReturnedReason = "payout_method_canceled_by_customer"
 	V2MoneyManagementOutboundPaymentStatusDetailsReturnedReasonPayoutMethodClosed                 V2MoneyManagementOutboundPaymentStatusDetailsReturnedReason = "payout_method_closed"
 	V2MoneyManagementOutboundPaymentStatusDetailsReturnedReasonPayoutMethodCurrencyUnsupported    V2MoneyManagementOutboundPaymentStatusDetailsReturnedReason = "payout_method_currency_unsupported"
@@ -318,7 +319,7 @@ type V2MoneyManagementOutboundPayment struct {
 	DeliveryOptions *V2MoneyManagementOutboundPaymentDeliveryOptions `json:"delivery_options,omitempty"`
 	// An arbitrary string attached to the OutboundPayment. Often useful for displaying to users.
 	Description string `json:"description,omitempty"`
-	// The date when funds are expected to arrive in the payout method. This field is not set if the payout method is in a `failed`, `canceled`, or `returned` state.
+	// The date when funds are expected to arrive in the payout method. This field is not set if the OutboundPayment is in a `failed` or `returned` state.
 	// Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
 	ExpectedArrivalDate time.Time `json:"expected_arrival_date,omitempty"`
 	// The FinancialAccount that funds were pulled from.

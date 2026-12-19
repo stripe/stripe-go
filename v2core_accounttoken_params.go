@@ -38,7 +38,7 @@ type V2CoreAccountTokenIdentityAttestationsRepresentativeDeclarationParams struc
 	Attested *bool `form:"attested" json:"attested,omitempty"`
 }
 
-// Details on the Account's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+// Details on the Account's acceptance of the [Stripe Services Agreement](https://docs.stripe.com/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
 type V2CoreAccountTokenIdentityAttestationsTermsOfServiceAccountParams struct {
 	// The boolean value indicating if the terms of service have been accepted.
 	ShownAndAccepted *bool `form:"shown_and_accepted" json:"shown_and_accepted,omitempty"`
@@ -52,7 +52,7 @@ type V2CoreAccountTokenIdentityAttestationsTermsOfServiceMoneyManagerParams stru
 
 // Attestations of accepted terms of service agreements.
 type V2CoreAccountTokenIdentityAttestationsTermsOfServiceParams struct {
-	// Details on the Account's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+	// Details on the Account's acceptance of the [Stripe Services Agreement](https://docs.stripe.com/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
 	Account *V2CoreAccountTokenIdentityAttestationsTermsOfServiceAccountParams `form:"account" json:"account,omitempty"`
 	// Details on the Account's acceptance of Treasury-specific terms of service; IP, date, and User Agent are expanded by Stripe.
 	MoneyManager *V2CoreAccountTokenIdentityAttestationsTermsOfServiceMoneyManagerParams `form:"money_manager" json:"money_manager,omitempty"`
@@ -112,7 +112,7 @@ type V2CoreAccountTokenIdentityBusinessDetailsAddressParams struct {
 
 // The business gross annual revenue for its preceding fiscal year.
 type V2CoreAccountTokenIdentityBusinessDetailsAnnualRevenueParams struct {
-	// A non-negative integer representing the amount in the smallest currency unit.
+	// The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
 	Amount *Amount `form:"amount" json:"amount,omitempty"`
 	// The close-out date of the preceding fiscal year in ISO 8601 format. E.g. 2023-12-31 for the 31st of December, 2023.
 	FiscalYearEnd *string `form:"fiscal_year_end" json:"fiscal_year_end,omitempty"`
@@ -204,7 +204,7 @@ type V2CoreAccountTokenIdentityBusinessDetailsDocumentsProofOfRegistrationSigner
 	Person *string `form:"person" json:"person"`
 }
 
-// One or more documents that demonstrate proof of ultimate beneficial ownership.
+// One or more documents showing the company's proof of registration with the national business registry.
 type V2CoreAccountTokenIdentityBusinessDetailsDocumentsProofOfRegistrationParams struct {
 	// One or more document IDs returned by a [file upload](https://docs.stripe.com/api/files/create) with a purpose value of `account_requirement`.
 	Files []*string `form:"files" json:"files"`
@@ -230,7 +230,7 @@ type V2CoreAccountTokenIdentityBusinessDetailsDocumentsProofOfUltimateBeneficial
 	Type *string `form:"type" json:"type"`
 }
 
-// A document verifying the business.
+// Documents that may be submitted to satisfy various informational requests.
 type V2CoreAccountTokenIdentityBusinessDetailsDocumentsParams struct {
 	// One or more documents that support the bank account ownership verification requirement. Must be a document associated with the account's primary active bank account that displays the last 4 digits of the account number, either a statement or a check.
 	BankAccountOwnershipVerification *V2CoreAccountTokenIdentityBusinessDetailsDocumentsBankAccountOwnershipVerificationParams `form:"bank_account_ownership_verification" json:"bank_account_ownership_verification,omitempty"`
@@ -250,7 +250,7 @@ type V2CoreAccountTokenIdentityBusinessDetailsDocumentsParams struct {
 	ProofOfAddress *V2CoreAccountTokenIdentityBusinessDetailsDocumentsProofOfAddressParams `form:"proof_of_address" json:"proof_of_address,omitempty"`
 	// One or more documents that demonstrate proof of business presence.
 	ProofOfBusinessPresence *V2CoreAccountTokenIdentityBusinessDetailsDocumentsProofOfBusinessPresenceParams `form:"proof_of_business_presence" json:"proof_of_business_presence,omitempty"`
-	// One or more documents that demonstrate proof of ultimate beneficial ownership.
+	// One or more documents showing the company's proof of registration with the national business registry.
 	ProofOfRegistration *V2CoreAccountTokenIdentityBusinessDetailsDocumentsProofOfRegistrationParams `form:"proof_of_registration" json:"proof_of_registration,omitempty"`
 	// One or more documents that demonstrate proof of ultimate beneficial ownership.
 	ProofOfUltimateBeneficialOwnership *V2CoreAccountTokenIdentityBusinessDetailsDocumentsProofOfUltimateBeneficialOwnershipParams `form:"proof_of_ultimate_beneficial_ownership" json:"proof_of_ultimate_beneficial_ownership,omitempty"`
@@ -268,7 +268,7 @@ type V2CoreAccountTokenIdentityBusinessDetailsIDNumberParams struct {
 
 // An estimate of the monthly revenue of the business.
 type V2CoreAccountTokenIdentityBusinessDetailsMonthlyEstimatedRevenueParams struct {
-	// A non-negative integer representing the amount in the smallest currency unit.
+	// The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
 	Amount *Amount `form:"amount" json:"amount,omitempty"`
 }
 
@@ -326,6 +326,12 @@ type V2CoreAccountTokenIdentityBusinessDetailsScriptAddressesParams struct {
 	Kanji *V2CoreAccountTokenIdentityBusinessDetailsScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Chinese name. The registered name can't exceed 32 characters.
+type V2CoreAccountTokenIdentityBusinessDetailsScriptNamesChineseParams struct {
+	// Registered name of the business.
+	RegisteredName *string `form:"registered_name" json:"registered_name,omitempty"`
+}
+
 // Kana name.
 type V2CoreAccountTokenIdentityBusinessDetailsScriptNamesKanaParams struct {
 	// Registered name of the business.
@@ -340,6 +346,8 @@ type V2CoreAccountTokenIdentityBusinessDetailsScriptNamesKanjiParams struct {
 
 // The business legal name in non latin script.
 type V2CoreAccountTokenIdentityBusinessDetailsScriptNamesParams struct {
+	// Chinese name. The registered name can't exceed 32 characters.
+	Chinese *V2CoreAccountTokenIdentityBusinessDetailsScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Kana name.
 	Kana *V2CoreAccountTokenIdentityBusinessDetailsScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Kanji name.
@@ -354,7 +362,7 @@ type V2CoreAccountTokenIdentityBusinessDetailsParams struct {
 	Address *V2CoreAccountTokenIdentityBusinessDetailsAddressParams `form:"address" json:"address,omitempty"`
 	// The business gross annual revenue for its preceding fiscal year.
 	AnnualRevenue *V2CoreAccountTokenIdentityBusinessDetailsAnnualRevenueParams `form:"annual_revenue" json:"annual_revenue,omitempty"`
-	// A document verifying the business.
+	// Documents that may be submitted to satisfy various informational requests.
 	Documents *V2CoreAccountTokenIdentityBusinessDetailsDocumentsParams `form:"documents" json:"documents,omitempty"`
 	// Estimated maximum number of workers currently engaged by the business (including employees, contractors, and vendors).
 	EstimatedWorkerCount *int64 `form:"estimated_worker_count" json:"estimated_worker_count,omitempty"`
@@ -572,6 +580,14 @@ type V2CoreAccountTokenIdentityIndividualScriptAddressesParams struct {
 	Kanji *V2CoreAccountTokenIdentityIndividualScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountTokenIdentityIndividualScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountTokenIdentityIndividualScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -590,6 +606,8 @@ type V2CoreAccountTokenIdentityIndividualScriptNamesKanjiParams struct {
 
 // The individuals primary name in non latin script.
 type V2CoreAccountTokenIdentityIndividualScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountTokenIdentityIndividualScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountTokenIdentityIndividualScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.
@@ -608,7 +626,7 @@ type V2CoreAccountTokenIdentityIndividualParams struct {
 	DateOfBirth *V2CoreAccountTokenIdentityIndividualDateOfBirthParams `form:"date_of_birth" json:"date_of_birth,omitempty"`
 	// Documents that may be submitted to satisfy various informational requests.
 	Documents *V2CoreAccountTokenIdentityIndividualDocumentsParams `form:"documents" json:"documents,omitempty"`
-	// The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+	// The individual's email address. Use `contact_email` as the primary contact email for this Account.
 	Email *string `form:"email" json:"email,omitempty"`
 	// The individual's first name.
 	GivenName *string `form:"given_name" json:"given_name,omitempty"`
@@ -705,7 +723,7 @@ type V2CoreAccountTokenCreateIdentityAttestationsRepresentativeDeclarationParams
 	Attested *bool `form:"attested" json:"attested,omitempty"`
 }
 
-// Details on the Account's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+// Details on the Account's acceptance of the [Stripe Services Agreement](https://docs.stripe.com/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
 type V2CoreAccountTokenCreateIdentityAttestationsTermsOfServiceAccountParams struct {
 	// The boolean value indicating if the terms of service have been accepted.
 	ShownAndAccepted *bool `form:"shown_and_accepted" json:"shown_and_accepted,omitempty"`
@@ -719,7 +737,7 @@ type V2CoreAccountTokenCreateIdentityAttestationsTermsOfServiceMoneyManagerParam
 
 // Attestations of accepted terms of service agreements.
 type V2CoreAccountTokenCreateIdentityAttestationsTermsOfServiceParams struct {
-	// Details on the Account's acceptance of the [Stripe Services Agreement]; IP, date, and User Agent are expanded by Stripe.
+	// Details on the Account's acceptance of the [Stripe Services Agreement](https://docs.stripe.com/connect/updating-service-agreements#tos-acceptance); IP, date, and User Agent are expanded by Stripe.
 	Account *V2CoreAccountTokenCreateIdentityAttestationsTermsOfServiceAccountParams `form:"account" json:"account,omitempty"`
 	// Details on the Account's acceptance of Treasury-specific terms of service; IP, date, and User Agent are expanded by Stripe.
 	MoneyManager *V2CoreAccountTokenCreateIdentityAttestationsTermsOfServiceMoneyManagerParams `form:"money_manager" json:"money_manager,omitempty"`
@@ -779,7 +797,7 @@ type V2CoreAccountTokenCreateIdentityBusinessDetailsAddressParams struct {
 
 // The business gross annual revenue for its preceding fiscal year.
 type V2CoreAccountTokenCreateIdentityBusinessDetailsAnnualRevenueParams struct {
-	// A non-negative integer representing the amount in the smallest currency unit.
+	// The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
 	Amount *Amount `form:"amount" json:"amount,omitempty"`
 	// The close-out date of the preceding fiscal year in ISO 8601 format. E.g. 2023-12-31 for the 31st of December, 2023.
 	FiscalYearEnd *string `form:"fiscal_year_end" json:"fiscal_year_end,omitempty"`
@@ -871,7 +889,7 @@ type V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsProofOfRegistration
 	Person *string `form:"person" json:"person"`
 }
 
-// One or more documents that demonstrate proof of ultimate beneficial ownership.
+// One or more documents showing the company's proof of registration with the national business registry.
 type V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsProofOfRegistrationParams struct {
 	// One or more document IDs returned by a [file upload](https://docs.stripe.com/api/files/create) with a purpose value of `account_requirement`.
 	Files []*string `form:"files" json:"files"`
@@ -897,7 +915,7 @@ type V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsProofOfUltimateBene
 	Type *string `form:"type" json:"type"`
 }
 
-// A document verifying the business.
+// Documents that may be submitted to satisfy various informational requests.
 type V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsParams struct {
 	// One or more documents that support the bank account ownership verification requirement. Must be a document associated with the account's primary active bank account that displays the last 4 digits of the account number, either a statement or a check.
 	BankAccountOwnershipVerification *V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsBankAccountOwnershipVerificationParams `form:"bank_account_ownership_verification" json:"bank_account_ownership_verification,omitempty"`
@@ -917,7 +935,7 @@ type V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsParams struct {
 	ProofOfAddress *V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsProofOfAddressParams `form:"proof_of_address" json:"proof_of_address,omitempty"`
 	// One or more documents that demonstrate proof of business presence.
 	ProofOfBusinessPresence *V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsProofOfBusinessPresenceParams `form:"proof_of_business_presence" json:"proof_of_business_presence,omitempty"`
-	// One or more documents that demonstrate proof of ultimate beneficial ownership.
+	// One or more documents showing the company's proof of registration with the national business registry.
 	ProofOfRegistration *V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsProofOfRegistrationParams `form:"proof_of_registration" json:"proof_of_registration,omitempty"`
 	// One or more documents that demonstrate proof of ultimate beneficial ownership.
 	ProofOfUltimateBeneficialOwnership *V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsProofOfUltimateBeneficialOwnershipParams `form:"proof_of_ultimate_beneficial_ownership" json:"proof_of_ultimate_beneficial_ownership,omitempty"`
@@ -935,7 +953,7 @@ type V2CoreAccountTokenCreateIdentityBusinessDetailsIDNumberParams struct {
 
 // An estimate of the monthly revenue of the business.
 type V2CoreAccountTokenCreateIdentityBusinessDetailsMonthlyEstimatedRevenueParams struct {
-	// A non-negative integer representing the amount in the smallest currency unit.
+	// The amount, as a non-negative integer `value` in the smallest currency unit and its `currency`.
 	Amount *Amount `form:"amount" json:"amount,omitempty"`
 }
 
@@ -993,6 +1011,12 @@ type V2CoreAccountTokenCreateIdentityBusinessDetailsScriptAddressesParams struct
 	Kanji *V2CoreAccountTokenCreateIdentityBusinessDetailsScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Chinese name. The registered name can't exceed 32 characters.
+type V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesChineseParams struct {
+	// Registered name of the business.
+	RegisteredName *string `form:"registered_name" json:"registered_name,omitempty"`
+}
+
 // Kana name.
 type V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesKanaParams struct {
 	// Registered name of the business.
@@ -1007,6 +1031,8 @@ type V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesKanjiParams struc
 
 // The business legal name in non latin script.
 type V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesParams struct {
+	// Chinese name. The registered name can't exceed 32 characters.
+	Chinese *V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Kana name.
 	Kana *V2CoreAccountTokenCreateIdentityBusinessDetailsScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Kanji name.
@@ -1021,7 +1047,7 @@ type V2CoreAccountTokenCreateIdentityBusinessDetailsParams struct {
 	Address *V2CoreAccountTokenCreateIdentityBusinessDetailsAddressParams `form:"address" json:"address,omitempty"`
 	// The business gross annual revenue for its preceding fiscal year.
 	AnnualRevenue *V2CoreAccountTokenCreateIdentityBusinessDetailsAnnualRevenueParams `form:"annual_revenue" json:"annual_revenue,omitempty"`
-	// A document verifying the business.
+	// Documents that may be submitted to satisfy various informational requests.
 	Documents *V2CoreAccountTokenCreateIdentityBusinessDetailsDocumentsParams `form:"documents" json:"documents,omitempty"`
 	// Estimated maximum number of workers currently engaged by the business (including employees, contractors, and vendors).
 	EstimatedWorkerCount *int64 `form:"estimated_worker_count" json:"estimated_worker_count,omitempty"`
@@ -1239,6 +1265,14 @@ type V2CoreAccountTokenCreateIdentityIndividualScriptAddressesParams struct {
 	Kanji *V2CoreAccountTokenCreateIdentityIndividualScriptAddressesKanjiParams `form:"kanji" json:"kanji,omitempty"`
 }
 
+// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+type V2CoreAccountTokenCreateIdentityIndividualScriptNamesChineseParams struct {
+	// The person's first or given name.
+	GivenName *string `form:"given_name" json:"given_name,omitempty"`
+	// The person's last or family name.
+	Surname *string `form:"surname" json:"surname,omitempty"`
+}
+
 // Persons name in kana script.
 type V2CoreAccountTokenCreateIdentityIndividualScriptNamesKanaParams struct {
 	// The person's first or given name.
@@ -1257,6 +1291,8 @@ type V2CoreAccountTokenCreateIdentityIndividualScriptNamesKanjiParams struct {
 
 // The individuals primary name in non latin script.
 type V2CoreAccountTokenCreateIdentityIndividualScriptNamesParams struct {
+	// Persons name in Chinese script. The surname and given name combined can't exceed 32 characters.
+	Chinese *V2CoreAccountTokenCreateIdentityIndividualScriptNamesChineseParams `form:"chinese" json:"chinese,omitempty"`
 	// Persons name in kana script.
 	Kana *V2CoreAccountTokenCreateIdentityIndividualScriptNamesKanaParams `form:"kana" json:"kana,omitempty"`
 	// Persons name in kanji script.
@@ -1275,7 +1311,7 @@ type V2CoreAccountTokenCreateIdentityIndividualParams struct {
 	DateOfBirth *V2CoreAccountTokenCreateIdentityIndividualDateOfBirthParams `form:"date_of_birth" json:"date_of_birth,omitempty"`
 	// Documents that may be submitted to satisfy various informational requests.
 	Documents *V2CoreAccountTokenCreateIdentityIndividualDocumentsParams `form:"documents" json:"documents,omitempty"`
-	// The individual's email address. You can only set this field when the Account is configured as a `merchant` or `recipient`. Use `contact_email` as the primary contact email for this Account.
+	// The individual's email address. Use `contact_email` as the primary contact email for this Account.
 	Email *string `form:"email" json:"email,omitempty"`
 	// The individual's first name.
 	GivenName *string `form:"given_name" json:"given_name,omitempty"`

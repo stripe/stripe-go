@@ -43,6 +43,7 @@ const (
 	V2MoneyManagementOutboundTransferStatusDetailsFailedReasonPayoutMethodDeclined                    V2MoneyManagementOutboundTransferStatusDetailsFailedReason = "payout_method_declined"
 	V2MoneyManagementOutboundTransferStatusDetailsFailedReasonPayoutMethodDoesNotExist                V2MoneyManagementOutboundTransferStatusDetailsFailedReason = "payout_method_does_not_exist"
 	V2MoneyManagementOutboundTransferStatusDetailsFailedReasonPayoutMethodExpired                     V2MoneyManagementOutboundTransferStatusDetailsFailedReason = "payout_method_expired"
+	V2MoneyManagementOutboundTransferStatusDetailsFailedReasonPayoutMethodInvalidAccountNumber        V2MoneyManagementOutboundTransferStatusDetailsFailedReason = "payout_method_invalid_account_number"
 	V2MoneyManagementOutboundTransferStatusDetailsFailedReasonPayoutMethodUnsupported                 V2MoneyManagementOutboundTransferStatusDetailsFailedReason = "payout_method_unsupported"
 	V2MoneyManagementOutboundTransferStatusDetailsFailedReasonPayoutMethodUsageFrequencyLimitExceeded V2MoneyManagementOutboundTransferStatusDetailsFailedReason = "payout_method_usage_frequency_limit_exceeded"
 	V2MoneyManagementOutboundTransferStatusDetailsFailedReasonReviewRejected                          V2MoneyManagementOutboundTransferStatusDetailsFailedReason = "review_rejected"
@@ -62,6 +63,7 @@ type V2MoneyManagementOutboundTransferStatusDetailsReturnedReason string
 
 // List of values that V2MoneyManagementOutboundTransferStatusDetailsReturnedReason can take
 const (
+	V2MoneyManagementOutboundTransferStatusDetailsReturnedReasonPayoutMethodAccountTypeIncorrect   V2MoneyManagementOutboundTransferStatusDetailsReturnedReason = "payout_method_account_type_incorrect"
 	V2MoneyManagementOutboundTransferStatusDetailsReturnedReasonPayoutMethodCanceledByCustomer     V2MoneyManagementOutboundTransferStatusDetailsReturnedReason = "payout_method_canceled_by_customer"
 	V2MoneyManagementOutboundTransferStatusDetailsReturnedReasonPayoutMethodClosed                 V2MoneyManagementOutboundTransferStatusDetailsReturnedReason = "payout_method_closed"
 	V2MoneyManagementOutboundTransferStatusDetailsReturnedReasonPayoutMethodCurrencyUnsupported    V2MoneyManagementOutboundTransferStatusDetailsReturnedReason = "payout_method_currency_unsupported"
@@ -217,7 +219,7 @@ type V2MoneyManagementOutboundTransfer struct {
 	DeliveryOptions *V2MoneyManagementOutboundTransferDeliveryOptions `json:"delivery_options,omitempty"`
 	// An arbitrary string attached to the OutboundTransfer. Often useful for displaying to users.
 	Description string `json:"description,omitempty"`
-	// The date when funds are expected to arrive in the payout method. This field is not set if the payout method is in a `failed`, `canceled`, or `returned` state.
+	// The date when funds are expected to arrive in the payout method. This field is not set if the OutboundTransfer is in a `failed` or `returned` state.
 	// Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
 	ExpectedArrivalDate time.Time `json:"expected_arrival_date,omitempty"`
 	// The FinancialAccount that funds were pulled from.
