@@ -427,7 +427,7 @@ type RadarPaymentEvaluationClientDeviceMetadataDetailsParams struct {
 	// Direct client device attributes such as IP address and user agent. Use this as an alternative to radar_session when a Radar Session isn't available.
 	Data *RadarPaymentEvaluationClientDeviceMetadataDetailsDataParams `form:"data" json:"data,omitempty"`
 	// ID for the Radar Session to associate with the payment evaluation. A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-	RadarSession *string `form:"radar_session" json:"radar_session"`
+	RadarSession *string `form:"radar_session" json:"radar_session,omitempty"`
 }
 
 // Details about the customer associated with the payment evaluation.
@@ -539,7 +539,7 @@ type RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsParams struct {
 	// Inline Cash App Pay details.
 	CashApp *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsCashAppParams `form:"cashapp" json:"cashapp,omitempty"`
 	// ID of the payment method used in this payment evaluation.
-	PaymentMethod *string `form:"payment_method" json:"payment_method"`
+	PaymentMethod *string `form:"payment_method" json:"payment_method,omitempty"`
 	// Inline PayPal details.
 	Paypal *RadarPaymentEvaluationPaymentDetailsPaymentMethodDetailsPaypalParams `form:"paypal" json:"paypal,omitempty"`
 	// Type of the inline payment method details. Required when `payment_method` is omitted.
@@ -624,7 +624,7 @@ type RadarPaymentEvaluationCreateClientDeviceMetadataDetailsParams struct {
 	// Direct client device attributes such as IP address and user agent. Use this as an alternative to radar_session when a Radar Session isn't available.
 	Data *RadarPaymentEvaluationCreateClientDeviceMetadataDetailsDataParams `form:"data" json:"data,omitempty"`
 	// ID for the Radar Session to associate with the payment evaluation. A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-	RadarSession *string `form:"radar_session" json:"radar_session"`
+	RadarSession *string `form:"radar_session" json:"radar_session,omitempty"`
 }
 
 // Details about the customer associated with the payment evaluation.
@@ -736,7 +736,7 @@ type RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsParams struct
 	// Inline Cash App Pay details.
 	CashApp *RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsCashAppParams `form:"cashapp" json:"cashapp,omitempty"`
 	// ID of the payment method used in this payment evaluation.
-	PaymentMethod *string `form:"payment_method" json:"payment_method"`
+	PaymentMethod *string `form:"payment_method" json:"payment_method,omitempty"`
 	// Inline PayPal details.
 	Paypal *RadarPaymentEvaluationCreatePaymentDetailsPaymentMethodDetailsPaypalParams `form:"paypal" json:"paypal,omitempty"`
 	// Type of the inline payment method details. Required when `payment_method` is omitted.

@@ -85,7 +85,7 @@ func (c Client) CreateFromFinancialConnections(params *stripe.V2MoneyManagementO
 	return outboundsetupintent, err
 }
 
-// Create an OutboundSetupIntent object from a bank account token.
+// Create an Outbound Setup Intent object from a token.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

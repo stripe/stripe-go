@@ -11,6 +11,16 @@ import (
 	"github.com/shopspring/decimal"
 )
 
+// The funding source of the secondary credential.
+type IssuingTransactionFlexibleCredentialFunding string
+
+// List of values that IssuingTransactionFlexibleCredentialFunding can take
+const (
+	IssuingTransactionFlexibleCredentialFundingCredit  IssuingTransactionFlexibleCredentialFunding = "credit"
+	IssuingTransactionFlexibleCredentialFundingDebit   IssuingTransactionFlexibleCredentialFunding = "debit"
+	IssuingTransactionFlexibleCredentialFundingPrepaid IssuingTransactionFlexibleCredentialFunding = "prepaid"
+)
+
 // The card network over which Stripe received the transaction. This field may differ from the associated card's primary network.
 type IssuingTransactionNetworkDataRoutedNetwork string
 
@@ -285,6 +295,12 @@ type IssuingTransactionCryptoTransaction struct {
 	Type string `json:"type"`
 }
 
+// Details about the credential used on this transaction, if flexed.
+type IssuingTransactionFlexibleCredential struct {
+	// The funding source of the secondary credential.
+	Funding IssuingTransactionFlexibleCredentialFunding `json:"funding,omitempty"`
+}
+
 // Mastercard identifier assigned by the card network for the transaction.
 type IssuingTransactionNetworkDataTraceID struct {
 	// The unique reference number within the specified financial network on the specified network date.
@@ -522,6 +538,8 @@ type IssuingTransaction struct {
 	Currency Currency `json:"currency"`
 	// If you've disputed the transaction, the ID of the dispute.
 	Dispute *IssuingDispute `json:"dispute"`
+	// Details about the credential used on this transaction, if flexed.
+	FlexibleCredential *IssuingTransactionFlexibleCredential `json:"flexible_credential,omitempty"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
 	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.

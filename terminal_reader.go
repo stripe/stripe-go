@@ -87,7 +87,8 @@ type TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrand string
 
 // List of values that TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrand can take
 const (
-	TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrandSvs TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrand = "svs"
+	TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrandFiservValuelink TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrand = "fiserv_valuelink"
+	TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrandSvs             TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrand = "svs"
 )
 
 // The gift card operation to perform with the refund amount.
