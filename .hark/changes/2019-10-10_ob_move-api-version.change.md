@@ -1,5 +1,5 @@
 ---
-title: Move to API version [`2019-10-08`](https://docs.stripe.com/changelog/2019-10-08) and other changes
+title: Move to API version `2019-10-08` and other changes
 pr_url: https://github.com/stripe/stripe-go/pull/951
 released_in_version: 65.0.0
 ---
@@ -17,3 +17,5 @@ released_in_version: 65.0.0
   * Removed `OperatorAccount` from Terminal APIs.
 * [#960](https://github.com/stripe/stripe-go/pull/960) Remove `issuerfraudrecord` package. Prefer using `earlyfraudwarning`
 * [#968](https://github.com/stripe/stripe-go/pull/968) Rename `AccountOpener` to `Representative` and update to latest API version
+
+See [`2019-10-08`](https://docs.stripe.com/changelog/2019-10-08).

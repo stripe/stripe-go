@@ -3,6 +3,7 @@ title: Update generated code
 pr_url: https://github.com/stripe/stripe-go/pull/1699
 semver_level: major
 released_in_version: 75.0.0
+is_stripe_api_change: true
 ---
 
 * Add `Metadata` and `Expand` to individual `Params` classes.
@@ -12,10 +13,10 @@ released_in_version: 75.0.0
   ```go
   params := &stripe.AccountParams{
             Params: stripe.Params{
-	            Expand: []*string{stripe.String("business_profile")},
-	            Metadata: map[string]string{
-		            "order_id": "6735",
-	            },
+              Expand: []*string{stripe.String("business_profile")},
+              Metadata: map[string]string{
+                "order_id": "6735",
+              },
             },
   }
   ```

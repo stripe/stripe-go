@@ -41,7 +41,7 @@ type AccountSessionComponentsAccountOnboardingParams struct {
 // An empty list, because this embedded component has no features.
 type AccountSessionComponentsBalanceReportFeaturesParams struct{}
 
-// Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#balance-report) embedded component.
+// Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/balance-report/) embedded component.
 type AccountSessionComponentsBalanceReportParams struct {
 	// Whether the embedded component is enabled.
 	Enabled *bool `form:"enabled" json:"enabled"`
@@ -248,7 +248,7 @@ type AccountSessionComponentsPaymentDisputesFeaturesParams struct {
 	SmartDisputesManagement *bool `form:"smart_disputes_management" json:"smart_disputes_management,omitempty"`
 }
 
-// Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/payment-disputes/) embedded component.
+// Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/disputes-for-a-payment/) embedded component.
 type AccountSessionComponentsPaymentDisputesParams struct {
 	// Whether the embedded component is enabled.
 	Enabled *bool `form:"enabled" json:"enabled"`
@@ -306,7 +306,7 @@ type AccountSessionComponentsPayoutDetailsParams struct {
 // An empty list, because this embedded component has no features.
 type AccountSessionComponentsPayoutReconciliationReportFeaturesParams struct{}
 
-// Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report) embedded component.
+// Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/payout-reconciliation-report/) embedded component.
 type AccountSessionComponentsPayoutReconciliationReportParams struct {
 	// Whether the embedded component is enabled.
 	Enabled *bool `form:"enabled" json:"enabled"`
@@ -408,7 +408,7 @@ type AccountSessionComponentsParams struct {
 	AccountManagement *AccountSessionComponentsAccountManagementParams `form:"account_management" json:"account_management,omitempty"`
 	// Configuration for the [account onboarding](https://docs.stripe.com/connect/supported-embedded-components/account-onboarding/) embedded component.
 	AccountOnboarding *AccountSessionComponentsAccountOnboardingParams `form:"account_onboarding" json:"account_onboarding,omitempty"`
-	// Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#balance-report) embedded component.
+	// Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/balance-report/) embedded component.
 	BalanceReport *AccountSessionComponentsBalanceReportParams `form:"balance_report" json:"balance_report,omitempty"`
 	// Configuration for the [balances](https://docs.stripe.com/connect/supported-embedded-components/balances/) embedded component.
 	Balances *AccountSessionComponentsBalancesParams `form:"balances" json:"balances,omitempty"`
@@ -430,7 +430,7 @@ type AccountSessionComponentsParams struct {
 	NotificationBanner *AccountSessionComponentsNotificationBannerParams `form:"notification_banner" json:"notification_banner,omitempty"`
 	// Configuration for the [payment details](https://docs.stripe.com/connect/supported-embedded-components/payment-details/) embedded component.
 	PaymentDetails *AccountSessionComponentsPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
-	// Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/payment-disputes/) embedded component.
+	// Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/disputes-for-a-payment/) embedded component.
 	PaymentDisputes *AccountSessionComponentsPaymentDisputesParams `form:"payment_disputes" json:"payment_disputes,omitempty"`
 	// Configuration for the [payment method settings](https://docs.stripe.com/connect/supported-embedded-components/payment-method-settings/) embedded component.
 	PaymentMethodSettings *AccountSessionComponentsPaymentMethodSettingsParams `form:"payment_method_settings" json:"payment_method_settings,omitempty"`
@@ -438,7 +438,7 @@ type AccountSessionComponentsParams struct {
 	Payments *AccountSessionComponentsPaymentsParams `form:"payments" json:"payments,omitempty"`
 	// Configuration for the [payout details](https://docs.stripe.com/connect/supported-embedded-components/payout-details/) embedded component.
 	PayoutDetails *AccountSessionComponentsPayoutDetailsParams `form:"payout_details" json:"payout_details,omitempty"`
-	// Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report) embedded component.
+	// Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/payout-reconciliation-report/) embedded component.
 	PayoutReconciliationReport *AccountSessionComponentsPayoutReconciliationReportParams `form:"payout_reconciliation_report" json:"payout_reconciliation_report,omitempty"`
 	// Configuration for the [payouts](https://docs.stripe.com/connect/supported-embedded-components/payouts/) embedded component.
 	Payouts *AccountSessionComponentsPayoutsParams `form:"payouts" json:"payouts,omitempty"`
@@ -507,7 +507,7 @@ type AccountSessionCreateComponentsAccountOnboardingParams struct {
 // An empty list, because this embedded component has no features.
 type AccountSessionCreateComponentsBalanceReportFeaturesParams struct{}
 
-// Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#balance-report) embedded component.
+// Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/balance-report/) embedded component.
 type AccountSessionCreateComponentsBalanceReportParams struct {
 	// Whether the embedded component is enabled.
 	Enabled *bool `form:"enabled" json:"enabled"`
@@ -714,7 +714,7 @@ type AccountSessionCreateComponentsPaymentDisputesFeaturesParams struct {
 	SmartDisputesManagement *bool `form:"smart_disputes_management" json:"smart_disputes_management,omitempty"`
 }
 
-// Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/payment-disputes/) embedded component.
+// Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/disputes-for-a-payment/) embedded component.
 type AccountSessionCreateComponentsPaymentDisputesParams struct {
 	// Whether the embedded component is enabled.
 	Enabled *bool `form:"enabled" json:"enabled"`
@@ -772,7 +772,7 @@ type AccountSessionCreateComponentsPayoutDetailsParams struct {
 // An empty list, because this embedded component has no features.
 type AccountSessionCreateComponentsPayoutReconciliationReportFeaturesParams struct{}
 
-// Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report) embedded component.
+// Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/payout-reconciliation-report/) embedded component.
 type AccountSessionCreateComponentsPayoutReconciliationReportParams struct {
 	// Whether the embedded component is enabled.
 	Enabled *bool `form:"enabled" json:"enabled"`
@@ -874,7 +874,7 @@ type AccountSessionCreateComponentsParams struct {
 	AccountManagement *AccountSessionCreateComponentsAccountManagementParams `form:"account_management" json:"account_management,omitempty"`
 	// Configuration for the [account onboarding](https://docs.stripe.com/connect/supported-embedded-components/account-onboarding/) embedded component.
 	AccountOnboarding *AccountSessionCreateComponentsAccountOnboardingParams `form:"account_onboarding" json:"account_onboarding,omitempty"`
-	// Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#balance-report) embedded component.
+	// Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/balance-report/) embedded component.
 	BalanceReport *AccountSessionCreateComponentsBalanceReportParams `form:"balance_report" json:"balance_report,omitempty"`
 	// Configuration for the [balances](https://docs.stripe.com/connect/supported-embedded-components/balances/) embedded component.
 	Balances *AccountSessionCreateComponentsBalancesParams `form:"balances" json:"balances,omitempty"`
@@ -896,7 +896,7 @@ type AccountSessionCreateComponentsParams struct {
 	NotificationBanner *AccountSessionCreateComponentsNotificationBannerParams `form:"notification_banner" json:"notification_banner,omitempty"`
 	// Configuration for the [payment details](https://docs.stripe.com/connect/supported-embedded-components/payment-details/) embedded component.
 	PaymentDetails *AccountSessionCreateComponentsPaymentDetailsParams `form:"payment_details" json:"payment_details,omitempty"`
-	// Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/payment-disputes/) embedded component.
+	// Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/disputes-for-a-payment/) embedded component.
 	PaymentDisputes *AccountSessionCreateComponentsPaymentDisputesParams `form:"payment_disputes" json:"payment_disputes,omitempty"`
 	// Configuration for the [payment method settings](https://docs.stripe.com/connect/supported-embedded-components/payment-method-settings/) embedded component.
 	PaymentMethodSettings *AccountSessionCreateComponentsPaymentMethodSettingsParams `form:"payment_method_settings" json:"payment_method_settings,omitempty"`
@@ -904,7 +904,7 @@ type AccountSessionCreateComponentsParams struct {
 	Payments *AccountSessionCreateComponentsPaymentsParams `form:"payments" json:"payments,omitempty"`
 	// Configuration for the [payout details](https://docs.stripe.com/connect/supported-embedded-components/payout-details/) embedded component.
 	PayoutDetails *AccountSessionCreateComponentsPayoutDetailsParams `form:"payout_details" json:"payout_details,omitempty"`
-	// Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report) embedded component.
+	// Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/payout-reconciliation-report/) embedded component.
 	PayoutReconciliationReport *AccountSessionCreateComponentsPayoutReconciliationReportParams `form:"payout_reconciliation_report" json:"payout_reconciliation_report,omitempty"`
 	// Configuration for the [payouts](https://docs.stripe.com/connect/supported-embedded-components/payouts/) embedded component.
 	Payouts *AccountSessionCreateComponentsPayoutsParams `form:"payouts" json:"payouts,omitempty"`
@@ -973,7 +973,7 @@ type AccountSessionComponentsBalancesFeatures struct {
 	EditPayoutSchedule bool `json:"edit_payout_schedule"`
 	// Whether external account collection is enabled. This feature can only be `false` for accounts where you're responsible for collecting updated information when requirements are due or change, like Custom accounts. The default value for this feature is `true`.
 	ExternalAccountCollection bool `json:"external_account_collection"`
-	// Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+	// Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
 	InstantPayouts bool `json:"instant_payouts"`
 	// Whether to allow creation of standard payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
 	StandardPayouts bool `json:"standard_payouts"`
@@ -1035,7 +1035,7 @@ type AccountSessionComponentsInstantPayoutsPromotionFeatures struct {
 	DisableStripeUserAuthentication bool `json:"disable_stripe_user_authentication"`
 	// Whether external account collection is enabled. This feature can only be `false` for accounts where you're responsible for collecting updated information when requirements are due or change, like Custom accounts. The default value for this feature is `true`.
 	ExternalAccountCollection bool `json:"external_account_collection"`
-	// Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+	// Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
 	InstantPayouts bool `json:"instant_payouts"`
 }
 type AccountSessionComponentsInstantPayoutsPromotion struct {
@@ -1163,7 +1163,7 @@ type AccountSessionComponentsPayoutsFeatures struct {
 	EditPayoutSchedule bool `json:"edit_payout_schedule"`
 	// Whether external account collection is enabled. This feature can only be `false` for accounts where you're responsible for collecting updated information when requirements are due or change, like Custom accounts. The default value for this feature is `true`.
 	ExternalAccountCollection bool `json:"external_account_collection"`
-	// Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+	// Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
 	InstantPayouts bool `json:"instant_payouts"`
 	// Whether to allow creation of standard payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
 	StandardPayouts bool `json:"standard_payouts"`
@@ -1257,7 +1257,7 @@ type AccountSession struct {
 	Components   *AccountSessionComponents `json:"components"`
 	// The timestamp at which this AccountSession will expire.
 	ExpiresAt int64 `json:"expires_at"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`

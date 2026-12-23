@@ -6,7 +6,7 @@
 
 package stripe
 
-// Type of account holder that this account belongs to.
+// Type of account holder.
 type FinancialConnectionsSessionAccountHolderType string
 
 // List of values that FinancialConnectionsSessionAccountHolderType can take
@@ -111,7 +111,7 @@ type FinancialConnectionsSessionAccountHolderParams struct {
 type FinancialConnectionsSessionFiltersParams struct {
 	// Restricts the Session to subcategories of accounts that can be linked. Valid subcategories are: `checking`, `savings`, `mortgage`, `line_of_credit`, `credit_card`.
 	AccountSubcategories []*string `form:"account_subcategories" json:"account_subcategories,omitempty"`
-	// Country from which to collect accounts.
+	// Country from which to collect accounts. Supported values are `US` and `CA`.
 	Country *string `form:"country" json:"country,omitempty"`
 	// Whether the session should require payment method support and successful account number retrieval before completion.
 	RequirePaymentMethodSupport *string `form:"require_payment_method_support" json:"require_payment_method_support,omitempty"`
@@ -170,7 +170,7 @@ type FinancialConnectionsSessionCreateAccountHolderParams struct {
 type FinancialConnectionsSessionCreateFiltersParams struct {
 	// Restricts the Session to subcategories of accounts that can be linked. Valid subcategories are: `checking`, `savings`, `mortgage`, `line_of_credit`, `credit_card`.
 	AccountSubcategories []*string `form:"account_subcategories" json:"account_subcategories,omitempty"`
-	// Country from which to collect accounts.
+	// Country from which to collect accounts. Supported values are `US` and `CA`.
 	Country *string `form:"country" json:"country,omitempty"`
 	// Whether the session should require payment method support and successful account number retrieval before completion.
 	RequirePaymentMethodSupport *string `form:"require_payment_method_support" json:"require_payment_method_support,omitempty"`
@@ -231,12 +231,12 @@ func (p *FinancialConnectionsSessionCreateParams) AddExpand(f string) {
 
 // The account holder for whom accounts are collected in this session.
 type FinancialConnectionsSessionAccountHolder struct {
-	// The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+	// The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
 	Account *Account `json:"account,omitempty"`
-	// The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+	// The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
 	Customer        *Customer `json:"customer,omitempty"`
 	CustomerAccount string    `json:"customer_account,omitempty"`
-	// Type of account holder that this account belongs to.
+	// Type of account holder.
 	Type FinancialConnectionsSessionAccountHolderType `json:"type"`
 }
 type FinancialConnectionsSessionFilters struct {
@@ -290,7 +290,7 @@ type FinancialConnectionsSession struct {
 	// Unique identifier for the object.
 	ID     string                             `json:"id"`
 	Limits *FinancialConnectionsSessionLimits `json:"limits,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode    bool                                    `json:"livemode"`
 	ManualEntry *FinancialConnectionsSessionManualEntry `json:"manual_entry,omitempty"`
 	// String representing the object's type. Objects of the same type share the same value.

@@ -102,8 +102,23 @@ func (p *ProductParams) AddMetadata(key string, value string) {
 
 // A list of up to 15 marketing features for this product. These are displayed in [pricing tables](https://docs.stripe.com/payments/checkout/pricing-table).
 type ProductMarketingFeatureParams struct {
+	// Optional text that describes what a customer loses by canceling, shown for this marketing feature in the Customer Portal cancellation flow. Up to 80 characters long. If you omit it when you update `marketing_features`, Stripe keeps the message stored for the feature with the same name. Duplicate names are matched in order. Set it to an empty string to remove the override. When no override is stored, eligible cancellation flows use the marketing feature name. A renamed feature is treated as a new feature, so send the message again to keep it.
+	LossMessage *string `form:"loss_message" json:"loss_message,omitempty"`
 	// The marketing feature name. Up to 80 characters long.
-	Name *string `form:"name" json:"name"`
+	Name        *string                                   `form:"name" json:"name"`
+	UnsetFields []ProductMarketingFeatureParamsUnsetField `form:"-" json:"-"`
+}
+
+// ProductMarketingFeatureParamsUnsetField is the list of fields that can be cleared/unset on ProductMarketingFeatureParams.
+type ProductMarketingFeatureParamsUnsetField string
+
+const (
+	ProductMarketingFeatureParamsUnsetFieldLossMessage ProductMarketingFeatureParamsUnsetField = "loss_message"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *ProductMarketingFeatureParams) AddUnsetField(field ProductMarketingFeatureParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
 }
 
 // The dimensions of this product for shipping purposes.
@@ -120,7 +135,7 @@ type ProductPackageDimensionsParams struct {
 
 // Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes) and an optional performance location.
 type ProductTaxDetailsParams struct {
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
 	TaxCode     *string                             `form:"tax_code" json:"tax_code,omitempty"`
@@ -203,7 +218,7 @@ func (p *ProductDefaultPriceDataCurrencyOptionsTierParams) AppendTo(body *form.V
 type ProductDefaultPriceDataCurrencyOptionsParams struct {
 	// When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links.
 	CustomUnitAmount *ProductDefaultPriceDataCurrencyOptionsCustomUnitAmountParams `form:"custom_unit_amount" json:"custom_unit_amount,omitempty"`
-	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
 	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
 	// Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`.
 	Tiers []*ProductDefaultPriceDataCurrencyOptionsTierParams `form:"tiers" json:"tiers,omitempty"`
@@ -245,7 +260,7 @@ type ProductDefaultPriceDataParams struct {
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// The recurring components of a price such as `interval` and `interval_count`.
 	Recurring *ProductDefaultPriceDataRecurringParams `form:"recurring" json:"recurring,omitempty"`
-	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
 	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
 	// A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of `unit_amount`, `unit_amount_decimal`, or `custom_unit_amount` is required.
 	UnitAmount *int64 `form:"unit_amount" json:"unit_amount,omitempty"`
@@ -298,8 +313,23 @@ func (p *ProductRetrieveParams) AddExpand(f string) {
 
 // A list of up to 15 marketing features for this product. These are displayed in [pricing tables](https://docs.stripe.com/payments/checkout/pricing-table).
 type ProductUpdateMarketingFeatureParams struct {
+	// Optional text that describes what a customer loses by canceling, shown for this marketing feature in the Customer Portal cancellation flow. Up to 80 characters long. If you omit it when you update `marketing_features`, Stripe keeps the message stored for the feature with the same name. Duplicate names are matched in order. Set it to an empty string to remove the override. When no override is stored, eligible cancellation flows use the marketing feature name. A renamed feature is treated as a new feature, so send the message again to keep it.
+	LossMessage *string `form:"loss_message" json:"loss_message,omitempty"`
 	// The marketing feature name. Up to 80 characters long.
-	Name *string `form:"name" json:"name"`
+	Name        *string                                         `form:"name" json:"name"`
+	UnsetFields []ProductUpdateMarketingFeatureParamsUnsetField `form:"-" json:"-"`
+}
+
+// ProductUpdateMarketingFeatureParamsUnsetField is the list of fields that can be cleared/unset on ProductUpdateMarketingFeatureParams.
+type ProductUpdateMarketingFeatureParamsUnsetField string
+
+const (
+	ProductUpdateMarketingFeatureParamsUnsetFieldLossMessage ProductUpdateMarketingFeatureParamsUnsetField = "loss_message"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *ProductUpdateMarketingFeatureParams) AddUnsetField(field ProductUpdateMarketingFeatureParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
 }
 
 // The dimensions of this product for shipping purposes.
@@ -316,7 +346,7 @@ type ProductUpdatePackageDimensionsParams struct {
 
 // Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes) and an optional performance location.
 type ProductUpdateTaxDetailsParams struct {
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
 	TaxCode     *string                                   `form:"tax_code" json:"tax_code,omitempty"`
@@ -446,7 +476,7 @@ func (p *ProductCreateDefaultPriceDataCurrencyOptionsTierParams) AppendTo(body *
 type ProductCreateDefaultPriceDataCurrencyOptionsParams struct {
 	// When set, provides configuration for the amount to be adjusted by the customer during Checkout Sessions and Payment Links.
 	CustomUnitAmount *ProductCreateDefaultPriceDataCurrencyOptionsCustomUnitAmountParams `form:"custom_unit_amount" json:"custom_unit_amount,omitempty"`
-	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
 	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
 	// Each element represents a pricing tier. This parameter requires `billing_scheme` to be set to `tiered`. See also the documentation for `billing_scheme`.
 	Tiers []*ProductCreateDefaultPriceDataCurrencyOptionsTierParams `form:"tiers" json:"tiers,omitempty"`
@@ -488,7 +518,7 @@ type ProductCreateDefaultPriceDataParams struct {
 	Metadata map[string]string `form:"metadata" json:"metadata,omitempty"`
 	// The recurring components of a price such as `interval` and `interval_count`.
 	Recurring *ProductCreateDefaultPriceDataRecurringParams `form:"recurring" json:"recurring,omitempty"`
-	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
 	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
 	// A positive integer in cents (or local equivalent) (or 0 for a free price) representing how much to charge. One of `unit_amount`, `unit_amount_decimal`, or `custom_unit_amount` is required.
 	UnitAmount *int64 `form:"unit_amount" json:"unit_amount,omitempty"`
@@ -507,8 +537,23 @@ func (p *ProductCreateDefaultPriceDataParams) AddMetadata(key string, value stri
 
 // A list of up to 15 marketing features for this product. These are displayed in [pricing tables](https://docs.stripe.com/payments/checkout/pricing-table).
 type ProductCreateMarketingFeatureParams struct {
+	// Optional text that describes what a customer loses by canceling, shown for this marketing feature in the Customer Portal cancellation flow. Up to 80 characters long. If you omit it when you update `marketing_features`, Stripe keeps the message stored for the feature with the same name. Duplicate names are matched in order. Set it to an empty string to remove the override. When no override is stored, eligible cancellation flows use the marketing feature name. A renamed feature is treated as a new feature, so send the message again to keep it.
+	LossMessage *string `form:"loss_message" json:"loss_message,omitempty"`
 	// The marketing feature name. Up to 80 characters long.
-	Name *string `form:"name" json:"name"`
+	Name        *string                                         `form:"name" json:"name"`
+	UnsetFields []ProductCreateMarketingFeatureParamsUnsetField `form:"-" json:"-"`
+}
+
+// ProductCreateMarketingFeatureParamsUnsetField is the list of fields that can be cleared/unset on ProductCreateMarketingFeatureParams.
+type ProductCreateMarketingFeatureParamsUnsetField string
+
+const (
+	ProductCreateMarketingFeatureParamsUnsetFieldLossMessage ProductCreateMarketingFeatureParamsUnsetField = "loss_message"
+)
+
+// AddUnsetField adds a field to the list of fields to clear/unset on this params object.
+func (p *ProductCreateMarketingFeatureParams) AddUnsetField(field ProductCreateMarketingFeatureParamsUnsetField) {
+	p.UnsetFields = append(p.UnsetFields, field)
 }
 
 // The dimensions of this product for shipping purposes.
@@ -525,7 +570,7 @@ type ProductCreatePackageDimensionsParams struct {
 
 // Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes) and an optional performance location.
 type ProductCreateTaxDetailsParams struct {
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
 	TaxCode     *string                                   `form:"tax_code" json:"tax_code,omitempty"`
@@ -602,6 +647,8 @@ func (p *ProductCreateParams) AddMetadata(key string, value string) {
 
 // A list of up to 15 marketing features for this product. These are displayed in [pricing tables](https://docs.stripe.com/payments/checkout/pricing-table).
 type ProductMarketingFeature struct {
+	// Optional text that describes what a customer loses by canceling, shown for this marketing feature in the Customer Portal cancellation flow. Up to 80 characters long. If you omit it when you update `marketing_features`, Stripe keeps the message stored for the feature with the same name. Duplicate names are matched in order. Set it to an empty string to remove the override. When no override is stored, eligible cancellation flows use the marketing feature name. A renamed feature is treated as a new feature, so send the message again to keep it.
+	LossMessage string `json:"loss_message,omitempty"`
 	// The marketing feature name. Up to 80 characters long.
 	Name string `json:"name,omitempty"`
 }
@@ -649,7 +696,7 @@ type Product struct {
 	ID string `json:"id"`
 	// A list of up to 8 URLs of images for this product, meant to be displayable to the customer.
 	Images []string `json:"images"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// A list of up to 15 marketing features for this product. These are displayed in [pricing tables](https://docs.stripe.com/payments/checkout/pricing-table).
 	MarketingFeatures []*ProductMarketingFeature `json:"marketing_features"`

@@ -10,6 +10,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os"
+	"path/filepath"
 	"reflect"
 	"regexp"
 	"runtime"
@@ -635,7 +637,7 @@ func TestDo_StripeNoticeHeaderAbsent(t *testing.T) {
 	assert.Equal(t, "", stderr.String())
 }
 
-// Test that telemetry metrics are not sent by default
+// Test that telemetry metrics are not sent when telemetry is disabled
 func TestCall_TelemetryDisabled(t *testing.T) {
 	type testServerResponse struct {
 		APIResource
@@ -664,6 +666,7 @@ func TestCall_TelemetryDisabled(t *testing.T) {
 	backend := GetBackendWithConfig(
 		APIBackend,
 		&BackendConfig{
+			EnableTelemetry:   Bool(false),
 			LeveledLogger:     debugLeveledLogger,
 			MaxNetworkRetries: Int64(0),
 			URL:               String(testServer.URL),
@@ -709,7 +712,9 @@ func TestCall_TelemetryEnabled(t *testing.T) {
 			// the first request should not receive any metrics
 			assert.Equal(t, telemetryStr, "")
 			time.Sleep(21 * time.Millisecond)
-		case 2:
+		case 2, 4:
+			assert.Empty(t, telemetryStr, "disabled requests should not send metrics")
+		case 3:
 			assert.True(t, len(telemetryStr) > 0, "telemetryStr should not be empty")
 
 			var telemetry requestTelemetry
@@ -717,14 +722,19 @@ func TestCall_TelemetryEnabled(t *testing.T) {
 			err := json.Unmarshal([]byte(telemetryStr), &telemetry)
 			assert.NoError(t, err)
 
-			// the second request should include the metrics for the first request
+			// The enabled follow-up should report its own previous request.
 			assert.Equal(t, telemetry.LastRequestMetrics.RequestID, "req_1")
-			assert.True(t, *telemetry.LastRequestMetrics.RequestDurationMS > 20,
+			assert.True(t, telemetry.LastRequestMetrics.RequestDurationMS > 20,
 				"request_duration_ms should be > 20ms")
 
-			// The telemetry in the second request should contain the
-			// expected usage
+			// The enabled follow-up should retain the expected usage.
 			assert.ElementsMatch(t, telemetry.LastRequestMetrics.Usage, []string{"llama", "bufo"})
+
+			assert.Equal(t, http.StatusOK, telemetry.LastRequestMetrics.HTTPStatus)
+			assert.Empty(t, telemetry.LastRequestMetrics.Error)
+			assert.NotZero(t, telemetry.LastRequestMetrics.RequestStartMS)
+			assert.Equal(t, 0, telemetry.LastRequestMetrics.RetryCount)
+			assert.Regexp(t, uuid4Pattern, telemetry.LastRequestMetrics.RequestMetricID)
 		default:
 			assert.Fail(t, "Should not have reached request %v", requestNum)
 		}
@@ -758,16 +768,23 @@ func TestCall_TelemetryEnabled(t *testing.T) {
 		Foo: "bar",
 	}
 	params.InternalSetUsage([]string{"llama", "bufo"})
+	disabledBackend := GetBackendWithConfig(APIBackend, &BackendConfig{
+		EnableTelemetry:   Bool(false),
+		LeveledLogger:     debugLeveledLogger,
+		MaxNetworkRetries: Int64(0),
+		URL:               String(testServer.URL),
+	}).(*BackendImplementation)
 	for i := 0; i < 2; i++ {
-		var response testServerResponse
-		err := backend.Call(http.MethodGet, "/v1/hello", "sk_test_xyz", params, &response)
+		for _, client := range []*BackendImplementation{backend, disabledBackend} {
+			var response testServerResponse
+			err := client.Call(http.MethodGet, "/v1/hello", "", params, &response)
 
-		assert.NoError(t, err)
-		assert.Equal(t, message, response.Message)
+			assert.NoError(t, err)
+			assert.Equal(t, message, response.Message)
+		}
 	}
 
-	// We should have seen exactly two requests.
-	assert.Equal(t, 2, requestNum)
+	assert.Equal(t, 4, requestNum)
 }
 
 // This test does not perform any super valuable assertions - instead, it checks
@@ -1920,6 +1937,52 @@ func TestIdempotencyKey(t *testing.T) {
 	assert.Equal(t, "idempotency-key", req.Header.Get("Idempotency-Key"))
 }
 
+func TestIdempotencyKey_GeneratedForWriteWithoutParams(t *testing.T) {
+	c := GetBackend(APIBackend).(*BackendImplementation)
+
+	req, err := c.NewRequest(http.MethodPost, "/v1/hello", "", "", nil)
+	assert.NoError(t, err)
+	assert.NotEmpty(t, req.Header.Get("Idempotency-Key"))
+
+	req, err = c.NewRequest(http.MethodGet, "/v1/hello", "", "", nil)
+	assert.NoError(t, err)
+	assert.Empty(t, req.Header.Get("Idempotency-Key"))
+}
+
+func TestRawRequest_RetriesReuseIdempotencyKeyWithoutParams(t *testing.T) {
+	var keys []string
+	testServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		keys = append(keys, r.Header.Get("Idempotency-Key"))
+		if len(keys) < 3 {
+			w.WriteHeader(http.StatusInternalServerError)
+			_, err := w.Write([]byte(`{"error":{"type":"api_error"}}`))
+			assert.NoError(t, err)
+			return
+		}
+		_, err := w.Write([]byte(`{"id":"ch_123","object":"charge"}`))
+		assert.NoError(t, err)
+	}))
+	defer testServer.Close()
+
+	backend := GetBackendWithConfig(
+		APIBackend,
+		&BackendConfig{
+			LeveledLogger:     nullLeveledLogger,
+			MaxNetworkRetries: Int64(2),
+			URL:               String(testServer.URL),
+		},
+	).(*BackendImplementation)
+	backend.SetNetworkRetriesSleep(false)
+
+	_, err := backend.RawRequest(http.MethodPost, "/v1/charges", "sk_test_123", "amount=100&currency=usd", nil)
+	assert.NoError(t, err)
+
+	assert.Len(t, keys, 3)
+	assert.NotEmpty(t, keys[0])
+	assert.Equal(t, keys[0], keys[1])
+	assert.Equal(t, keys[0], keys[2])
+}
+
 func TestNewBackends(t *testing.T) {
 	httpClient := &http.Client{}
 	backends := NewBackends(httpClient)
@@ -2138,31 +2201,141 @@ func TestStripeClientUserAgent(t *testing.T) {
 	assert.Equal(t, expectedPlatform, userAgent["platform"])
 }
 
-func TestStripeClientUserAgentWithAppInfo(t *testing.T) {
-	appInfo := &AppInfo{
-		Name:    "MyAwesomePlugin",
-		URL:     "https://myawesomeplugin.info",
-		Version: "1.2.34",
+func TestStripeClientUserAgentTelemetryIsolation(t *testing.T) {
+	for _, firstEnabled := range []bool{true, false} {
+		t.Run(fmt.Sprintf("first_enabled_%t", firstEnabled), func(t *testing.T) {
+			resetTelemetryID()
+			configDirOverride = t.TempDir()
+			initUserAgent()
+			t.Cleanup(func() {
+				resetTelemetryID()
+				initUserAgent()
+			})
+
+			const seededID = "aabbccddeeff00112233445566778899"
+			assert.NoError(t, os.WriteFile(filepath.Join(configDirOverride, "telemetry_id"), []byte(seededID), 0600))
+			enabled := GetBackendWithConfig(APIBackend, &BackendConfig{EnableTelemetry: Bool(true)}).(*BackendImplementation)
+			disabled := GetBackendWithConfig(APIBackend, &BackendConfig{EnableTelemetry: Bool(false)}).(*BackendImplementation)
+			var firstHeader string
+			for i, enableTelemetry := range []bool{firstEnabled, !firstEnabled, firstEnabled} {
+				backend := disabled
+				if enableTelemetry {
+					backend = enabled
+				}
+				req, err := backend.NewRequest(http.MethodGet, "/v1/hello", "", "", nil)
+				assert.NoError(t, err)
+				encoded := req.Header.Get("X-Stripe-Client-User-Agent")
+				switch i {
+				case 0:
+					firstHeader = encoded
+				case 2:
+					assert.Equal(t, firstHeader, encoded)
+				}
+				var userAgent map[string]string
+				assert.NoError(t, json.Unmarshal([]byte(encoded), &userAgent))
+				assert.Equal(t, "go", userAgent["lang"])
+				assert.Equal(t, runtime.Version(), userAgent["lang_version"])
+				if enableTelemetry {
+					assert.Equal(t, seededID, userAgent["telemetry_id"])
+					assert.Equal(t, runtime.GOOS+" "+runtime.GOARCH, userAgent["platform"])
+				} else {
+					assert.NotContains(t, userAgent, "telemetry_id")
+					assert.NotContains(t, userAgent, "platform")
+				}
+			}
+		})
 	}
-	SetAppInfo(appInfo)
-	defer SetAppInfo(nil)
+}
 
-	c := GetBackend(APIBackend).(*BackendImplementation)
+func TestStripeClientUserAgentConcurrentTelemetryIsolation(t *testing.T) {
+	resetTelemetryID()
+	configDirOverride = t.TempDir()
+	initUserAgent()
+	t.Cleanup(func() {
+		resetTelemetryID()
+		initUserAgent()
+	})
 
-	req, err := c.NewRequest("", "/v1/hello", "", "", nil)
-	assert.NoError(t, err)
+	const seededID = "aabbccddeeff00112233445566778899"
+	assert.NoError(t, os.WriteFile(filepath.Join(configDirOverride, "telemetry_id"), []byte(seededID), 0600))
+	enabled := GetBackendWithConfig(APIBackend, &BackendConfig{EnableTelemetry: Bool(true)}).(*BackendImplementation)
+	disabled := GetBackendWithConfig(APIBackend, &BackendConfig{EnableTelemetry: Bool(false)}).(*BackendImplementation)
 
-	encodedUserAgent := req.Header.Get("X-Stripe-Client-User-Agent")
-	assert.NotEmpty(t, encodedUserAgent)
+	const workers = 32
+	requests := make([]*http.Request, workers)
+	errors := make([]error, workers)
+	start := make(chan struct{})
+	var wg sync.WaitGroup
+	for i := 0; i < workers; i++ {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			backend := disabled
+			if i%2 == 0 {
+				backend = enabled
+			}
+			<-start
+			requests[i], errors[i] = backend.NewRequest(http.MethodGet, "/v1/hello", "", "", nil)
+		}(i)
+	}
+	close(start)
+	wg.Wait()
 
-	var userAgent map[string]interface{}
-	err = json.Unmarshal([]byte(encodedUserAgent), &userAgent)
-	assert.NoError(t, err)
+	for i, req := range requests {
+		assert.NoError(t, errors[i])
+		var userAgent map[string]string
+		assert.NoError(t, json.Unmarshal([]byte(req.Header.Get("X-Stripe-Client-User-Agent")), &userAgent))
+		assert.Equal(t, "go", userAgent["lang"])
+		assert.Equal(t, runtime.Version(), userAgent["lang_version"])
+		if i%2 == 0 {
+			assert.Equal(t, seededID, userAgent["telemetry_id"])
+			assert.Equal(t, runtime.GOOS+" "+runtime.GOARCH, userAgent["platform"])
+		} else {
+			assert.NotContains(t, userAgent, "telemetry_id")
+			assert.NotContains(t, userAgent, "platform")
+		}
+	}
+}
 
-	decodedAppInfo := userAgent["application"].(map[string]interface{})
-	assert.Equal(t, appInfo.Name, decodedAppInfo["name"])
-	assert.Equal(t, appInfo.URL, decodedAppInfo["url"])
-	assert.Equal(t, appInfo.Version, decodedAppInfo["version"])
+func TestStripeClientUserAgentWithAppInfo(t *testing.T) {
+	originalAppInfo := appInfo
+	resetTelemetryID()
+	configDirOverride = t.TempDir()
+	t.Cleanup(func() {
+		resetTelemetryID()
+		SetAppInfo(originalAppInfo)
+	})
+
+	enabled := GetBackendWithConfig(APIBackend, &BackendConfig{EnableTelemetry: Bool(true)}).(*BackendImplementation)
+	disabled := GetBackendWithConfig(APIBackend, &BackendConfig{EnableTelemetry: Bool(false)}).(*BackendImplementation)
+	for _, info := range []*AppInfo{
+		{Name: "ExamplePlugin", URL: "https://example.com/plugin", Version: "1.2.34"},
+		{Name: "ReplacementPlugin", URL: "https://example.com/replacement", Version: "2.0.0"},
+	} {
+		SetAppInfo(info)
+		for _, backend := range []*BackendImplementation{enabled, disabled} {
+			req, err := backend.NewRequest("", "/v1/hello", "", "", nil)
+			assert.NoError(t, err)
+
+			encoded := req.Header.Get("X-Stripe-Client-User-Agent")
+			assert.NotEmpty(t, encoded)
+			var userAgent map[string]interface{}
+			assert.NoError(t, json.Unmarshal([]byte(encoded), &userAgent))
+
+			decodedAppInfo := userAgent["application"].(map[string]interface{})
+			assert.Equal(t, info.Name, decodedAppInfo["name"])
+			assert.Equal(t, info.URL, decodedAppInfo["url"])
+			assert.Equal(t, info.Version, decodedAppInfo["version"])
+			if backend.enableTelemetry {
+				assert.Equal(t, telemetryIDValue, userAgent["telemetry_id"])
+				assert.NotEmpty(t, userAgent["telemetry_id"])
+				assert.Equal(t, runtime.GOOS+" "+runtime.GOARCH, userAgent["platform"])
+			} else {
+				assert.NotContains(t, userAgent, "telemetry_id")
+				assert.NotContains(t, userAgent, "platform")
+			}
+		}
+	}
 }
 
 func TestDetectAIAgent(t *testing.T) {
@@ -2221,16 +2394,13 @@ func TestUserAgentWithAIAgent(t *testing.T) {
 }
 
 func TestStripeClientUserAgentWithAIAgent(t *testing.T) {
-	// Save and restore the original state
-	originalEncoded := encodedStripeUserAgent
-	originalReady := encodedStripeUserAgentReady
-	defer func() {
-		encodedStripeUserAgent = originalEncoded
-		encodedStripeUserAgentReady = originalReady
-	}()
-
-	// Reset so getEncodedStripeUserAgent re-computes
-	encodedStripeUserAgentReady = &sync.Once{}
+	resetTelemetryID()
+	configDirOverride = t.TempDir()
+	initUserAgent()
+	t.Cleanup(func() {
+		resetTelemetryID()
+		initUserAgent()
+	})
 
 	encoded := getEncodedStripeUserAgent(true)
 	var userAgent map[string]interface{}
@@ -2247,37 +2417,14 @@ func TestStripeClientUserAgentWithAIAgent(t *testing.T) {
 	}
 }
 
-func TestStripeClientUserAgentOmitsPlatformWithoutTelemetry(t *testing.T) {
-	originalEncoded := encodedStripeUserAgent
-	originalReady := encodedStripeUserAgentReady
-	defer func() {
-		encodedStripeUserAgent = originalEncoded
-		encodedStripeUserAgentReady = originalReady
-	}()
-
-	encodedStripeUserAgentReady = &sync.Once{}
-
-	encoded := getEncodedStripeUserAgent(false)
-	var userAgent map[string]string
-	err := json.Unmarshal([]byte(encoded), &userAgent)
-	assert.NoError(t, err)
-
-	assert.Equal(t, "go", userAgent["lang"])
-	assert.Empty(t, userAgent["platform"])
-}
-
 func TestStripeClientUserAgentContainsTelemetryID(t *testing.T) {
-	originalEncoded := encodedStripeUserAgent
-	originalReady := encodedStripeUserAgentReady
-	defer func() {
-		encodedStripeUserAgent = originalEncoded
-		encodedStripeUserAgentReady = originalReady
-		resetTelemetryID()
-	}()
-
 	resetTelemetryID()
 	configDirOverride = t.TempDir()
-	encodedStripeUserAgentReady = &sync.Once{}
+	initUserAgent()
+	t.Cleanup(func() {
+		resetTelemetryID()
+		initUserAgent()
+	})
 
 	encoded := getEncodedStripeUserAgent(true)
 	var userAgent map[string]interface{}
@@ -2294,25 +2441,25 @@ func TestStripeClientUserAgentContainsTelemetryID(t *testing.T) {
 	assert.Regexp(t, `^[0-9a-f]{32}$`, telemetryIDStr, "expected 'telemetry_id' to be a 32-char lowercase hex string")
 }
 
-func TestStripeClientUserAgentOmitsTelemetryIDWhenDisabled(t *testing.T) {
-	originalEncoded := encodedStripeUserAgent
-	originalReady := encodedStripeUserAgentReady
-	defer func() {
-		encodedStripeUserAgent = originalEncoded
-		encodedStripeUserAgentReady = originalReady
-		resetTelemetryID()
-	}()
-
+func TestStripeClientUserAgentOmitsTelemetryIDAndPlatformWhenDisabled(t *testing.T) {
 	resetTelemetryID()
-	encodedStripeUserAgentReady = &sync.Once{}
+	configDirOverride = t.TempDir()
+	initUserAgent()
+	t.Cleanup(func() {
+		resetTelemetryID()
+		initUserAgent()
+	})
 
 	encoded := getEncodedStripeUserAgent(false)
 	var userAgent map[string]interface{}
 	err := json.Unmarshal([]byte(encoded), &userAgent)
 	assert.NoError(t, err)
 
-	_, ok := userAgent["telemetry_id"]
-	assert.False(t, ok, "expected 'telemetry_id' field to be absent from X-Stripe-Client-User-Agent when telemetry is disabled")
+	assert.NotContains(t, userAgent, "telemetry_id")
+	assert.NotContains(t, userAgent, "platform")
+	assert.Empty(t, telemetryIDValue)
+	_, err = os.Stat(filepath.Join(configDirOverride, "telemetry_id"))
+	assert.True(t, os.IsNotExist(err), "disabled telemetry must not create an ID file")
 }
 
 func TestResponseToError(t *testing.T) {
@@ -2961,6 +3108,16 @@ func TestAssertOriginRelativePath(t *testing.T) {
 		"/v1/invoices/in_123@456",
 		// A backslash does not open an authority: the "/" already closed it.
 		`/v1/\evil.example`,
+		// Dots are fine anywhere other than a whole "." or ".." segment.
+		"/v1/reporting/report_types/balance.summary.1",
+		"/v1/customers/...",
+		"/v1/customers/.cus_123",
+		"/v1/customers/cus_123..",
+		"/v1/customers?email=a..b%40example.com",
+		// A double-encoded dot reaches the API as the literal "%2E".
+		"/v1/customers/%252E",
+		// An encoded slash is fine as long as no piece around it is a dot segment.
+		"/v1/coupons/summer%2F2017",
 	}
 	for _, path := range originRelative {
 		assert.NoError(t, validatePath(path), "expected to accept %q", path)
@@ -3002,4 +3159,108 @@ func TestRawRequestRejectsHostilePath(t *testing.T) {
 	_, err := backend.RawRequest(http.MethodGet, "@evil.example/v1/leak", "sk_test_123", "", nil)
 
 	assert.Error(t, err)
+}
+
+// A proxy or server that normalizes these paths would send each request to a
+// different endpoint than the one the path was built for.
+var dotSegmentPaths = []string{
+	"/v1/checkout/sessions/.",
+	"/v1/checkout/sessions/..",
+	"/v1/customers/../payment_methods/pm_123",
+	"/v1/customers/./payment_methods/pm_123",
+	"/v1/customers/cus_123/sources/..?expand[]=customer",
+	"/v2/core/accounts/.",
+	// Some normalizers decode "%2E" to "." before removing dot segments.
+	"/v1/checkout/sessions/%2E",
+	"/v1/checkout/sessions/%2e%2E",
+	"/v1/checkout/sessions/.%2E",
+	// A proxy that decodes "%2F" before removing dot segments turns these into
+	// real path separators.
+	"/v1/coupons/x%2F..%2F..%2Fcustomers%2Fcus_B",
+	"/v1/customers/cus_123/sources/..%2F..%2Fcus_B",
+	"/v1/coupons/..%2fsummer",
+}
+
+func assertDotSegmentError(t *testing.T, err error, input string) {
+	t.Helper()
+	assert.Error(t, err, "expected an error for %q", input)
+	assert.Contains(t, err.Error(), `may not contain a "." or ".." segment`)
+}
+
+// newRequestCountingConfig returns a backend config for a test server, and a
+// function that reports how many requests the server has received.
+func newRequestCountingConfig(t *testing.T) (*BackendConfig, func() int32) {
+	var requests int32
+	testServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		atomic.AddInt32(&requests, 1)
+	}))
+	t.Cleanup(testServer.Close)
+
+	config := &BackendConfig{
+		LeveledLogger: nullLeveledLogger,
+		URL:           String(testServer.URL),
+	}
+	return config, func() int32 { return atomic.LoadInt32(&requests) }
+}
+
+func TestValidatePathRejectsDotSegments(t *testing.T) {
+	for _, path := range dotSegmentPaths {
+		assertDotSegmentError(t, validatePath(path), path)
+	}
+}
+
+func TestValidatePathDotSegmentErrorOmitsQueryString(t *testing.T) {
+	err := validatePath("/v1/payment_intents/..?client_secret=pi_123_secret_456")
+
+	assert.EqualError(t, err, `path may not contain a "." or ".." segment, got "/v1/payment_intents/.."`)
+}
+
+func TestRequestRejectsDotSegmentPathWithoutSendingRequest(t *testing.T) {
+	config, requests := newRequestCountingConfig(t)
+	backend := GetBackendWithConfig(APIBackend, config).(*BackendImplementation)
+
+	for _, path := range dotSegmentPaths {
+		err := backend.Call(http.MethodGet, path, "sk_test_123", nil, &CheckoutSession{})
+		assertDotSegmentError(t, err, path)
+
+		_, err = backend.RawRequest(http.MethodGet, path, "sk_test_123", "", nil)
+		assertDotSegmentError(t, err, path)
+	}
+
+	assert.Zero(t, requests())
+}
+
+func TestClientRetrieveRejectsDotIDWithoutSendingRequest(t *testing.T) {
+	config, requests := newRequestCountingConfig(t)
+	sc := NewClient("sk_test_123", WithBackends(NewBackendsWithConfig(config)))
+
+	for _, id := range []string{".", ".."} {
+		_, err := sc.V1CheckoutSessions.Retrieve(context.Background(), id, nil)
+		assertDotSegmentError(t, err, id)
+	}
+
+	assert.Zero(t, requests())
+}
+
+func TestClientRetrieveRejectsIDWithEncodedDotSegmentsWithoutSendingRequest(t *testing.T) {
+	config, requests := newRequestCountingConfig(t)
+	sc := NewClient("sk_test_123", WithBackends(NewBackendsWithConfig(config)))
+
+	id := "x/../../customers/cus_B"
+	_, err := sc.V1Coupons.Retrieve(context.Background(), id, nil)
+	assertDotSegmentError(t, err, id)
+
+	assert.Zero(t, requests())
+}
+
+func TestClientNestedRetrieveRejectsDotParentIDWithoutSendingRequest(t *testing.T) {
+	config, requests := newRequestCountingConfig(t)
+	sc := NewClient("sk_test_123", WithBackends(NewBackendsWithConfig(config)))
+
+	_, err := sc.V1Customers.RetrievePaymentMethod(context.Background(), "pm_123", &CustomerRetrievePaymentMethodParams{
+		Customer: String(".."),
+	})
+	assertDotSegmentError(t, err, "..")
+
+	assert.Zero(t, requests())
 }

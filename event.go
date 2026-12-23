@@ -239,9 +239,14 @@ const (
 	EventTypeTaxSettingsUpdated                                               EventType = "tax.settings.updated"
 	EventTypeTaxRateCreated                                                   EventType = "tax_rate.created"
 	EventTypeTaxRateUpdated                                                   EventType = "tax_rate.updated"
+	EventTypeTerminalDeviceAssetVersionAppReviewApproved                      EventType = "terminal.device_asset_version.app_review_approved"
+	EventTypeTerminalDeviceAssetVersionAppReviewRejected                      EventType = "terminal.device_asset_version.app_review_rejected"
 	EventTypeTerminalReaderActionFailed                                       EventType = "terminal.reader.action_failed"
 	EventTypeTerminalReaderActionSucceeded                                    EventType = "terminal.reader.action_succeeded"
 	EventTypeTerminalReaderActionUpdated                                      EventType = "terminal.reader.action_updated"
+	EventTypeTerminalReaderDeploymentDeferred                                 EventType = "terminal.reader.deployment_deferred"
+	EventTypeTerminalReaderDeploymentFailed                                   EventType = "terminal.reader.deployment_failed"
+	EventTypeTerminalReaderDeploymentSucceeded                                EventType = "terminal.reader.deployment_succeeded"
 	EventTypeTestHelpersTestClockAdvancing                                    EventType = "test_helpers.test_clock.advancing"
 	EventTypeTestHelpersTestClockCreated                                      EventType = "test_helpers.test_clock.created"
 	EventTypeTestHelpersTestClockDeleted                                      EventType = "test_helpers.test_clock.deleted"
@@ -294,7 +299,7 @@ const (
 	EventTypeTreasuryReceivedDebitCreated                                     EventType = "treasury.received_debit.created"
 )
 
-// List events, going back up to 30 days. Each event data is rendered according to Stripe API version at its creation time, specified in [event object](https://docs.stripe.com/api/events/object) api_version attribute (not according to your current Stripe API version or Stripe-Version header).
+// List events, going back up to 30 days. Each event data is rendered according to Stripe API version at its creation time, specified in [event object api_version attribute (not according to your current Stripe API version or Stripe-Version header). The list includes only events for the account that makes the request. A platform's list doesn't include events from its connected accounts. To list a connected account's events, make the request <a href="https://docs.stripe.com/connect/authentication">as the connected account](https://docs.stripe.com/api/events/object) using the Stripe-Account header.
 type EventListParams struct {
 	ListParams `form:"*"`
 	// Only return events that were created during the given date interval.
@@ -396,11 +401,11 @@ type Event struct {
 	Data    *EventData `json:"data"`
 	// Unique identifier for the object.
 	ID string `json:"id"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object string `json:"object"`
-	// Number of webhooks that haven't been successfully delivered (for example, to return a 20x response) to the URLs you specify.
+	// Number of webhooks that haven't been successfully delivered (for example, to return a 20x response). This count can include deliveries to endpoints that belong to Connect platforms or apps with access to your account. These endpoints don't appear when you list your account's webhook endpoints or event destinations. To see the delivery status for each endpoint, view the event in [Workbench](https://docs.stripe.com/workbench/overview#events).
 	PendingWebhooks int64 `json:"pending_webhooks"`
 	// Information on the API request that triggers the event.
 	Request *EventRequest `json:"request"`

@@ -12,7 +12,8 @@ import "encoding/json"
 type FeeRefundParams struct {
 	Params `form:"*"`
 	// Unique identifier for the object.
-	ID  *string `form:"-"` // Included in URL
+	ID *string `form:"-"` // Included in URL
+	// Unique identifier for the object.
 	Fee *string `form:"-"` // Included in URL
 	// A positive integer, in _cents (or local equivalent)_, representing how much of this fee to refund. Can refund only up to the remaining unrefunded amount of the fee.
 	Amount *int64 `form:"amount" json:"amount,omitempty"`
@@ -66,7 +67,8 @@ func (p *FeeRefundListParams) AddExpand(f string) {
 // By default, you can see the 10 most recent refunds stored directly on the application fee object, but you can also retrieve details about a specific refund stored on the application fee.
 type FeeRefundRetrieveParams struct {
 	Params `form:"*"`
-	Fee    *string `form:"-"` // Included in URL
+	// Unique identifier for the object.
+	Fee *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 }
@@ -81,7 +83,8 @@ func (p *FeeRefundRetrieveParams) AddExpand(f string) {
 // This request only accepts metadata as an argument.
 type FeeRefundUpdateParams struct {
 	Params `form:"*"`
-	Fee    *string `form:"-"` // Included in URL
+	// Unique identifier for the object.
+	Fee *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.
@@ -121,9 +124,8 @@ func (p *FeeRefundUpdateParams) AddMetadata(key string, value string) {
 // You can optionally refund only part of an application fee.
 // You can do so multiple times, until the entire fee has been refunded.
 //
-// Once entirely refunded, an application fee can't be refunded again.
-// This method will raise an error when called on an already-refunded application fee,
-// or when trying to refund more money than is left on an application fee.
+// Once entirely refunded, an application fee can't be refunded further.
+// This method raises an error when you pass an amount greater than what's left on the application fee.
 type FeeRefundCreateParams struct {
 	Params `form:"*"`
 	// Unique identifier for the object.

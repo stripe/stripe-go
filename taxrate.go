@@ -21,7 +21,7 @@ const (
 	TaxRateJurisdictionLevelState    TaxRateJurisdictionLevel = "state"
 )
 
-// Indicates the type of tax rate applied to the taxable amount. This value can be `null` when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax.
+// Indicates the type of tax rate applied to the taxable amount. For tax rates created by Stripe Tax, this value can be `null` when no tax applies to the location. For all other tax rates, the value is always `percentage`.
 type TaxRateRateType string
 
 // List of values that TaxRateRateType can take
@@ -279,7 +279,7 @@ type TaxRate struct {
 	Jurisdiction string `json:"jurisdiction"`
 	// The level of the jurisdiction that imposes this tax rate. Will be `null` for manually defined tax rates.
 	JurisdictionLevel TaxRateJurisdictionLevel `json:"jurisdiction_level"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`
@@ -287,7 +287,7 @@ type TaxRate struct {
 	Object string `json:"object"`
 	// Tax rate percentage out of 100. For tax calculations with automatic_tax[enabled]=true, this percentage includes the statutory tax rate of non-taxable jurisdictions.
 	Percentage float64 `json:"percentage"`
-	// Indicates the type of tax rate applied to the taxable amount. This value can be `null` when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax.
+	// Indicates the type of tax rate applied to the taxable amount. For tax rates created by Stripe Tax, this value can be `null` when no tax applies to the location. For all other tax rates, the value is always `percentage`.
 	RateType TaxRateRateType `json:"rate_type"`
 	// [ISO 3166-2 subdivision code](https://en.wikipedia.org/wiki/ISO_3166-2), without country prefix. For example, "NY" for New York, United States.
 	State string `json:"state"`

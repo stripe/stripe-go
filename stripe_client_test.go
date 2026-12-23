@@ -1,12 +1,15 @@
 package stripe_test
 
 import (
+	"bytes"
 	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"testing"
 	"time"
 
@@ -210,6 +213,72 @@ func TestParseUnknownEventNotification(t *testing.T) {
 	// just returns nill
 	_, err = notif.FetchRelatedObject(context.TODO())
 	assert.Nil(t, err)
+}
+
+// Integrations commonly log webhook payloads with fmt or slog, so neither may
+// print the API key held by the client.
+func formatsWithoutKey(t *testing.T, v interface{}, key string) {
+	t.Helper()
+	// %p skips Format entirely, so it exercises the key's pointer indirection.
+	for _, verb := range []string{"%v", "%+v", "%#v", "%s", "%q", "%p"} {
+		assert.NotContains(t, fmt.Sprintf(verb, v), key, verb)
+	}
+	var buf bytes.Buffer
+	slog.New(slog.NewTextHandler(&buf, nil)).Info("event", "value", v)
+	assert.NotContains(t, buf.String(), key, "slog.TextHandler")
+}
+
+func TestPrintingEventNotificationDoesNotLeakAPIKey(t *testing.T) {
+	key := "sk_test_do_not_print"
+	client := stripe.NewClient(key)
+	tests := []struct {
+		name    string
+		payload string
+		// printed output must still include this, so redaction doesn't drop fields
+		wantInOutput string
+	}{
+		{
+			name:         "with related object",
+			payload:      `{"id": "evt_123", "object": "v2.core.event", "type": "v1.billing.meter.error_report_triggered", "related_object": {"id": "mtr_123", "type": "billing.meter", "url": "/v1/billing/meters/mtr_123"}}`,
+			wantInOutput: "RelatedObject:{ID:mtr_123",
+		},
+		{
+			name:         "with singleton related object",
+			payload:      `{"id": "evt_234", "object": "v2.core.event", "type": "v1.balance.available", "related_object": {"type": "balance", "url": "/v1/balance"}}`,
+			wantInOutput: "RelatedObject:{Type:balance URL:/v1/balance}",
+		},
+		{
+			name:         "without related object",
+			payload:      `{"id": "evt_345", "object": "v2.core.event", "type": "v1.account.application.authorized"}`,
+			wantInOutput: "ID:evt_345",
+		},
+		{
+			name:         "unknown event type",
+			payload:      `{"id": "evt_456", "object": "v2.core.event", "type": "imaginary", "related_object": {"id": "llama_123", "type": "llama", "url": "/v1/llamas/llama_123"}}`,
+			wantInOutput: "RelatedObject:0x",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			notif, err := client.ParseEventNotificationWithoutVerification([]byte(tt.payload))
+			assert.NoError(t, err)
+
+			formatsWithoutKey(t, notif, key)
+			formatsWithoutKey(t, reflect.ValueOf(notif).Elem().Interface(), key)
+			formatsWithoutKey(t, notif.GetEventNotification(), key)
+			formatsWithoutKey(t, *notif.GetEventNotification(), key)
+			assert.Contains(t, fmt.Sprintf("%+v", notif), tt.wantInOutput)
+		})
+	}
+}
+
+func TestPrintingClientDoesNotLeakAPIKey(t *testing.T) {
+	key := "sk_test_do_not_print"
+	client := stripe.NewClient(key)
+	formatsWithoutKey(t, client, key)
+	formatsWithoutKey(t, *client, key)
+	assert.Equal(t, "stripe.Client{...}", fmt.Sprintf("%+v", client))
+	assert.Equal(t, "stripe.Client{...}", fmt.Sprintf("%+v", *client))
 }
 
 func TestParseUnknownEventNotificationWithRelatedObject(t *testing.T) {
@@ -419,6 +488,109 @@ func TestFetchRelatedObject(t *testing.T) {
 	assert.Equal(t, "", event.LastResponse.Header.Get("Stripe-Context"))
 }
 
+func TestV2ListKeepsRequestHeadersAcrossPages(t *testing.T) {
+	for _, tc := range []struct {
+		name         string
+		context      *string
+		headers      http.Header
+		key          *string
+		wantContext  string
+		wantFirstKey string
+	}{
+		{
+			name:         "request scope and explicit idempotency key",
+			context:      stripe.String("acct_request"),
+			key:          stripe.String("explicit-key"),
+			wantContext:  "acct_request",
+			wantFirstKey: "explicit-key",
+		},
+		{name: "backend scope", wantContext: "acct_default"},
+		{name: "explicitly empty scope", context: stripe.String(""), wantContext: ""},
+		{
+			name:         "header override and raw idempotency key",
+			context:      stripe.String("acct_request"),
+			headers:      http.Header{"Stripe-Context": {"acct_override"}, "X-Custom": {"value"}, "idempotency-key": {"raw-key"}},
+			wantContext:  "acct_override",
+			wantFirstKey: "raw-key",
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			const firstURI = "/v2/core/accounts?limit=1"
+			const nextURI = "/v2/core/accounts?page=second"
+			requests := make(chan *http.Request, 2)
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				select {
+				case requests <- r:
+				default:
+					http.Error(w, "unexpected request", http.StatusBadRequest)
+					return
+				}
+				var err error
+				switch r.RequestURI {
+				case firstURI:
+					_, err = fmt.Fprintf(w, `{"data":[{"id":"acct_first"}],"next_page_url":%q}`, nextURI)
+				case nextURI:
+					_, err = fmt.Fprint(w, `{"data":[{"id":"acct_second"}]}`)
+				default:
+					http.Error(w, "unexpected request", http.StatusBadRequest)
+				}
+				if err != nil {
+					t.Errorf("write response for %s: %v", r.RequestURI, err)
+				}
+			}))
+			defer server.Close()
+
+			backend := stripe.GetBackendWithConfig(stripe.APIBackend, &stripe.BackendConfig{
+				URL:               stripe.String(server.URL),
+				StripeContext:     stripe.String("acct_default"),
+				MaxNetworkRetries: stripe.Int64(0),
+			})
+			client := stripe.NewClient(TestAPIKey, stripe.WithBackends(&stripe.Backends{API: backend}))
+			params := &stripe.V2CoreAccountListParams{
+				Params: stripe.Params{
+					StripeAccount:  stripe.String("acct_connected"),
+					StripeContext:  tc.context,
+					Headers:        tc.headers,
+					IdempotencyKey: tc.key,
+				},
+				Limit: stripe.Int64(1),
+			}
+			pages := client.V2CoreAccounts.List(context.Background(), params)
+
+			*params.StripeAccount = "acct_changed"
+			if params.StripeContext != nil {
+				*params.StripeContext = "acct_changed"
+			}
+			if params.Headers != nil {
+				params.Headers.Set("Stripe-Context", "acct_changed")
+			}
+
+			var ids []string
+			for account, err := range pages.All(context.Background()) {
+				assert.NoError(t, err)
+				ids = append(ids, account.ID)
+			}
+			assert.Equal(t, []string{"acct_first", "acct_second"}, ids)
+			assert.Len(t, requests, 2)
+			for _, uri := range []string{firstURI, nextURI} {
+				req := <-requests
+				assert.Equal(t, uri, req.RequestURI)
+				assert.Equal(t, http.MethodGet, req.Method)
+				if uri == firstURI {
+					assert.Equal(t, tc.wantFirstKey, req.Header.Get("Idempotency-Key"))
+				} else {
+					assert.Empty(t, req.Header.Values("Idempotency-Key"))
+				}
+				assert.Equal(t, "acct_connected", req.Header.Get("Stripe-Account"))
+				assert.Equal(t, []string{tc.wantContext}, req.Header.Values("Stripe-Context"))
+				if tc.headers != nil {
+					assert.Equal(t, "value", req.Header.Get("X-Custom"))
+				}
+			}
+		})
+	}
+}
+
 func TestFetchedEventRelatedObjectUsesEventContext(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, "acct_child", r.Header.Get("Stripe-Context"))
@@ -486,6 +658,107 @@ func TestFetchedEventRelatedObjectUsesEventContext(t *testing.T) {
 	assert.NoError(t, err)
 	_, err = event.FetchRelatedObject(context.Background())
 	assert.NoError(t, err)
+}
+
+func TestNotificationFetchHelpersUseOnlyTheEventContext(t *testing.T) {
+	newBackends := map[string]func(url string) *stripe.Backends{
+		"backend": func(url string) *stripe.Backends {
+			backend := stripe.GetBackendWithConfig(stripe.APIBackend, &stripe.BackendConfig{
+				URL:           stripe.String(url),
+				StripeContext: stripe.String("acct_platform"),
+			})
+			return &stripe.Backends{API: backend, Connect: backend, Uploads: backend, MeterEvents: backend}
+		},
+		"usage-wrapped backend": func(url string) *stripe.Backends {
+			backend := &stripe.UsageBackend{B: stripe.GetBackendWithConfig(stripe.APIBackend, &stripe.BackendConfig{
+				URL:           stripe.String(url),
+				StripeContext: stripe.String("acct_platform"),
+			})}
+			return &stripe.Backends{API: backend, Connect: backend, Uploads: backend, MeterEvents: backend}
+		},
+		"backends with config": func(url string) *stripe.Backends {
+			return stripe.NewBackendsWithConfig(&stripe.BackendConfig{
+				URL:           stripe.String(url),
+				StripeContext: stripe.String("acct_platform"),
+			})
+		},
+	}
+	eventTypes := []string{"v1.product.updated", "unknown.event.type"}
+	contexts := map[string]*string{"no context": nil, "child context": stripe.String("acct_child")}
+
+	for backendName, newBackend := range newBackends {
+		for _, eventType := range eventTypes {
+			for contextName, eventContext := range contexts {
+				t.Run(fmt.Sprintf("%s/%s/%s", backendName, eventType, contextName), func(t *testing.T) {
+					contextJSON := "null"
+					if eventContext != nil {
+						contextJSON = fmt.Sprintf("%q", *eventContext)
+					}
+					payload := fmt.Sprintf(`{
+						"id": "evt_123",
+						"object": "v2.core.event",
+						"type": %q,
+						"context": %s,
+						"related_object": {
+							"id": "prod_shared",
+							"type": "product",
+							"url": "/v1/products/prod_shared"
+						}
+					}`, eventType, contextJSON)
+
+					requests := map[string]http.Header{}
+					server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+						requests[r.URL.Path] = r.Header.Clone()
+						switch r.URL.Path {
+						case "/v2/core/events/evt_123":
+							_, err := w.Write([]byte(payload))
+							assert.NoError(t, err)
+						case "/v1/products/prod_shared":
+							_, err := w.Write([]byte(`{"id":"prod_shared","object":"product"}`))
+							assert.NoError(t, err)
+						default:
+							t.Fatalf("unexpected request path: %s", r.URL.Path)
+						}
+					}))
+					defer server.Close()
+
+					client := stripe.NewClient(TestAPIKey, stripe.WithBackends(newBackend(server.URL)))
+					container, err := client.ParseEventNotificationWithoutVerification([]byte(payload))
+					assert.NoError(t, err)
+
+					switch n := container.(type) {
+					case *stripe.V1ProductUpdatedEventNotification:
+						_, err = n.FetchEvent(context.Background())
+						assert.NoError(t, err)
+						_, err = n.FetchRelatedObject(context.Background())
+						assert.NoError(t, err)
+					case *stripe.UnknownEventNotification:
+						_, err = n.FetchEvent(context.Background())
+						assert.NoError(t, err)
+						_, err = n.FetchRelatedObject(context.Background())
+						assert.NoError(t, err)
+					default:
+						t.Fatalf("unexpected notification type %T", container)
+					}
+
+					assert.Len(t, requests, 2)
+					for path, header := range requests {
+						values, ok := header["Stripe-Context"]
+						if eventContext == nil {
+							assert.False(t, ok, "%s sent Stripe-Context %q", path, values)
+						} else {
+							assert.Equal(t, []string{*eventContext}, values, path)
+						}
+					}
+
+					// The parsing client keeps its own default context.
+					_, err = client.V1Products.Retrieve(context.Background(), "prod_shared", nil)
+					assert.NoError(t, err)
+					assert.Equal(t, []string{"acct_platform"}, requests["/v1/products/prod_shared"]["Stripe-Context"])
+				})
+			}
+		}
+	}
 }
 
 func TestFetchRelatedObjectUnknownEvent(t *testing.T) {

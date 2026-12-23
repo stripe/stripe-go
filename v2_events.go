@@ -57,55 +57,62 @@ type V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventData
 
 // List of values that V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability can take
 const (
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityACHDebitPayments         V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "ach_debit_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityACSSDebitPayments        V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "acss_debit_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityAffirmPayments           V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "affirm_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityAfterpayClearpayPayments V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "afterpay_clearpay_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityAlmaPayments             V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "alma_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityAmazonPayPayments        V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "amazon_pay_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityAUBECSDebitPayments      V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "au_becs_debit_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBACSDebitPayments        V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "bacs_debit_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBancontactPayments       V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "bancontact_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBLIKPayments             V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "blik_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBLIKRecurringPayments    V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "blik_recurring_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBoletoPayments           V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "boleto_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityCardPayments             V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "card_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityCartesBancairesPayments  V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "cartes_bancaires_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityCashAppPayments          V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "cashapp_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityEPSPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "eps_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityFPXPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "fpx_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityGBBankTransferPayments   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "gb_bank_transfer_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityGrabpayPayments          V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "grabpay_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityIDEALPayments            V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "ideal_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityJCBPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "jcb_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityJPBankTransferPayments   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "jp_bank_transfer_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityKakaoPayPayments         V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "kakao_pay_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityKlarnaPayments           V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "klarna_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityKonbiniPayments          V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "konbini_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityKrCardPayments           V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "kr_card_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityLinkPayments             V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "link_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityMobilepayPayments        V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "mobilepay_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityMultibancoPayments       V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "multibanco_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityMXBankTransferPayments   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "mx_bank_transfer_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityNaverPayPayments         V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "naver_pay_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityOXXOPayments             V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "oxxo_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityP24Payments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "p24_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPaycoPayments            V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "payco_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPayNowPayments           V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "paynow_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityStripeBalancePayouts     V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "stripe_balance.payouts"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPayByBankPayments        V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "pay_by_bank_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPromptPayPayments        V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "promptpay_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityRevolutPayPayments       V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "revolut_pay_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySamsungPayPayments       V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "samsung_pay_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySatispayPayments         V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "satispay_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySEPABankTransferPayments V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "sepa_bank_transfer_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySEPADebitPayments        V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "sepa_debit_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySequraPayments           V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "sequra_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySunbitPayments           V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "sunbit_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySwishPayments            V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "swish_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityTWINTPayments            V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "twint_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityUSBankTransferPayments   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "us_bank_transfer_payments"
-	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityZipPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "zip_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityACHDebitPayments               V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "ach_debit_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityACSSDebitPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "acss_debit_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityAffirmPayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "affirm_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityAfterpayClearpayPayments       V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "afterpay_clearpay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityAlmaPayments                   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "alma_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityAmazonPayPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "amazon_pay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityAUBECSDebitPayments            V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "au_becs_debit_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBACSDebitPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "bacs_debit_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBancontactPayments             V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "bancontact_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBilliePayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "billie_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBLIKPayments                   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "blik_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBLIKRecurringPayments          V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "blik_recurring_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityBoletoPayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "boleto_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityCardPayments                   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "card_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityCartesBancairesPayments        V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "cartes_bancaires_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityCashAppPayments                V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "cashapp_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityEPSPayments                    V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "eps_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityFPXPayments                    V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "fpx_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityGBBankTransferPayments         V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "gb_bank_transfer_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityGrabpayPayments                V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "grabpay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityIDEALPayments                  V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "ideal_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityJCBPayments                    V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "jcb_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityJPBankTransferPayments         V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "jp_bank_transfer_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityKakaoPayPayments               V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "kakao_pay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityKlarnaPayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "klarna_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityKonbiniPayments                V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "konbini_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityKrCardPayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "kr_card_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityLinkPayments                   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "link_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityMbWayPayments                  V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "mb_way_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityMobilepayPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "mobilepay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityMomoPayments                   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "momo_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityMultibancoPayments             V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "multibanco_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityMXBankTransferPayments         V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "mx_bank_transfer_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityNaverPayPayments               V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "naver_pay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityNzBankAccountBECSDebitPayments V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "nz_bank_account_becs_debit_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityOXXOPayments                   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "oxxo_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityP24Payments                    V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "p24_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPaycoPayments                  V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "payco_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPayNowPayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "paynow_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityStripeBalancePayouts           V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "stripe_balance.payouts"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPaypayPayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "paypay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPayByBankPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "pay_by_bank_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPixPayments                    V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "pix_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityPromptPayPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "promptpay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityRevolutPayPayments             V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "revolut_pay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySamsungPayPayments             V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "samsung_pay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySatispayPayments               V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "satispay_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySEPABankTransferPayments       V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "sepa_bank_transfer_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySEPADebitPayments              V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "sepa_debit_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySequraPayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "sequra_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySunbitPayments                 V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "sunbit_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilitySwishPayments                  V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "swish_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityTWINTPayments                  V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "twint_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityUSBankTransferPayments         V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "us_bank_transfer_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityWeroPayments                   V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "wero_payments"
+	V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapabilityZipPayments                    V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventDataUpdatedCapability = "zip_payments"
 )
 
 // Open Enum. The capability which had its status updated.
@@ -119,6 +126,7 @@ const (
 	V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapabilityBankAccountsLocal            V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapability = "bank_accounts.local"
 	V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapabilityBankAccountsRTP              V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapability = "bank_accounts.rtp"
 	V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapabilityBankAccountsSEPA             V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapability = "bank_accounts.sepa"
+	V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapabilityBankAccountsSEPAInstant      V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapability = "bank_accounts.sepa_instant"
 	V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapabilityBankAccountsSwift            V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapability = "bank_accounts.swift"
 	V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapabilityBankAccountsWire             V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapability = "bank_accounts.wire"
 	V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapabilityCards                        V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventDataUpdatedCapability = "cards"
@@ -185,6 +193,16 @@ func (n *V1AccountApplicationAuthorizedEventNotification) FetchEvent(ctx context
 	return evt.(*V1AccountApplicationAuthorizedEvent), nil
 }
 
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountApplicationAuthorizedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
 // V1AccountApplicationDeauthorizedEvent is the Go struct for the "v1.account.application.deauthorized" event.
 // Occurs whenever a user deauthorizes an application. Sent to the related application only.
 type V1AccountApplicationDeauthorizedEvent struct{ V2BaseEvent }
@@ -202,6 +220,126 @@ func (n *V1AccountApplicationDeauthorizedEventNotification) FetchEvent(ctx conte
 		return nil, err
 	}
 	return evt.(*V1AccountApplicationDeauthorizedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountApplicationDeauthorizedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1AccountBusinessTypeChangedEvent is the Go struct for the "v1.account.business_type_changed" event.
+// Occurs whenever a connected account's business type changes.
+type V1AccountBusinessTypeChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Account, error)
+}
+
+// FetchRelatedObject fetches the Account related to the event.
+func (e *V1AccountBusinessTypeChangedEvent) FetchRelatedObject(ctx context.Context) (*Account, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1AccountBusinessTypeChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.account.business_type_changed"
+// Occurs whenever a connected account's business type changes.
+type V1AccountBusinessTypeChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1AccountBusinessTypeChangedEvent that created this Notification
+func (n *V1AccountBusinessTypeChangedEventNotification) FetchEvent(ctx context.Context) (*V1AccountBusinessTypeChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1AccountBusinessTypeChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Account related to the event.
+func (n *V1AccountBusinessTypeChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Account, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Account{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountBusinessTypeChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1AccountDetailsSubmittedEvent is the Go struct for the "v1.account.details_submitted" event.
+// Occurs whenever an account submits its account details.
+type V1AccountDetailsSubmittedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Account, error)
+}
+
+// FetchRelatedObject fetches the Account related to the event.
+func (e *V1AccountDetailsSubmittedEvent) FetchRelatedObject(ctx context.Context) (*Account, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1AccountDetailsSubmittedEventNotification is the webhook payload you'll get when handling an event with type "v1.account.details_submitted"
+// Occurs whenever an account submits its account details.
+type V1AccountDetailsSubmittedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1AccountDetailsSubmittedEvent that created this Notification
+func (n *V1AccountDetailsSubmittedEventNotification) FetchEvent(ctx context.Context) (*V1AccountDetailsSubmittedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1AccountDetailsSubmittedEvent), nil
+}
+
+// FetchRelatedObject fetches the Account related to the event.
+func (n *V1AccountDetailsSubmittedEventNotification) FetchRelatedObject(ctx context.Context) (*Account, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Account{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountDetailsSubmittedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1AccountExternalAccountCreatedEvent is the Go struct for the "v1.account.external_account.created" event.
@@ -223,6 +361,47 @@ func (n *V1AccountExternalAccountCreatedEventNotification) FetchEvent(ctx contex
 	return evt.(*V1AccountExternalAccountCreatedEvent), nil
 }
 
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountExternalAccountCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1AccountExternalAccountDefaultForCurrencyChangedEvent is the Go struct for the "v1.account.external_account.default_for_currency_changed" event.
+// Occurs whenever an external account's default_for_currency value changes.
+type V1AccountExternalAccountDefaultForCurrencyChangedEvent struct {
+	V2BaseEvent
+}
+
+// V1AccountExternalAccountDefaultForCurrencyChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.account.external_account.default_for_currency_changed"
+// Occurs whenever an external account's default_for_currency value changes.
+type V1AccountExternalAccountDefaultForCurrencyChangedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1AccountExternalAccountDefaultForCurrencyChangedEvent that created this Notification
+func (n *V1AccountExternalAccountDefaultForCurrencyChangedEventNotification) FetchEvent(ctx context.Context) (*V1AccountExternalAccountDefaultForCurrencyChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1AccountExternalAccountDefaultForCurrencyChangedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountExternalAccountDefaultForCurrencyChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
 // V1AccountExternalAccountDeletedEvent is the Go struct for the "v1.account.external_account.deleted" event.
 // Occurs whenever an external account is deleted.
 type V1AccountExternalAccountDeletedEvent struct{ V2BaseEvent }
@@ -242,6 +421,134 @@ func (n *V1AccountExternalAccountDeletedEventNotification) FetchEvent(ctx contex
 	return evt.(*V1AccountExternalAccountDeletedEvent), nil
 }
 
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountExternalAccountDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1AccountExternalAccountErroredEvent is the Go struct for the "v1.account.external_account.errored" event.
+// Occurs whenever an external account is errored.
+type V1AccountExternalAccountErroredEvent struct{ V2BaseEvent }
+
+// V1AccountExternalAccountErroredEventNotification is the webhook payload you'll get when handling an event with type "v1.account.external_account.errored"
+// Occurs whenever an external account is errored.
+type V1AccountExternalAccountErroredEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1AccountExternalAccountErroredEvent that created this Notification
+func (n *V1AccountExternalAccountErroredEventNotification) FetchEvent(ctx context.Context) (*V1AccountExternalAccountErroredEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1AccountExternalAccountErroredEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountExternalAccountErroredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1AccountExternalAccountPayoutMethodAddedEvent is the Go struct for the "v1.account.external_account.payout_method_added" event.
+// Occurs whenever an external account is added as a payout method.
+type V1AccountExternalAccountPayoutMethodAddedEvent struct{ V2BaseEvent }
+
+// V1AccountExternalAccountPayoutMethodAddedEventNotification is the webhook payload you'll get when handling an event with type "v1.account.external_account.payout_method_added"
+// Occurs whenever an external account is added as a payout method.
+type V1AccountExternalAccountPayoutMethodAddedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1AccountExternalAccountPayoutMethodAddedEvent that created this Notification
+func (n *V1AccountExternalAccountPayoutMethodAddedEventNotification) FetchEvent(ctx context.Context) (*V1AccountExternalAccountPayoutMethodAddedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1AccountExternalAccountPayoutMethodAddedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountExternalAccountPayoutMethodAddedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1AccountExternalAccountPayoutMethodRemovedEvent is the Go struct for the "v1.account.external_account.payout_method_removed" event.
+// Occurs whenever an external account is removed as a payout method.
+type V1AccountExternalAccountPayoutMethodRemovedEvent struct{ V2BaseEvent }
+
+// V1AccountExternalAccountPayoutMethodRemovedEventNotification is the webhook payload you'll get when handling an event with type "v1.account.external_account.payout_method_removed"
+// Occurs whenever an external account is removed as a payout method.
+type V1AccountExternalAccountPayoutMethodRemovedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1AccountExternalAccountPayoutMethodRemovedEvent that created this Notification
+func (n *V1AccountExternalAccountPayoutMethodRemovedEventNotification) FetchEvent(ctx context.Context) (*V1AccountExternalAccountPayoutMethodRemovedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1AccountExternalAccountPayoutMethodRemovedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountExternalAccountPayoutMethodRemovedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent is the Go struct for the "v1.account.external_account.tokenized_account_number_deactivated" event.
+// Occurs whenever an external account's tokenized account number is deactivated.
+type V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent struct {
+	V2BaseEvent
+}
+
+// V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.account.external_account.tokenized_account_number_deactivated"
+// Occurs whenever an external account's tokenized account number is deactivated.
+type V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent that created this Notification
+func (n *V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification) FetchEvent(ctx context.Context) (*V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
 // V1AccountExternalAccountUpdatedEvent is the Go struct for the "v1.account.external_account.updated" event.
 // Occurs whenever an external account is updated.
 type V1AccountExternalAccountUpdatedEvent struct{ V2BaseEvent }
@@ -259,6 +566,155 @@ func (n *V1AccountExternalAccountUpdatedEventNotification) FetchEvent(ctx contex
 		return nil, err
 	}
 	return evt.(*V1AccountExternalAccountUpdatedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountExternalAccountUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1AccountExternalAccountVerificationFailedEvent is the Go struct for the "v1.account.external_account.verification_failed" event.
+// Occurs whenever an external account's verification fails.
+type V1AccountExternalAccountVerificationFailedEvent struct{ V2BaseEvent }
+
+// V1AccountExternalAccountVerificationFailedEventNotification is the webhook payload you'll get when handling an event with type "v1.account.external_account.verification_failed"
+// Occurs whenever an external account's verification fails.
+type V1AccountExternalAccountVerificationFailedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1AccountExternalAccountVerificationFailedEvent that created this Notification
+func (n *V1AccountExternalAccountVerificationFailedEventNotification) FetchEvent(ctx context.Context) (*V1AccountExternalAccountVerificationFailedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1AccountExternalAccountVerificationFailedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountExternalAccountVerificationFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1AccountRequirementsChangedEvent is the Go struct for the "v1.account.requirements_changed" event.
+// Occurs whenever the requirements or future requirements on a connected account change.
+type V1AccountRequirementsChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Account, error)
+}
+
+// FetchRelatedObject fetches the Account related to the event.
+func (e *V1AccountRequirementsChangedEvent) FetchRelatedObject(ctx context.Context) (*Account, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1AccountRequirementsChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.account.requirements_changed"
+// Occurs whenever the requirements or future requirements on a connected account change.
+type V1AccountRequirementsChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1AccountRequirementsChangedEvent that created this Notification
+func (n *V1AccountRequirementsChangedEventNotification) FetchEvent(ctx context.Context) (*V1AccountRequirementsChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1AccountRequirementsChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Account related to the event.
+func (n *V1AccountRequirementsChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Account, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Account{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountRequirementsChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1AccountTOSAcceptanceChangedEvent is the Go struct for the "v1.account.tos_acceptance_changed" event.
+// Occurs whenever an account's terms of service acceptance changes.
+type V1AccountTOSAcceptanceChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Account, error)
+}
+
+// FetchRelatedObject fetches the Account related to the event.
+func (e *V1AccountTOSAcceptanceChangedEvent) FetchRelatedObject(ctx context.Context) (*Account, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1AccountTOSAcceptanceChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.account.tos_acceptance_changed"
+// Occurs whenever an account's terms of service acceptance changes.
+type V1AccountTOSAcceptanceChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1AccountTOSAcceptanceChangedEvent that created this Notification
+func (n *V1AccountTOSAcceptanceChangedEventNotification) FetchEvent(ctx context.Context) (*V1AccountTOSAcceptanceChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1AccountTOSAcceptanceChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Account related to the event.
+func (n *V1AccountTOSAcceptanceChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Account, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Account{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountTOSAcceptanceChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1AccountUpdatedEvent is the Go struct for the "v1.account.updated" event.
@@ -298,8 +754,22 @@ func (n *V1AccountUpdatedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Account{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1AccountUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ApplicationFeeCreatedEvent is the Go struct for the "v1.application_fee.created" event.
@@ -339,8 +809,22 @@ func (n *V1ApplicationFeeCreatedEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &ApplicationFee{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ApplicationFeeCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ApplicationFeeRefundUpdatedEvent is the Go struct for the "v1.application_fee.refund.updated" event.
@@ -380,8 +864,22 @@ func (n *V1ApplicationFeeRefundUpdatedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FeeRefund{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ApplicationFeeRefundUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ApplicationFeeRefundedEvent is the Go struct for the "v1.application_fee.refunded" event.
@@ -421,8 +919,22 @@ func (n *V1ApplicationFeeRefundedEventNotification) FetchRelatedObject(ctx conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &ApplicationFee{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ApplicationFeeRefundedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BalanceAvailableEvent is the Go struct for the "v1.balance.available" event.
@@ -462,8 +974,22 @@ func (n *V1BalanceAvailableEventNotification) FetchRelatedObject(ctx context.Con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Balance{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BalanceAvailableEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedSingletonObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BalanceSettingsUpdatedEvent is the Go struct for the "v1.balance_settings.updated" event.
@@ -503,8 +1029,22 @@ func (n *V1BalanceSettingsUpdatedEventNotification) FetchRelatedObject(ctx conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BalanceSettings{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BalanceSettingsUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedSingletonObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingAlertTriggeredEvent is the Go struct for the "v1.billing.alert.triggered" event.
@@ -544,8 +1084,22 @@ func (n *V1BillingAlertTriggeredEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingAlert{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingAlertTriggeredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingCreditBalanceTransactionCreatedEvent is the Go struct for the "v1.billing.credit_balance_transaction.created" event.
@@ -585,8 +1139,22 @@ func (n *V1BillingCreditBalanceTransactionCreatedEventNotification) FetchRelated
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingCreditBalanceTransaction{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingCreditBalanceTransactionCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingCreditGrantCreatedEvent is the Go struct for the "v1.billing.credit_grant.created" event.
@@ -626,8 +1194,77 @@ func (n *V1BillingCreditGrantCreatedEventNotification) FetchRelatedObject(ctx co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingCreditGrant{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingCreditGrantCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1BillingCreditGrantExpiresAtChangedEvent is the Go struct for the "v1.billing.credit_grant.expires_at_changed" event.
+// Occurs whenever a billing credit grant's expiration date changes.
+type V1BillingCreditGrantExpiresAtChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*BillingCreditGrant, error)
+}
+
+// FetchRelatedObject fetches the BillingCreditGrant related to the event.
+func (e *V1BillingCreditGrantExpiresAtChangedEvent) FetchRelatedObject(ctx context.Context) (*BillingCreditGrant, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1BillingCreditGrantExpiresAtChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.billing.credit_grant.expires_at_changed"
+// Occurs whenever a billing credit grant's expiration date changes.
+type V1BillingCreditGrantExpiresAtChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1BillingCreditGrantExpiresAtChangedEvent that created this Notification
+func (n *V1BillingCreditGrantExpiresAtChangedEventNotification) FetchEvent(ctx context.Context) (*V1BillingCreditGrantExpiresAtChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1BillingCreditGrantExpiresAtChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the BillingCreditGrant related to the event.
+func (n *V1BillingCreditGrantExpiresAtChangedEventNotification) FetchRelatedObject(ctx context.Context) (*BillingCreditGrant, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &BillingCreditGrant{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingCreditGrantExpiresAtChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingCreditGrantUpdatedEvent is the Go struct for the "v1.billing.credit_grant.updated" event.
@@ -667,8 +1304,77 @@ func (n *V1BillingCreditGrantUpdatedEventNotification) FetchRelatedObject(ctx co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingCreditGrant{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingCreditGrantUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1BillingCreditGrantVoidedEvent is the Go struct for the "v1.billing.credit_grant.voided" event.
+// Occurs whenever a billing credit grant is voided.
+type V1BillingCreditGrantVoidedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*BillingCreditGrant, error)
+}
+
+// FetchRelatedObject fetches the BillingCreditGrant related to the event.
+func (e *V1BillingCreditGrantVoidedEvent) FetchRelatedObject(ctx context.Context) (*BillingCreditGrant, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1BillingCreditGrantVoidedEventNotification is the webhook payload you'll get when handling an event with type "v1.billing.credit_grant.voided"
+// Occurs whenever a billing credit grant is voided.
+type V1BillingCreditGrantVoidedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1BillingCreditGrantVoidedEvent that created this Notification
+func (n *V1BillingCreditGrantVoidedEventNotification) FetchEvent(ctx context.Context) (*V1BillingCreditGrantVoidedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1BillingCreditGrantVoidedEvent), nil
+}
+
+// FetchRelatedObject fetches the BillingCreditGrant related to the event.
+func (n *V1BillingCreditGrantVoidedEventNotification) FetchRelatedObject(ctx context.Context) (*BillingCreditGrant, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &BillingCreditGrant{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingCreditGrantVoidedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingMeterCreatedEvent is the Go struct for the "v1.billing.meter.created" event.
@@ -708,8 +1414,22 @@ func (n *V1BillingMeterCreatedEventNotification) FetchRelatedObject(ctx context.
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingMeter{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingMeterCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingMeterDeactivatedEvent is the Go struct for the "v1.billing.meter.deactivated" event.
@@ -749,8 +1469,22 @@ func (n *V1BillingMeterDeactivatedEventNotification) FetchRelatedObject(ctx cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingMeter{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingMeterDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingMeterErrorReportTriggeredEvent is the Go struct for the "v1.billing.meter.error_report_triggered" event.
@@ -791,8 +1525,22 @@ func (n *V1BillingMeterErrorReportTriggeredEventNotification) FetchRelatedObject
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingMeter{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingMeterErrorReportTriggeredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingMeterNoMeterFoundEvent is the Go struct for the "v1.billing.meter.no_meter_found" event.
@@ -815,6 +1563,16 @@ func (n *V1BillingMeterNoMeterFoundEventNotification) FetchEvent(ctx context.Con
 		return nil, err
 	}
 	return evt.(*V1BillingMeterNoMeterFoundEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingMeterNoMeterFoundEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
 }
 
 // V1BillingMeterReactivatedEvent is the Go struct for the "v1.billing.meter.reactivated" event.
@@ -854,8 +1612,22 @@ func (n *V1BillingMeterReactivatedEventNotification) FetchRelatedObject(ctx cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingMeter{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingMeterReactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingMeterUpdatedEvent is the Go struct for the "v1.billing.meter.updated" event.
@@ -895,8 +1667,22 @@ func (n *V1BillingMeterUpdatedEventNotification) FetchRelatedObject(ctx context.
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingMeter{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingMeterUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingPortalConfigurationCreatedEvent is the Go struct for the "v1.billing_portal.configuration.created" event.
@@ -936,8 +1722,187 @@ func (n *V1BillingPortalConfigurationCreatedEventNotification) FetchRelatedObjec
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingPortalConfiguration{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingPortalConfigurationCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1BillingPortalConfigurationDeactivatedEvent is the Go struct for the "v1.billing_portal.configuration.deactivated" event.
+// Occurs whenever a billing portal configuration is deactivated.
+type V1BillingPortalConfigurationDeactivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*BillingPortalConfiguration, error)
+}
+
+// FetchRelatedObject fetches the BillingPortalConfiguration related to the event.
+func (e *V1BillingPortalConfigurationDeactivatedEvent) FetchRelatedObject(ctx context.Context) (*BillingPortalConfiguration, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1BillingPortalConfigurationDeactivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.billing_portal.configuration.deactivated"
+// Occurs whenever a billing portal configuration is deactivated.
+type V1BillingPortalConfigurationDeactivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1BillingPortalConfigurationDeactivatedEvent that created this Notification
+func (n *V1BillingPortalConfigurationDeactivatedEventNotification) FetchEvent(ctx context.Context) (*V1BillingPortalConfigurationDeactivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1BillingPortalConfigurationDeactivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the BillingPortalConfiguration related to the event.
+func (n *V1BillingPortalConfigurationDeactivatedEventNotification) FetchRelatedObject(ctx context.Context) (*BillingPortalConfiguration, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &BillingPortalConfiguration{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingPortalConfigurationDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1BillingPortalConfigurationFeaturesChangedEvent is the Go struct for the "v1.billing_portal.configuration.features_changed" event.
+// Occurs whenever a billing portal configuration's features change.
+type V1BillingPortalConfigurationFeaturesChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*BillingPortalConfiguration, error)
+}
+
+// FetchRelatedObject fetches the BillingPortalConfiguration related to the event.
+func (e *V1BillingPortalConfigurationFeaturesChangedEvent) FetchRelatedObject(ctx context.Context) (*BillingPortalConfiguration, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1BillingPortalConfigurationFeaturesChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.billing_portal.configuration.features_changed"
+// Occurs whenever a billing portal configuration's features change.
+type V1BillingPortalConfigurationFeaturesChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1BillingPortalConfigurationFeaturesChangedEvent that created this Notification
+func (n *V1BillingPortalConfigurationFeaturesChangedEventNotification) FetchEvent(ctx context.Context) (*V1BillingPortalConfigurationFeaturesChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1BillingPortalConfigurationFeaturesChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the BillingPortalConfiguration related to the event.
+func (n *V1BillingPortalConfigurationFeaturesChangedEventNotification) FetchRelatedObject(ctx context.Context) (*BillingPortalConfiguration, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &BillingPortalConfiguration{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingPortalConfigurationFeaturesChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1BillingPortalConfigurationReactivatedEvent is the Go struct for the "v1.billing_portal.configuration.reactivated" event.
+// Occurs whenever a billing portal configuration is activated.
+type V1BillingPortalConfigurationReactivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*BillingPortalConfiguration, error)
+}
+
+// FetchRelatedObject fetches the BillingPortalConfiguration related to the event.
+func (e *V1BillingPortalConfigurationReactivatedEvent) FetchRelatedObject(ctx context.Context) (*BillingPortalConfiguration, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1BillingPortalConfigurationReactivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.billing_portal.configuration.reactivated"
+// Occurs whenever a billing portal configuration is activated.
+type V1BillingPortalConfigurationReactivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1BillingPortalConfigurationReactivatedEvent that created this Notification
+func (n *V1BillingPortalConfigurationReactivatedEventNotification) FetchEvent(ctx context.Context) (*V1BillingPortalConfigurationReactivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1BillingPortalConfigurationReactivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the BillingPortalConfiguration related to the event.
+func (n *V1BillingPortalConfigurationReactivatedEventNotification) FetchRelatedObject(ctx context.Context) (*BillingPortalConfiguration, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &BillingPortalConfiguration{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingPortalConfigurationReactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingPortalConfigurationUpdatedEvent is the Go struct for the "v1.billing_portal.configuration.updated" event.
@@ -977,8 +1942,22 @@ func (n *V1BillingPortalConfigurationUpdatedEventNotification) FetchRelatedObjec
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &BillingPortalConfiguration{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingPortalConfigurationUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1BillingPortalSessionCreatedEvent is the Go struct for the "v1.billing_portal.session.created" event.
@@ -998,6 +1977,236 @@ func (n *V1BillingPortalSessionCreatedEventNotification) FetchEvent(ctx context.
 		return nil, err
 	}
 	return evt.(*V1BillingPortalSessionCreatedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1BillingPortalSessionCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1CapabilityActiveEvent is the Go struct for the "v1.capability.active" event.
+// Occurs whenever a capability becomes active.
+type V1CapabilityActiveEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Capability, error)
+}
+
+// FetchRelatedObject fetches the Capability related to the event.
+func (e *V1CapabilityActiveEvent) FetchRelatedObject(ctx context.Context) (*Capability, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CapabilityActiveEventNotification is the webhook payload you'll get when handling an event with type "v1.capability.active"
+// Occurs whenever a capability becomes active.
+type V1CapabilityActiveEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CapabilityActiveEvent that created this Notification
+func (n *V1CapabilityActiveEventNotification) FetchEvent(ctx context.Context) (*V1CapabilityActiveEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CapabilityActiveEvent), nil
+}
+
+// FetchRelatedObject fetches the Capability related to the event.
+func (n *V1CapabilityActiveEventNotification) FetchRelatedObject(ctx context.Context) (*Capability, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Capability{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CapabilityActiveEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CapabilityInactiveEvent is the Go struct for the "v1.capability.inactive" event.
+// Occurs whenever a capability becomes inactive.
+type V1CapabilityInactiveEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Capability, error)
+}
+
+// FetchRelatedObject fetches the Capability related to the event.
+func (e *V1CapabilityInactiveEvent) FetchRelatedObject(ctx context.Context) (*Capability, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CapabilityInactiveEventNotification is the webhook payload you'll get when handling an event with type "v1.capability.inactive"
+// Occurs whenever a capability becomes inactive.
+type V1CapabilityInactiveEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CapabilityInactiveEvent that created this Notification
+func (n *V1CapabilityInactiveEventNotification) FetchEvent(ctx context.Context) (*V1CapabilityInactiveEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CapabilityInactiveEvent), nil
+}
+
+// FetchRelatedObject fetches the Capability related to the event.
+func (n *V1CapabilityInactiveEventNotification) FetchRelatedObject(ctx context.Context) (*Capability, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Capability{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CapabilityInactiveEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CapabilityRequirementsChangedEvent is the Go struct for the "v1.capability.requirements_changed" event.
+// Occurs whenever a capability's requirements change.
+type V1CapabilityRequirementsChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Capability, error)
+}
+
+// FetchRelatedObject fetches the Capability related to the event.
+func (e *V1CapabilityRequirementsChangedEvent) FetchRelatedObject(ctx context.Context) (*Capability, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CapabilityRequirementsChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.capability.requirements_changed"
+// Occurs whenever a capability's requirements change.
+type V1CapabilityRequirementsChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CapabilityRequirementsChangedEvent that created this Notification
+func (n *V1CapabilityRequirementsChangedEventNotification) FetchEvent(ctx context.Context) (*V1CapabilityRequirementsChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CapabilityRequirementsChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Capability related to the event.
+func (n *V1CapabilityRequirementsChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Capability, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Capability{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CapabilityRequirementsChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CapabilityUnrequestedEvent is the Go struct for the "v1.capability.unrequested" event.
+// Occurs whenever a capability becomes unrequested.
+type V1CapabilityUnrequestedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Capability, error)
+}
+
+// FetchRelatedObject fetches the Capability related to the event.
+func (e *V1CapabilityUnrequestedEvent) FetchRelatedObject(ctx context.Context) (*Capability, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CapabilityUnrequestedEventNotification is the webhook payload you'll get when handling an event with type "v1.capability.unrequested"
+// Occurs whenever a capability becomes unrequested.
+type V1CapabilityUnrequestedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CapabilityUnrequestedEvent that created this Notification
+func (n *V1CapabilityUnrequestedEventNotification) FetchEvent(ctx context.Context) (*V1CapabilityUnrequestedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CapabilityUnrequestedEvent), nil
+}
+
+// FetchRelatedObject fetches the Capability related to the event.
+func (n *V1CapabilityUnrequestedEventNotification) FetchRelatedObject(ctx context.Context) (*Capability, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Capability{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CapabilityUnrequestedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CapabilityUpdatedEvent is the Go struct for the "v1.capability.updated" event.
@@ -1037,8 +2246,22 @@ func (n *V1CapabilityUpdatedEventNotification) FetchRelatedObject(ctx context.Co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Capability{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CapabilityUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CashBalanceFundsAvailableEvent is the Go struct for the "v1.cash_balance.funds_available" event.
@@ -1078,8 +2301,77 @@ func (n *V1CashBalanceFundsAvailableEventNotification) FetchRelatedObject(ctx co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &CashBalance{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CashBalanceFundsAvailableEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedSingletonObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeBalanceTransactionCreatedEvent is the Go struct for the "v1.charge.balance_transaction_created" event.
+// Occurs whenever a balance transaction is created for a charge.
+type V1ChargeBalanceTransactionCreatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Charge, error)
+}
+
+// FetchRelatedObject fetches the Charge related to the event.
+func (e *V1ChargeBalanceTransactionCreatedEvent) FetchRelatedObject(ctx context.Context) (*Charge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeBalanceTransactionCreatedEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.balance_transaction_created"
+// Occurs whenever a balance transaction is created for a charge.
+type V1ChargeBalanceTransactionCreatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeBalanceTransactionCreatedEvent that created this Notification
+func (n *V1ChargeBalanceTransactionCreatedEventNotification) FetchEvent(ctx context.Context) (*V1ChargeBalanceTransactionCreatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeBalanceTransactionCreatedEvent), nil
+}
+
+// FetchRelatedObject fetches the Charge related to the event.
+func (n *V1ChargeBalanceTransactionCreatedEventNotification) FetchRelatedObject(ctx context.Context) (*Charge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Charge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeBalanceTransactionCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeCapturedEvent is the Go struct for the "v1.charge.captured" event.
@@ -1119,8 +2411,132 @@ func (n *V1ChargeCapturedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Charge{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeCapturedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeAppealNeedsResponseEvent is the Go struct for the "v1.charge.dispute.appeal_needs_response" event.
+// Occurs when a dispute appeal needs a response.
+type V1ChargeDisputeAppealNeedsResponseEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeAppealNeedsResponseEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeAppealNeedsResponseEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.appeal_needs_response"
+// Occurs when a dispute appeal needs a response.
+type V1ChargeDisputeAppealNeedsResponseEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeAppealNeedsResponseEvent that created this Notification
+func (n *V1ChargeDisputeAppealNeedsResponseEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeAppealNeedsResponseEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeAppealNeedsResponseEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeAppealNeedsResponseEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeAppealNeedsResponseEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeAppealUnderReviewEvent is the Go struct for the "v1.charge.dispute.appeal_under_review" event.
+// Occurs when a dispute appeal is under review.
+type V1ChargeDisputeAppealUnderReviewEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeAppealUnderReviewEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeAppealUnderReviewEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.appeal_under_review"
+// Occurs when a dispute appeal is under review.
+type V1ChargeDisputeAppealUnderReviewEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeAppealUnderReviewEvent that created this Notification
+func (n *V1ChargeDisputeAppealUnderReviewEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeAppealUnderReviewEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeAppealUnderReviewEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeAppealUnderReviewEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeAppealUnderReviewEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeDisputeClosedEvent is the Go struct for the "v1.charge.dispute.closed" event.
@@ -1160,8 +2576,22 @@ func (n *V1ChargeDisputeClosedEventNotification) FetchRelatedObject(ctx context.
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Dispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeClosedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeDisputeCreatedEvent is the Go struct for the "v1.charge.dispute.created" event.
@@ -1201,8 +2631,132 @@ func (n *V1ChargeDisputeCreatedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Dispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeEnhancedEligibilityChangedEvent is the Go struct for the "v1.charge.dispute.enhanced_eligibility_changed" event.
+// Occurs when a dispute's enhanced eligibility changes.
+type V1ChargeDisputeEnhancedEligibilityChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeEnhancedEligibilityChangedEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeEnhancedEligibilityChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.enhanced_eligibility_changed"
+// Occurs when a dispute's enhanced eligibility changes.
+type V1ChargeDisputeEnhancedEligibilityChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeEnhancedEligibilityChangedEvent that created this Notification
+func (n *V1ChargeDisputeEnhancedEligibilityChangedEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeEnhancedEligibilityChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeEnhancedEligibilityChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeEnhancedEligibilityChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeEnhancedEligibilityChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeEvidenceDueByChangedEvent is the Go struct for the "v1.charge.dispute.evidence_due_by_changed" event.
+// Occurs when a dispute's evidence due-by date changes.
+type V1ChargeDisputeEvidenceDueByChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeEvidenceDueByChangedEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeEvidenceDueByChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.evidence_due_by_changed"
+// Occurs when a dispute's evidence due-by date changes.
+type V1ChargeDisputeEvidenceDueByChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeEvidenceDueByChangedEvent that created this Notification
+func (n *V1ChargeDisputeEvidenceDueByChangedEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeEvidenceDueByChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeEvidenceDueByChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeEvidenceDueByChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeEvidenceDueByChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeDisputeFundsReinstatedEvent is the Go struct for the "v1.charge.dispute.funds_reinstated" event.
@@ -1242,8 +2796,22 @@ func (n *V1ChargeDisputeFundsReinstatedEventNotification) FetchRelatedObject(ctx
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Dispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeFundsReinstatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeDisputeFundsWithdrawnEvent is the Go struct for the "v1.charge.dispute.funds_withdrawn" event.
@@ -1283,8 +2851,407 @@ func (n *V1ChargeDisputeFundsWithdrawnEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Dispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeFundsWithdrawnEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeLostEvent is the Go struct for the "v1.charge.dispute.lost" event.
+// Occurs when a dispute is lost.
+type V1ChargeDisputeLostEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeLostEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeLostEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.lost"
+// Occurs when a dispute is lost.
+type V1ChargeDisputeLostEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeLostEvent that created this Notification
+func (n *V1ChargeDisputeLostEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeLostEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeLostEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeLostEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeLostEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeNeedsResponseEvent is the Go struct for the "v1.charge.dispute.needs_response" event.
+// Occurs when a dispute needs a response.
+type V1ChargeDisputeNeedsResponseEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeNeedsResponseEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeNeedsResponseEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.needs_response"
+// Occurs when a dispute needs a response.
+type V1ChargeDisputeNeedsResponseEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeNeedsResponseEvent that created this Notification
+func (n *V1ChargeDisputeNeedsResponseEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeNeedsResponseEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeNeedsResponseEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeNeedsResponseEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeNeedsResponseEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputePreventedEvent is the Go struct for the "v1.charge.dispute.prevented" event.
+// Occurs when a dispute is prevented.
+type V1ChargeDisputePreventedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputePreventedEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputePreventedEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.prevented"
+// Occurs when a dispute is prevented.
+type V1ChargeDisputePreventedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputePreventedEvent that created this Notification
+func (n *V1ChargeDisputePreventedEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputePreventedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputePreventedEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputePreventedEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputePreventedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeSmartDisputesAvailableEvent is the Go struct for the "v1.charge.dispute.smart_disputes_available" event.
+// Occurs when Smart Disputes becomes available for a dispute.
+type V1ChargeDisputeSmartDisputesAvailableEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeSmartDisputesAvailableEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeSmartDisputesAvailableEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.smart_disputes_available"
+// Occurs when Smart Disputes becomes available for a dispute.
+type V1ChargeDisputeSmartDisputesAvailableEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeSmartDisputesAvailableEvent that created this Notification
+func (n *V1ChargeDisputeSmartDisputesAvailableEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeSmartDisputesAvailableEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeSmartDisputesAvailableEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeSmartDisputesAvailableEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeSmartDisputesAvailableEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeSmartDisputesRequiresEvidenceEvent is the Go struct for the "v1.charge.dispute.smart_disputes_requires_evidence" event.
+// Occurs when Smart Disputes requires evidence for a dispute.
+type V1ChargeDisputeSmartDisputesRequiresEvidenceEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeSmartDisputesRequiresEvidenceEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.smart_disputes_requires_evidence"
+// Occurs when Smart Disputes requires evidence for a dispute.
+type V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeSmartDisputesRequiresEvidenceEvent that created this Notification
+func (n *V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeSmartDisputesRequiresEvidenceEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeSmartDisputesRequiresEvidenceEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeSmartDisputesUnavailableEvent is the Go struct for the "v1.charge.dispute.smart_disputes_unavailable" event.
+// Occurs when Smart Disputes is unavailable for a dispute.
+type V1ChargeDisputeSmartDisputesUnavailableEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeSmartDisputesUnavailableEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeSmartDisputesUnavailableEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.smart_disputes_unavailable"
+// Occurs when Smart Disputes is unavailable for a dispute.
+type V1ChargeDisputeSmartDisputesUnavailableEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeSmartDisputesUnavailableEvent that created this Notification
+func (n *V1ChargeDisputeSmartDisputesUnavailableEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeSmartDisputesUnavailableEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeSmartDisputesUnavailableEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeSmartDisputesUnavailableEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeSmartDisputesUnavailableEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeUnderReviewEvent is the Go struct for the "v1.charge.dispute.under_review" event.
+// Occurs when a dispute is under review.
+type V1ChargeDisputeUnderReviewEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeUnderReviewEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeUnderReviewEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.under_review"
+// Occurs when a dispute is under review.
+type V1ChargeDisputeUnderReviewEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeUnderReviewEvent that created this Notification
+func (n *V1ChargeDisputeUnderReviewEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeUnderReviewEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeUnderReviewEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeUnderReviewEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeUnderReviewEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeDisputeUpdatedEvent is the Go struct for the "v1.charge.dispute.updated" event.
@@ -1324,8 +3291,297 @@ func (n *V1ChargeDisputeUpdatedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Dispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeWarningClosedEvent is the Go struct for the "v1.charge.dispute.warning_closed" event.
+// Occurs when a dispute warning is closed.
+type V1ChargeDisputeWarningClosedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeWarningClosedEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeWarningClosedEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.warning_closed"
+// Occurs when a dispute warning is closed.
+type V1ChargeDisputeWarningClosedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeWarningClosedEvent that created this Notification
+func (n *V1ChargeDisputeWarningClosedEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeWarningClosedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeWarningClosedEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeWarningClosedEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeWarningClosedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeWarningNeedsResponseEvent is the Go struct for the "v1.charge.dispute.warning_needs_response" event.
+// Occurs when a dispute warning needs a response.
+type V1ChargeDisputeWarningNeedsResponseEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeWarningNeedsResponseEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeWarningNeedsResponseEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.warning_needs_response"
+// Occurs when a dispute warning needs a response.
+type V1ChargeDisputeWarningNeedsResponseEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeWarningNeedsResponseEvent that created this Notification
+func (n *V1ChargeDisputeWarningNeedsResponseEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeWarningNeedsResponseEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeWarningNeedsResponseEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeWarningNeedsResponseEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeWarningNeedsResponseEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeWarningUnderReviewEvent is the Go struct for the "v1.charge.dispute.warning_under_review" event.
+// Occurs when a dispute warning is under review.
+type V1ChargeDisputeWarningUnderReviewEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeWarningUnderReviewEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeWarningUnderReviewEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.warning_under_review"
+// Occurs when a dispute warning is under review.
+type V1ChargeDisputeWarningUnderReviewEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeWarningUnderReviewEvent that created this Notification
+func (n *V1ChargeDisputeWarningUnderReviewEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeWarningUnderReviewEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeWarningUnderReviewEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeWarningUnderReviewEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeWarningUnderReviewEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputeWonEvent is the Go struct for the "v1.charge.dispute.won" event.
+// Occurs when a dispute is won.
+type V1ChargeDisputeWonEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Dispute, error)
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (e *V1ChargeDisputeWonEvent) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputeWonEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.dispute.won"
+// Occurs when a dispute is won.
+type V1ChargeDisputeWonEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputeWonEvent that created this Notification
+func (n *V1ChargeDisputeWonEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputeWonEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputeWonEvent), nil
+}
+
+// FetchRelatedObject fetches the Dispute related to the event.
+func (n *V1ChargeDisputeWonEventNotification) FetchRelatedObject(ctx context.Context) (*Dispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Dispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputeWonEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeDisputedEvent is the Go struct for the "v1.charge.disputed" event.
+// Occurs whenever a charge is disputed.
+type V1ChargeDisputedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Charge, error)
+}
+
+// FetchRelatedObject fetches the Charge related to the event.
+func (e *V1ChargeDisputedEvent) FetchRelatedObject(ctx context.Context) (*Charge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeDisputedEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.disputed"
+// Occurs whenever a charge is disputed.
+type V1ChargeDisputedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeDisputedEvent that created this Notification
+func (n *V1ChargeDisputedEventNotification) FetchEvent(ctx context.Context) (*V1ChargeDisputedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeDisputedEvent), nil
+}
+
+// FetchRelatedObject fetches the Charge related to the event.
+func (n *V1ChargeDisputedEventNotification) FetchRelatedObject(ctx context.Context) (*Charge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Charge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeDisputedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeExpiredEvent is the Go struct for the "v1.charge.expired" event.
@@ -1365,8 +3621,22 @@ func (n *V1ChargeExpiredEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Charge{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeExpiredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeFailedEvent is the Go struct for the "v1.charge.failed" event.
@@ -1406,8 +3676,77 @@ func (n *V1ChargeFailedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Charge{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeFraudDetailsUpdatedEvent is the Go struct for the "v1.charge.fraud_details_updated" event.
+// Occurs whenever a merchant marks a charge as fraudulent or safe.
+type V1ChargeFraudDetailsUpdatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Charge, error)
+}
+
+// FetchRelatedObject fetches the Charge related to the event.
+func (e *V1ChargeFraudDetailsUpdatedEvent) FetchRelatedObject(ctx context.Context) (*Charge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeFraudDetailsUpdatedEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.fraud_details_updated"
+// Occurs whenever a merchant marks a charge as fraudulent or safe.
+type V1ChargeFraudDetailsUpdatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeFraudDetailsUpdatedEvent that created this Notification
+func (n *V1ChargeFraudDetailsUpdatedEventNotification) FetchEvent(ctx context.Context) (*V1ChargeFraudDetailsUpdatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeFraudDetailsUpdatedEvent), nil
+}
+
+// FetchRelatedObject fetches the Charge related to the event.
+func (n *V1ChargeFraudDetailsUpdatedEventNotification) FetchRelatedObject(ctx context.Context) (*Charge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Charge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeFraudDetailsUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargePendingEvent is the Go struct for the "v1.charge.pending" event.
@@ -1447,8 +3786,132 @@ func (n *V1ChargePendingEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Charge{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargePendingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeReauthorizationFailedEvent is the Go struct for the "v1.charge.reauthorization_failed" event.
+// Occurs whenever the issuer declines a charge reauthorization.
+type V1ChargeReauthorizationFailedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Charge, error)
+}
+
+// FetchRelatedObject fetches the Charge related to the event.
+func (e *V1ChargeReauthorizationFailedEvent) FetchRelatedObject(ctx context.Context) (*Charge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeReauthorizationFailedEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.reauthorization_failed"
+// Occurs whenever the issuer declines a charge reauthorization.
+type V1ChargeReauthorizationFailedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeReauthorizationFailedEvent that created this Notification
+func (n *V1ChargeReauthorizationFailedEventNotification) FetchEvent(ctx context.Context) (*V1ChargeReauthorizationFailedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeReauthorizationFailedEvent), nil
+}
+
+// FetchRelatedObject fetches the Charge related to the event.
+func (n *V1ChargeReauthorizationFailedEventNotification) FetchRelatedObject(ctx context.Context) (*Charge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Charge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeReauthorizationFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ChargeReauthorizationSucceededEvent is the Go struct for the "v1.charge.reauthorization_succeeded" event.
+// Occurs whenever the issuer approves a charge reauthorization.
+type V1ChargeReauthorizationSucceededEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Charge, error)
+}
+
+// FetchRelatedObject fetches the Charge related to the event.
+func (e *V1ChargeReauthorizationSucceededEvent) FetchRelatedObject(ctx context.Context) (*Charge, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ChargeReauthorizationSucceededEventNotification is the webhook payload you'll get when handling an event with type "v1.charge.reauthorization_succeeded"
+// Occurs whenever the issuer approves a charge reauthorization.
+type V1ChargeReauthorizationSucceededEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ChargeReauthorizationSucceededEvent that created this Notification
+func (n *V1ChargeReauthorizationSucceededEventNotification) FetchEvent(ctx context.Context) (*V1ChargeReauthorizationSucceededEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ChargeReauthorizationSucceededEvent), nil
+}
+
+// FetchRelatedObject fetches the Charge related to the event.
+func (n *V1ChargeReauthorizationSucceededEventNotification) FetchRelatedObject(ctx context.Context) (*Charge, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Charge{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeReauthorizationSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeRefundUpdatedEvent is the Go struct for the "v1.charge.refund.updated" event.
@@ -1488,8 +3951,22 @@ func (n *V1ChargeRefundUpdatedEventNotification) FetchRelatedObject(ctx context.
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Refund{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeRefundUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeRefundedEvent is the Go struct for the "v1.charge.refunded" event.
@@ -1529,8 +4006,22 @@ func (n *V1ChargeRefundedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Charge{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeRefundedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeSucceededEvent is the Go struct for the "v1.charge.succeeded" event.
@@ -1570,8 +4061,22 @@ func (n *V1ChargeSucceededEventNotification) FetchRelatedObject(ctx context.Cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Charge{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ChargeUpdatedEvent is the Go struct for the "v1.charge.updated" event.
@@ -1611,8 +4116,22 @@ func (n *V1ChargeUpdatedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Charge{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ChargeUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CheckoutSessionAsyncPaymentFailedEvent is the Go struct for the "v1.checkout.session.async_payment_failed" event.
@@ -1652,8 +4171,22 @@ func (n *V1CheckoutSessionAsyncPaymentFailedEventNotification) FetchRelatedObjec
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &CheckoutSession{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CheckoutSessionAsyncPaymentFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CheckoutSessionAsyncPaymentSucceededEvent is the Go struct for the "v1.checkout.session.async_payment_succeeded" event.
@@ -1693,8 +4226,22 @@ func (n *V1CheckoutSessionAsyncPaymentSucceededEventNotification) FetchRelatedOb
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &CheckoutSession{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CheckoutSessionAsyncPaymentSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CheckoutSessionCompletedEvent is the Go struct for the "v1.checkout.session.completed" event.
@@ -1734,8 +4281,77 @@ func (n *V1CheckoutSessionCompletedEventNotification) FetchRelatedObject(ctx con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &CheckoutSession{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CheckoutSessionCompletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CheckoutSessionCreatedEvent is the Go struct for the "v1.checkout.session.created" event.
+// Occurs whenever a Checkout Session is created and is now open.
+type V1CheckoutSessionCreatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*CheckoutSession, error)
+}
+
+// FetchRelatedObject fetches the CheckoutSession related to the event.
+func (e *V1CheckoutSessionCreatedEvent) FetchRelatedObject(ctx context.Context) (*CheckoutSession, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CheckoutSessionCreatedEventNotification is the webhook payload you'll get when handling an event with type "v1.checkout.session.created"
+// Occurs whenever a Checkout Session is created and is now open.
+type V1CheckoutSessionCreatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CheckoutSessionCreatedEvent that created this Notification
+func (n *V1CheckoutSessionCreatedEventNotification) FetchEvent(ctx context.Context) (*V1CheckoutSessionCreatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CheckoutSessionCreatedEvent), nil
+}
+
+// FetchRelatedObject fetches the CheckoutSession related to the event.
+func (n *V1CheckoutSessionCreatedEventNotification) FetchRelatedObject(ctx context.Context) (*CheckoutSession, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &CheckoutSession{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CheckoutSessionCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CheckoutSessionExpiredEvent is the Go struct for the "v1.checkout.session.expired" event.
@@ -1775,8 +4391,22 @@ func (n *V1CheckoutSessionExpiredEventNotification) FetchRelatedObject(ctx conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &CheckoutSession{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CheckoutSessionExpiredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ClimateOrderCanceledEvent is the Go struct for the "v1.climate.order.canceled" event.
@@ -1816,8 +4446,22 @@ func (n *V1ClimateOrderCanceledEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &ClimateOrder{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ClimateOrderCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ClimateOrderCreatedEvent is the Go struct for the "v1.climate.order.created" event.
@@ -1857,8 +4501,22 @@ func (n *V1ClimateOrderCreatedEventNotification) FetchRelatedObject(ctx context.
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &ClimateOrder{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ClimateOrderCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ClimateOrderDelayedEvent is the Go struct for the "v1.climate.order.delayed" event.
@@ -1898,8 +4556,22 @@ func (n *V1ClimateOrderDelayedEventNotification) FetchRelatedObject(ctx context.
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &ClimateOrder{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ClimateOrderDelayedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ClimateOrderDeliveredEvent is the Go struct for the "v1.climate.order.delivered" event.
@@ -1939,8 +4611,22 @@ func (n *V1ClimateOrderDeliveredEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &ClimateOrder{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ClimateOrderDeliveredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ClimateOrderProductSubstitutedEvent is the Go struct for the "v1.climate.order.product_substituted" event.
@@ -1980,8 +4666,22 @@ func (n *V1ClimateOrderProductSubstitutedEventNotification) FetchRelatedObject(c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &ClimateOrder{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ClimateOrderProductSubstitutedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ClimateProductCreatedEvent is the Go struct for the "v1.climate.product.created" event.
@@ -2021,8 +4721,22 @@ func (n *V1ClimateProductCreatedEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &ClimateProduct{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ClimateProductCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ClimateProductPricingUpdatedEvent is the Go struct for the "v1.climate.product.pricing_updated" event.
@@ -2062,8 +4776,22 @@ func (n *V1ClimateProductPricingUpdatedEventNotification) FetchRelatedObject(ctx
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &ClimateProduct{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ClimateProductPricingUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CouponCreatedEvent is the Go struct for the "v1.coupon.created" event.
@@ -2103,8 +4831,22 @@ func (n *V1CouponCreatedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Coupon{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CouponCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CouponDeletedEvent is the Go struct for the "v1.coupon.deleted" event.
@@ -2144,8 +4886,22 @@ func (n *V1CouponDeletedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Coupon{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CouponDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CouponUpdatedEvent is the Go struct for the "v1.coupon.updated" event.
@@ -2185,8 +4941,22 @@ func (n *V1CouponUpdatedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Coupon{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CouponUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CreditNoteCreatedEvent is the Go struct for the "v1.credit_note.created" event.
@@ -2226,8 +4996,22 @@ func (n *V1CreditNoteCreatedEventNotification) FetchRelatedObject(ctx context.Co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &CreditNote{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CreditNoteCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CreditNoteUpdatedEvent is the Go struct for the "v1.credit_note.updated" event.
@@ -2267,8 +5051,22 @@ func (n *V1CreditNoteUpdatedEventNotification) FetchRelatedObject(ctx context.Co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &CreditNote{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CreditNoteUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CreditNoteVoidedEvent is the Go struct for the "v1.credit_note.voided" event.
@@ -2308,8 +5106,77 @@ func (n *V1CreditNoteVoidedEventNotification) FetchRelatedObject(ctx context.Con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &CreditNote{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CreditNoteVoidedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerAddressChangedEvent is the Go struct for the "v1.customer.address_changed" event.
+// Occurs when a customer's billing address changes.
+type V1CustomerAddressChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Customer, error)
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (e *V1CustomerAddressChangedEvent) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerAddressChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.address_changed"
+// Occurs when a customer's billing address changes.
+type V1CustomerAddressChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerAddressChangedEvent that created this Notification
+func (n *V1CustomerAddressChangedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerAddressChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerAddressChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (n *V1CustomerAddressChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Customer{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerAddressChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerCreatedEvent is the Go struct for the "v1.customer.created" event.
@@ -2349,8 +5216,77 @@ func (n *V1CustomerCreatedEventNotification) FetchRelatedObject(ctx context.Cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Customer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerDefaultSourceChangedEvent is the Go struct for the "v1.customer.default_source_changed" event.
+// Occurs whenever a customer's default source changes.
+type V1CustomerDefaultSourceChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Customer, error)
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (e *V1CustomerDefaultSourceChangedEvent) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerDefaultSourceChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.default_source_changed"
+// Occurs whenever a customer's default source changes.
+type V1CustomerDefaultSourceChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerDefaultSourceChangedEvent that created this Notification
+func (n *V1CustomerDefaultSourceChangedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerDefaultSourceChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerDefaultSourceChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (n *V1CustomerDefaultSourceChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Customer{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerDefaultSourceChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerDeletedEvent is the Go struct for the "v1.customer.deleted" event.
@@ -2390,8 +5326,77 @@ func (n *V1CustomerDeletedEventNotification) FetchRelatedObject(ctx context.Cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Customer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerDelinquentEvent is the Go struct for the "v1.customer.delinquent" event.
+// Occurs whenever a customer becomes delinquent.
+type V1CustomerDelinquentEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Customer, error)
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (e *V1CustomerDelinquentEvent) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerDelinquentEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.delinquent"
+// Occurs whenever a customer becomes delinquent.
+type V1CustomerDelinquentEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerDelinquentEvent that created this Notification
+func (n *V1CustomerDelinquentEventNotification) FetchEvent(ctx context.Context) (*V1CustomerDelinquentEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerDelinquentEvent), nil
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (n *V1CustomerDelinquentEventNotification) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Customer{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerDelinquentEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerDiscountCreatedEvent is the Go struct for the "v1.customer.discount.created" event.
@@ -2431,8 +5436,22 @@ func (n *V1CustomerDiscountCreatedEventNotification) FetchRelatedObject(ctx cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Discount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerDiscountCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedSingletonObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerDiscountDeletedEvent is the Go struct for the "v1.customer.discount.deleted" event.
@@ -2472,18 +5491,42 @@ func (n *V1CustomerDiscountDeletedEventNotification) FetchRelatedObject(ctx cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Discount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerDiscountDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedSingletonObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerDiscountSourceChangedEvent is the Go struct for the "v1.customer.discount.source_changed" event.
 // Occurs whenever the source of a customer's discount changes.
-type V1CustomerDiscountSourceChangedEvent struct{ V2BaseEvent }
+type V1CustomerDiscountSourceChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedSingletonObject `json:"related_object"`
+	fetchRelatedObject func() (*Discount, error)
+}
+
+// FetchRelatedObject fetches the Discount related to the event.
+func (e *V1CustomerDiscountSourceChangedEvent) FetchRelatedObject(ctx context.Context) (*Discount, error) {
+	return e.fetchRelatedObject()
+}
 
 // V1CustomerDiscountSourceChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.discount.source_changed"
 // Occurs whenever the source of a customer's discount changes.
 type V1CustomerDiscountSourceChangedEventNotification struct {
 	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedSingletonObject `json:"related_object"`
 }
 
 // FetchEvent retrieves the V1CustomerDiscountSourceChangedEvent that created this Notification
@@ -2493,6 +5536,32 @@ func (n *V1CustomerDiscountSourceChangedEventNotification) FetchEvent(ctx contex
 		return nil, err
 	}
 	return evt.(*V1CustomerDiscountSourceChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Discount related to the event.
+func (n *V1CustomerDiscountSourceChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Discount, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Discount{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerDiscountSourceChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedSingletonObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerDiscountUpdatedEvent is the Go struct for the "v1.customer.discount.updated" event.
@@ -2532,8 +5601,359 @@ func (n *V1CustomerDiscountUpdatedEventNotification) FetchRelatedObject(ctx cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Discount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerDiscountUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedSingletonObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerInvoiceSettingsChangedEvent is the Go struct for the "v1.customer.invoice_settings_changed" event.
+// Occurs whenever a customer's invoice settings change.
+type V1CustomerInvoiceSettingsChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Customer, error)
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (e *V1CustomerInvoiceSettingsChangedEvent) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerInvoiceSettingsChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.invoice_settings_changed"
+// Occurs whenever a customer's invoice settings change.
+type V1CustomerInvoiceSettingsChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerInvoiceSettingsChangedEvent that created this Notification
+func (n *V1CustomerInvoiceSettingsChangedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerInvoiceSettingsChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerInvoiceSettingsChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (n *V1CustomerInvoiceSettingsChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Customer{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerInvoiceSettingsChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerNoLongerDelinquentEvent is the Go struct for the "v1.customer.no_longer_delinquent" event.
+// Occurs whenever a customer is no longer delinquent.
+type V1CustomerNoLongerDelinquentEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Customer, error)
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (e *V1CustomerNoLongerDelinquentEvent) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerNoLongerDelinquentEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.no_longer_delinquent"
+// Occurs whenever a customer is no longer delinquent.
+type V1CustomerNoLongerDelinquentEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerNoLongerDelinquentEvent that created this Notification
+func (n *V1CustomerNoLongerDelinquentEventNotification) FetchEvent(ctx context.Context) (*V1CustomerNoLongerDelinquentEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerNoLongerDelinquentEvent), nil
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (n *V1CustomerNoLongerDelinquentEventNotification) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Customer{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerNoLongerDelinquentEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerNoLongerTaxExemptEvent is the Go struct for the "v1.customer.no_longer_tax_exempt" event.
+// Occurs whenever a customer is no longer tax exempt.
+type V1CustomerNoLongerTaxExemptEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Customer, error)
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (e *V1CustomerNoLongerTaxExemptEvent) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerNoLongerTaxExemptEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.no_longer_tax_exempt"
+// Occurs whenever a customer is no longer tax exempt.
+type V1CustomerNoLongerTaxExemptEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerNoLongerTaxExemptEvent that created this Notification
+func (n *V1CustomerNoLongerTaxExemptEventNotification) FetchEvent(ctx context.Context) (*V1CustomerNoLongerTaxExemptEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerNoLongerTaxExemptEvent), nil
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (n *V1CustomerNoLongerTaxExemptEventNotification) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Customer{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerNoLongerTaxExemptEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerSourceErroredEvent is the Go struct for the "v1.customer.source.errored" event.
+// Occurs whenever a bank account attached to a customer enters an errored state after a failed payout.
+type V1CustomerSourceErroredEvent struct{ V2BaseEvent }
+
+// V1CustomerSourceErroredEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.source.errored"
+// Occurs whenever a bank account attached to a customer enters an errored state after a failed payout.
+type V1CustomerSourceErroredEventNotification struct{ V2CoreEventNotification }
+
+// FetchEvent retrieves the V1CustomerSourceErroredEvent that created this Notification
+func (n *V1CustomerSourceErroredEventNotification) FetchEvent(ctx context.Context) (*V1CustomerSourceErroredEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerSourceErroredEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSourceErroredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1CustomerSourceExpirationChangedEvent is the Go struct for the "v1.customer.source.expiration_changed" event.
+// Occurs whenever a card attached to a customer has its expiration date updated.
+type V1CustomerSourceExpirationChangedEvent struct{ V2BaseEvent }
+
+// V1CustomerSourceExpirationChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.source.expiration_changed"
+// Occurs whenever a card attached to a customer has its expiration date updated.
+type V1CustomerSourceExpirationChangedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1CustomerSourceExpirationChangedEvent that created this Notification
+func (n *V1CustomerSourceExpirationChangedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerSourceExpirationChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerSourceExpirationChangedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSourceExpirationChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1CustomerSourceTokenizedAccountNumberDeactivatedEvent is the Go struct for the "v1.customer.source.tokenized_account_number_deactivated" event.
+// Occurs whenever a bank account's tokenized account number attached to a customer is deactivated.
+type V1CustomerSourceTokenizedAccountNumberDeactivatedEvent struct {
+	V2BaseEvent
+}
+
+// V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.source.tokenized_account_number_deactivated"
+// Occurs whenever a bank account's tokenized account number attached to a customer is deactivated.
+type V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1CustomerSourceTokenizedAccountNumberDeactivatedEvent that created this Notification
+func (n *V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerSourceTokenizedAccountNumberDeactivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerSourceTokenizedAccountNumberDeactivatedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1CustomerSourceValidatedEvent is the Go struct for the "v1.customer.source.validated" event.
+// Occurs whenever a bank account attached to a customer is validated.
+type V1CustomerSourceValidatedEvent struct{ V2BaseEvent }
+
+// V1CustomerSourceValidatedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.source.validated"
+// Occurs whenever a bank account attached to a customer is validated.
+type V1CustomerSourceValidatedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1CustomerSourceValidatedEvent that created this Notification
+func (n *V1CustomerSourceValidatedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerSourceValidatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerSourceValidatedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSourceValidatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1CustomerSourceVerificationFailedEvent is the Go struct for the "v1.customer.source.verification_failed" event.
+// Occurs whenever a bank account attached to a customer fails verification.
+type V1CustomerSourceVerificationFailedEvent struct{ V2BaseEvent }
+
+// V1CustomerSourceVerificationFailedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.source.verification_failed"
+// Occurs whenever a bank account attached to a customer fails verification.
+type V1CustomerSourceVerificationFailedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1CustomerSourceVerificationFailedEvent that created this Notification
+func (n *V1CustomerSourceVerificationFailedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerSourceVerificationFailedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerSourceVerificationFailedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSourceVerificationFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1CustomerSourceVerifiedEvent is the Go struct for the "v1.customer.source.verified" event.
+// Occurs whenever a bank account attached to a customer passes full verification.
+type V1CustomerSourceVerifiedEvent struct{ V2BaseEvent }
+
+// V1CustomerSourceVerifiedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.source.verified"
+// Occurs whenever a bank account attached to a customer passes full verification.
+type V1CustomerSourceVerifiedEventNotification struct{ V2CoreEventNotification }
+
+// FetchEvent retrieves the V1CustomerSourceVerifiedEvent that created this Notification
+func (n *V1CustomerSourceVerifiedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerSourceVerifiedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerSourceVerifiedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSourceVerifiedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
 }
 
 // V1CustomerSubscriptionActiveEvent is the Go struct for the "v1.customer.subscription.active" event.
@@ -2573,8 +5993,22 @@ func (n *V1CustomerSubscriptionActiveEventNotification) FetchRelatedObject(ctx c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionActiveEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionCancelAtChangedEvent is the Go struct for the "v1.customer.subscription.cancel_at_changed" event.
@@ -2614,8 +6048,22 @@ func (n *V1CustomerSubscriptionCancelAtChangedEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionCancelAtChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionCreatedEvent is the Go struct for the "v1.customer.subscription.created" event.
@@ -2655,8 +6103,22 @@ func (n *V1CustomerSubscriptionCreatedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionDefaultPaymentMethodChangedEvent is the Go struct for the "v1.customer.subscription.default_payment_method_changed" event.
@@ -2696,8 +6158,22 @@ func (n *V1CustomerSubscriptionDefaultPaymentMethodChangedEventNotification) Fet
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionDefaultPaymentMethodChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionDeletedEvent is the Go struct for the "v1.customer.subscription.deleted" event.
@@ -2737,8 +6213,22 @@ func (n *V1CustomerSubscriptionDeletedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionIncompleteEvent is the Go struct for the "v1.customer.subscription.incomplete" event.
@@ -2778,8 +6268,22 @@ func (n *V1CustomerSubscriptionIncompleteEventNotification) FetchRelatedObject(c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionIncompleteEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionIncompleteExpiredEvent is the Go struct for the "v1.customer.subscription.incomplete_expired" event.
@@ -2819,8 +6323,22 @@ func (n *V1CustomerSubscriptionIncompleteExpiredEventNotification) FetchRelatedO
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionIncompleteExpiredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionItemAddedEvent is the Go struct for the "v1.customer.subscription.item_added" event.
@@ -2860,8 +6378,22 @@ func (n *V1CustomerSubscriptionItemAddedEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionItemAddedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionItemPriceChangedEvent is the Go struct for the "v1.customer.subscription.item_price_changed" event.
@@ -2901,8 +6433,22 @@ func (n *V1CustomerSubscriptionItemPriceChangedEventNotification) FetchRelatedOb
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionItemPriceChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionItemQuantityChangedEvent is the Go struct for the "v1.customer.subscription.item_quantity_changed" event.
@@ -2942,8 +6488,22 @@ func (n *V1CustomerSubscriptionItemQuantityChangedEventNotification) FetchRelate
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionItemQuantityChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionItemRemovedEvent is the Go struct for the "v1.customer.subscription.item_removed" event.
@@ -2983,8 +6543,22 @@ func (n *V1CustomerSubscriptionItemRemovedEventNotification) FetchRelatedObject(
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionItemRemovedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionItemTaxRatesChangedEvent is the Go struct for the "v1.customer.subscription.item_tax_rates_changed" event.
@@ -3024,8 +6598,22 @@ func (n *V1CustomerSubscriptionItemTaxRatesChangedEventNotification) FetchRelate
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionItemTaxRatesChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionPastDueEvent is the Go struct for the "v1.customer.subscription.past_due" event.
@@ -3065,8 +6653,22 @@ func (n *V1CustomerSubscriptionPastDueEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionPastDueEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionPausedEvent is the Go struct for the "v1.customer.subscription.paused" event.
@@ -3106,8 +6708,22 @@ func (n *V1CustomerSubscriptionPausedEventNotification) FetchRelatedObject(ctx c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionPausedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionPendingUpdateAppliedEvent is the Go struct for the "v1.customer.subscription.pending_update_applied" event.
@@ -3147,8 +6763,22 @@ func (n *V1CustomerSubscriptionPendingUpdateAppliedEventNotification) FetchRelat
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionPendingUpdateAppliedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionPendingUpdateExpiredEvent is the Go struct for the "v1.customer.subscription.pending_update_expired" event.
@@ -3188,8 +6818,22 @@ func (n *V1CustomerSubscriptionPendingUpdateExpiredEventNotification) FetchRelat
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionPendingUpdateExpiredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionResumedEvent is the Go struct for the "v1.customer.subscription.resumed" event.
@@ -3229,8 +6873,77 @@ func (n *V1CustomerSubscriptionResumedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionResumedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerSubscriptionTrialEndChangedEvent is the Go struct for the "v1.customer.subscription.trial_end_changed" event.
+// Occurs when a subscription's trial end date changes.
+type V1CustomerSubscriptionTrialEndChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Subscription, error)
+}
+
+// FetchRelatedObject fetches the Subscription related to the event.
+func (e *V1CustomerSubscriptionTrialEndChangedEvent) FetchRelatedObject(ctx context.Context) (*Subscription, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerSubscriptionTrialEndChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.subscription.trial_end_changed"
+// Occurs when a subscription's trial end date changes.
+type V1CustomerSubscriptionTrialEndChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerSubscriptionTrialEndChangedEvent that created this Notification
+func (n *V1CustomerSubscriptionTrialEndChangedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerSubscriptionTrialEndChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerSubscriptionTrialEndChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Subscription related to the event.
+func (n *V1CustomerSubscriptionTrialEndChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Subscription, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Subscription{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionTrialEndChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionTrialWillEndEvent is the Go struct for the "v1.customer.subscription.trial_will_end" event.
@@ -3270,8 +6983,22 @@ func (n *V1CustomerSubscriptionTrialWillEndEventNotification) FetchRelatedObject
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionTrialWillEndEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionTrialingEvent is the Go struct for the "v1.customer.subscription.trialing" event.
@@ -3311,8 +7038,22 @@ func (n *V1CustomerSubscriptionTrialingEventNotification) FetchRelatedObject(ctx
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionTrialingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionUnpaidEvent is the Go struct for the "v1.customer.subscription.unpaid" event.
@@ -3352,8 +7093,22 @@ func (n *V1CustomerSubscriptionUnpaidEventNotification) FetchRelatedObject(ctx c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionUnpaidEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerSubscriptionUpdatedEvent is the Go struct for the "v1.customer.subscription.updated" event.
@@ -3393,8 +7148,132 @@ func (n *V1CustomerSubscriptionUpdatedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Subscription{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerSubscriptionUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerTaxExemptEvent is the Go struct for the "v1.customer.tax_exempt" event.
+// Occurs whenever a customer becomes tax exempt.
+type V1CustomerTaxExemptEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Customer, error)
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (e *V1CustomerTaxExemptEvent) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerTaxExemptEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.tax_exempt"
+// Occurs whenever a customer becomes tax exempt.
+type V1CustomerTaxExemptEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerTaxExemptEvent that created this Notification
+func (n *V1CustomerTaxExemptEventNotification) FetchEvent(ctx context.Context) (*V1CustomerTaxExemptEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerTaxExemptEvent), nil
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (n *V1CustomerTaxExemptEventNotification) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Customer{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerTaxExemptEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerTaxExemptReverseEvent is the Go struct for the "v1.customer.tax_exempt_reverse" event.
+// Occurs whenever a customer's tax exempt status is reversed.
+type V1CustomerTaxExemptReverseEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Customer, error)
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (e *V1CustomerTaxExemptReverseEvent) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerTaxExemptReverseEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.tax_exempt_reverse"
+// Occurs whenever a customer's tax exempt status is reversed.
+type V1CustomerTaxExemptReverseEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerTaxExemptReverseEvent that created this Notification
+func (n *V1CustomerTaxExemptReverseEventNotification) FetchEvent(ctx context.Context) (*V1CustomerTaxExemptReverseEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerTaxExemptReverseEvent), nil
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (n *V1CustomerTaxExemptReverseEventNotification) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Customer{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerTaxExemptReverseEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerTaxIDCreatedEvent is the Go struct for the "v1.customer.tax_id.created" event.
@@ -3434,8 +7313,22 @@ func (n *V1CustomerTaxIDCreatedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TaxID{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerTaxIDCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerTaxIDDeletedEvent is the Go struct for the "v1.customer.tax_id.deleted" event.
@@ -3475,8 +7368,132 @@ func (n *V1CustomerTaxIDDeletedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TaxID{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerTaxIDDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerTaxIDUnavailableEvent is the Go struct for the "v1.customer.tax_id.unavailable" event.
+// Occurs whenever a customer's tax ID verification is unavailable.
+type V1CustomerTaxIDUnavailableEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*TaxID, error)
+}
+
+// FetchRelatedObject fetches the TaxID related to the event.
+func (e *V1CustomerTaxIDUnavailableEvent) FetchRelatedObject(ctx context.Context) (*TaxID, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerTaxIDUnavailableEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.tax_id.unavailable"
+// Occurs whenever a customer's tax ID verification is unavailable.
+type V1CustomerTaxIDUnavailableEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerTaxIDUnavailableEvent that created this Notification
+func (n *V1CustomerTaxIDUnavailableEventNotification) FetchEvent(ctx context.Context) (*V1CustomerTaxIDUnavailableEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerTaxIDUnavailableEvent), nil
+}
+
+// FetchRelatedObject fetches the TaxID related to the event.
+func (n *V1CustomerTaxIDUnavailableEventNotification) FetchRelatedObject(ctx context.Context) (*TaxID, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &TaxID{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerTaxIDUnavailableEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerTaxIDUnverifiedEvent is the Go struct for the "v1.customer.tax_id.unverified" event.
+// Occurs whenever a customer's tax ID becomes unverified.
+type V1CustomerTaxIDUnverifiedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*TaxID, error)
+}
+
+// FetchRelatedObject fetches the TaxID related to the event.
+func (e *V1CustomerTaxIDUnverifiedEvent) FetchRelatedObject(ctx context.Context) (*TaxID, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerTaxIDUnverifiedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.tax_id.unverified"
+// Occurs whenever a customer's tax ID becomes unverified.
+type V1CustomerTaxIDUnverifiedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerTaxIDUnverifiedEvent that created this Notification
+func (n *V1CustomerTaxIDUnverifiedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerTaxIDUnverifiedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerTaxIDUnverifiedEvent), nil
+}
+
+// FetchRelatedObject fetches the TaxID related to the event.
+func (n *V1CustomerTaxIDUnverifiedEventNotification) FetchRelatedObject(ctx context.Context) (*TaxID, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &TaxID{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerTaxIDUnverifiedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerTaxIDUpdatedEvent is the Go struct for the "v1.customer.tax_id.updated" event.
@@ -3516,8 +7533,77 @@ func (n *V1CustomerTaxIDUpdatedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TaxID{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerTaxIDUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1CustomerTaxIDVerifiedEvent is the Go struct for the "v1.customer.tax_id.verified" event.
+// Occurs whenever a customer's tax ID is verified.
+type V1CustomerTaxIDVerifiedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*TaxID, error)
+}
+
+// FetchRelatedObject fetches the TaxID related to the event.
+func (e *V1CustomerTaxIDVerifiedEvent) FetchRelatedObject(ctx context.Context) (*TaxID, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1CustomerTaxIDVerifiedEventNotification is the webhook payload you'll get when handling an event with type "v1.customer.tax_id.verified"
+// Occurs whenever a customer's tax ID is verified.
+type V1CustomerTaxIDVerifiedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1CustomerTaxIDVerifiedEvent that created this Notification
+func (n *V1CustomerTaxIDVerifiedEventNotification) FetchEvent(ctx context.Context) (*V1CustomerTaxIDVerifiedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1CustomerTaxIDVerifiedEvent), nil
+}
+
+// FetchRelatedObject fetches the TaxID related to the event.
+func (n *V1CustomerTaxIDVerifiedEventNotification) FetchRelatedObject(ctx context.Context) (*TaxID, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &TaxID{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerTaxIDVerifiedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerUpdatedEvent is the Go struct for the "v1.customer.updated" event.
@@ -3557,8 +7643,22 @@ func (n *V1CustomerUpdatedEventNotification) FetchRelatedObject(ctx context.Cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Customer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1CustomerCashBalanceTransactionCreatedEvent is the Go struct for the "v1.customer_cash_balance_transaction.created" event.
@@ -3598,20 +7698,42 @@ func (n *V1CustomerCashBalanceTransactionCreatedEventNotification) FetchRelatedO
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &CustomerCashBalanceTransaction{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1CustomerCashBalanceTransactionCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent is the Go struct for the "v1.entitlements.active_entitlement_summary.entitlement_added" event.
 // Occurs when an entitlement is added to a customer's active entitlement summary.
 type V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent struct {
 	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Customer, error)
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (e *V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	return e.fetchRelatedObject()
 }
 
 // V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification is the webhook payload you'll get when handling an event with type "v1.entitlements.active_entitlement_summary.entitlement_added"
 // Occurs when an entitlement is added to a customer's active entitlement summary.
 type V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification struct {
 	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
 }
 
 // FetchEvent retrieves the V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent that created this Notification
@@ -3623,16 +7745,50 @@ func (n *V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification
 	return evt.(*V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent), nil
 }
 
+// FetchRelatedObject fetches the Customer related to the event.
+func (n *V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Customer{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
 // V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEvent is the Go struct for the "v1.entitlements.active_entitlement_summary.entitlement_removed" event.
 // Occurs when an entitlement is removed from a customer's active entitlement summary.
 type V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEvent struct {
 	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Customer, error)
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (e *V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEvent) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	return e.fetchRelatedObject()
 }
 
 // V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotification is the webhook payload you'll get when handling an event with type "v1.entitlements.active_entitlement_summary.entitlement_removed"
 // Occurs when an entitlement is removed from a customer's active entitlement summary.
 type V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotification struct {
 	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
 }
 
 // FetchEvent retrieves the V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEvent that created this Notification
@@ -3642,6 +7798,32 @@ func (n *V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotificati
 		return nil, err
 	}
 	return evt.(*V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEvent), nil
+}
+
+// FetchRelatedObject fetches the Customer related to the event.
+func (n *V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotification) FetchRelatedObject(ctx context.Context) (*Customer, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Customer{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1EntitlementsActiveEntitlementSummaryUpdatedEvent is the Go struct for the "v1.entitlements.active_entitlement_summary.updated" event.
@@ -3661,6 +7843,16 @@ func (n *V1EntitlementsActiveEntitlementSummaryUpdatedEventNotification) FetchEv
 		return nil, err
 	}
 	return evt.(*V1EntitlementsActiveEntitlementSummaryUpdatedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1EntitlementsActiveEntitlementSummaryUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
 }
 
 // V1FileCreatedEvent is the Go struct for the "v1.file.created" event.
@@ -3700,8 +7892,22 @@ func (n *V1FileCreatedEventNotification) FetchRelatedObject(ctx context.Context)
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &File{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FileCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountAccountNumbersUpdatedEvent is the Go struct for the "v1.financial_connections.account.account_numbers_updated" event.
@@ -3741,8 +7947,22 @@ func (n *V1FinancialConnectionsAccountAccountNumbersUpdatedEventNotification) Fe
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountAccountNumbersUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountBalanceRefreshFailedEvent is the Go struct for the "v1.financial_connections.account.balance_refresh_failed" event.
@@ -3782,8 +8002,22 @@ func (n *V1FinancialConnectionsAccountBalanceRefreshFailedEventNotification) Fet
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountBalanceRefreshFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountBalanceRefreshSucceededEvent is the Go struct for the "v1.financial_connections.account.balance_refresh_succeeded" event.
@@ -3823,8 +8057,22 @@ func (n *V1FinancialConnectionsAccountBalanceRefreshSucceededEventNotification) 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountBalanceRefreshSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountCreatedEvent is the Go struct for the "v1.financial_connections.account.created" event.
@@ -3864,8 +8112,22 @@ func (n *V1FinancialConnectionsAccountCreatedEventNotification) FetchRelatedObje
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountDeactivatedEvent is the Go struct for the "v1.financial_connections.account.deactivated" event.
@@ -3905,8 +8167,22 @@ func (n *V1FinancialConnectionsAccountDeactivatedEventNotification) FetchRelated
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountDisconnectedEvent is the Go struct for the "v1.financial_connections.account.disconnected" event.
@@ -3946,8 +8222,22 @@ func (n *V1FinancialConnectionsAccountDisconnectedEventNotification) FetchRelate
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountDisconnectedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountExpectedDeactivationDateUpdatedEvent is the Go struct for the "v1.financial_connections.account.expected_deactivation_date_updated" event.
@@ -3987,8 +8277,22 @@ func (n *V1FinancialConnectionsAccountExpectedDeactivationDateUpdatedEventNotifi
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountExpectedDeactivationDateUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountInferredBalancesRefreshFailedEvent is the Go struct for the "v1.financial_connections.account.inferred_balances_refresh_failed" event.
@@ -4028,8 +8332,22 @@ func (n *V1FinancialConnectionsAccountInferredBalancesRefreshFailedEventNotifica
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountInferredBalancesRefreshFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountInferredBalancesRefreshSucceededEvent is the Go struct for the "v1.financial_connections.account.inferred_balances_refresh_succeeded" event.
@@ -4069,8 +8387,22 @@ func (n *V1FinancialConnectionsAccountInferredBalancesRefreshSucceededEventNotif
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountInferredBalancesRefreshSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountOwnershipRefreshFailedEvent is the Go struct for the "v1.financial_connections.account.ownership_refresh_failed" event.
@@ -4110,8 +8442,22 @@ func (n *V1FinancialConnectionsAccountOwnershipRefreshFailedEventNotification) F
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountOwnershipRefreshFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountOwnershipRefreshSucceededEvent is the Go struct for the "v1.financial_connections.account.ownership_refresh_succeeded" event.
@@ -4151,8 +8497,22 @@ func (n *V1FinancialConnectionsAccountOwnershipRefreshSucceededEventNotification
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountOwnershipRefreshSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountReactivatedEvent is the Go struct for the "v1.financial_connections.account.reactivated" event.
@@ -4192,8 +8552,22 @@ func (n *V1FinancialConnectionsAccountReactivatedEventNotification) FetchRelated
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountReactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountRefreshedBalanceEvent is the Go struct for the "v1.financial_connections.account.refreshed_balance" event.
@@ -4233,8 +8607,22 @@ func (n *V1FinancialConnectionsAccountRefreshedBalanceEventNotification) FetchRe
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountRefreshedBalanceEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountRefreshedOwnershipEvent is the Go struct for the "v1.financial_connections.account.refreshed_ownership" event.
@@ -4274,8 +8662,22 @@ func (n *V1FinancialConnectionsAccountRefreshedOwnershipEventNotification) Fetch
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountRefreshedOwnershipEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountRefreshedTransactionsEvent is the Go struct for the "v1.financial_connections.account.refreshed_transactions" event.
@@ -4315,8 +8717,22 @@ func (n *V1FinancialConnectionsAccountRefreshedTransactionsEventNotification) Fe
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountRefreshedTransactionsEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEvent is the Go struct for the "v1.financial_connections.account.risk_intelligence_refresh_failed" event.
@@ -4356,8 +8772,22 @@ func (n *V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEventNotifica
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountRiskIntelligenceRefreshSucceededEvent is the Go struct for the "v1.financial_connections.account.risk_intelligence_refresh_succeeded" event.
@@ -4397,8 +8827,22 @@ func (n *V1FinancialConnectionsAccountRiskIntelligenceRefreshSucceededEventNotif
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountRiskIntelligenceRefreshSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEvent is the Go struct for the "v1.financial_connections.account.supported_payment_method_types_updated" event.
@@ -4438,8 +8882,22 @@ func (n *V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEventNot
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountTransactionsRefreshFailedEvent is the Go struct for the "v1.financial_connections.account.transactions_refresh_failed" event.
@@ -4479,8 +8937,22 @@ func (n *V1FinancialConnectionsAccountTransactionsRefreshFailedEventNotification
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountTransactionsRefreshFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountTransactionsRefreshSucceededEvent is the Go struct for the "v1.financial_connections.account.transactions_refresh_succeeded" event.
@@ -4520,8 +8992,22 @@ func (n *V1FinancialConnectionsAccountTransactionsRefreshSucceededEventNotificat
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountTransactionsRefreshSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountUpcomingAccountNumberExpiryEvent is the Go struct for the "v1.financial_connections.account.upcoming_account_number_expiry" event.
@@ -4561,8 +9047,22 @@ func (n *V1FinancialConnectionsAccountUpcomingAccountNumberExpiryEventNotificati
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountUpcomingAccountNumberExpiryEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1FinancialConnectionsAccountUpcomingDeactivationEvent is the Go struct for the "v1.financial_connections.account.upcoming_deactivation" event.
@@ -4602,8 +9102,22 @@ func (n *V1FinancialConnectionsAccountUpcomingDeactivationEventNotification) Fet
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &FinancialConnectionsAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1FinancialConnectionsAccountUpcomingDeactivationEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IdentityVerificationSessionCanceledEvent is the Go struct for the "v1.identity.verification_session.canceled" event.
@@ -4643,8 +9157,22 @@ func (n *V1IdentityVerificationSessionCanceledEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IdentityVerificationSession{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IdentityVerificationSessionCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IdentityVerificationSessionCreatedEvent is the Go struct for the "v1.identity.verification_session.created" event.
@@ -4684,8 +9212,22 @@ func (n *V1IdentityVerificationSessionCreatedEventNotification) FetchRelatedObje
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IdentityVerificationSession{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IdentityVerificationSessionCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IdentityVerificationSessionProcessingEvent is the Go struct for the "v1.identity.verification_session.processing" event.
@@ -4725,8 +9267,22 @@ func (n *V1IdentityVerificationSessionProcessingEventNotification) FetchRelatedO
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IdentityVerificationSession{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IdentityVerificationSessionProcessingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IdentityVerificationSessionRedactedEvent is the Go struct for the "v1.identity.verification_session.redacted" event.
@@ -4766,8 +9322,22 @@ func (n *V1IdentityVerificationSessionRedactedEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IdentityVerificationSession{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IdentityVerificationSessionRedactedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IdentityVerificationSessionRequiresInputEvent is the Go struct for the "v1.identity.verification_session.requires_input" event.
@@ -4807,8 +9377,22 @@ func (n *V1IdentityVerificationSessionRequiresInputEventNotification) FetchRelat
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IdentityVerificationSession{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IdentityVerificationSessionRequiresInputEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IdentityVerificationSessionVerifiedEvent is the Go struct for the "v1.identity.verification_session.verified" event.
@@ -4848,8 +9432,22 @@ func (n *V1IdentityVerificationSessionVerifiedEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IdentityVerificationSession{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IdentityVerificationSessionVerifiedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceCreatedEvent is the Go struct for the "v1.invoice.created" event.
@@ -4889,8 +9487,22 @@ func (n *V1InvoiceCreatedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceDeletedEvent is the Go struct for the "v1.invoice.deleted" event.
@@ -4930,8 +9542,22 @@ func (n *V1InvoiceDeletedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceDiscountAddedEvent is the Go struct for the "v1.invoice.discount_added" event.
@@ -4971,8 +9597,22 @@ func (n *V1InvoiceDiscountAddedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceDiscountAddedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceDiscountRemovedEvent is the Go struct for the "v1.invoice.discount_removed" event.
@@ -5012,8 +9652,22 @@ func (n *V1InvoiceDiscountRemovedEventNotification) FetchRelatedObject(ctx conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceDiscountRemovedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceFinalizationFailedEvent is the Go struct for the "v1.invoice.finalization_failed" event.
@@ -5053,8 +9707,22 @@ func (n *V1InvoiceFinalizationFailedEventNotification) FetchRelatedObject(ctx co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceFinalizationFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceFinalizedEvent is the Go struct for the "v1.invoice.finalized" event.
@@ -5094,8 +9762,22 @@ func (n *V1InvoiceFinalizedEventNotification) FetchRelatedObject(ctx context.Con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceFinalizedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceLineItemAddedEvent is the Go struct for the "v1.invoice.line_item_added" event.
@@ -5135,8 +9817,22 @@ func (n *V1InvoiceLineItemAddedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceLineItemAddedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceLineItemPricingChangedEvent is the Go struct for the "v1.invoice.line_item_pricing_changed" event.
@@ -5176,8 +9872,22 @@ func (n *V1InvoiceLineItemPricingChangedEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceLineItemPricingChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceLineItemQuantityChangedEvent is the Go struct for the "v1.invoice.line_item_quantity_changed" event.
@@ -5217,8 +9927,22 @@ func (n *V1InvoiceLineItemQuantityChangedEventNotification) FetchRelatedObject(c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceLineItemQuantityChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceLineItemRemovedEvent is the Go struct for the "v1.invoice.line_item_removed" event.
@@ -5258,8 +9982,22 @@ func (n *V1InvoiceLineItemRemovedEventNotification) FetchRelatedObject(ctx conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceLineItemRemovedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceMarkedUncollectibleEvent is the Go struct for the "v1.invoice.marked_uncollectible" event.
@@ -5299,8 +10037,22 @@ func (n *V1InvoiceMarkedUncollectibleEventNotification) FetchRelatedObject(ctx c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceMarkedUncollectibleEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceOverdueEvent is the Go struct for the "v1.invoice.overdue" event.
@@ -5340,8 +10092,22 @@ func (n *V1InvoiceOverdueEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceOverdueEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceOverpaidEvent is the Go struct for the "v1.invoice.overpaid" event.
@@ -5381,8 +10147,22 @@ func (n *V1InvoiceOverpaidEventNotification) FetchRelatedObject(ctx context.Cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceOverpaidEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoicePaidEvent is the Go struct for the "v1.invoice.paid" event.
@@ -5422,8 +10202,22 @@ func (n *V1InvoicePaidEventNotification) FetchRelatedObject(ctx context.Context)
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoicePaidEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoicePaymentActionRequiredEvent is the Go struct for the "v1.invoice.payment_action_required" event.
@@ -5463,8 +10257,22 @@ func (n *V1InvoicePaymentActionRequiredEventNotification) FetchRelatedObject(ctx
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoicePaymentActionRequiredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoicePaymentAttemptRequiredEvent is the Go struct for the "v1.invoice.payment_attempt_required" event.
@@ -5504,8 +10312,22 @@ func (n *V1InvoicePaymentAttemptRequiredEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoicePaymentAttemptRequiredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoicePaymentFailedEvent is the Go struct for the "v1.invoice.payment_failed" event.
@@ -5545,8 +10367,22 @@ func (n *V1InvoicePaymentFailedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoicePaymentFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoicePaymentSucceededEvent is the Go struct for the "v1.invoice.payment_succeeded" event.
@@ -5586,8 +10422,22 @@ func (n *V1InvoicePaymentSucceededEventNotification) FetchRelatedObject(ctx cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoicePaymentSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceSentEvent is the Go struct for the "v1.invoice.sent" event.
@@ -5627,8 +10477,22 @@ func (n *V1InvoiceSentEventNotification) FetchRelatedObject(ctx context.Context)
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceSentEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceUpcomingEvent is the Go struct for the "v1.invoice.upcoming" event.
@@ -5649,6 +10513,16 @@ func (n *V1InvoiceUpcomingEventNotification) FetchEvent(ctx context.Context) (*V
 		return nil, err
 	}
 	return evt.(*V1InvoiceUpcomingEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceUpcomingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
 }
 
 // V1InvoiceUpdatedEvent is the Go struct for the "v1.invoice.updated" event.
@@ -5688,8 +10562,22 @@ func (n *V1InvoiceUpdatedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceVoidedEvent is the Go struct for the "v1.invoice.voided" event.
@@ -5729,8 +10617,22 @@ func (n *V1InvoiceVoidedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceVoidedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceWillBeDueEvent is the Go struct for the "v1.invoice.will_be_due" event.
@@ -5770,8 +10672,22 @@ func (n *V1InvoiceWillBeDueEventNotification) FetchRelatedObject(ctx context.Con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Invoice{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceWillBeDueEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoicePaymentCanceledEvent is the Go struct for the "v1.invoice_payment.canceled" event.
@@ -5811,8 +10727,22 @@ func (n *V1InvoicePaymentCanceledEventNotification) FetchRelatedObject(ctx conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &InvoicePayment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoicePaymentCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoicePaymentOpenEvent is the Go struct for the "v1.invoice_payment.open" event.
@@ -5852,8 +10782,22 @@ func (n *V1InvoicePaymentOpenEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &InvoicePayment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoicePaymentOpenEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoicePaymentPaidEvent is the Go struct for the "v1.invoice_payment.paid" event.
@@ -5893,8 +10837,22 @@ func (n *V1InvoicePaymentPaidEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &InvoicePayment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoicePaymentPaidEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceitemAmountChangedEvent is the Go struct for the "v1.invoiceitem.amount_changed" event.
@@ -5934,8 +10892,22 @@ func (n *V1InvoiceitemAmountChangedEventNotification) FetchRelatedObject(ctx con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &InvoiceItem{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceitemAmountChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceitemCreatedEvent is the Go struct for the "v1.invoiceitem.created" event.
@@ -5975,8 +10947,22 @@ func (n *V1InvoiceitemCreatedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &InvoiceItem{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceitemCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceitemDeletedEvent is the Go struct for the "v1.invoiceitem.deleted" event.
@@ -6016,8 +11002,22 @@ func (n *V1InvoiceitemDeletedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &InvoiceItem{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceitemDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceitemDiscountAddedEvent is the Go struct for the "v1.invoiceitem.discount_added" event.
@@ -6057,8 +11057,22 @@ func (n *V1InvoiceitemDiscountAddedEventNotification) FetchRelatedObject(ctx con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &InvoiceItem{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceitemDiscountAddedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1InvoiceitemDiscountRemovedEvent is the Go struct for the "v1.invoiceitem.discount_removed" event.
@@ -6098,8 +11112,77 @@ func (n *V1InvoiceitemDiscountRemovedEventNotification) FetchRelatedObject(ctx c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &InvoiceItem{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1InvoiceitemDiscountRemovedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingAuthorizationClosedEvent is the Go struct for the "v1.issuing_authorization.closed" event.
+// Occurs whenever an authorization is closed.
+type V1IssuingAuthorizationClosedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingAuthorization, error)
+}
+
+// FetchRelatedObject fetches the IssuingAuthorization related to the event.
+func (e *V1IssuingAuthorizationClosedEvent) FetchRelatedObject(ctx context.Context) (*IssuingAuthorization, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingAuthorizationClosedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_authorization.closed"
+// Occurs whenever an authorization is closed.
+type V1IssuingAuthorizationClosedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingAuthorizationClosedEvent that created this Notification
+func (n *V1IssuingAuthorizationClosedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingAuthorizationClosedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingAuthorizationClosedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingAuthorization related to the event.
+func (n *V1IssuingAuthorizationClosedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingAuthorization, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingAuthorization{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingAuthorizationClosedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingAuthorizationCreatedEvent is the Go struct for the "v1.issuing_authorization.created" event.
@@ -6139,8 +11222,77 @@ func (n *V1IssuingAuthorizationCreatedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingAuthorization{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingAuthorizationCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingAuthorizationExpiredEvent is the Go struct for the "v1.issuing_authorization.expired" event.
+// Occurs whenever an authorization expires.
+type V1IssuingAuthorizationExpiredEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingAuthorization, error)
+}
+
+// FetchRelatedObject fetches the IssuingAuthorization related to the event.
+func (e *V1IssuingAuthorizationExpiredEvent) FetchRelatedObject(ctx context.Context) (*IssuingAuthorization, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingAuthorizationExpiredEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_authorization.expired"
+// Occurs whenever an authorization expires.
+type V1IssuingAuthorizationExpiredEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingAuthorizationExpiredEvent that created this Notification
+func (n *V1IssuingAuthorizationExpiredEventNotification) FetchEvent(ctx context.Context) (*V1IssuingAuthorizationExpiredEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingAuthorizationExpiredEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingAuthorization related to the event.
+func (n *V1IssuingAuthorizationExpiredEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingAuthorization, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingAuthorization{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingAuthorizationExpiredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingAuthorizationRequestEvent is the Go struct for the "v1.issuing_authorization.request" event.
@@ -6180,8 +11332,77 @@ func (n *V1IssuingAuthorizationRequestEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingAuthorization{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingAuthorizationRequestEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingAuthorizationReversedEvent is the Go struct for the "v1.issuing_authorization.reversed" event.
+// Occurs whenever an authorization is reversed.
+type V1IssuingAuthorizationReversedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingAuthorization, error)
+}
+
+// FetchRelatedObject fetches the IssuingAuthorization related to the event.
+func (e *V1IssuingAuthorizationReversedEvent) FetchRelatedObject(ctx context.Context) (*IssuingAuthorization, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingAuthorizationReversedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_authorization.reversed"
+// Occurs whenever an authorization is reversed.
+type V1IssuingAuthorizationReversedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingAuthorizationReversedEvent that created this Notification
+func (n *V1IssuingAuthorizationReversedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingAuthorizationReversedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingAuthorizationReversedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingAuthorization related to the event.
+func (n *V1IssuingAuthorizationReversedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingAuthorization, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingAuthorization{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingAuthorizationReversedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingAuthorizationUpdatedEvent is the Go struct for the "v1.issuing_authorization.updated" event.
@@ -6221,8 +11442,352 @@ func (n *V1IssuingAuthorizationUpdatedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingAuthorization{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingAuthorizationUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardActivatedEvent is the Go struct for the "v1.issuing_card.activated" event.
+// Occurs whenever a card is activated.
+type V1IssuingCardActivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardActivatedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardActivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.activated"
+// Occurs whenever a card is activated.
+type V1IssuingCardActivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardActivatedEvent that created this Notification
+func (n *V1IssuingCardActivatedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardActivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardActivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardActivatedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardActivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardCanceledEvent is the Go struct for the "v1.issuing_card.canceled" event.
+// Occurs whenever a card is canceled.
+type V1IssuingCardCanceledEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardCanceledEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardCanceledEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.canceled"
+// Occurs whenever a card is canceled.
+type V1IssuingCardCanceledEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardCanceledEvent that created this Notification
+func (n *V1IssuingCardCanceledEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardCanceledEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardCanceledEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardCanceledEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardCardDeliveredEvent is the Go struct for the "v1.issuing_card.card_delivered" event.
+// Occurs whenever a card is delivered.
+type V1IssuingCardCardDeliveredEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardCardDeliveredEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardCardDeliveredEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.card_delivered"
+// Occurs whenever a card is delivered.
+type V1IssuingCardCardDeliveredEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardCardDeliveredEvent that created this Notification
+func (n *V1IssuingCardCardDeliveredEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardCardDeliveredEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardCardDeliveredEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardCardDeliveredEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardCardDeliveredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardCardDeliveryFailedEvent is the Go struct for the "v1.issuing_card.card_delivery_failed" event.
+// Occurs whenever a card delivery fails.
+type V1IssuingCardCardDeliveryFailedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardCardDeliveryFailedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardCardDeliveryFailedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.card_delivery_failed"
+// Occurs whenever a card delivery fails.
+type V1IssuingCardCardDeliveryFailedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardCardDeliveryFailedEvent that created this Notification
+func (n *V1IssuingCardCardDeliveryFailedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardCardDeliveryFailedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardCardDeliveryFailedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardCardDeliveryFailedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardCardDeliveryFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardCardReturnedEvent is the Go struct for the "v1.issuing_card.card_returned" event.
+// Occurs whenever a card is returned.
+type V1IssuingCardCardReturnedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardCardReturnedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardCardReturnedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.card_returned"
+// Occurs whenever a card is returned.
+type V1IssuingCardCardReturnedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardCardReturnedEvent that created this Notification
+func (n *V1IssuingCardCardReturnedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardCardReturnedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardCardReturnedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardCardReturnedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardCardReturnedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardCardShippedEvent is the Go struct for the "v1.issuing_card.card_shipped" event.
+// Occurs whenever a card is shipped.
+type V1IssuingCardCardShippedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardCardShippedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardCardShippedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.card_shipped"
+// Occurs whenever a card is shipped.
+type V1IssuingCardCardShippedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardCardShippedEvent that created this Notification
+func (n *V1IssuingCardCardShippedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardCardShippedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardCardShippedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardCardShippedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardCardShippedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingCardCreatedEvent is the Go struct for the "v1.issuing_card.created" event.
@@ -6262,8 +11827,407 @@ func (n *V1IssuingCardCreatedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingCard{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardDeactivatedEvent is the Go struct for the "v1.issuing_card.deactivated" event.
+// Occurs whenever a card is deactivated.
+type V1IssuingCardDeactivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardDeactivatedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardDeactivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.deactivated"
+// Occurs whenever a card is deactivated.
+type V1IssuingCardDeactivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardDeactivatedEvent that created this Notification
+func (n *V1IssuingCardDeactivatedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardDeactivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardDeactivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardDeactivatedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardOfflinePINActiveEvent is the Go struct for the "v1.issuing_card.offline_pin_active" event.
+// Occurs whenever a card's offline PIN becomes active.
+type V1IssuingCardOfflinePINActiveEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardOfflinePINActiveEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardOfflinePINActiveEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.offline_pin_active"
+// Occurs whenever a card's offline PIN becomes active.
+type V1IssuingCardOfflinePINActiveEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardOfflinePINActiveEvent that created this Notification
+func (n *V1IssuingCardOfflinePINActiveEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardOfflinePINActiveEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardOfflinePINActiveEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardOfflinePINActiveEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardOfflinePINActiveEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardOfflinePINBlockedEvent is the Go struct for the "v1.issuing_card.offline_pin_blocked" event.
+// Occurs whenever a card's offline PIN is blocked.
+type V1IssuingCardOfflinePINBlockedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardOfflinePINBlockedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardOfflinePINBlockedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.offline_pin_blocked"
+// Occurs whenever a card's offline PIN is blocked.
+type V1IssuingCardOfflinePINBlockedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardOfflinePINBlockedEvent that created this Notification
+func (n *V1IssuingCardOfflinePINBlockedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardOfflinePINBlockedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardOfflinePINBlockedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardOfflinePINBlockedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardOfflinePINBlockedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardOfflinePINUpdatingEvent is the Go struct for the "v1.issuing_card.offline_pin_updating" event.
+// Occurs whenever a card's offline PIN begins updating.
+type V1IssuingCardOfflinePINUpdatingEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardOfflinePINUpdatingEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardOfflinePINUpdatingEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.offline_pin_updating"
+// Occurs whenever a card's offline PIN begins updating.
+type V1IssuingCardOfflinePINUpdatingEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardOfflinePINUpdatingEvent that created this Notification
+func (n *V1IssuingCardOfflinePINUpdatingEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardOfflinePINUpdatingEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardOfflinePINUpdatingEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardOfflinePINUpdatingEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardOfflinePINUpdatingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardOnlinePINActiveEvent is the Go struct for the "v1.issuing_card.online_pin_active" event.
+// Occurs whenever a card's online PIN becomes active.
+type V1IssuingCardOnlinePINActiveEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardOnlinePINActiveEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardOnlinePINActiveEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.online_pin_active"
+// Occurs whenever a card's online PIN becomes active.
+type V1IssuingCardOnlinePINActiveEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardOnlinePINActiveEvent that created this Notification
+func (n *V1IssuingCardOnlinePINActiveEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardOnlinePINActiveEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardOnlinePINActiveEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardOnlinePINActiveEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardOnlinePINActiveEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardOnlinePINBlockedEvent is the Go struct for the "v1.issuing_card.online_pin_blocked" event.
+// Occurs whenever a card's online PIN is blocked.
+type V1IssuingCardOnlinePINBlockedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardOnlinePINBlockedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardOnlinePINBlockedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.online_pin_blocked"
+// Occurs whenever a card's online PIN is blocked.
+type V1IssuingCardOnlinePINBlockedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardOnlinePINBlockedEvent that created this Notification
+func (n *V1IssuingCardOnlinePINBlockedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardOnlinePINBlockedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardOnlinePINBlockedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardOnlinePINBlockedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardOnlinePINBlockedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardReplacedEvent is the Go struct for the "v1.issuing_card.replaced" event.
+// Occurs whenever a card is replaced.
+type V1IssuingCardReplacedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCard, error)
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (e *V1IssuingCardReplacedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardReplacedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_card.replaced"
+// Occurs whenever a card is replaced.
+type V1IssuingCardReplacedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardReplacedEvent that created this Notification
+func (n *V1IssuingCardReplacedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardReplacedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardReplacedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCard related to the event.
+func (n *V1IssuingCardReplacedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCard, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCard{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardReplacedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingCardUpdatedEvent is the Go struct for the "v1.issuing_card.updated" event.
@@ -6303,8 +12267,187 @@ func (n *V1IssuingCardUpdatedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingCard{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardholderActivatedEvent is the Go struct for the "v1.issuing_cardholder.activated" event.
+// Occurs whenever a cardholder is activated.
+type V1IssuingCardholderActivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCardholder, error)
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (e *V1IssuingCardholderActivatedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardholderActivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_cardholder.activated"
+// Occurs whenever a cardholder is activated.
+type V1IssuingCardholderActivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardholderActivatedEvent that created this Notification
+func (n *V1IssuingCardholderActivatedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardholderActivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardholderActivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (n *V1IssuingCardholderActivatedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCardholder{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardholderActivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardholderBillingAddressChangedEvent is the Go struct for the "v1.issuing_cardholder.billing_address_changed" event.
+// Occurs whenever a cardholder's billing address changes.
+type V1IssuingCardholderBillingAddressChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCardholder, error)
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (e *V1IssuingCardholderBillingAddressChangedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardholderBillingAddressChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_cardholder.billing_address_changed"
+// Occurs whenever a cardholder's billing address changes.
+type V1IssuingCardholderBillingAddressChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardholderBillingAddressChangedEvent that created this Notification
+func (n *V1IssuingCardholderBillingAddressChangedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardholderBillingAddressChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardholderBillingAddressChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (n *V1IssuingCardholderBillingAddressChangedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCardholder{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardholderBillingAddressChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardholderBlockedEvent is the Go struct for the "v1.issuing_cardholder.blocked" event.
+// Occurs whenever a cardholder is blocked.
+type V1IssuingCardholderBlockedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCardholder, error)
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (e *V1IssuingCardholderBlockedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardholderBlockedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_cardholder.blocked"
+// Occurs whenever a cardholder is blocked.
+type V1IssuingCardholderBlockedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardholderBlockedEvent that created this Notification
+func (n *V1IssuingCardholderBlockedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardholderBlockedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardholderBlockedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (n *V1IssuingCardholderBlockedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCardholder{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardholderBlockedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingCardholderCreatedEvent is the Go struct for the "v1.issuing_cardholder.created" event.
@@ -6344,8 +12487,187 @@ func (n *V1IssuingCardholderCreatedEventNotification) FetchRelatedObject(ctx con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingCardholder{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardholderCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardholderDeactivatedEvent is the Go struct for the "v1.issuing_cardholder.deactivated" event.
+// Occurs whenever a cardholder is deactivated.
+type V1IssuingCardholderDeactivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCardholder, error)
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (e *V1IssuingCardholderDeactivatedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardholderDeactivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_cardholder.deactivated"
+// Occurs whenever a cardholder is deactivated.
+type V1IssuingCardholderDeactivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardholderDeactivatedEvent that created this Notification
+func (n *V1IssuingCardholderDeactivatedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardholderDeactivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardholderDeactivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (n *V1IssuingCardholderDeactivatedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCardholder{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardholderDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardholderRequirementsChangedEvent is the Go struct for the "v1.issuing_cardholder.requirements_changed" event.
+// Occurs whenever a cardholder's requirements change.
+type V1IssuingCardholderRequirementsChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCardholder, error)
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (e *V1IssuingCardholderRequirementsChangedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardholderRequirementsChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_cardholder.requirements_changed"
+// Occurs whenever a cardholder's requirements change.
+type V1IssuingCardholderRequirementsChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardholderRequirementsChangedEvent that created this Notification
+func (n *V1IssuingCardholderRequirementsChangedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardholderRequirementsChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardholderRequirementsChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (n *V1IssuingCardholderRequirementsChangedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCardholder{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardholderRequirementsChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingCardholderSpendingControlsChangedEvent is the Go struct for the "v1.issuing_cardholder.spending_controls_changed" event.
+// Occurs whenever a cardholder's spending controls change.
+type V1IssuingCardholderSpendingControlsChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingCardholder, error)
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (e *V1IssuingCardholderSpendingControlsChangedEvent) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingCardholderSpendingControlsChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_cardholder.spending_controls_changed"
+// Occurs whenever a cardholder's spending controls change.
+type V1IssuingCardholderSpendingControlsChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingCardholderSpendingControlsChangedEvent that created this Notification
+func (n *V1IssuingCardholderSpendingControlsChangedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingCardholderSpendingControlsChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingCardholderSpendingControlsChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingCardholder related to the event.
+func (n *V1IssuingCardholderSpendingControlsChangedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingCardholder, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingCardholder{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardholderSpendingControlsChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingCardholderUpdatedEvent is the Go struct for the "v1.issuing_cardholder.updated" event.
@@ -6385,8 +12707,22 @@ func (n *V1IssuingCardholderUpdatedEventNotification) FetchRelatedObject(ctx con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingCardholder{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingCardholderUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingDisputeClosedEvent is the Go struct for the "v1.issuing_dispute.closed" event.
@@ -6426,8 +12762,22 @@ func (n *V1IssuingDisputeClosedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingDispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingDisputeClosedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingDisputeCreatedEvent is the Go struct for the "v1.issuing_dispute.created" event.
@@ -6467,8 +12817,77 @@ func (n *V1IssuingDisputeCreatedEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingDispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingDisputeCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingDisputeExpiredEvent is the Go struct for the "v1.issuing_dispute.expired" event.
+// Occurs whenever a dispute expires.
+type V1IssuingDisputeExpiredEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingDispute, error)
+}
+
+// FetchRelatedObject fetches the IssuingDispute related to the event.
+func (e *V1IssuingDisputeExpiredEvent) FetchRelatedObject(ctx context.Context) (*IssuingDispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingDisputeExpiredEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_dispute.expired"
+// Occurs whenever a dispute expires.
+type V1IssuingDisputeExpiredEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingDisputeExpiredEvent that created this Notification
+func (n *V1IssuingDisputeExpiredEventNotification) FetchEvent(ctx context.Context) (*V1IssuingDisputeExpiredEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingDisputeExpiredEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingDispute related to the event.
+func (n *V1IssuingDisputeExpiredEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingDispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingDispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingDisputeExpiredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingDisputeFundsReinstatedEvent is the Go struct for the "v1.issuing_dispute.funds_reinstated" event.
@@ -6508,8 +12927,22 @@ func (n *V1IssuingDisputeFundsReinstatedEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingDispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingDisputeFundsReinstatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingDisputeFundsRescindedEvent is the Go struct for the "v1.issuing_dispute.funds_rescinded" event.
@@ -6549,8 +12982,77 @@ func (n *V1IssuingDisputeFundsRescindedEventNotification) FetchRelatedObject(ctx
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingDispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingDisputeFundsRescindedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingDisputeLostEvent is the Go struct for the "v1.issuing_dispute.lost" event.
+// Occurs whenever a dispute is lost.
+type V1IssuingDisputeLostEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingDispute, error)
+}
+
+// FetchRelatedObject fetches the IssuingDispute related to the event.
+func (e *V1IssuingDisputeLostEvent) FetchRelatedObject(ctx context.Context) (*IssuingDispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingDisputeLostEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_dispute.lost"
+// Occurs whenever a dispute is lost.
+type V1IssuingDisputeLostEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingDisputeLostEvent that created this Notification
+func (n *V1IssuingDisputeLostEventNotification) FetchEvent(ctx context.Context) (*V1IssuingDisputeLostEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingDisputeLostEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingDispute related to the event.
+func (n *V1IssuingDisputeLostEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingDispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingDispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingDisputeLostEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingDisputeSubmittedEvent is the Go struct for the "v1.issuing_dispute.submitted" event.
@@ -6590,8 +13092,22 @@ func (n *V1IssuingDisputeSubmittedEventNotification) FetchRelatedObject(ctx cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingDispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingDisputeSubmittedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingDisputeUpdatedEvent is the Go struct for the "v1.issuing_dispute.updated" event.
@@ -6631,8 +13147,77 @@ func (n *V1IssuingDisputeUpdatedEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingDispute{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingDisputeUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingDisputeWonEvent is the Go struct for the "v1.issuing_dispute.won" event.
+// Occurs whenever a dispute is won.
+type V1IssuingDisputeWonEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingDispute, error)
+}
+
+// FetchRelatedObject fetches the IssuingDispute related to the event.
+func (e *V1IssuingDisputeWonEvent) FetchRelatedObject(ctx context.Context) (*IssuingDispute, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingDisputeWonEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_dispute.won"
+// Occurs whenever a dispute is won.
+type V1IssuingDisputeWonEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingDisputeWonEvent that created this Notification
+func (n *V1IssuingDisputeWonEventNotification) FetchEvent(ctx context.Context) (*V1IssuingDisputeWonEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingDisputeWonEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingDispute related to the event.
+func (n *V1IssuingDisputeWonEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingDispute, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingDispute{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingDisputeWonEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingPersonalizationDesignActivatedEvent is the Go struct for the "v1.issuing_personalization_design.activated" event.
@@ -6672,8 +13257,77 @@ func (n *V1IssuingPersonalizationDesignActivatedEventNotification) FetchRelatedO
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingPersonalizationDesign{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingPersonalizationDesignActivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingPersonalizationDesignCreatedEvent is the Go struct for the "v1.issuing_personalization_design.created" event.
+// Occurs whenever a personalization design is created.
+type V1IssuingPersonalizationDesignCreatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingPersonalizationDesign, error)
+}
+
+// FetchRelatedObject fetches the IssuingPersonalizationDesign related to the event.
+func (e *V1IssuingPersonalizationDesignCreatedEvent) FetchRelatedObject(ctx context.Context) (*IssuingPersonalizationDesign, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingPersonalizationDesignCreatedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_personalization_design.created"
+// Occurs whenever a personalization design is created.
+type V1IssuingPersonalizationDesignCreatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingPersonalizationDesignCreatedEvent that created this Notification
+func (n *V1IssuingPersonalizationDesignCreatedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingPersonalizationDesignCreatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingPersonalizationDesignCreatedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingPersonalizationDesign related to the event.
+func (n *V1IssuingPersonalizationDesignCreatedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingPersonalizationDesign, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingPersonalizationDesign{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingPersonalizationDesignCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingPersonalizationDesignDeactivatedEvent is the Go struct for the "v1.issuing_personalization_design.deactivated" event.
@@ -6713,8 +13367,22 @@ func (n *V1IssuingPersonalizationDesignDeactivatedEventNotification) FetchRelate
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingPersonalizationDesign{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingPersonalizationDesignDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingPersonalizationDesignRejectedEvent is the Go struct for the "v1.issuing_personalization_design.rejected" event.
@@ -6754,8 +13422,22 @@ func (n *V1IssuingPersonalizationDesignRejectedEventNotification) FetchRelatedOb
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingPersonalizationDesign{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingPersonalizationDesignRejectedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingPersonalizationDesignUpdatedEvent is the Go struct for the "v1.issuing_personalization_design.updated" event.
@@ -6795,8 +13477,77 @@ func (n *V1IssuingPersonalizationDesignUpdatedEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingPersonalizationDesign{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingPersonalizationDesignUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingTokenActivatedEvent is the Go struct for the "v1.issuing_token.activated" event.
+// Occurs whenever a network token is activated.
+type V1IssuingTokenActivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingToken, error)
+}
+
+// FetchRelatedObject fetches the IssuingToken related to the event.
+func (e *V1IssuingTokenActivatedEvent) FetchRelatedObject(ctx context.Context) (*IssuingToken, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingTokenActivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_token.activated"
+// Occurs whenever a network token is activated.
+type V1IssuingTokenActivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingTokenActivatedEvent that created this Notification
+func (n *V1IssuingTokenActivatedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingTokenActivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingTokenActivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingToken related to the event.
+func (n *V1IssuingTokenActivatedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingToken, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingToken{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingTokenActivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingTokenCreatedEvent is the Go struct for the "v1.issuing_token.created" event.
@@ -6836,8 +13587,187 @@ func (n *V1IssuingTokenCreatedEventNotification) FetchRelatedObject(ctx context.
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingToken{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingTokenCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingTokenDeletedEvent is the Go struct for the "v1.issuing_token.deleted" event.
+// Occurs whenever a network token is deleted.
+type V1IssuingTokenDeletedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingToken, error)
+}
+
+// FetchRelatedObject fetches the IssuingToken related to the event.
+func (e *V1IssuingTokenDeletedEvent) FetchRelatedObject(ctx context.Context) (*IssuingToken, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingTokenDeletedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_token.deleted"
+// Occurs whenever a network token is deleted.
+type V1IssuingTokenDeletedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingTokenDeletedEvent that created this Notification
+func (n *V1IssuingTokenDeletedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingTokenDeletedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingTokenDeletedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingToken related to the event.
+func (n *V1IssuingTokenDeletedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingToken, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingToken{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingTokenDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingTokenMigratedEvent is the Go struct for the "v1.issuing_token.migrated" event.
+// Occurs whenever a network token is migrated.
+type V1IssuingTokenMigratedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingToken, error)
+}
+
+// FetchRelatedObject fetches the IssuingToken related to the event.
+func (e *V1IssuingTokenMigratedEvent) FetchRelatedObject(ctx context.Context) (*IssuingToken, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingTokenMigratedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_token.migrated"
+// Occurs whenever a network token is migrated.
+type V1IssuingTokenMigratedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingTokenMigratedEvent that created this Notification
+func (n *V1IssuingTokenMigratedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingTokenMigratedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingTokenMigratedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingToken related to the event.
+func (n *V1IssuingTokenMigratedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingToken, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingToken{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingTokenMigratedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingTokenSuspendedEvent is the Go struct for the "v1.issuing_token.suspended" event.
+// Occurs whenever a network token is suspended.
+type V1IssuingTokenSuspendedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingToken, error)
+}
+
+// FetchRelatedObject fetches the IssuingToken related to the event.
+func (e *V1IssuingTokenSuspendedEvent) FetchRelatedObject(ctx context.Context) (*IssuingToken, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingTokenSuspendedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_token.suspended"
+// Occurs whenever a network token is suspended.
+type V1IssuingTokenSuspendedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingTokenSuspendedEvent that created this Notification
+func (n *V1IssuingTokenSuspendedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingTokenSuspendedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingTokenSuspendedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingToken related to the event.
+func (n *V1IssuingTokenSuspendedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingToken, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingToken{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingTokenSuspendedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingTokenUpdatedEvent is the Go struct for the "v1.issuing_token.updated" event.
@@ -6877,8 +13807,22 @@ func (n *V1IssuingTokenUpdatedEventNotification) FetchRelatedObject(ctx context.
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingToken{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingTokenUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingTransactionCreatedEvent is the Go struct for the "v1.issuing_transaction.created" event.
@@ -6918,8 +13862,77 @@ func (n *V1IssuingTransactionCreatedEventNotification) FetchRelatedObject(ctx co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingTransaction{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingTransactionCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1IssuingTransactionDisputeLinkedEvent is the Go struct for the "v1.issuing_transaction.dispute_linked" event.
+// Occurs whenever a dispute is linked to a transaction.
+type V1IssuingTransactionDisputeLinkedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*IssuingTransaction, error)
+}
+
+// FetchRelatedObject fetches the IssuingTransaction related to the event.
+func (e *V1IssuingTransactionDisputeLinkedEvent) FetchRelatedObject(ctx context.Context) (*IssuingTransaction, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1IssuingTransactionDisputeLinkedEventNotification is the webhook payload you'll get when handling an event with type "v1.issuing_transaction.dispute_linked"
+// Occurs whenever a dispute is linked to a transaction.
+type V1IssuingTransactionDisputeLinkedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1IssuingTransactionDisputeLinkedEvent that created this Notification
+func (n *V1IssuingTransactionDisputeLinkedEventNotification) FetchEvent(ctx context.Context) (*V1IssuingTransactionDisputeLinkedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1IssuingTransactionDisputeLinkedEvent), nil
+}
+
+// FetchRelatedObject fetches the IssuingTransaction related to the event.
+func (n *V1IssuingTransactionDisputeLinkedEventNotification) FetchRelatedObject(ctx context.Context) (*IssuingTransaction, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &IssuingTransaction{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingTransactionDisputeLinkedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent is the Go struct for the "v1.issuing_transaction.purchase_details_receipt_updated" event.
@@ -6959,8 +13972,22 @@ func (n *V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification) Fet
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingTransaction{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1IssuingTransactionUpdatedEvent is the Go struct for the "v1.issuing_transaction.updated" event.
@@ -7000,8 +14027,187 @@ func (n *V1IssuingTransactionUpdatedEventNotification) FetchRelatedObject(ctx co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &IssuingTransaction{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1IssuingTransactionUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1MandateActiveEvent is the Go struct for the "v1.mandate.active" event.
+// Occurs whenever a mandate becomes active.
+type V1MandateActiveEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Mandate, error)
+}
+
+// FetchRelatedObject fetches the Mandate related to the event.
+func (e *V1MandateActiveEvent) FetchRelatedObject(ctx context.Context) (*Mandate, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1MandateActiveEventNotification is the webhook payload you'll get when handling an event with type "v1.mandate.active"
+// Occurs whenever a mandate becomes active.
+type V1MandateActiveEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1MandateActiveEvent that created this Notification
+func (n *V1MandateActiveEventNotification) FetchEvent(ctx context.Context) (*V1MandateActiveEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1MandateActiveEvent), nil
+}
+
+// FetchRelatedObject fetches the Mandate related to the event.
+func (n *V1MandateActiveEventNotification) FetchRelatedObject(ctx context.Context) (*Mandate, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Mandate{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1MandateActiveEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1MandateInactiveEvent is the Go struct for the "v1.mandate.inactive" event.
+// Occurs whenever a mandate becomes inactive.
+type V1MandateInactiveEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Mandate, error)
+}
+
+// FetchRelatedObject fetches the Mandate related to the event.
+func (e *V1MandateInactiveEvent) FetchRelatedObject(ctx context.Context) (*Mandate, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1MandateInactiveEventNotification is the webhook payload you'll get when handling an event with type "v1.mandate.inactive"
+// Occurs whenever a mandate becomes inactive.
+type V1MandateInactiveEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1MandateInactiveEvent that created this Notification
+func (n *V1MandateInactiveEventNotification) FetchEvent(ctx context.Context) (*V1MandateInactiveEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1MandateInactiveEvent), nil
+}
+
+// FetchRelatedObject fetches the Mandate related to the event.
+func (n *V1MandateInactiveEventNotification) FetchRelatedObject(ctx context.Context) (*Mandate, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Mandate{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1MandateInactiveEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1MandatePendingEvent is the Go struct for the "v1.mandate.pending" event.
+// Occurs whenever a mandate becomes pending.
+type V1MandatePendingEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Mandate, error)
+}
+
+// FetchRelatedObject fetches the Mandate related to the event.
+func (e *V1MandatePendingEvent) FetchRelatedObject(ctx context.Context) (*Mandate, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1MandatePendingEventNotification is the webhook payload you'll get when handling an event with type "v1.mandate.pending"
+// Occurs whenever a mandate becomes pending.
+type V1MandatePendingEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1MandatePendingEvent that created this Notification
+func (n *V1MandatePendingEventNotification) FetchEvent(ctx context.Context) (*V1MandatePendingEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1MandatePendingEvent), nil
+}
+
+// FetchRelatedObject fetches the Mandate related to the event.
+func (n *V1MandatePendingEventNotification) FetchRelatedObject(ctx context.Context) (*Mandate, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Mandate{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1MandatePendingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1MandateUpdatedEvent is the Go struct for the "v1.mandate.updated" event.
@@ -7041,8 +14247,370 @@ func (n *V1MandateUpdatedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Mandate{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1MandateUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent is the Go struct for the "v1.payment_attempt_record_entry.anomalous_guaranteed" event.
+// Occurs whenever a payment attempt is marked anomalously guaranteed.
+type V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.anomalous_guaranteed"
+// Occurs whenever a payment attempt is marked anomalously guaranteed.
+type V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryAuthenticatedEvent is the Go struct for the "v1.payment_attempt_record_entry.authenticated" event.
+// Occurs whenever a payment attempt is authenticated.
+type V1PaymentAttemptRecordEntryAuthenticatedEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryAuthenticatedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.authenticated"
+// Occurs whenever a payment attempt is authenticated.
+type V1PaymentAttemptRecordEntryAuthenticatedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryAuthenticatedEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryAuthenticatedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryAuthenticatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryAuthenticatedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryAuthenticatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryAuthorizedEvent is the Go struct for the "v1.payment_attempt_record_entry.authorized" event.
+// Occurs whenever a payment attempt is authorized.
+type V1PaymentAttemptRecordEntryAuthorizedEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryAuthorizedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.authorized"
+// Occurs whenever a payment attempt is authorized.
+type V1PaymentAttemptRecordEntryAuthorizedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryAuthorizedEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryAuthorizedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryAuthorizedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryAuthorizedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryAuthorizedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryCanceledEvent is the Go struct for the "v1.payment_attempt_record_entry.canceled" event.
+// Occurs whenever a payment attempt is canceled.
+type V1PaymentAttemptRecordEntryCanceledEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryCanceledEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.canceled"
+// Occurs whenever a payment attempt is canceled.
+type V1PaymentAttemptRecordEntryCanceledEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryCanceledEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryCanceledEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryCanceledEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryCanceledEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryCaptureInitiatedEvent is the Go struct for the "v1.payment_attempt_record_entry.capture_initiated" event.
+// Occurs whenever capture of a payment attempt is initiated.
+type V1PaymentAttemptRecordEntryCaptureInitiatedEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.capture_initiated"
+// Occurs whenever capture of a payment attempt is initiated.
+type V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryCaptureInitiatedEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryCaptureInitiatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryCaptureInitiatedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryCaptureSettledEvent is the Go struct for the "v1.payment_attempt_record_entry.capture_settled" event.
+// Occurs whenever a payment attempt's capture settles.
+type V1PaymentAttemptRecordEntryCaptureSettledEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryCaptureSettledEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.capture_settled"
+// Occurs whenever a payment attempt's capture settles.
+type V1PaymentAttemptRecordEntryCaptureSettledEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryCaptureSettledEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryCaptureSettledEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryCaptureSettledEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryCaptureSettledEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryCaptureSettledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryFailedEvent is the Go struct for the "v1.payment_attempt_record_entry.failed" event.
+// Occurs whenever a payment attempt fails.
+type V1PaymentAttemptRecordEntryFailedEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryFailedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.failed"
+// Occurs whenever a payment attempt fails.
+type V1PaymentAttemptRecordEntryFailedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryFailedEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryFailedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryFailedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryFailedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryGuaranteedEvent is the Go struct for the "v1.payment_attempt_record_entry.guaranteed" event.
+// Occurs whenever a payment attempt reaches guaranteed status.
+type V1PaymentAttemptRecordEntryGuaranteedEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryGuaranteedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.guaranteed"
+// Occurs whenever a payment attempt reaches guaranteed status.
+type V1PaymentAttemptRecordEntryGuaranteedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryGuaranteedEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryGuaranteedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryGuaranteedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryGuaranteedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryGuaranteedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryInitiatedEvent is the Go struct for the "v1.payment_attempt_record_entry.initiated" event.
+// Occurs whenever a payment attempt is initiated.
+type V1PaymentAttemptRecordEntryInitiatedEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryInitiatedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.initiated"
+// Occurs whenever a payment attempt is initiated.
+type V1PaymentAttemptRecordEntryInitiatedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryInitiatedEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryInitiatedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryInitiatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryInitiatedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryInitiatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryRefundFailedEvent is the Go struct for the "v1.payment_attempt_record_entry.refund_failed" event.
+// Occurs whenever a refund against a payment attempt fails.
+type V1PaymentAttemptRecordEntryRefundFailedEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryRefundFailedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.refund_failed"
+// Occurs whenever a refund against a payment attempt fails.
+type V1PaymentAttemptRecordEntryRefundFailedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryRefundFailedEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryRefundFailedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryRefundFailedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryRefundFailedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryRefundFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryRefundInitiatedEvent is the Go struct for the "v1.payment_attempt_record_entry.refund_initiated" event.
+// Occurs whenever a refund for a payment attempt is initiated.
+type V1PaymentAttemptRecordEntryRefundInitiatedEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryRefundInitiatedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.refund_initiated"
+// Occurs whenever a refund for a payment attempt is initiated.
+type V1PaymentAttemptRecordEntryRefundInitiatedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryRefundInitiatedEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryRefundInitiatedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryRefundInitiatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryRefundInitiatedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryRefundInitiatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1PaymentAttemptRecordEntryRefundedEvent is the Go struct for the "v1.payment_attempt_record_entry.refunded" event.
+// Occurs whenever a payment attempt is refunded.
+type V1PaymentAttemptRecordEntryRefundedEvent struct{ V2BaseEvent }
+
+// V1PaymentAttemptRecordEntryRefundedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_attempt_record_entry.refunded"
+// Occurs whenever a payment attempt is refunded.
+type V1PaymentAttemptRecordEntryRefundedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1PaymentAttemptRecordEntryRefundedEvent that created this Notification
+func (n *V1PaymentAttemptRecordEntryRefundedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentAttemptRecordEntryRefundedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentAttemptRecordEntryRefundedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentAttemptRecordEntryRefundedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
 }
 
 // V1PaymentIntentAmountCapturableUpdatedEvent is the Go struct for the "v1.payment_intent.amount_capturable_updated" event.
@@ -7082,8 +14650,22 @@ func (n *V1PaymentIntentAmountCapturableUpdatedEventNotification) FetchRelatedOb
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentIntentAmountCapturableUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentIntentCanceledEvent is the Go struct for the "v1.payment_intent.canceled" event.
@@ -7123,8 +14705,22 @@ func (n *V1PaymentIntentCanceledEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentIntentCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentIntentCreatedEvent is the Go struct for the "v1.payment_intent.created" event.
@@ -7164,8 +14760,22 @@ func (n *V1PaymentIntentCreatedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentIntentCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentIntentPartiallyFundedEvent is the Go struct for the "v1.payment_intent.partially_funded" event.
@@ -7205,8 +14815,22 @@ func (n *V1PaymentIntentPartiallyFundedEventNotification) FetchRelatedObject(ctx
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentIntentPartiallyFundedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentIntentPaymentFailedEvent is the Go struct for the "v1.payment_intent.payment_failed" event.
@@ -7246,8 +14870,22 @@ func (n *V1PaymentIntentPaymentFailedEventNotification) FetchRelatedObject(ctx c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentIntentPaymentFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentIntentProcessingEvent is the Go struct for the "v1.payment_intent.processing" event.
@@ -7287,8 +14925,22 @@ func (n *V1PaymentIntentProcessingEventNotification) FetchRelatedObject(ctx cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentIntentProcessingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentIntentRequiresActionEvent is the Go struct for the "v1.payment_intent.requires_action" event.
@@ -7328,8 +14980,132 @@ func (n *V1PaymentIntentRequiresActionEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentIntentRequiresActionEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PaymentIntentRequiresCaptureEvent is the Go struct for the "v1.payment_intent.requires_capture" event.
+// Occurs whenever a PaymentIntent has an authorization ready to capture.
+type V1PaymentIntentRequiresCaptureEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*PaymentIntent, error)
+}
+
+// FetchRelatedObject fetches the PaymentIntent related to the event.
+func (e *V1PaymentIntentRequiresCaptureEvent) FetchRelatedObject(ctx context.Context) (*PaymentIntent, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PaymentIntentRequiresCaptureEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_intent.requires_capture"
+// Occurs whenever a PaymentIntent has an authorization ready to capture.
+type V1PaymentIntentRequiresCaptureEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PaymentIntentRequiresCaptureEvent that created this Notification
+func (n *V1PaymentIntentRequiresCaptureEventNotification) FetchEvent(ctx context.Context) (*V1PaymentIntentRequiresCaptureEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentIntentRequiresCaptureEvent), nil
+}
+
+// FetchRelatedObject fetches the PaymentIntent related to the event.
+func (n *V1PaymentIntentRequiresCaptureEventNotification) FetchRelatedObject(ctx context.Context) (*PaymentIntent, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &PaymentIntent{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentIntentRequiresCaptureEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PaymentIntentRequiresReauthorizationEvent is the Go struct for the "v1.payment_intent.requires_reauthorization" event.
+// Occurs whenever a PaymentIntent needs its authorization renewed before it can be captured.
+type V1PaymentIntentRequiresReauthorizationEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*PaymentIntent, error)
+}
+
+// FetchRelatedObject fetches the PaymentIntent related to the event.
+func (e *V1PaymentIntentRequiresReauthorizationEvent) FetchRelatedObject(ctx context.Context) (*PaymentIntent, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PaymentIntentRequiresReauthorizationEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_intent.requires_reauthorization"
+// Occurs whenever a PaymentIntent needs its authorization renewed before it can be captured.
+type V1PaymentIntentRequiresReauthorizationEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PaymentIntentRequiresReauthorizationEvent that created this Notification
+func (n *V1PaymentIntentRequiresReauthorizationEventNotification) FetchEvent(ctx context.Context) (*V1PaymentIntentRequiresReauthorizationEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentIntentRequiresReauthorizationEvent), nil
+}
+
+// FetchRelatedObject fetches the PaymentIntent related to the event.
+func (n *V1PaymentIntentRequiresReauthorizationEventNotification) FetchRelatedObject(ctx context.Context) (*PaymentIntent, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &PaymentIntent{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentIntentRequiresReauthorizationEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentIntentSucceededEvent is the Go struct for the "v1.payment_intent.succeeded" event.
@@ -7369,8 +15145,77 @@ func (n *V1PaymentIntentSucceededEventNotification) FetchRelatedObject(ctx conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentIntentSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PaymentLinkActivatedEvent is the Go struct for the "v1.payment_link.activated" event.
+// Occurs whenever a Payment Link is activated.
+type V1PaymentLinkActivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*PaymentLink, error)
+}
+
+// FetchRelatedObject fetches the PaymentLink related to the event.
+func (e *V1PaymentLinkActivatedEvent) FetchRelatedObject(ctx context.Context) (*PaymentLink, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PaymentLinkActivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_link.activated"
+// Occurs whenever a Payment Link is activated.
+type V1PaymentLinkActivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PaymentLinkActivatedEvent that created this Notification
+func (n *V1PaymentLinkActivatedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentLinkActivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentLinkActivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the PaymentLink related to the event.
+func (n *V1PaymentLinkActivatedEventNotification) FetchRelatedObject(ctx context.Context) (*PaymentLink, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &PaymentLink{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentLinkActivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentLinkCreatedEvent is the Go struct for the "v1.payment_link.created" event.
@@ -7410,8 +15255,77 @@ func (n *V1PaymentLinkCreatedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentLink{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentLinkCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PaymentLinkDeactivatedEvent is the Go struct for the "v1.payment_link.deactivated" event.
+// Occurs whenever a Payment Link is deactivated.
+type V1PaymentLinkDeactivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*PaymentLink, error)
+}
+
+// FetchRelatedObject fetches the PaymentLink related to the event.
+func (e *V1PaymentLinkDeactivatedEvent) FetchRelatedObject(ctx context.Context) (*PaymentLink, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PaymentLinkDeactivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_link.deactivated"
+// Occurs whenever a Payment Link is deactivated.
+type V1PaymentLinkDeactivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PaymentLinkDeactivatedEvent that created this Notification
+func (n *V1PaymentLinkDeactivatedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentLinkDeactivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentLinkDeactivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the PaymentLink related to the event.
+func (n *V1PaymentLinkDeactivatedEventNotification) FetchRelatedObject(ctx context.Context) (*PaymentLink, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &PaymentLink{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentLinkDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentLinkUpdatedEvent is the Go struct for the "v1.payment_link.updated" event.
@@ -7451,8 +15365,77 @@ func (n *V1PaymentLinkUpdatedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentLink{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentLinkUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PaymentMethodAllowRedisplayChangedEvent is the Go struct for the "v1.payment_method.allow_redisplay_changed" event.
+// Occurs whenever a payment method's allow_redisplay value changes.
+type V1PaymentMethodAllowRedisplayChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*PaymentMethod, error)
+}
+
+// FetchRelatedObject fetches the PaymentMethod related to the event.
+func (e *V1PaymentMethodAllowRedisplayChangedEvent) FetchRelatedObject(ctx context.Context) (*PaymentMethod, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PaymentMethodAllowRedisplayChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_method.allow_redisplay_changed"
+// Occurs whenever a payment method's allow_redisplay value changes.
+type V1PaymentMethodAllowRedisplayChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PaymentMethodAllowRedisplayChangedEvent that created this Notification
+func (n *V1PaymentMethodAllowRedisplayChangedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentMethodAllowRedisplayChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentMethodAllowRedisplayChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the PaymentMethod related to the event.
+func (n *V1PaymentMethodAllowRedisplayChangedEventNotification) FetchRelatedObject(ctx context.Context) (*PaymentMethod, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &PaymentMethod{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentMethodAllowRedisplayChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentMethodAttachedEvent is the Go struct for the "v1.payment_method.attached" event.
@@ -7492,8 +15475,22 @@ func (n *V1PaymentMethodAttachedEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentMethod{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentMethodAttachedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentMethodAutomaticallyUpdatedEvent is the Go struct for the "v1.payment_method.automatically_updated" event.
@@ -7533,8 +15530,77 @@ func (n *V1PaymentMethodAutomaticallyUpdatedEventNotification) FetchRelatedObjec
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentMethod{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentMethodAutomaticallyUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PaymentMethodCreatedEvent is the Go struct for the "v1.payment_method.created" event.
+// Occurs whenever a payment method is created.
+type V1PaymentMethodCreatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*PaymentMethod, error)
+}
+
+// FetchRelatedObject fetches the PaymentMethod related to the event.
+func (e *V1PaymentMethodCreatedEvent) FetchRelatedObject(ctx context.Context) (*PaymentMethod, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PaymentMethodCreatedEventNotification is the webhook payload you'll get when handling an event with type "v1.payment_method.created"
+// Occurs whenever a payment method is created.
+type V1PaymentMethodCreatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PaymentMethodCreatedEvent that created this Notification
+func (n *V1PaymentMethodCreatedEventNotification) FetchEvent(ctx context.Context) (*V1PaymentMethodCreatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PaymentMethodCreatedEvent), nil
+}
+
+// FetchRelatedObject fetches the PaymentMethod related to the event.
+func (n *V1PaymentMethodCreatedEventNotification) FetchRelatedObject(ctx context.Context) (*PaymentMethod, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &PaymentMethod{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentMethodCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentMethodDetachedEvent is the Go struct for the "v1.payment_method.detached" event.
@@ -7574,8 +15640,22 @@ func (n *V1PaymentMethodDetachedEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentMethod{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentMethodDetachedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PaymentMethodUpdatedEvent is the Go struct for the "v1.payment_method.updated" event.
@@ -7615,8 +15695,22 @@ func (n *V1PaymentMethodUpdatedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PaymentMethod{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PaymentMethodUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PayoutCanceledEvent is the Go struct for the "v1.payout.canceled" event.
@@ -7656,8 +15750,22 @@ func (n *V1PayoutCanceledEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Payout{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PayoutCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PayoutCreatedEvent is the Go struct for the "v1.payout.created" event.
@@ -7697,8 +15805,22 @@ func (n *V1PayoutCreatedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Payout{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PayoutCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PayoutFailedEvent is the Go struct for the "v1.payout.failed" event.
@@ -7738,8 +15860,77 @@ func (n *V1PayoutFailedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Payout{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PayoutFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PayoutInTransitEvent is the Go struct for the "v1.payout.in_transit" event.
+// Occurs when a payout is submitted to the bank and is in transit.
+type V1PayoutInTransitEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Payout, error)
+}
+
+// FetchRelatedObject fetches the Payout related to the event.
+func (e *V1PayoutInTransitEvent) FetchRelatedObject(ctx context.Context) (*Payout, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PayoutInTransitEventNotification is the webhook payload you'll get when handling an event with type "v1.payout.in_transit"
+// Occurs when a payout is submitted to the bank and is in transit.
+type V1PayoutInTransitEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PayoutInTransitEvent that created this Notification
+func (n *V1PayoutInTransitEventNotification) FetchEvent(ctx context.Context) (*V1PayoutInTransitEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PayoutInTransitEvent), nil
+}
+
+// FetchRelatedObject fetches the Payout related to the event.
+func (n *V1PayoutInTransitEventNotification) FetchRelatedObject(ctx context.Context) (*Payout, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Payout{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PayoutInTransitEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PayoutPaidEvent is the Go struct for the "v1.payout.paid" event.
@@ -7779,8 +15970,22 @@ func (n *V1PayoutPaidEventNotification) FetchRelatedObject(ctx context.Context) 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Payout{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PayoutPaidEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PayoutReconciliationCompletedEvent is the Go struct for the "v1.payout.reconciliation_completed" event.
@@ -7820,8 +16025,22 @@ func (n *V1PayoutReconciliationCompletedEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Payout{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PayoutReconciliationCompletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PayoutUpdatedEvent is the Go struct for the "v1.payout.updated" event.
@@ -7861,8 +16080,77 @@ func (n *V1PayoutUpdatedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Payout{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PayoutUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PersonAddressChangedEvent is the Go struct for the "v1.person.address_changed" event.
+// Occurs whenever a person's address changes.
+type V1PersonAddressChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Person, error)
+}
+
+// FetchRelatedObject fetches the Person related to the event.
+func (e *V1PersonAddressChangedEvent) FetchRelatedObject(ctx context.Context) (*Person, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PersonAddressChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.person.address_changed"
+// Occurs whenever a person's address changes.
+type V1PersonAddressChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PersonAddressChangedEvent that created this Notification
+func (n *V1PersonAddressChangedEventNotification) FetchEvent(ctx context.Context) (*V1PersonAddressChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PersonAddressChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Person related to the event.
+func (n *V1PersonAddressChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Person, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Person{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PersonAddressChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PersonCreatedEvent is the Go struct for the "v1.person.created" event.
@@ -7902,8 +16190,22 @@ func (n *V1PersonCreatedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Person{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PersonCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PersonDeletedEvent is the Go struct for the "v1.person.deleted" event.
@@ -7943,8 +16245,187 @@ func (n *V1PersonDeletedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Person{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PersonDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PersonIDNumberChangedEvent is the Go struct for the "v1.person.id_number_changed" event.
+// Occurs whenever the ID number for an account's person changes.
+type V1PersonIDNumberChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Person, error)
+}
+
+// FetchRelatedObject fetches the Person related to the event.
+func (e *V1PersonIDNumberChangedEvent) FetchRelatedObject(ctx context.Context) (*Person, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PersonIDNumberChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.person.id_number_changed"
+// Occurs whenever the ID number for an account's person changes.
+type V1PersonIDNumberChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PersonIDNumberChangedEvent that created this Notification
+func (n *V1PersonIDNumberChangedEventNotification) FetchEvent(ctx context.Context) (*V1PersonIDNumberChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PersonIDNumberChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Person related to the event.
+func (n *V1PersonIDNumberChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Person, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Person{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PersonIDNumberChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PersonRelationshipChangedEvent is the Go struct for the "v1.person.relationship_changed" event.
+// Occurs whenever a person's relationship to the account changes.
+type V1PersonRelationshipChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Person, error)
+}
+
+// FetchRelatedObject fetches the Person related to the event.
+func (e *V1PersonRelationshipChangedEvent) FetchRelatedObject(ctx context.Context) (*Person, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PersonRelationshipChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.person.relationship_changed"
+// Occurs whenever a person's relationship to the account changes.
+type V1PersonRelationshipChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PersonRelationshipChangedEvent that created this Notification
+func (n *V1PersonRelationshipChangedEventNotification) FetchEvent(ctx context.Context) (*V1PersonRelationshipChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PersonRelationshipChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Person related to the event.
+func (n *V1PersonRelationshipChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Person, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Person{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PersonRelationshipChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1PersonRequirementsChangedEvent is the Go struct for the "v1.person.requirements_changed" event.
+// Occurs whenever a person's requirements change.
+type V1PersonRequirementsChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Person, error)
+}
+
+// FetchRelatedObject fetches the Person related to the event.
+func (e *V1PersonRequirementsChangedEvent) FetchRelatedObject(ctx context.Context) (*Person, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1PersonRequirementsChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.person.requirements_changed"
+// Occurs whenever a person's requirements change.
+type V1PersonRequirementsChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1PersonRequirementsChangedEvent that created this Notification
+func (n *V1PersonRequirementsChangedEventNotification) FetchEvent(ctx context.Context) (*V1PersonRequirementsChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1PersonRequirementsChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the Person related to the event.
+func (n *V1PersonRequirementsChangedEventNotification) FetchRelatedObject(ctx context.Context) (*Person, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Person{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PersonRequirementsChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PersonUpdatedEvent is the Go struct for the "v1.person.updated" event.
@@ -7984,8 +16465,22 @@ func (n *V1PersonUpdatedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Person{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PersonUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PlanCreatedEvent is the Go struct for the "v1.plan.created" event.
@@ -8025,8 +16520,22 @@ func (n *V1PlanCreatedEventNotification) FetchRelatedObject(ctx context.Context)
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Plan{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PlanCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PlanDeletedEvent is the Go struct for the "v1.plan.deleted" event.
@@ -8066,8 +16575,22 @@ func (n *V1PlanDeletedEventNotification) FetchRelatedObject(ctx context.Context)
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Plan{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PlanDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PlanUpdatedEvent is the Go struct for the "v1.plan.updated" event.
@@ -8107,8 +16630,22 @@ func (n *V1PlanUpdatedEventNotification) FetchRelatedObject(ctx context.Context)
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Plan{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PlanUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PriceActivatedEvent is the Go struct for the "v1.price.activated" event.
@@ -8148,8 +16685,22 @@ func (n *V1PriceActivatedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Price{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PriceActivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PriceCreatedEvent is the Go struct for the "v1.price.created" event.
@@ -8189,8 +16740,22 @@ func (n *V1PriceCreatedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Price{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PriceCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PriceDeactivatedEvent is the Go struct for the "v1.price.deactivated" event.
@@ -8230,8 +16795,22 @@ func (n *V1PriceDeactivatedEventNotification) FetchRelatedObject(ctx context.Con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Price{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PriceDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PriceDeletedEvent is the Go struct for the "v1.price.deleted" event.
@@ -8271,8 +16850,22 @@ func (n *V1PriceDeletedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Price{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PriceDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PriceLookupKeyChangedEvent is the Go struct for the "v1.price.lookup_key_changed" event.
@@ -8312,8 +16905,22 @@ func (n *V1PriceLookupKeyChangedEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Price{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PriceLookupKeyChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PriceTaxBehaviorChangedEvent is the Go struct for the "v1.price.tax_behavior_changed" event.
@@ -8353,8 +16960,22 @@ func (n *V1PriceTaxBehaviorChangedEventNotification) FetchRelatedObject(ctx cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Price{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PriceTaxBehaviorChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PriceUpdatedEvent is the Go struct for the "v1.price.updated" event.
@@ -8394,8 +17015,22 @@ func (n *V1PriceUpdatedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Price{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PriceUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ProductActivatedEvent is the Go struct for the "v1.product.activated" event.
@@ -8435,8 +17070,22 @@ func (n *V1ProductActivatedEventNotification) FetchRelatedObject(ctx context.Con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Product{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ProductActivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ProductCreatedEvent is the Go struct for the "v1.product.created" event.
@@ -8476,8 +17125,22 @@ func (n *V1ProductCreatedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Product{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ProductCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ProductDeactivatedEvent is the Go struct for the "v1.product.deactivated" event.
@@ -8517,8 +17180,22 @@ func (n *V1ProductDeactivatedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Product{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ProductDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ProductDefaultPriceChangedEvent is the Go struct for the "v1.product.default_price_changed" event.
@@ -8558,8 +17235,22 @@ func (n *V1ProductDefaultPriceChangedEventNotification) FetchRelatedObject(ctx c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Product{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ProductDefaultPriceChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ProductDeletedEvent is the Go struct for the "v1.product.deleted" event.
@@ -8599,8 +17290,22 @@ func (n *V1ProductDeletedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Product{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ProductDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ProductTaxCodeChangedEvent is the Go struct for the "v1.product.tax_code_changed" event.
@@ -8640,8 +17345,22 @@ func (n *V1ProductTaxCodeChangedEventNotification) FetchRelatedObject(ctx contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Product{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ProductTaxCodeChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ProductUpdatedEvent is the Go struct for the "v1.product.updated" event.
@@ -8681,8 +17400,22 @@ func (n *V1ProductUpdatedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Product{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ProductUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PromotionCodeCreatedEvent is the Go struct for the "v1.promotion_code.created" event.
@@ -8722,8 +17455,22 @@ func (n *V1PromotionCodeCreatedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PromotionCode{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PromotionCodeCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PromotionCodeFullyRedeemedEvent is the Go struct for the "v1.promotion_code.fully_redeemed" event.
@@ -8763,8 +17510,22 @@ func (n *V1PromotionCodeFullyRedeemedEventNotification) FetchRelatedObject(ctx c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PromotionCode{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PromotionCodeFullyRedeemedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1PromotionCodeUpdatedEvent is the Go struct for the "v1.promotion_code.updated" event.
@@ -8804,8 +17565,22 @@ func (n *V1PromotionCodeUpdatedEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &PromotionCode{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1PromotionCodeUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1QuoteAcceptedEvent is the Go struct for the "v1.quote.accepted" event.
@@ -8845,8 +17620,22 @@ func (n *V1QuoteAcceptedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Quote{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1QuoteAcceptedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1QuoteCanceledEvent is the Go struct for the "v1.quote.canceled" event.
@@ -8886,8 +17675,22 @@ func (n *V1QuoteCanceledEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Quote{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1QuoteCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1QuoteCreatedEvent is the Go struct for the "v1.quote.created" event.
@@ -8927,8 +17730,22 @@ func (n *V1QuoteCreatedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Quote{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1QuoteCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1QuoteFinalizedEvent is the Go struct for the "v1.quote.finalized" event.
@@ -8968,8 +17785,77 @@ func (n *V1QuoteFinalizedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Quote{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1QuoteFinalizedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1RadarEarlyFraudWarningActionableChangedEvent is the Go struct for the "v1.radar.early_fraud_warning.actionable_changed" event.
+// Occurs whenever an early fraud warning's actionable flag changes.
+type V1RadarEarlyFraudWarningActionableChangedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*RadarEarlyFraudWarning, error)
+}
+
+// FetchRelatedObject fetches the RadarEarlyFraudWarning related to the event.
+func (e *V1RadarEarlyFraudWarningActionableChangedEvent) FetchRelatedObject(ctx context.Context) (*RadarEarlyFraudWarning, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1RadarEarlyFraudWarningActionableChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.radar.early_fraud_warning.actionable_changed"
+// Occurs whenever an early fraud warning's actionable flag changes.
+type V1RadarEarlyFraudWarningActionableChangedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1RadarEarlyFraudWarningActionableChangedEvent that created this Notification
+func (n *V1RadarEarlyFraudWarningActionableChangedEventNotification) FetchEvent(ctx context.Context) (*V1RadarEarlyFraudWarningActionableChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1RadarEarlyFraudWarningActionableChangedEvent), nil
+}
+
+// FetchRelatedObject fetches the RadarEarlyFraudWarning related to the event.
+func (n *V1RadarEarlyFraudWarningActionableChangedEventNotification) FetchRelatedObject(ctx context.Context) (*RadarEarlyFraudWarning, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &RadarEarlyFraudWarning{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1RadarEarlyFraudWarningActionableChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1RadarEarlyFraudWarningCreatedEvent is the Go struct for the "v1.radar.early_fraud_warning.created" event.
@@ -9009,8 +17895,22 @@ func (n *V1RadarEarlyFraudWarningCreatedEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &RadarEarlyFraudWarning{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1RadarEarlyFraudWarningCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1RadarEarlyFraudWarningUpdatedEvent is the Go struct for the "v1.radar.early_fraud_warning.updated" event.
@@ -9050,8 +17950,77 @@ func (n *V1RadarEarlyFraudWarningUpdatedEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &RadarEarlyFraudWarning{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1RadarEarlyFraudWarningUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1RefundCanceledEvent is the Go struct for the "v1.refund.canceled" event.
+// Occurs whenever a refund is canceled.
+type V1RefundCanceledEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Refund, error)
+}
+
+// FetchRelatedObject fetches the Refund related to the event.
+func (e *V1RefundCanceledEvent) FetchRelatedObject(ctx context.Context) (*Refund, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1RefundCanceledEventNotification is the webhook payload you'll get when handling an event with type "v1.refund.canceled"
+// Occurs whenever a refund is canceled.
+type V1RefundCanceledEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1RefundCanceledEvent that created this Notification
+func (n *V1RefundCanceledEventNotification) FetchEvent(ctx context.Context) (*V1RefundCanceledEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1RefundCanceledEvent), nil
+}
+
+// FetchRelatedObject fetches the Refund related to the event.
+func (n *V1RefundCanceledEventNotification) FetchRelatedObject(ctx context.Context) (*Refund, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Refund{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1RefundCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1RefundCreatedEvent is the Go struct for the "v1.refund.created" event.
@@ -9091,8 +18060,22 @@ func (n *V1RefundCreatedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Refund{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1RefundCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1RefundFailedEvent is the Go struct for the "v1.refund.failed" event.
@@ -9132,8 +18115,187 @@ func (n *V1RefundFailedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Refund{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1RefundFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1RefundPendingEvent is the Go struct for the "v1.refund.pending" event.
+// Occurs whenever a refund enters the pending state.
+type V1RefundPendingEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Refund, error)
+}
+
+// FetchRelatedObject fetches the Refund related to the event.
+func (e *V1RefundPendingEvent) FetchRelatedObject(ctx context.Context) (*Refund, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1RefundPendingEventNotification is the webhook payload you'll get when handling an event with type "v1.refund.pending"
+// Occurs whenever a refund enters the pending state.
+type V1RefundPendingEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1RefundPendingEvent that created this Notification
+func (n *V1RefundPendingEventNotification) FetchEvent(ctx context.Context) (*V1RefundPendingEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1RefundPendingEvent), nil
+}
+
+// FetchRelatedObject fetches the Refund related to the event.
+func (n *V1RefundPendingEventNotification) FetchRelatedObject(ctx context.Context) (*Refund, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Refund{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1RefundPendingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1RefundRequiresActionEvent is the Go struct for the "v1.refund.requires_action" event.
+// Occurs whenever a refund requires additional action to complete.
+type V1RefundRequiresActionEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Refund, error)
+}
+
+// FetchRelatedObject fetches the Refund related to the event.
+func (e *V1RefundRequiresActionEvent) FetchRelatedObject(ctx context.Context) (*Refund, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1RefundRequiresActionEventNotification is the webhook payload you'll get when handling an event with type "v1.refund.requires_action"
+// Occurs whenever a refund requires additional action to complete.
+type V1RefundRequiresActionEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1RefundRequiresActionEvent that created this Notification
+func (n *V1RefundRequiresActionEventNotification) FetchEvent(ctx context.Context) (*V1RefundRequiresActionEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1RefundRequiresActionEvent), nil
+}
+
+// FetchRelatedObject fetches the Refund related to the event.
+func (n *V1RefundRequiresActionEventNotification) FetchRelatedObject(ctx context.Context) (*Refund, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Refund{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1RefundRequiresActionEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1RefundSucceededEvent is the Go struct for the "v1.refund.succeeded" event.
+// Occurs whenever a refund succeeds.
+type V1RefundSucceededEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Refund, error)
+}
+
+// FetchRelatedObject fetches the Refund related to the event.
+func (e *V1RefundSucceededEvent) FetchRelatedObject(ctx context.Context) (*Refund, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1RefundSucceededEventNotification is the webhook payload you'll get when handling an event with type "v1.refund.succeeded"
+// Occurs whenever a refund succeeds.
+type V1RefundSucceededEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1RefundSucceededEvent that created this Notification
+func (n *V1RefundSucceededEventNotification) FetchEvent(ctx context.Context) (*V1RefundSucceededEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1RefundSucceededEvent), nil
+}
+
+// FetchRelatedObject fetches the Refund related to the event.
+func (n *V1RefundSucceededEventNotification) FetchRelatedObject(ctx context.Context) (*Refund, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Refund{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1RefundSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1RefundUpdatedEvent is the Go struct for the "v1.refund.updated" event.
@@ -9173,8 +18335,190 @@ func (n *V1RefundUpdatedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Refund{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1RefundUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ReportingReportTypeDataAvailableEvent is the Go struct for the "v1.reporting.report_type.data_available" event.
+// Occurs whenever new data becomes available for a report type.
+type V1ReportingReportTypeDataAvailableEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*ReportingReportType, error)
+}
+
+// FetchRelatedObject fetches the ReportingReportType related to the event.
+func (e *V1ReportingReportTypeDataAvailableEvent) FetchRelatedObject(ctx context.Context) (*ReportingReportType, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ReportingReportTypeDataAvailableEventNotification is the webhook payload you'll get when handling an event with type "v1.reporting.report_type.data_available"
+// Occurs whenever new data becomes available for a report type.
+type V1ReportingReportTypeDataAvailableEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ReportingReportTypeDataAvailableEvent that created this Notification
+func (n *V1ReportingReportTypeDataAvailableEventNotification) FetchEvent(ctx context.Context) (*V1ReportingReportTypeDataAvailableEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ReportingReportTypeDataAvailableEvent), nil
+}
+
+// FetchRelatedObject fetches the ReportingReportType related to the event.
+func (n *V1ReportingReportTypeDataAvailableEventNotification) FetchRelatedObject(ctx context.Context) (*ReportingReportType, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &ReportingReportType{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ReportingReportTypeDataAvailableEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1ReserveHoldReleaseScheduleChangedEvent is the Go struct for the "v1.reserve.hold.release_schedule_changed" event.
+// Occurs when the release schedule for a reserve hold changes.
+type V1ReserveHoldReleaseScheduleChangedEvent struct{ V2BaseEvent }
+
+// V1ReserveHoldReleaseScheduleChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.reserve.hold.release_schedule_changed"
+// Occurs when the release schedule for a reserve hold changes.
+type V1ReserveHoldReleaseScheduleChangedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1ReserveHoldReleaseScheduleChangedEvent that created this Notification
+func (n *V1ReserveHoldReleaseScheduleChangedEventNotification) FetchEvent(ctx context.Context) (*V1ReserveHoldReleaseScheduleChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ReserveHoldReleaseScheduleChangedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ReserveHoldReleaseScheduleChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1ReservePlanPercentChangedEvent is the Go struct for the "v1.reserve.plan.percent_changed" event.
+// Occurs when the reserve percentage per charge on a reserve plan changes.
+type V1ReservePlanPercentChangedEvent struct{ V2BaseEvent }
+
+// V1ReservePlanPercentChangedEventNotification is the webhook payload you'll get when handling an event with type "v1.reserve.plan.percent_changed"
+// Occurs when the reserve percentage per charge on a reserve plan changes.
+type V1ReservePlanPercentChangedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1ReservePlanPercentChangedEvent that created this Notification
+func (n *V1ReservePlanPercentChangedEventNotification) FetchEvent(ctx context.Context) (*V1ReservePlanPercentChangedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ReservePlanPercentChangedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ReservePlanPercentChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1ReviewApprovedEvent is the Go struct for the "v1.review.approved" event.
+// Occurs whenever a review is approved.
+type V1ReviewApprovedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Review, error)
+}
+
+// FetchRelatedObject fetches the Review related to the event.
+func (e *V1ReviewApprovedEvent) FetchRelatedObject(ctx context.Context) (*Review, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1ReviewApprovedEventNotification is the webhook payload you'll get when handling an event with type "v1.review.approved"
+// Occurs whenever a review is approved.
+type V1ReviewApprovedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1ReviewApprovedEvent that created this Notification
+func (n *V1ReviewApprovedEventNotification) FetchEvent(ctx context.Context) (*V1ReviewApprovedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1ReviewApprovedEvent), nil
+}
+
+// FetchRelatedObject fetches the Review related to the event.
+func (n *V1ReviewApprovedEventNotification) FetchRelatedObject(ctx context.Context) (*Review, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Review{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ReviewApprovedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ReviewClosedEvent is the Go struct for the "v1.review.closed" event.
@@ -9214,8 +18558,22 @@ func (n *V1ReviewClosedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Review{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ReviewClosedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1ReviewOpenedEvent is the Go struct for the "v1.review.opened" event.
@@ -9255,8 +18613,22 @@ func (n *V1ReviewOpenedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Review{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1ReviewOpenedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SetupIntentCanceledEvent is the Go struct for the "v1.setup_intent.canceled" event.
@@ -9296,8 +18668,22 @@ func (n *V1SetupIntentCanceledEventNotification) FetchRelatedObject(ctx context.
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SetupIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SetupIntentCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SetupIntentCreatedEvent is the Go struct for the "v1.setup_intent.created" event.
@@ -9337,8 +18723,77 @@ func (n *V1SetupIntentCreatedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SetupIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SetupIntentCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1SetupIntentProcessingEvent is the Go struct for the "v1.setup_intent.processing" event.
+// Occurs whenever a setup intent enters the processing state.
+type V1SetupIntentProcessingEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*SetupIntent, error)
+}
+
+// FetchRelatedObject fetches the SetupIntent related to the event.
+func (e *V1SetupIntentProcessingEvent) FetchRelatedObject(ctx context.Context) (*SetupIntent, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1SetupIntentProcessingEventNotification is the webhook payload you'll get when handling an event with type "v1.setup_intent.processing"
+// Occurs whenever a setup intent enters the processing state.
+type V1SetupIntentProcessingEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1SetupIntentProcessingEvent that created this Notification
+func (n *V1SetupIntentProcessingEventNotification) FetchEvent(ctx context.Context) (*V1SetupIntentProcessingEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SetupIntentProcessingEvent), nil
+}
+
+// FetchRelatedObject fetches the SetupIntent related to the event.
+func (n *V1SetupIntentProcessingEventNotification) FetchRelatedObject(ctx context.Context) (*SetupIntent, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &SetupIntent{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SetupIntentProcessingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SetupIntentRequiresActionEvent is the Go struct for the "v1.setup_intent.requires_action" event.
@@ -9378,8 +18833,132 @@ func (n *V1SetupIntentRequiresActionEventNotification) FetchRelatedObject(ctx co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SetupIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SetupIntentRequiresActionEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1SetupIntentRequiresConfirmationEvent is the Go struct for the "v1.setup_intent.requires_confirmation" event.
+// Occurs whenever a SetupIntent has a payment method attached and awaits confirmation.
+type V1SetupIntentRequiresConfirmationEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*SetupIntent, error)
+}
+
+// FetchRelatedObject fetches the SetupIntent related to the event.
+func (e *V1SetupIntentRequiresConfirmationEvent) FetchRelatedObject(ctx context.Context) (*SetupIntent, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1SetupIntentRequiresConfirmationEventNotification is the webhook payload you'll get when handling an event with type "v1.setup_intent.requires_confirmation"
+// Occurs whenever a SetupIntent has a payment method attached and awaits confirmation.
+type V1SetupIntentRequiresConfirmationEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1SetupIntentRequiresConfirmationEvent that created this Notification
+func (n *V1SetupIntentRequiresConfirmationEventNotification) FetchEvent(ctx context.Context) (*V1SetupIntentRequiresConfirmationEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SetupIntentRequiresConfirmationEvent), nil
+}
+
+// FetchRelatedObject fetches the SetupIntent related to the event.
+func (n *V1SetupIntentRequiresConfirmationEventNotification) FetchRelatedObject(ctx context.Context) (*SetupIntent, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &SetupIntent{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SetupIntentRequiresConfirmationEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1SetupIntentRequiresPaymentMethodEvent is the Go struct for the "v1.setup_intent.requires_payment_method" event.
+// Occurs whenever a SetupIntent needs a payment method to proceed.
+type V1SetupIntentRequiresPaymentMethodEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*SetupIntent, error)
+}
+
+// FetchRelatedObject fetches the SetupIntent related to the event.
+func (e *V1SetupIntentRequiresPaymentMethodEvent) FetchRelatedObject(ctx context.Context) (*SetupIntent, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1SetupIntentRequiresPaymentMethodEventNotification is the webhook payload you'll get when handling an event with type "v1.setup_intent.requires_payment_method"
+// Occurs whenever a SetupIntent needs a payment method to proceed.
+type V1SetupIntentRequiresPaymentMethodEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1SetupIntentRequiresPaymentMethodEvent that created this Notification
+func (n *V1SetupIntentRequiresPaymentMethodEventNotification) FetchEvent(ctx context.Context) (*V1SetupIntentRequiresPaymentMethodEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SetupIntentRequiresPaymentMethodEvent), nil
+}
+
+// FetchRelatedObject fetches the SetupIntent related to the event.
+func (n *V1SetupIntentRequiresPaymentMethodEventNotification) FetchRelatedObject(ctx context.Context) (*SetupIntent, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &SetupIntent{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SetupIntentRequiresPaymentMethodEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SetupIntentSetupFailedEvent is the Go struct for the "v1.setup_intent.setup_failed" event.
@@ -9419,8 +18998,22 @@ func (n *V1SetupIntentSetupFailedEventNotification) FetchRelatedObject(ctx conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SetupIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SetupIntentSetupFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SetupIntentSucceededEvent is the Go struct for the "v1.setup_intent.succeeded" event.
@@ -9460,8 +19053,22 @@ func (n *V1SetupIntentSucceededEventNotification) FetchRelatedObject(ctx context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SetupIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SetupIntentSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SigmaScheduledQueryRunCreatedEvent is the Go struct for the "v1.sigma.scheduled_query_run.created" event.
@@ -9501,8 +19108,22 @@ func (n *V1SigmaScheduledQueryRunCreatedEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SigmaScheduledQueryRun{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SigmaScheduledQueryRunCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SourceCanceledEvent is the Go struct for the "v1.source.canceled" event.
@@ -9542,8 +19163,22 @@ func (n *V1SourceCanceledEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Source{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SourceChargeableEvent is the Go struct for the "v1.source.chargeable" event.
@@ -9583,8 +19218,77 @@ func (n *V1SourceChargeableEventNotification) FetchRelatedObject(ctx context.Con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Source{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceChargeableEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1SourceConsumedEvent is the Go struct for the "v1.source.consumed" event.
+// Occurs whenever a single-use source is consumed.
+type V1SourceConsumedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Source, error)
+}
+
+// FetchRelatedObject fetches the Source related to the event.
+func (e *V1SourceConsumedEvent) FetchRelatedObject(ctx context.Context) (*Source, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1SourceConsumedEventNotification is the webhook payload you'll get when handling an event with type "v1.source.consumed"
+// Occurs whenever a single-use source is consumed.
+type V1SourceConsumedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1SourceConsumedEvent that created this Notification
+func (n *V1SourceConsumedEventNotification) FetchEvent(ctx context.Context) (*V1SourceConsumedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SourceConsumedEvent), nil
+}
+
+// FetchRelatedObject fetches the Source related to the event.
+func (n *V1SourceConsumedEventNotification) FetchRelatedObject(ctx context.Context) (*Source, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Source{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceConsumedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SourceFailedEvent is the Go struct for the "v1.source.failed" event.
@@ -9624,8 +19328,190 @@ func (n *V1SourceFailedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Source{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1SourceMandateNotificationPendingEvent is the Go struct for the "v1.source.mandate_notification.pending" event.
+// Occurs whenever a source mandate notification is created in pending state.
+type V1SourceMandateNotificationPendingEvent struct{ V2BaseEvent }
+
+// V1SourceMandateNotificationPendingEventNotification is the webhook payload you'll get when handling an event with type "v1.source.mandate_notification.pending"
+// Occurs whenever a source mandate notification is created in pending state.
+type V1SourceMandateNotificationPendingEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1SourceMandateNotificationPendingEvent that created this Notification
+func (n *V1SourceMandateNotificationPendingEventNotification) FetchEvent(ctx context.Context) (*V1SourceMandateNotificationPendingEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SourceMandateNotificationPendingEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceMandateNotificationPendingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1SourceMandateNotificationSubmittedEvent is the Go struct for the "v1.source.mandate_notification.submitted" event.
+// Occurs whenever a mandate notification is successfully submitted.
+type V1SourceMandateNotificationSubmittedEvent struct{ V2BaseEvent }
+
+// V1SourceMandateNotificationSubmittedEventNotification is the webhook payload you'll get when handling an event with type "v1.source.mandate_notification.submitted"
+// Occurs whenever a mandate notification is successfully submitted.
+type V1SourceMandateNotificationSubmittedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1SourceMandateNotificationSubmittedEvent that created this Notification
+func (n *V1SourceMandateNotificationSubmittedEventNotification) FetchEvent(ctx context.Context) (*V1SourceMandateNotificationSubmittedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SourceMandateNotificationSubmittedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceMandateNotificationSubmittedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1SourceMandateRevokedEvent is the Go struct for the "v1.source.mandate_revoked" event.
+// Occurs whenever a source's mandate is revoked by the payer.
+type V1SourceMandateRevokedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Source, error)
+}
+
+// FetchRelatedObject fetches the Source related to the event.
+func (e *V1SourceMandateRevokedEvent) FetchRelatedObject(ctx context.Context) (*Source, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1SourceMandateRevokedEventNotification is the webhook payload you'll get when handling an event with type "v1.source.mandate_revoked"
+// Occurs whenever a source's mandate is revoked by the payer.
+type V1SourceMandateRevokedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1SourceMandateRevokedEvent that created this Notification
+func (n *V1SourceMandateRevokedEventNotification) FetchEvent(ctx context.Context) (*V1SourceMandateRevokedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SourceMandateRevokedEvent), nil
+}
+
+// FetchRelatedObject fetches the Source related to the event.
+func (n *V1SourceMandateRevokedEventNotification) FetchRelatedObject(ctx context.Context) (*Source, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Source{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceMandateRevokedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1SourcePendingEvent is the Go struct for the "v1.source.pending" event.
+// Occurs whenever a source is created in pending state.
+type V1SourcePendingEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*Source, error)
+}
+
+// FetchRelatedObject fetches the Source related to the event.
+func (e *V1SourcePendingEvent) FetchRelatedObject(ctx context.Context) (*Source, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1SourcePendingEventNotification is the webhook payload you'll get when handling an event with type "v1.source.pending"
+// Occurs whenever a source is created in pending state.
+type V1SourcePendingEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1SourcePendingEvent that created this Notification
+func (n *V1SourcePendingEventNotification) FetchEvent(ctx context.Context) (*V1SourcePendingEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SourcePendingEvent), nil
+}
+
+// FetchRelatedObject fetches the Source related to the event.
+func (n *V1SourcePendingEventNotification) FetchRelatedObject(ctx context.Context) (*Source, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &Source{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourcePendingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SourceRefundAttributesRequiredEvent is the Go struct for the "v1.source.refund_attributes_required" event.
@@ -9665,8 +19551,109 @@ func (n *V1SourceRefundAttributesRequiredEventNotification) FetchRelatedObject(c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Source{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceRefundAttributesRequiredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1SourceTransactionFailedEvent is the Go struct for the "v1.source.transaction.failed" event.
+// Occurs whenever a source transaction fails.
+type V1SourceTransactionFailedEvent struct{ V2BaseEvent }
+
+// V1SourceTransactionFailedEventNotification is the webhook payload you'll get when handling an event with type "v1.source.transaction.failed"
+// Occurs whenever a source transaction fails.
+type V1SourceTransactionFailedEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1SourceTransactionFailedEvent that created this Notification
+func (n *V1SourceTransactionFailedEventNotification) FetchEvent(ctx context.Context) (*V1SourceTransactionFailedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SourceTransactionFailedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceTransactionFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1SourceTransactionPendingEvent is the Go struct for the "v1.source.transaction.pending" event.
+// Occurs whenever a source transaction is received in pending state.
+type V1SourceTransactionPendingEvent struct{ V2BaseEvent }
+
+// V1SourceTransactionPendingEventNotification is the webhook payload you'll get when handling an event with type "v1.source.transaction.pending"
+// Occurs whenever a source transaction is received in pending state.
+type V1SourceTransactionPendingEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1SourceTransactionPendingEvent that created this Notification
+func (n *V1SourceTransactionPendingEventNotification) FetchEvent(ctx context.Context) (*V1SourceTransactionPendingEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SourceTransactionPendingEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceTransactionPendingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
+}
+
+// V1SourceTransactionSucceededEvent is the Go struct for the "v1.source.transaction.succeeded" event.
+// Occurs whenever a source transaction is confirmed.
+type V1SourceTransactionSucceededEvent struct{ V2BaseEvent }
+
+// V1SourceTransactionSucceededEventNotification is the webhook payload you'll get when handling an event with type "v1.source.transaction.succeeded"
+// Occurs whenever a source transaction is confirmed.
+type V1SourceTransactionSucceededEventNotification struct {
+	V2CoreEventNotification
+}
+
+// FetchEvent retrieves the V1SourceTransactionSucceededEvent that created this Notification
+func (n *V1SourceTransactionSucceededEventNotification) FetchEvent(ctx context.Context) (*V1SourceTransactionSucceededEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SourceTransactionSucceededEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SourceTransactionSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
 }
 
 // V1SubscriptionScheduleAbortedEvent is the Go struct for the "v1.subscription_schedule.aborted" event.
@@ -9706,8 +19693,22 @@ func (n *V1SubscriptionScheduleAbortedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionScheduleAbortedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionScheduleCanceledEvent is the Go struct for the "v1.subscription_schedule.canceled" event.
@@ -9747,8 +19748,22 @@ func (n *V1SubscriptionScheduleCanceledEventNotification) FetchRelatedObject(ctx
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionScheduleCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionScheduleCompletedEvent is the Go struct for the "v1.subscription_schedule.completed" event.
@@ -9788,8 +19803,22 @@ func (n *V1SubscriptionScheduleCompletedEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionScheduleCompletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionScheduleCreatedEvent is the Go struct for the "v1.subscription_schedule.created" event.
@@ -9829,8 +19858,22 @@ func (n *V1SubscriptionScheduleCreatedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionScheduleCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionScheduleExpiringEvent is the Go struct for the "v1.subscription_schedule.expiring" event.
@@ -9870,8 +19913,22 @@ func (n *V1SubscriptionScheduleExpiringEventNotification) FetchRelatedObject(ctx
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionScheduleExpiringEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionSchedulePhaseAddedEvent is the Go struct for the "v1.subscription_schedule.phase_added" event.
@@ -9911,8 +19968,22 @@ func (n *V1SubscriptionSchedulePhaseAddedEventNotification) FetchRelatedObject(c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionSchedulePhaseAddedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEvent is the Go struct for the "v1.subscription_schedule.phase_default_tax_rates_changed" event.
@@ -9952,8 +20023,22 @@ func (n *V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEventNotification) Fet
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionSchedulePhaseEndDateChangedEvent is the Go struct for the "v1.subscription_schedule.phase_end_date_changed" event.
@@ -9993,8 +20078,22 @@ func (n *V1SubscriptionSchedulePhaseEndDateChangedEventNotification) FetchRelate
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionSchedulePhaseEndDateChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionSchedulePhaseRemovedEvent is the Go struct for the "v1.subscription_schedule.phase_removed" event.
@@ -10034,8 +20133,77 @@ func (n *V1SubscriptionSchedulePhaseRemovedEventNotification) FetchRelatedObject
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionSchedulePhaseRemovedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1SubscriptionSchedulePhaseStartedEvent is the Go struct for the "v1.subscription_schedule.phase_started" event.
+// Occurs when a subscription schedule enters a different current phase.
+type V1SubscriptionSchedulePhaseStartedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*SubscriptionSchedule, error)
+}
+
+// FetchRelatedObject fetches the SubscriptionSchedule related to the event.
+func (e *V1SubscriptionSchedulePhaseStartedEvent) FetchRelatedObject(ctx context.Context) (*SubscriptionSchedule, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1SubscriptionSchedulePhaseStartedEventNotification is the webhook payload you'll get when handling an event with type "v1.subscription_schedule.phase_started"
+// Occurs when a subscription schedule enters a different current phase.
+type V1SubscriptionSchedulePhaseStartedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1SubscriptionSchedulePhaseStartedEvent that created this Notification
+func (n *V1SubscriptionSchedulePhaseStartedEventNotification) FetchEvent(ctx context.Context) (*V1SubscriptionSchedulePhaseStartedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1SubscriptionSchedulePhaseStartedEvent), nil
+}
+
+// FetchRelatedObject fetches the SubscriptionSchedule related to the event.
+func (n *V1SubscriptionSchedulePhaseStartedEventNotification) FetchRelatedObject(ctx context.Context) (*SubscriptionSchedule, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &SubscriptionSchedule{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionSchedulePhaseStartedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionSchedulePhaseTrialEndChangedEvent is the Go struct for the "v1.subscription_schedule.phase_trial_end_changed" event.
@@ -10075,8 +20243,22 @@ func (n *V1SubscriptionSchedulePhaseTrialEndChangedEventNotification) FetchRelat
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionSchedulePhaseTrialEndChangedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionScheduleReleasedEvent is the Go struct for the "v1.subscription_schedule.released" event.
@@ -10116,8 +20298,22 @@ func (n *V1SubscriptionScheduleReleasedEventNotification) FetchRelatedObject(ctx
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionScheduleReleasedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1SubscriptionScheduleUpdatedEvent is the Go struct for the "v1.subscription_schedule.updated" event.
@@ -10157,8 +20353,132 @@ func (n *V1SubscriptionScheduleUpdatedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &SubscriptionSchedule{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1SubscriptionScheduleUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1TaxSettingsActiveEvent is the Go struct for the "v1.tax.settings.active" event.
+// Occurs whenever tax settings become active.
+type V1TaxSettingsActiveEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedSingletonObject `json:"related_object"`
+	fetchRelatedObject func() (*TaxSettings, error)
+}
+
+// FetchRelatedObject fetches the TaxSettings related to the event.
+func (e *V1TaxSettingsActiveEvent) FetchRelatedObject(ctx context.Context) (*TaxSettings, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1TaxSettingsActiveEventNotification is the webhook payload you'll get when handling an event with type "v1.tax.settings.active"
+// Occurs whenever tax settings become active.
+type V1TaxSettingsActiveEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedSingletonObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1TaxSettingsActiveEvent that created this Notification
+func (n *V1TaxSettingsActiveEventNotification) FetchEvent(ctx context.Context) (*V1TaxSettingsActiveEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1TaxSettingsActiveEvent), nil
+}
+
+// FetchRelatedObject fetches the TaxSettings related to the event.
+func (n *V1TaxSettingsActiveEventNotification) FetchRelatedObject(ctx context.Context) (*TaxSettings, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &TaxSettings{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TaxSettingsActiveEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedSingletonObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1TaxSettingsPendingEvent is the Go struct for the "v1.tax.settings.pending" event.
+// Occurs whenever tax settings become pending.
+type V1TaxSettingsPendingEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedSingletonObject `json:"related_object"`
+	fetchRelatedObject func() (*TaxSettings, error)
+}
+
+// FetchRelatedObject fetches the TaxSettings related to the event.
+func (e *V1TaxSettingsPendingEvent) FetchRelatedObject(ctx context.Context) (*TaxSettings, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1TaxSettingsPendingEventNotification is the webhook payload you'll get when handling an event with type "v1.tax.settings.pending"
+// Occurs whenever tax settings become pending.
+type V1TaxSettingsPendingEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedSingletonObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1TaxSettingsPendingEvent that created this Notification
+func (n *V1TaxSettingsPendingEventNotification) FetchEvent(ctx context.Context) (*V1TaxSettingsPendingEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1TaxSettingsPendingEvent), nil
+}
+
+// FetchRelatedObject fetches the TaxSettings related to the event.
+func (n *V1TaxSettingsPendingEventNotification) FetchRelatedObject(ctx context.Context) (*TaxSettings, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &TaxSettings{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TaxSettingsPendingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedSingletonObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TaxSettingsUpdatedEvent is the Go struct for the "v1.tax.settings.updated" event.
@@ -10198,8 +20518,77 @@ func (n *V1TaxSettingsUpdatedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TaxSettings{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TaxSettingsUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedSingletonObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1TaxRateActivatedEvent is the Go struct for the "v1.tax_rate.activated" event.
+// Occurs whenever a tax rate is activated.
+type V1TaxRateActivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*TaxRate, error)
+}
+
+// FetchRelatedObject fetches the TaxRate related to the event.
+func (e *V1TaxRateActivatedEvent) FetchRelatedObject(ctx context.Context) (*TaxRate, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1TaxRateActivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.tax_rate.activated"
+// Occurs whenever a tax rate is activated.
+type V1TaxRateActivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1TaxRateActivatedEvent that created this Notification
+func (n *V1TaxRateActivatedEventNotification) FetchEvent(ctx context.Context) (*V1TaxRateActivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1TaxRateActivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the TaxRate related to the event.
+func (n *V1TaxRateActivatedEventNotification) FetchRelatedObject(ctx context.Context) (*TaxRate, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &TaxRate{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TaxRateActivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TaxRateCreatedEvent is the Go struct for the "v1.tax_rate.created" event.
@@ -10239,8 +20628,77 @@ func (n *V1TaxRateCreatedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TaxRate{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TaxRateCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1TaxRateDeactivatedEvent is the Go struct for the "v1.tax_rate.deactivated" event.
+// Occurs whenever a tax rate is deactivated.
+type V1TaxRateDeactivatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*TaxRate, error)
+}
+
+// FetchRelatedObject fetches the TaxRate related to the event.
+func (e *V1TaxRateDeactivatedEvent) FetchRelatedObject(ctx context.Context) (*TaxRate, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1TaxRateDeactivatedEventNotification is the webhook payload you'll get when handling an event with type "v1.tax_rate.deactivated"
+// Occurs whenever a tax rate is deactivated.
+type V1TaxRateDeactivatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1TaxRateDeactivatedEvent that created this Notification
+func (n *V1TaxRateDeactivatedEventNotification) FetchEvent(ctx context.Context) (*V1TaxRateDeactivatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1TaxRateDeactivatedEvent), nil
+}
+
+// FetchRelatedObject fetches the TaxRate related to the event.
+func (n *V1TaxRateDeactivatedEventNotification) FetchRelatedObject(ctx context.Context) (*TaxRate, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &TaxRate{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TaxRateDeactivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TaxRateUpdatedEvent is the Go struct for the "v1.tax_rate.updated" event.
@@ -10280,8 +20738,22 @@ func (n *V1TaxRateUpdatedEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TaxRate{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TaxRateUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TerminalReaderActionFailedEvent is the Go struct for the "v1.terminal.reader.action_failed" event.
@@ -10321,8 +20793,22 @@ func (n *V1TerminalReaderActionFailedEventNotification) FetchRelatedObject(ctx c
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TerminalReader{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TerminalReaderActionFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TerminalReaderActionSucceededEvent is the Go struct for the "v1.terminal.reader.action_succeeded" event.
@@ -10362,8 +20848,22 @@ func (n *V1TerminalReaderActionSucceededEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TerminalReader{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TerminalReaderActionSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TerminalReaderActionUpdatedEvent is the Go struct for the "v1.terminal.reader.action_updated" event.
@@ -10403,8 +20903,22 @@ func (n *V1TerminalReaderActionUpdatedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TerminalReader{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TerminalReaderActionUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TestHelpersTestClockAdvancingEvent is the Go struct for the "v1.test_helpers.test_clock.advancing" event.
@@ -10444,8 +20958,22 @@ func (n *V1TestHelpersTestClockAdvancingEventNotification) FetchRelatedObject(ct
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TestHelpersTestClock{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TestHelpersTestClockAdvancingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TestHelpersTestClockCreatedEvent is the Go struct for the "v1.test_helpers.test_clock.created" event.
@@ -10485,8 +21013,22 @@ func (n *V1TestHelpersTestClockCreatedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TestHelpersTestClock{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TestHelpersTestClockCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TestHelpersTestClockDeletedEvent is the Go struct for the "v1.test_helpers.test_clock.deleted" event.
@@ -10526,8 +21068,22 @@ func (n *V1TestHelpersTestClockDeletedEventNotification) FetchRelatedObject(ctx 
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TestHelpersTestClock{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TestHelpersTestClockDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TestHelpersTestClockInternalFailureEvent is the Go struct for the "v1.test_helpers.test_clock.internal_failure" event.
@@ -10567,8 +21123,22 @@ func (n *V1TestHelpersTestClockInternalFailureEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TestHelpersTestClock{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TestHelpersTestClockInternalFailureEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TestHelpersTestClockReadyEvent is the Go struct for the "v1.test_helpers.test_clock.ready" event.
@@ -10608,8 +21178,22 @@ func (n *V1TestHelpersTestClockReadyEventNotification) FetchRelatedObject(ctx co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &TestHelpersTestClock{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TestHelpersTestClockReadyEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TopupCanceledEvent is the Go struct for the "v1.topup.canceled" event.
@@ -10649,8 +21233,22 @@ func (n *V1TopupCanceledEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Topup{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TopupCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TopupCreatedEvent is the Go struct for the "v1.topup.created" event.
@@ -10690,8 +21288,22 @@ func (n *V1TopupCreatedEventNotification) FetchRelatedObject(ctx context.Context
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Topup{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TopupCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TopupFailedEvent is the Go struct for the "v1.topup.failed" event.
@@ -10731,8 +21343,22 @@ func (n *V1TopupFailedEventNotification) FetchRelatedObject(ctx context.Context)
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Topup{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TopupFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TopupReversedEvent is the Go struct for the "v1.topup.reversed" event.
@@ -10772,8 +21398,22 @@ func (n *V1TopupReversedEventNotification) FetchRelatedObject(ctx context.Contex
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Topup{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TopupReversedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TopupSucceededEvent is the Go struct for the "v1.topup.succeeded" event.
@@ -10813,8 +21453,22 @@ func (n *V1TopupSucceededEventNotification) FetchRelatedObject(ctx context.Conte
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Topup{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TopupSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TransferCreatedEvent is the Go struct for the "v1.transfer.created" event.
@@ -10854,8 +21508,22 @@ func (n *V1TransferCreatedEventNotification) FetchRelatedObject(ctx context.Cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Transfer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TransferCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TransferReversedEvent is the Go struct for the "v1.transfer.reversed" event.
@@ -10895,8 +21563,22 @@ func (n *V1TransferReversedEventNotification) FetchRelatedObject(ctx context.Con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Transfer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TransferReversedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V1TransferUpdatedEvent is the Go struct for the "v1.transfer.updated" event.
@@ -10936,8 +21618,132 @@ func (n *V1TransferUpdatedEventNotification) FetchRelatedObject(ctx context.Cont
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &Transfer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TransferUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1TreasuryReceivedDebitFailedEvent is the Go struct for the "v1.treasury.received_debit.failed" event.
+// Occurs whenever a received_debit transitions to failed state.
+type V1TreasuryReceivedDebitFailedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*TreasuryReceivedDebit, error)
+}
+
+// FetchRelatedObject fetches the TreasuryReceivedDebit related to the event.
+func (e *V1TreasuryReceivedDebitFailedEvent) FetchRelatedObject(ctx context.Context) (*TreasuryReceivedDebit, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1TreasuryReceivedDebitFailedEventNotification is the webhook payload you'll get when handling an event with type "v1.treasury.received_debit.failed"
+// Occurs whenever a received_debit transitions to failed state.
+type V1TreasuryReceivedDebitFailedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1TreasuryReceivedDebitFailedEvent that created this Notification
+func (n *V1TreasuryReceivedDebitFailedEventNotification) FetchEvent(ctx context.Context) (*V1TreasuryReceivedDebitFailedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1TreasuryReceivedDebitFailedEvent), nil
+}
+
+// FetchRelatedObject fetches the TreasuryReceivedDebit related to the event.
+func (n *V1TreasuryReceivedDebitFailedEventNotification) FetchRelatedObject(ctx context.Context) (*TreasuryReceivedDebit, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &TreasuryReceivedDebit{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TreasuryReceivedDebitFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V1TreasuryReceivedDebitSucceededEvent is the Go struct for the "v1.treasury.received_debit.succeeded" event.
+// Occurs whenever a received_debit transitions to succeeded state.
+type V1TreasuryReceivedDebitSucceededEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*TreasuryReceivedDebit, error)
+}
+
+// FetchRelatedObject fetches the TreasuryReceivedDebit related to the event.
+func (e *V1TreasuryReceivedDebitSucceededEvent) FetchRelatedObject(ctx context.Context) (*TreasuryReceivedDebit, error) {
+	return e.fetchRelatedObject()
+}
+
+// V1TreasuryReceivedDebitSucceededEventNotification is the webhook payload you'll get when handling an event with type "v1.treasury.received_debit.succeeded"
+// Occurs whenever a received_debit transitions to succeeded state.
+type V1TreasuryReceivedDebitSucceededEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V1TreasuryReceivedDebitSucceededEvent that created this Notification
+func (n *V1TreasuryReceivedDebitSucceededEventNotification) FetchEvent(ctx context.Context) (*V1TreasuryReceivedDebitSucceededEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V1TreasuryReceivedDebitSucceededEvent), nil
+}
+
+// FetchRelatedObject fetches the TreasuryReceivedDebit related to the event.
+func (n *V1TreasuryReceivedDebitSucceededEventNotification) FetchRelatedObject(ctx context.Context) (*TreasuryReceivedDebit, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &TreasuryReceivedDebit{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V1TreasuryReceivedDebitSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CommerceProductCatalogImportsFailedEvent is the Go struct for the "v2.commerce.product_catalog.imports.failed" event.
@@ -10977,8 +21783,22 @@ func (n *V2CommerceProductCatalogImportsFailedEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CommerceProductCatalogImport{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CommerceProductCatalogImportsFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CommerceProductCatalogImportsProcessingEvent is the Go struct for the "v2.commerce.product_catalog.imports.processing" event.
@@ -11018,8 +21838,22 @@ func (n *V2CommerceProductCatalogImportsProcessingEventNotification) FetchRelate
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CommerceProductCatalogImport{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CommerceProductCatalogImportsProcessingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CommerceProductCatalogImportsSucceededEvent is the Go struct for the "v2.commerce.product_catalog.imports.succeeded" event.
@@ -11059,8 +21893,22 @@ func (n *V2CommerceProductCatalogImportsSucceededEventNotification) FetchRelated
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CommerceProductCatalogImport{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CommerceProductCatalogImportsSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CommerceProductCatalogImportsSucceededWithErrorsEvent is the Go struct for the "v2.commerce.product_catalog.imports.succeeded_with_errors" event.
@@ -11100,12 +21948,26 @@ func (n *V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification) Fe
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CommerceProductCatalogImport{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
 }
 
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
 // V2CoreAccountClosedEvent is the Go struct for the "v2.core.account.closed" event.
-// This event occurs when an account is closed.
+// Occurs when an Account is closed.
 type V2CoreAccountClosedEvent struct {
 	V2BaseEvent
 	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
@@ -11118,7 +21980,7 @@ func (e *V2CoreAccountClosedEvent) FetchRelatedObject(ctx context.Context) (*V2C
 }
 
 // V2CoreAccountClosedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.account.closed"
-// This event occurs when an account is closed.
+// Occurs when an Account is closed.
 type V2CoreAccountClosedEventNotification struct {
 	V2CoreEventNotification
 	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
@@ -11141,8 +22003,77 @@ func (n *V2CoreAccountClosedEventNotification) FetchRelatedObject(ctx context.Co
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountClosedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreAccountConnectedEvent is the Go struct for the "v2.core.account.connected" event.
+// Occurs when an existing Account connects to your platform or app.
+type V2CoreAccountConnectedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreAccount, error)
+}
+
+// FetchRelatedObject fetches the V2CoreAccount related to the event.
+func (e *V2CoreAccountConnectedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreAccount, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreAccountConnectedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.account.connected"
+// Occurs when an existing Account connects to your platform or app.
+type V2CoreAccountConnectedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreAccountConnectedEvent that created this Notification
+func (n *V2CoreAccountConnectedEventNotification) FetchEvent(ctx context.Context) (*V2CoreAccountConnectedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreAccountConnectedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreAccount related to the event.
+func (n *V2CoreAccountConnectedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreAccount, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreAccount{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountConnectedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountCreatedEvent is the Go struct for the "v2.core.account.created" event.
@@ -11182,8 +22113,77 @@ func (n *V2CoreAccountCreatedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreAccountDisconnectedEvent is the Go struct for the "v2.core.account.disconnected" event.
+// Occurs when an Account disconnects from your platform or app.
+type V2CoreAccountDisconnectedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreAccount, error)
+}
+
+// FetchRelatedObject fetches the V2CoreAccount related to the event.
+func (e *V2CoreAccountDisconnectedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreAccount, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreAccountDisconnectedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.account.disconnected"
+// Occurs when an Account disconnects from your platform or app.
+type V2CoreAccountDisconnectedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreAccountDisconnectedEvent that created this Notification
+func (n *V2CoreAccountDisconnectedEventNotification) FetchEvent(ctx context.Context) (*V2CoreAccountDisconnectedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreAccountDisconnectedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreAccount related to the event.
+func (n *V2CoreAccountDisconnectedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreAccount, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreAccount{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountDisconnectedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountUpdatedEvent is the Go struct for the "v2.core.account.updated" event.
@@ -11223,8 +22223,22 @@ func (n *V2CoreAccountUpdatedEventNotification) FetchRelatedObject(ctx context.C
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent is the Go struct for the "v2.core.account[configuration.customer].capability_status_updated" event.
@@ -11265,8 +22279,22 @@ func (n *V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountIncludingConfigurationCustomerUpdatedEvent is the Go struct for the "v2.core.account[configuration.customer].updated" event.
@@ -11306,8 +22334,22 @@ func (n *V2CoreAccountIncludingConfigurationCustomerUpdatedEventNotification) Fe
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountIncludingConfigurationCustomerUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent is the Go struct for the "v2.core.account[configuration.merchant].capability_status_updated" event.
@@ -11348,8 +22390,22 @@ func (n *V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountIncludingConfigurationMerchantUpdatedEvent is the Go struct for the "v2.core.account[configuration.merchant].updated" event.
@@ -11389,8 +22445,22 @@ func (n *V2CoreAccountIncludingConfigurationMerchantUpdatedEventNotification) Fe
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountIncludingConfigurationMerchantUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEvent is the Go struct for the "v2.core.account[configuration.recipient].capability_status_updated" event.
@@ -11431,8 +22501,22 @@ func (n *V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEven
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountIncludingConfigurationRecipientUpdatedEvent is the Go struct for the "v2.core.account[configuration.recipient].updated" event.
@@ -11472,12 +22556,26 @@ func (n *V2CoreAccountIncludingConfigurationRecipientUpdatedEventNotification) F
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
 }
 
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountIncludingConfigurationRecipientUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
 // V2CoreAccountIncludingDefaultsUpdatedEvent is the Go struct for the "v2.core.account[defaults].updated" event.
-// This event occurs when account defaults are created or updated.
+// Occurs when an Account's defaults are created or updated.
 type V2CoreAccountIncludingDefaultsUpdatedEvent struct {
 	V2BaseEvent
 	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
@@ -11490,7 +22588,7 @@ func (e *V2CoreAccountIncludingDefaultsUpdatedEvent) FetchRelatedObject(ctx cont
 }
 
 // V2CoreAccountIncludingDefaultsUpdatedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.account[defaults].updated"
-// This event occurs when account defaults are created or updated.
+// Occurs when an Account's defaults are created or updated.
 type V2CoreAccountIncludingDefaultsUpdatedEventNotification struct {
 	V2CoreEventNotification
 	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
@@ -11513,8 +22611,22 @@ func (n *V2CoreAccountIncludingDefaultsUpdatedEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountIncludingDefaultsUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountIncludingFutureRequirementsUpdatedEvent is the Go struct for the "v2.core.account[future_requirements].updated" event.
@@ -11554,8 +22666,22 @@ func (n *V2CoreAccountIncludingFutureRequirementsUpdatedEventNotification) Fetch
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountIncludingFutureRequirementsUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountIncludingIdentityUpdatedEvent is the Go struct for the "v2.core.account[identity].updated" event.
@@ -11595,8 +22721,22 @@ func (n *V2CoreAccountIncludingIdentityUpdatedEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountIncludingIdentityUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountIncludingRequirementsUpdatedEvent is the Go struct for the "v2.core.account[requirements].updated" event.
@@ -11636,8 +22776,22 @@ func (n *V2CoreAccountIncludingRequirementsUpdatedEventNotification) FetchRelate
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountIncludingRequirementsUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountLinkReturnedEvent is the Go struct for the "v2.core.account_link.returned" event.
@@ -11660,6 +22814,16 @@ func (n *V2CoreAccountLinkReturnedEventNotification) FetchEvent(ctx context.Cont
 		return nil, err
 	}
 	return evt.(*V2CoreAccountLinkReturnedEvent), nil
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountLinkReturnedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct{ V2CoreEventNotification base }
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(f, verb), notification{V2CoreEventNotification: b})
 }
 
 // V2CoreAccountPersonCreatedEvent is the Go struct for the "v2.core.account_person.created" event.
@@ -11700,8 +22864,22 @@ func (n *V2CoreAccountPersonCreatedEventNotification) FetchRelatedObject(ctx con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccountPerson{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountPersonCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountPersonDeletedEvent is the Go struct for the "v2.core.account_person.deleted" event.
@@ -11742,8 +22920,22 @@ func (n *V2CoreAccountPersonDeletedEventNotification) FetchRelatedObject(ctx con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccountPerson{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountPersonDeletedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreAccountPersonUpdatedEvent is the Go struct for the "v2.core.account_person.updated" event.
@@ -11784,8 +22976,297 @@ func (n *V2CoreAccountPersonUpdatedEventNotification) FetchRelatedObject(ctx con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreAccountPerson{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreAccountPersonUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreClaimableSandboxClaimedEvent is the Go struct for the "v2.core.claimable_sandbox.claimed" event.
+// Occurs when a claimable sandbox is claimed.
+type V2CoreClaimableSandboxClaimedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreClaimableSandbox, error)
+}
+
+// FetchRelatedObject fetches the V2CoreClaimableSandbox related to the event.
+func (e *V2CoreClaimableSandboxClaimedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreClaimableSandbox, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreClaimableSandboxClaimedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.claimable_sandbox.claimed"
+// Occurs when a claimable sandbox is claimed.
+type V2CoreClaimableSandboxClaimedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreClaimableSandboxClaimedEvent that created this Notification
+func (n *V2CoreClaimableSandboxClaimedEventNotification) FetchEvent(ctx context.Context) (*V2CoreClaimableSandboxClaimedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreClaimableSandboxClaimedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreClaimableSandbox related to the event.
+func (n *V2CoreClaimableSandboxClaimedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreClaimableSandbox, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreClaimableSandbox{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreClaimableSandboxClaimedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreClaimableSandboxCreatedEvent is the Go struct for the "v2.core.claimable_sandbox.created" event.
+// Occurs when a claimable sandbox is created.
+type V2CoreClaimableSandboxCreatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreClaimableSandbox, error)
+}
+
+// FetchRelatedObject fetches the V2CoreClaimableSandbox related to the event.
+func (e *V2CoreClaimableSandboxCreatedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreClaimableSandbox, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreClaimableSandboxCreatedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.claimable_sandbox.created"
+// Occurs when a claimable sandbox is created.
+type V2CoreClaimableSandboxCreatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreClaimableSandboxCreatedEvent that created this Notification
+func (n *V2CoreClaimableSandboxCreatedEventNotification) FetchEvent(ctx context.Context) (*V2CoreClaimableSandboxCreatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreClaimableSandboxCreatedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreClaimableSandbox related to the event.
+func (n *V2CoreClaimableSandboxCreatedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreClaimableSandbox, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreClaimableSandbox{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreClaimableSandboxCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreClaimableSandboxExpiredEvent is the Go struct for the "v2.core.claimable_sandbox.expired" event.
+// Occurs when a claimable sandbox expires.
+type V2CoreClaimableSandboxExpiredEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreClaimableSandbox, error)
+}
+
+// FetchRelatedObject fetches the V2CoreClaimableSandbox related to the event.
+func (e *V2CoreClaimableSandboxExpiredEvent) FetchRelatedObject(ctx context.Context) (*V2CoreClaimableSandbox, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreClaimableSandboxExpiredEventNotification is the webhook payload you'll get when handling an event with type "v2.core.claimable_sandbox.expired"
+// Occurs when a claimable sandbox expires.
+type V2CoreClaimableSandboxExpiredEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreClaimableSandboxExpiredEvent that created this Notification
+func (n *V2CoreClaimableSandboxExpiredEventNotification) FetchEvent(ctx context.Context) (*V2CoreClaimableSandboxExpiredEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreClaimableSandboxExpiredEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreClaimableSandbox related to the event.
+func (n *V2CoreClaimableSandboxExpiredEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreClaimableSandbox, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreClaimableSandbox{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreClaimableSandboxExpiredEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreClaimableSandboxExpiringEvent is the Go struct for the "v2.core.claimable_sandbox.expiring" event.
+// Occurs when a claimable sandbox is expiring in 7 days.
+type V2CoreClaimableSandboxExpiringEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreClaimableSandbox, error)
+}
+
+// FetchRelatedObject fetches the V2CoreClaimableSandbox related to the event.
+func (e *V2CoreClaimableSandboxExpiringEvent) FetchRelatedObject(ctx context.Context) (*V2CoreClaimableSandbox, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreClaimableSandboxExpiringEventNotification is the webhook payload you'll get when handling an event with type "v2.core.claimable_sandbox.expiring"
+// Occurs when a claimable sandbox is expiring in 7 days.
+type V2CoreClaimableSandboxExpiringEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreClaimableSandboxExpiringEvent that created this Notification
+func (n *V2CoreClaimableSandboxExpiringEventNotification) FetchEvent(ctx context.Context) (*V2CoreClaimableSandboxExpiringEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreClaimableSandboxExpiringEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreClaimableSandbox related to the event.
+func (n *V2CoreClaimableSandboxExpiringEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreClaimableSandbox, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreClaimableSandbox{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreClaimableSandboxExpiringEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2CoreClaimableSandboxUpdatedEvent is the Go struct for the "v2.core.claimable_sandbox.updated" event.
+// Occurs when a claimable sandbox object is updated.
+type V2CoreClaimableSandboxUpdatedEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2CoreClaimableSandbox, error)
+}
+
+// FetchRelatedObject fetches the V2CoreClaimableSandbox related to the event.
+func (e *V2CoreClaimableSandboxUpdatedEvent) FetchRelatedObject(ctx context.Context) (*V2CoreClaimableSandbox, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2CoreClaimableSandboxUpdatedEventNotification is the webhook payload you'll get when handling an event with type "v2.core.claimable_sandbox.updated"
+// Occurs when a claimable sandbox object is updated.
+type V2CoreClaimableSandboxUpdatedEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2CoreClaimableSandboxUpdatedEvent that created this Notification
+func (n *V2CoreClaimableSandboxUpdatedEventNotification) FetchEvent(ctx context.Context) (*V2CoreClaimableSandboxUpdatedEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2CoreClaimableSandboxUpdatedEvent), nil
+}
+
+// FetchRelatedObject fetches the V2CoreClaimableSandbox related to the event.
+func (n *V2CoreClaimableSandboxUpdatedEventNotification) FetchRelatedObject(ctx context.Context) (*V2CoreClaimableSandbox, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2CoreClaimableSandbox{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreClaimableSandboxUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2CoreEventDestinationPingEvent is the Go struct for the "v2.core.event_destination.ping" event.
@@ -11825,8 +23306,22 @@ func (n *V2CoreEventDestinationPingEventNotification) FetchRelatedObject(ctx con
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2CoreEventDestination{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2CoreEventDestinationPingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementAdjustmentCreatedEvent is the Go struct for the "v2.money_management.adjustment.created" event.
@@ -11866,8 +23361,22 @@ func (n *V2MoneyManagementAdjustmentCreatedEventNotification) FetchRelatedObject
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementAdjustment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementAdjustmentCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementFinancialAccountCreatedEvent is the Go struct for the "v2.money_management.financial_account.created" event.
@@ -11907,8 +23416,22 @@ func (n *V2MoneyManagementFinancialAccountCreatedEventNotification) FetchRelated
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementFinancialAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementFinancialAccountCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementFinancialAccountUpdatedEvent is the Go struct for the "v2.money_management.financial_account.updated" event.
@@ -11948,8 +23471,22 @@ func (n *V2MoneyManagementFinancialAccountUpdatedEventNotification) FetchRelated
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementFinancialAccount{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementFinancialAccountUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementFinancialAddressActivatedEvent is the Go struct for the "v2.money_management.financial_address.activated" event.
@@ -11989,8 +23526,22 @@ func (n *V2MoneyManagementFinancialAddressActivatedEventNotification) FetchRelat
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementFinancialAddress{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementFinancialAddressActivatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementFinancialAddressFailedEvent is the Go struct for the "v2.money_management.financial_address.failed" event.
@@ -12030,8 +23581,22 @@ func (n *V2MoneyManagementFinancialAddressFailedEventNotification) FetchRelatedO
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementFinancialAddress{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementFinancialAddressFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementInboundTransferAvailableEvent is the Go struct for the "v2.money_management.inbound_transfer.available" event.
@@ -12072,8 +23637,22 @@ func (n *V2MoneyManagementInboundTransferAvailableEventNotification) FetchRelate
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementInboundTransfer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementInboundTransferAvailableEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementInboundTransferBankDebitFailedEvent is the Go struct for the "v2.money_management.inbound_transfer.bank_debit_failed" event.
@@ -12113,8 +23692,22 @@ func (n *V2MoneyManagementInboundTransferBankDebitFailedEventNotification) Fetch
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementInboundTransfer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementInboundTransferBankDebitFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementInboundTransferBankDebitProcessingEvent is the Go struct for the "v2.money_management.inbound_transfer.bank_debit_processing" event.
@@ -12154,8 +23747,22 @@ func (n *V2MoneyManagementInboundTransferBankDebitProcessingEventNotification) F
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementInboundTransfer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementInboundTransferBankDebitProcessingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementInboundTransferBankDebitQueuedEvent is the Go struct for the "v2.money_management.inbound_transfer.bank_debit_queued" event.
@@ -12195,8 +23802,22 @@ func (n *V2MoneyManagementInboundTransferBankDebitQueuedEventNotification) Fetch
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementInboundTransfer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementInboundTransferBankDebitQueuedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementInboundTransferBankDebitReturnedEvent is the Go struct for the "v2.money_management.inbound_transfer.bank_debit_returned" event.
@@ -12236,8 +23857,22 @@ func (n *V2MoneyManagementInboundTransferBankDebitReturnedEventNotification) Fet
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementInboundTransfer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementInboundTransferBankDebitReturnedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementInboundTransferBankDebitSucceededEvent is the Go struct for the "v2.money_management.inbound_transfer.bank_debit_succeeded" event.
@@ -12277,8 +23912,22 @@ func (n *V2MoneyManagementInboundTransferBankDebitSucceededEventNotification) Fe
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementInboundTransfer{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementInboundTransferBankDebitSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementOutboundPaymentCanceledEvent is the Go struct for the "v2.money_management.outbound_payment.canceled" event.
@@ -12318,8 +23967,22 @@ func (n *V2MoneyManagementOutboundPaymentCanceledEventNotification) FetchRelated
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementOutboundPayment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementOutboundPaymentCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementOutboundPaymentCreatedEvent is the Go struct for the "v2.money_management.outbound_payment.created" event.
@@ -12359,8 +24022,22 @@ func (n *V2MoneyManagementOutboundPaymentCreatedEventNotification) FetchRelatedO
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementOutboundPayment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementOutboundPaymentCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementOutboundPaymentFailedEvent is the Go struct for the "v2.money_management.outbound_payment.failed" event.
@@ -12400,8 +24077,22 @@ func (n *V2MoneyManagementOutboundPaymentFailedEventNotification) FetchRelatedOb
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementOutboundPayment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementOutboundPaymentFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementOutboundPaymentPostedEvent is the Go struct for the "v2.money_management.outbound_payment.posted" event.
@@ -12441,8 +24132,22 @@ func (n *V2MoneyManagementOutboundPaymentPostedEventNotification) FetchRelatedOb
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementOutboundPayment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementOutboundPaymentPostedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementOutboundPaymentReturnedEvent is the Go struct for the "v2.money_management.outbound_payment.returned" event.
@@ -12482,8 +24187,22 @@ func (n *V2MoneyManagementOutboundPaymentReturnedEventNotification) FetchRelated
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementOutboundPayment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementOutboundPaymentReturnedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementOutboundPaymentUnderReviewEvent is the Go struct for the "v2.money_management.outbound_payment.under_review" event.
@@ -12523,8 +24242,22 @@ func (n *V2MoneyManagementOutboundPaymentUnderReviewEventNotification) FetchRela
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementOutboundPayment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementOutboundPaymentUnderReviewEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementOutboundPaymentUpdatedEvent is the Go struct for the "v2.money_management.outbound_payment.updated" event.
@@ -12564,8 +24297,22 @@ func (n *V2MoneyManagementOutboundPaymentUpdatedEventNotification) FetchRelatedO
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementOutboundPayment{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementOutboundPaymentUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementPayoutIntentCanceledEvent is the Go struct for the "v2.money_management.payout_intent.canceled" event.
@@ -12605,8 +24352,22 @@ func (n *V2MoneyManagementPayoutIntentCanceledEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementPayoutIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementPayoutIntentCanceledEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementPayoutIntentCreatedEvent is the Go struct for the "v2.money_management.payout_intent.created" event.
@@ -12646,8 +24407,22 @@ func (n *V2MoneyManagementPayoutIntentCreatedEventNotification) FetchRelatedObje
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementPayoutIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementPayoutIntentCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementPayoutIntentPendingEvent is the Go struct for the "v2.money_management.payout_intent.pending" event.
@@ -12687,8 +24462,22 @@ func (n *V2MoneyManagementPayoutIntentPendingEventNotification) FetchRelatedObje
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementPayoutIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementPayoutIntentPendingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementPayoutIntentPostedEvent is the Go struct for the "v2.money_management.payout_intent.posted" event.
@@ -12728,8 +24517,22 @@ func (n *V2MoneyManagementPayoutIntentPostedEventNotification) FetchRelatedObjec
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementPayoutIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementPayoutIntentPostedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementPayoutIntentProcessingEvent is the Go struct for the "v2.money_management.payout_intent.processing" event.
@@ -12769,8 +24572,22 @@ func (n *V2MoneyManagementPayoutIntentProcessingEventNotification) FetchRelatedO
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementPayoutIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementPayoutIntentProcessingEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementPayoutIntentRequiresActionEvent is the Go struct for the "v2.money_management.payout_intent.requires_action" event.
@@ -12810,8 +24627,22 @@ func (n *V2MoneyManagementPayoutIntentRequiresActionEventNotification) FetchRela
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementPayoutIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementPayoutIntentRequiresActionEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementPayoutIntentUpdatedEvent is the Go struct for the "v2.money_management.payout_intent.updated" event.
@@ -12851,8 +24682,22 @@ func (n *V2MoneyManagementPayoutIntentUpdatedEventNotification) FetchRelatedObje
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementPayoutIntent{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementPayoutIntentUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementPayoutMethodCreatedEvent is the Go struct for the "v2.money_management.payout_method.created" event.
@@ -12892,8 +24737,22 @@ func (n *V2MoneyManagementPayoutMethodCreatedEventNotification) FetchRelatedObje
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementPayoutMethod{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementPayoutMethodCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementPayoutMethodUpdatedEvent is the Go struct for the "v2.money_management.payout_method.updated" event.
@@ -12933,8 +24792,22 @@ func (n *V2MoneyManagementPayoutMethodUpdatedEventNotification) FetchRelatedObje
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementPayoutMethod{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementPayoutMethodUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementReceivedCreditAvailableEvent is the Go struct for the "v2.money_management.received_credit.available" event.
@@ -12975,8 +24848,22 @@ func (n *V2MoneyManagementReceivedCreditAvailableEventNotification) FetchRelated
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementReceivedCredit{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementReceivedCreditAvailableEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementReceivedCreditFailedEvent is the Go struct for the "v2.money_management.received_credit.failed" event.
@@ -13016,8 +24903,22 @@ func (n *V2MoneyManagementReceivedCreditFailedEventNotification) FetchRelatedObj
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementReceivedCredit{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementReceivedCreditFailedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementReceivedCreditReturnedEvent is the Go struct for the "v2.money_management.received_credit.returned" event.
@@ -13057,8 +24958,22 @@ func (n *V2MoneyManagementReceivedCreditReturnedEventNotification) FetchRelatedO
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementReceivedCredit{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementReceivedCreditReturnedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementReceivedCreditSucceededEvent is the Go struct for the "v2.money_management.received_credit.succeeded" event.
@@ -13098,8 +25013,22 @@ func (n *V2MoneyManagementReceivedCreditSucceededEventNotification) FetchRelated
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementReceivedCredit{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementReceivedCreditSucceededEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementRecipientVerificationCreatedEvent is the Go struct for the "v2.money_management.recipient_verification.created" event.
@@ -13139,8 +25068,22 @@ func (n *V2MoneyManagementRecipientVerificationCreatedEventNotification) FetchRe
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementRecipientVerification{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementRecipientVerificationCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementRecipientVerificationUpdatedEvent is the Go struct for the "v2.money_management.recipient_verification.updated" event.
@@ -13180,8 +25123,22 @@ func (n *V2MoneyManagementRecipientVerificationUpdatedEventNotification) FetchRe
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementRecipientVerification{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementRecipientVerificationUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementTransactionCreatedEvent is the Go struct for the "v2.money_management.transaction.created" event.
@@ -13222,8 +25179,22 @@ func (n *V2MoneyManagementTransactionCreatedEventNotification) FetchRelatedObjec
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementTransaction{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementTransactionCreatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // V2MoneyManagementTransactionUpdatedEvent is the Go struct for the "v2.money_management.transaction.updated" event.
@@ -13264,8 +25235,187 @@ func (n *V2MoneyManagementTransactionUpdatedEventNotification) FetchRelatedObjec
 	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
 	relatedObj := &V2MoneyManagementTransaction{}
 	err := n.client.backends.API.Call(
-		http.MethodGet, n.RelatedObject.URL, n.client.key, params, relatedObj)
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
 	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2MoneyManagementTransactionUpdatedEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2SignalsAccountEvaluationCompleteEvent is the Go struct for the "v2.signals.account_evaluation.complete" event.
+// Occurs when all requested signals for an account evaluation are complete.
+type V2SignalsAccountEvaluationCompleteEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2SignalsAccountEvaluation, error)
+}
+
+// FetchRelatedObject fetches the V2SignalsAccountEvaluation related to the event.
+func (e *V2SignalsAccountEvaluationCompleteEvent) FetchRelatedObject(ctx context.Context) (*V2SignalsAccountEvaluation, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2SignalsAccountEvaluationCompleteEventNotification is the webhook payload you'll get when handling an event with type "v2.signals.account_evaluation.complete"
+// Occurs when all requested signals for an account evaluation are complete.
+type V2SignalsAccountEvaluationCompleteEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2SignalsAccountEvaluationCompleteEvent that created this Notification
+func (n *V2SignalsAccountEvaluationCompleteEventNotification) FetchEvent(ctx context.Context) (*V2SignalsAccountEvaluationCompleteEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2SignalsAccountEvaluationCompleteEvent), nil
+}
+
+// FetchRelatedObject fetches the V2SignalsAccountEvaluation related to the event.
+func (n *V2SignalsAccountEvaluationCompleteEventNotification) FetchRelatedObject(ctx context.Context) (*V2SignalsAccountEvaluation, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2SignalsAccountEvaluation{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2SignalsAccountEvaluationCompleteEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2SignalsAccountSignalFraudulentMerchantReadyEvent is the Go struct for the "v2.signals.account_signal.fraudulent_merchant_ready" event.
+// Occurs when a fraudulent merchant signal is ready for an account.
+type V2SignalsAccountSignalFraudulentMerchantReadyEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2SignalsAccountSignal, error)
+}
+
+// FetchRelatedObject fetches the V2SignalsAccountSignal related to the event.
+func (e *V2SignalsAccountSignalFraudulentMerchantReadyEvent) FetchRelatedObject(ctx context.Context) (*V2SignalsAccountSignal, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2SignalsAccountSignalFraudulentMerchantReadyEventNotification is the webhook payload you'll get when handling an event with type "v2.signals.account_signal.fraudulent_merchant_ready"
+// Occurs when a fraudulent merchant signal is ready for an account.
+type V2SignalsAccountSignalFraudulentMerchantReadyEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2SignalsAccountSignalFraudulentMerchantReadyEvent that created this Notification
+func (n *V2SignalsAccountSignalFraudulentMerchantReadyEventNotification) FetchEvent(ctx context.Context) (*V2SignalsAccountSignalFraudulentMerchantReadyEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2SignalsAccountSignalFraudulentMerchantReadyEvent), nil
+}
+
+// FetchRelatedObject fetches the V2SignalsAccountSignal related to the event.
+func (n *V2SignalsAccountSignalFraudulentMerchantReadyEventNotification) FetchRelatedObject(ctx context.Context) (*V2SignalsAccountSignal, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2SignalsAccountSignal{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2SignalsAccountSignalFraudulentMerchantReadyEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
+}
+
+// V2SignalsAccountSignalFraudulentWebsiteReadyEvent is the Go struct for the "v2.signals.account_signal.fraudulent_website_ready" event.
+// Occurs when a fraudulent website signal is ready for an account.
+type V2SignalsAccountSignalFraudulentWebsiteReadyEvent struct {
+	V2BaseEvent
+	RelatedObject      V2CoreEventRelatedObject `json:"related_object"`
+	fetchRelatedObject func() (*V2SignalsAccountSignal, error)
+}
+
+// FetchRelatedObject fetches the V2SignalsAccountSignal related to the event.
+func (e *V2SignalsAccountSignalFraudulentWebsiteReadyEvent) FetchRelatedObject(ctx context.Context) (*V2SignalsAccountSignal, error) {
+	return e.fetchRelatedObject()
+}
+
+// V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification is the webhook payload you'll get when handling an event with type "v2.signals.account_signal.fraudulent_website_ready"
+// Occurs when a fraudulent website signal is ready for an account.
+type V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification struct {
+	V2CoreEventNotification
+	RelatedObject V2CoreEventRelatedObject `json:"related_object"`
+}
+
+// FetchEvent retrieves the V2SignalsAccountSignalFraudulentWebsiteReadyEvent that created this Notification
+func (n *V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification) FetchEvent(ctx context.Context) (*V2SignalsAccountSignalFraudulentWebsiteReadyEvent, error) {
+	evt, err := n.fetchEvent(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return evt.(*V2SignalsAccountSignalFraudulentWebsiteReadyEvent), nil
+}
+
+// FetchRelatedObject fetches the V2SignalsAccountSignal related to the event.
+func (n *V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification) FetchRelatedObject(ctx context.Context) (*V2SignalsAccountSignal, error) {
+	params := &eventNotificationParams{Params: Params{Context: ctx}}
+	params.SetStripeContextFrom(n.Context)
+	params.Headers = make(http.Header)
+	params.Headers.Set("Stripe-Request-Trigger", fmt.Sprintf("event=%s", n.ID))
+	relatedObj := &V2SignalsAccountSignal{}
+	err := n.client.backends.API.Call(
+		http.MethodGet, n.RelatedObject.URL, *n.client.key, params, relatedObj)
+	return relatedObj, err
+}
+
+// Format implements [fmt.Formatter] so that printing the notification doesn't write out its client's API key.
+func (n V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification) Format(f fmt.State, verb rune) {
+	type base V2CoreEventNotification
+	type notification struct {
+		V2CoreEventNotification base
+		RelatedObject           V2CoreEventRelatedObject
+	}
+	b := base(n.V2CoreEventNotification)
+	b.client = nil
+	_, _ = fmt.Fprintf(
+		f, fmt.FormatString(
+			f, verb), notification{V2CoreEventNotification: b, RelatedObject: n.RelatedObject})
 }
 
 // The request causes the error.
@@ -13448,17 +25598,105 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 		result := &V1AccountApplicationDeauthorizedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		return result, nil
+	case "v1.account.business_type_changed":
+		result := &V1AccountBusinessTypeChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Account, error) {
+			v := &Account{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.account.details_submitted":
+		result := &V1AccountDetailsSubmittedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Account, error) {
+			v := &Account{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.account.external_account.created":
 		result := &V1AccountExternalAccountCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.account.external_account.default_for_currency_changed":
+		result := &V1AccountExternalAccountDefaultForCurrencyChangedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		return result, nil
 	case "v1.account.external_account.deleted":
 		result := &V1AccountExternalAccountDeletedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		return result, nil
+	case "v1.account.external_account.errored":
+		result := &V1AccountExternalAccountErroredEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.account.external_account.payout_method_added":
+		result := &V1AccountExternalAccountPayoutMethodAddedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.account.external_account.payout_method_removed":
+		result := &V1AccountExternalAccountPayoutMethodRemovedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.account.external_account.tokenized_account_number_deactivated":
+		result := &V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
 	case "v1.account.external_account.updated":
 		result := &V1AccountExternalAccountUpdatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.account.external_account.verification_failed":
+		result := &V1AccountExternalAccountVerificationFailedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.account.requirements_changed":
+		result := &V1AccountRequirementsChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Account, error) {
+			v := &Account{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.account.tos_acceptance_changed":
+		result := &V1AccountTOSAcceptanceChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Account, error) {
+			v := &Account{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
 		return result, nil
 	case "v1.account.updated":
 		result := &V1AccountUpdatedEvent{}
@@ -13604,8 +25842,40 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.billing.credit_grant.expires_at_changed":
+		result := &V1BillingCreditGrantExpiresAtChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*BillingCreditGrant, error) {
+			v := &BillingCreditGrant{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.billing.credit_grant.updated":
 		result := &V1BillingCreditGrantUpdatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*BillingCreditGrant, error) {
+			v := &BillingCreditGrant{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.billing.credit_grant.voided":
+		result := &V1BillingCreditGrantVoidedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*BillingCreditGrant, error) {
@@ -13726,6 +25996,54 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.billing_portal.configuration.deactivated":
+		result := &V1BillingPortalConfigurationDeactivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*BillingPortalConfiguration, error) {
+			v := &BillingPortalConfiguration{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.billing_portal.configuration.features_changed":
+		result := &V1BillingPortalConfigurationFeaturesChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*BillingPortalConfiguration, error) {
+			v := &BillingPortalConfiguration{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.billing_portal.configuration.reactivated":
+		result := &V1BillingPortalConfigurationReactivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*BillingPortalConfiguration, error) {
+			v := &BillingPortalConfiguration{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.billing_portal.configuration.updated":
 		result := &V1BillingPortalConfigurationUpdatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -13745,6 +26063,70 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 	case "v1.billing_portal.session.created":
 		result := &V1BillingPortalSessionCreatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.capability.active":
+		result := &V1CapabilityActiveEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Capability, error) {
+			v := &Capability{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.capability.inactive":
+		result := &V1CapabilityInactiveEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Capability, error) {
+			v := &Capability{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.capability.requirements_changed":
+		result := &V1CapabilityRequirementsChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Capability, error) {
+			v := &Capability{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.capability.unrequested":
+		result := &V1CapabilityUnrequestedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Capability, error) {
+			v := &Capability{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
 		return result, nil
 	case "v1.capability.updated":
 		result := &V1CapabilityUpdatedEvent{}
@@ -13778,12 +26160,60 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.charge.balance_transaction_created":
+		result := &V1ChargeBalanceTransactionCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Charge, error) {
+			v := &Charge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.charge.captured":
 		result := &V1ChargeCapturedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*Charge, error) {
 			v := &Charge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.appeal_needs_response":
+		result := &V1ChargeDisputeAppealNeedsResponseEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.appeal_under_review":
+		result := &V1ChargeDisputeAppealUnderReviewEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
 			params := &Params{}
 			params.SetStripeContext(event.Context)
 			params.Headers = make(http.Header)
@@ -13812,6 +26242,38 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 		return result, nil
 	case "v1.charge.dispute.created":
 		result := &V1ChargeDisputeCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.enhanced_eligibility_changed":
+		result := &V1ChargeDisputeEnhancedEligibilityChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.evidence_due_by_changed":
+		result := &V1ChargeDisputeEvidenceDueByChangedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*Dispute, error) {
@@ -13858,12 +26320,204 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.charge.dispute.lost":
+		result := &V1ChargeDisputeLostEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.needs_response":
+		result := &V1ChargeDisputeNeedsResponseEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.prevented":
+		result := &V1ChargeDisputePreventedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.smart_disputes_available":
+		result := &V1ChargeDisputeSmartDisputesAvailableEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.smart_disputes_requires_evidence":
+		result := &V1ChargeDisputeSmartDisputesRequiresEvidenceEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.smart_disputes_unavailable":
+		result := &V1ChargeDisputeSmartDisputesUnavailableEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.under_review":
+		result := &V1ChargeDisputeUnderReviewEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.charge.dispute.updated":
 		result := &V1ChargeDisputeUpdatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*Dispute, error) {
 			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.warning_closed":
+		result := &V1ChargeDisputeWarningClosedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.warning_needs_response":
+		result := &V1ChargeDisputeWarningNeedsResponseEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.warning_under_review":
+		result := &V1ChargeDisputeWarningUnderReviewEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.dispute.won":
+		result := &V1ChargeDisputeWonEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Dispute, error) {
+			v := &Dispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.disputed":
+		result := &V1ChargeDisputedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Charge, error) {
+			v := &Charge{}
 			params := &Params{}
 			params.SetStripeContext(event.Context)
 			params.Headers = make(http.Header)
@@ -13906,8 +26560,56 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.charge.fraud_details_updated":
+		result := &V1ChargeFraudDetailsUpdatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Charge, error) {
+			v := &Charge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.charge.pending":
 		result := &V1ChargePendingEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Charge, error) {
+			v := &Charge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.reauthorization_failed":
+		result := &V1ChargeReauthorizationFailedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Charge, error) {
+			v := &Charge{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.charge.reauthorization_succeeded":
+		result := &V1ChargeReauthorizationSucceededEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*Charge, error) {
@@ -14020,6 +26722,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 		return result, nil
 	case "v1.checkout.session.completed":
 		result := &V1CheckoutSessionCompletedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*CheckoutSession, error) {
+			v := &CheckoutSession{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.checkout.session.created":
+		result := &V1CheckoutSessionCreatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*CheckoutSession, error) {
@@ -14258,6 +26976,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.customer.address_changed":
+		result := &V1CustomerAddressChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Customer, error) {
+			v := &Customer{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.customer.created":
 		result := &V1CustomerCreatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -14274,8 +27008,40 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.customer.default_source_changed":
+		result := &V1CustomerDefaultSourceChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Customer, error) {
+			v := &Customer{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.customer.deleted":
 		result := &V1CustomerDeletedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Customer, error) {
+			v := &Customer{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.customer.delinquent":
+		result := &V1CustomerDelinquentEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*Customer, error) {
@@ -14325,6 +27091,18 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 	case "v1.customer.discount.source_changed":
 		result := &V1CustomerDiscountSourceChangedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = V2CoreEventRelatedSingletonObject{Type: event.RelatedObject.Type, URL: event.RelatedObject.URL}
+		result.fetchRelatedObject = func() (*Discount, error) {
+			v := &Discount{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
 		return result, nil
 	case "v1.customer.discount.updated":
 		result := &V1CustomerDiscountUpdatedEvent{}
@@ -14341,6 +27119,78 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 				http.MethodGet, event.RelatedObject.URL, key, params, v)
 			return v, err
 		}
+		return result, nil
+	case "v1.customer.invoice_settings_changed":
+		result := &V1CustomerInvoiceSettingsChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Customer, error) {
+			v := &Customer{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.customer.no_longer_delinquent":
+		result := &V1CustomerNoLongerDelinquentEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Customer, error) {
+			v := &Customer{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.customer.no_longer_tax_exempt":
+		result := &V1CustomerNoLongerTaxExemptEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Customer, error) {
+			v := &Customer{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.customer.source.errored":
+		result := &V1CustomerSourceErroredEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.customer.source.expiration_changed":
+		result := &V1CustomerSourceExpirationChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.customer.source.tokenized_account_number_deactivated":
+		result := &V1CustomerSourceTokenizedAccountNumberDeactivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.customer.source.validated":
+		result := &V1CustomerSourceValidatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.customer.source.verification_failed":
+		result := &V1CustomerSourceVerificationFailedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.customer.source.verified":
+		result := &V1CustomerSourceVerifiedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
 		return result, nil
 	case "v1.customer.subscription.active":
 		result := &V1CustomerSubscriptionActiveEvent{}
@@ -14614,6 +27464,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.customer.subscription.trial_end_changed":
+		result := &V1CustomerSubscriptionTrialEndChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Subscription, error) {
+			v := &Subscription{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.customer.subscription.trial_will_end":
 		result := &V1CustomerSubscriptionTrialWillEndEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -14678,6 +27544,38 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.customer.tax_exempt":
+		result := &V1CustomerTaxExemptEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Customer, error) {
+			v := &Customer{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.customer.tax_exempt_reverse":
+		result := &V1CustomerTaxExemptReverseEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Customer, error) {
+			v := &Customer{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.customer.tax_id.created":
 		result := &V1CustomerTaxIDCreatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -14710,8 +27608,56 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.customer.tax_id.unavailable":
+		result := &V1CustomerTaxIDUnavailableEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*TaxID, error) {
+			v := &TaxID{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.customer.tax_id.unverified":
+		result := &V1CustomerTaxIDUnverifiedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*TaxID, error) {
+			v := &TaxID{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.customer.tax_id.updated":
 		result := &V1CustomerTaxIDUpdatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*TaxID, error) {
+			v := &TaxID{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.customer.tax_id.verified":
+		result := &V1CustomerTaxIDVerifiedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*TaxID, error) {
@@ -14761,10 +27707,34 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 	case "v1.entitlements.active_entitlement_summary.entitlement_added":
 		result := &V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Customer, error) {
+			v := &Customer{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
 		return result, nil
 	case "v1.entitlements.active_entitlement_summary.entitlement_removed":
 		result := &V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Customer, error) {
+			v := &Customer{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
 		return result, nil
 	case "v1.entitlements.active_entitlement_summary.updated":
 		result := &V1EntitlementsActiveEntitlementSummaryUpdatedEvent{}
@@ -15721,8 +28691,40 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.issuing_authorization.closed":
+		result := &V1IssuingAuthorizationClosedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingAuthorization, error) {
+			v := &IssuingAuthorization{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.issuing_authorization.created":
 		result := &V1IssuingAuthorizationCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingAuthorization, error) {
+			v := &IssuingAuthorization{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_authorization.expired":
+		result := &V1IssuingAuthorizationExpiredEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*IssuingAuthorization, error) {
@@ -15753,6 +28755,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.issuing_authorization.reversed":
+		result := &V1IssuingAuthorizationReversedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingAuthorization, error) {
+			v := &IssuingAuthorization{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.issuing_authorization.updated":
 		result := &V1IssuingAuthorizationUpdatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -15769,8 +28787,216 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.issuing_card.activated":
+		result := &V1IssuingCardActivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.canceled":
+		result := &V1IssuingCardCanceledEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.card_delivered":
+		result := &V1IssuingCardCardDeliveredEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.card_delivery_failed":
+		result := &V1IssuingCardCardDeliveryFailedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.card_returned":
+		result := &V1IssuingCardCardReturnedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.card_shipped":
+		result := &V1IssuingCardCardShippedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.issuing_card.created":
 		result := &V1IssuingCardCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.deactivated":
+		result := &V1IssuingCardDeactivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.offline_pin_active":
+		result := &V1IssuingCardOfflinePINActiveEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.offline_pin_blocked":
+		result := &V1IssuingCardOfflinePINBlockedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.offline_pin_updating":
+		result := &V1IssuingCardOfflinePINUpdatingEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.online_pin_active":
+		result := &V1IssuingCardOnlinePINActiveEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.online_pin_blocked":
+		result := &V1IssuingCardOnlinePINBlockedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCard, error) {
+			v := &IssuingCard{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_card.replaced":
+		result := &V1IssuingCardReplacedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*IssuingCard, error) {
@@ -15801,8 +29027,104 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.issuing_cardholder.activated":
+		result := &V1IssuingCardholderActivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCardholder, error) {
+			v := &IssuingCardholder{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_cardholder.billing_address_changed":
+		result := &V1IssuingCardholderBillingAddressChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCardholder, error) {
+			v := &IssuingCardholder{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_cardholder.blocked":
+		result := &V1IssuingCardholderBlockedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCardholder, error) {
+			v := &IssuingCardholder{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.issuing_cardholder.created":
 		result := &V1IssuingCardholderCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCardholder, error) {
+			v := &IssuingCardholder{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_cardholder.deactivated":
+		result := &V1IssuingCardholderDeactivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCardholder, error) {
+			v := &IssuingCardholder{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_cardholder.requirements_changed":
+		result := &V1IssuingCardholderRequirementsChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingCardholder, error) {
+			v := &IssuingCardholder{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_cardholder.spending_controls_changed":
+		result := &V1IssuingCardholderSpendingControlsChangedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*IssuingCardholder, error) {
@@ -15865,6 +29187,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.issuing_dispute.expired":
+		result := &V1IssuingDisputeExpiredEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingDispute, error) {
+			v := &IssuingDispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.issuing_dispute.funds_reinstated":
 		result := &V1IssuingDisputeFundsReinstatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -15883,6 +29221,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 		return result, nil
 	case "v1.issuing_dispute.funds_rescinded":
 		result := &V1IssuingDisputeFundsRescindedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingDispute, error) {
+			v := &IssuingDispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_dispute.lost":
+		result := &V1IssuingDisputeLostEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*IssuingDispute, error) {
@@ -15929,8 +29283,40 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.issuing_dispute.won":
+		result := &V1IssuingDisputeWonEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingDispute, error) {
+			v := &IssuingDispute{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.issuing_personalization_design.activated":
 		result := &V1IssuingPersonalizationDesignActivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingPersonalizationDesign, error) {
+			v := &IssuingPersonalizationDesign{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_personalization_design.created":
+		result := &V1IssuingPersonalizationDesignCreatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*IssuingPersonalizationDesign, error) {
@@ -15993,8 +29379,72 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.issuing_token.activated":
+		result := &V1IssuingTokenActivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingToken, error) {
+			v := &IssuingToken{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.issuing_token.created":
 		result := &V1IssuingTokenCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingToken, error) {
+			v := &IssuingToken{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_token.deleted":
+		result := &V1IssuingTokenDeletedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingToken, error) {
+			v := &IssuingToken{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_token.migrated":
+		result := &V1IssuingTokenMigratedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingToken, error) {
+			v := &IssuingToken{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.issuing_token.suspended":
+		result := &V1IssuingTokenSuspendedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*IssuingToken, error) {
@@ -16041,6 +29491,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.issuing_transaction.dispute_linked":
+		result := &V1IssuingTransactionDisputeLinkedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*IssuingTransaction, error) {
+			v := &IssuingTransaction{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.issuing_transaction.purchase_details_receipt_updated":
 		result := &V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -16073,6 +29539,54 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.mandate.active":
+		result := &V1MandateActiveEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Mandate, error) {
+			v := &Mandate{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.mandate.inactive":
+		result := &V1MandateInactiveEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Mandate, error) {
+			v := &Mandate{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.mandate.pending":
+		result := &V1MandatePendingEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Mandate, error) {
+			v := &Mandate{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.mandate.updated":
 		result := &V1MandateUpdatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -16088,6 +29602,54 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 				http.MethodGet, event.RelatedObject.URL, key, params, v)
 			return v, err
 		}
+		return result, nil
+	case "v1.payment_attempt_record_entry.anomalous_guaranteed":
+		result := &V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.authenticated":
+		result := &V1PaymentAttemptRecordEntryAuthenticatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.authorized":
+		result := &V1PaymentAttemptRecordEntryAuthorizedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.canceled":
+		result := &V1PaymentAttemptRecordEntryCanceledEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.capture_initiated":
+		result := &V1PaymentAttemptRecordEntryCaptureInitiatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.capture_settled":
+		result := &V1PaymentAttemptRecordEntryCaptureSettledEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.failed":
+		result := &V1PaymentAttemptRecordEntryFailedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.guaranteed":
+		result := &V1PaymentAttemptRecordEntryGuaranteedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.initiated":
+		result := &V1PaymentAttemptRecordEntryInitiatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.refund_failed":
+		result := &V1PaymentAttemptRecordEntryRefundFailedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.refund_initiated":
+		result := &V1PaymentAttemptRecordEntryRefundInitiatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.payment_attempt_record_entry.refunded":
+		result := &V1PaymentAttemptRecordEntryRefundedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
 		return result, nil
 	case "v1.payment_intent.amount_capturable_updated":
 		result := &V1PaymentIntentAmountCapturableUpdatedEvent{}
@@ -16201,6 +29763,38 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.payment_intent.requires_capture":
+		result := &V1PaymentIntentRequiresCaptureEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*PaymentIntent, error) {
+			v := &PaymentIntent{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.payment_intent.requires_reauthorization":
+		result := &V1PaymentIntentRequiresReauthorizationEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*PaymentIntent, error) {
+			v := &PaymentIntent{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.payment_intent.succeeded":
 		result := &V1PaymentIntentSucceededEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -16217,8 +29811,40 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.payment_link.activated":
+		result := &V1PaymentLinkActivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*PaymentLink, error) {
+			v := &PaymentLink{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.payment_link.created":
 		result := &V1PaymentLinkCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*PaymentLink, error) {
+			v := &PaymentLink{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.payment_link.deactivated":
+		result := &V1PaymentLinkDeactivatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*PaymentLink, error) {
@@ -16249,6 +29875,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.payment_method.allow_redisplay_changed":
+		result := &V1PaymentMethodAllowRedisplayChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*PaymentMethod, error) {
+			v := &PaymentMethod{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.payment_method.attached":
 		result := &V1PaymentMethodAttachedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -16267,6 +29909,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 		return result, nil
 	case "v1.payment_method.automatically_updated":
 		result := &V1PaymentMethodAutomaticallyUpdatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*PaymentMethod, error) {
+			v := &PaymentMethod{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.payment_method.created":
+		result := &V1PaymentMethodCreatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*PaymentMethod, error) {
@@ -16361,6 +30019,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.payout.in_transit":
+		result := &V1PayoutInTransitEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Payout, error) {
+			v := &Payout{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.payout.paid":
 		result := &V1PayoutPaidEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -16409,6 +30083,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.person.address_changed":
+		result := &V1PersonAddressChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Person, error) {
+			v := &Person{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.person.created":
 		result := &V1PersonCreatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -16427,6 +30117,54 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 		return result, nil
 	case "v1.person.deleted":
 		result := &V1PersonDeletedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Person, error) {
+			v := &Person{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.person.id_number_changed":
+		result := &V1PersonIDNumberChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Person, error) {
+			v := &Person{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.person.relationship_changed":
+		result := &V1PersonRelationshipChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Person, error) {
+			v := &Person{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.person.requirements_changed":
+		result := &V1PersonRequirementsChangedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*Person, error) {
@@ -16841,6 +30579,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.radar.early_fraud_warning.actionable_changed":
+		result := &V1RadarEarlyFraudWarningActionableChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*RadarEarlyFraudWarning, error) {
+			v := &RadarEarlyFraudWarning{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.radar.early_fraud_warning.created":
 		result := &V1RadarEarlyFraudWarningCreatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -16863,6 +30617,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*RadarEarlyFraudWarning, error) {
 			v := &RadarEarlyFraudWarning{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.refund.canceled":
+		result := &V1RefundCanceledEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Refund, error) {
+			v := &Refund{}
 			params := &Params{}
 			params.SetStripeContext(event.Context)
 			params.Headers = make(http.Header)
@@ -16905,12 +30675,100 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.refund.pending":
+		result := &V1RefundPendingEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Refund, error) {
+			v := &Refund{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.refund.requires_action":
+		result := &V1RefundRequiresActionEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Refund, error) {
+			v := &Refund{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.refund.succeeded":
+		result := &V1RefundSucceededEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Refund, error) {
+			v := &Refund{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.refund.updated":
 		result := &V1RefundUpdatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*Refund, error) {
 			v := &Refund{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.reporting.report_type.data_available":
+		result := &V1ReportingReportTypeDataAvailableEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*ReportingReportType, error) {
+			v := &ReportingReportType{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.reserve.hold.release_schedule_changed":
+		result := &V1ReserveHoldReleaseScheduleChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.reserve.plan.percent_changed":
+		result := &V1ReservePlanPercentChangedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.review.approved":
+		result := &V1ReviewApprovedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Review, error) {
+			v := &Review{}
 			params := &Params{}
 			params.SetStripeContext(event.Context)
 			params.Headers = make(http.Header)
@@ -16985,8 +30843,56 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.setup_intent.processing":
+		result := &V1SetupIntentProcessingEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*SetupIntent, error) {
+			v := &SetupIntent{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.setup_intent.requires_action":
 		result := &V1SetupIntentRequiresActionEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*SetupIntent, error) {
+			v := &SetupIntent{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.setup_intent.requires_confirmation":
+		result := &V1SetupIntentRequiresConfirmationEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*SetupIntent, error) {
+			v := &SetupIntent{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.setup_intent.requires_payment_method":
+		result := &V1SetupIntentRequiresPaymentMethodEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*SetupIntent, error) {
@@ -17081,8 +30987,64 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.source.consumed":
+		result := &V1SourceConsumedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Source, error) {
+			v := &Source{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.source.failed":
 		result := &V1SourceFailedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Source, error) {
+			v := &Source{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.source.mandate_notification.pending":
+		result := &V1SourceMandateNotificationPendingEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.source.mandate_notification.submitted":
+		result := &V1SourceMandateNotificationSubmittedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.source.mandate_revoked":
+		result := &V1SourceMandateRevokedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*Source, error) {
+			v := &Source{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.source.pending":
+		result := &V1SourcePendingEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*Source, error) {
@@ -17112,6 +31074,18 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 				http.MethodGet, event.RelatedObject.URL, key, params, v)
 			return v, err
 		}
+		return result, nil
+	case "v1.source.transaction.failed":
+		result := &V1SourceTransactionFailedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.source.transaction.pending":
+		result := &V1SourceTransactionPendingEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		return result, nil
+	case "v1.source.transaction.succeeded":
+		result := &V1SourceTransactionSucceededEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
 		return result, nil
 	case "v1.subscription_schedule.aborted":
 		result := &V1SubscriptionScheduleAbortedEvent{}
@@ -17257,6 +31231,22 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.subscription_schedule.phase_started":
+		result := &V1SubscriptionSchedulePhaseStartedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*SubscriptionSchedule, error) {
+			v := &SubscriptionSchedule{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.subscription_schedule.phase_trial_end_changed":
 		result := &V1SubscriptionSchedulePhaseTrialEndChangedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -17305,6 +31295,38 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.tax.settings.active":
+		result := &V1TaxSettingsActiveEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = V2CoreEventRelatedSingletonObject{Type: event.RelatedObject.Type, URL: event.RelatedObject.URL}
+		result.fetchRelatedObject = func() (*TaxSettings, error) {
+			v := &TaxSettings{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.tax.settings.pending":
+		result := &V1TaxSettingsPendingEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = V2CoreEventRelatedSingletonObject{Type: event.RelatedObject.Type, URL: event.RelatedObject.URL}
+		result.fetchRelatedObject = func() (*TaxSettings, error) {
+			v := &TaxSettings{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.tax.settings.updated":
 		result := &V1TaxSettingsUpdatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -17321,8 +31343,40 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.tax_rate.activated":
+		result := &V1TaxRateActivatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*TaxRate, error) {
+			v := &TaxRate{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v1.tax_rate.created":
 		result := &V1TaxRateCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*TaxRate, error) {
+			v := &TaxRate{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.tax_rate.deactivated":
+		result := &V1TaxRateDeactivatedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*TaxRate, error) {
@@ -17609,6 +31663,38 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v1.treasury.received_debit.failed":
+		result := &V1TreasuryReceivedDebitFailedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*TreasuryReceivedDebit, error) {
+			v := &TreasuryReceivedDebit{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v1.treasury.received_debit.succeeded":
+		result := &V1TreasuryReceivedDebitSucceededEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*TreasuryReceivedDebit, error) {
+			v := &TreasuryReceivedDebit{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v2.commerce.product_catalog.imports.failed":
 		result := &V2CommerceProductCatalogImportsFailedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
@@ -17689,8 +31775,40 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return v, err
 		}
 		return result, nil
+	case "v2.core.account.connected":
+		result := &V2CoreAccountConnectedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreAccount, error) {
+			v := &V2CoreAccount{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	case "v2.core.account.created":
 		result := &V2CoreAccountCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreAccount, error) {
+			v := &V2CoreAccount{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v2.core.account.disconnected":
+		result := &V2CoreAccountDisconnectedEvent{}
 		result.V2BaseEvent = event.V2BaseEvent
 		result.RelatedObject = *event.RelatedObject
 		result.fetchRelatedObject = func() (*V2CoreAccount, error) {
@@ -17952,6 +32070,86 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 		}
 		if err := json.Unmarshal(*event.Data, &result.Data); err != nil {
 			return nil, err
+		}
+		return result, nil
+	case "v2.core.claimable_sandbox.claimed":
+		result := &V2CoreClaimableSandboxClaimedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreClaimableSandbox, error) {
+			v := &V2CoreClaimableSandbox{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v2.core.claimable_sandbox.created":
+		result := &V2CoreClaimableSandboxCreatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreClaimableSandbox, error) {
+			v := &V2CoreClaimableSandbox{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v2.core.claimable_sandbox.expired":
+		result := &V2CoreClaimableSandboxExpiredEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreClaimableSandbox, error) {
+			v := &V2CoreClaimableSandbox{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v2.core.claimable_sandbox.expiring":
+		result := &V2CoreClaimableSandboxExpiringEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreClaimableSandbox, error) {
+			v := &V2CoreClaimableSandbox{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v2.core.claimable_sandbox.updated":
+		result := &V2CoreClaimableSandboxUpdatedEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2CoreClaimableSandbox, error) {
+			v := &V2CoreClaimableSandbox{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
 		}
 		return result, nil
 	case "v2.core.event_destination.ping":
@@ -18542,6 +32740,54 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 			return nil, err
 		}
 		return result, nil
+	case "v2.signals.account_evaluation.complete":
+		result := &V2SignalsAccountEvaluationCompleteEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2SignalsAccountEvaluation, error) {
+			v := &V2SignalsAccountEvaluation{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v2.signals.account_signal.fraudulent_merchant_ready":
+		result := &V2SignalsAccountSignalFraudulentMerchantReadyEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2SignalsAccountSignal, error) {
+			v := &V2SignalsAccountSignal{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
+	case "v2.signals.account_signal.fraudulent_website_ready":
+		result := &V2SignalsAccountSignalFraudulentWebsiteReadyEvent{}
+		result.V2BaseEvent = event.V2BaseEvent
+		result.RelatedObject = *event.RelatedObject
+		result.fetchRelatedObject = func() (*V2SignalsAccountSignal, error) {
+			v := &V2SignalsAccountSignal{}
+			params := &Params{}
+			params.SetStripeContext(event.Context)
+			params.Headers = make(http.Header)
+			params.Headers.Set(
+				"Stripe-Request-Trigger", fmt.Sprintf("event=%s", event.ID))
+			err := backend.Call(
+				http.MethodGet, event.RelatedObject.URL, key, params, v)
+			return v, err
+		}
+		return result, nil
 	default:
 		return event, nil
 	}
@@ -18554,8 +32800,9 @@ func ConvertRawEvent(event *V2CoreRawEvent, backend Backend, key string) (V2Core
 // This is useful in unit tests and working with EventNotifications whose authenticity you've already validated.
 func EventNotificationFromJSON(payload []byte, client Client) (EventNotificationContainer, error) {
 	var result = &struct {
-		Type   string `json:"type"`
-		Object string `json:"object"`
+		Type    string   `json:"type"`
+		Object  string   `json:"object"`
+		Context *Context `json:"context"`
 	}{}
 	if err := json.Unmarshal(payload, result); err != nil {
 		return nil, err
@@ -18567,6 +32814,13 @@ func EventNotificationFromJSON(payload []byte, client Client) (EventNotification
 	if result.Object != "" && result.Object != "v2.core.event" {
 		return nil, fmt.Errorf("unexpected object type '%s'; expected 'v2.core.event' for an event notification", result.Object)
 	}
+	// Scope the client to this event's own context, so its fetch helpers never
+	// send the parsing client's default context instead.
+	stripeContext := ""
+	if c := result.Context.StringPtr(); c != nil {
+		stripeContext = *c
+	}
+	client = client.withStripeContext(stripeContext)
 
 	// V2EventNotificationTypes: The beginning of the section generated from our OpenAPI spec
 	switch result.Type {
@@ -18575,2289 +32829,3353 @@ func EventNotificationFromJSON(payload []byte, client Client) (EventNotification
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.account.application.deauthorized":
 		evt := V1AccountApplicationDeauthorizedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.account.business_type_changed":
+		evt := V1AccountBusinessTypeChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.account.details_submitted":
+		evt := V1AccountDetailsSubmittedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.account.external_account.created":
 		evt := V1AccountExternalAccountCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.account.external_account.default_for_currency_changed":
+		evt := V1AccountExternalAccountDefaultForCurrencyChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.account.external_account.deleted":
 		evt := V1AccountExternalAccountDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.account.external_account.errored":
+		evt := V1AccountExternalAccountErroredEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.account.external_account.payout_method_added":
+		evt := V1AccountExternalAccountPayoutMethodAddedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.account.external_account.payout_method_removed":
+		evt := V1AccountExternalAccountPayoutMethodRemovedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.account.external_account.tokenized_account_number_deactivated":
+		evt := V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.account.external_account.updated":
 		evt := V1AccountExternalAccountUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.account.external_account.verification_failed":
+		evt := V1AccountExternalAccountVerificationFailedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.account.requirements_changed":
+		evt := V1AccountRequirementsChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.account.tos_acceptance_changed":
+		evt := V1AccountTOSAcceptanceChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.account.updated":
 		evt := V1AccountUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.application_fee.created":
 		evt := V1ApplicationFeeCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.application_fee.refund.updated":
 		evt := V1ApplicationFeeRefundUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.application_fee.refunded":
 		evt := V1ApplicationFeeRefundedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.balance.available":
 		evt := V1BalanceAvailableEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.balance_settings.updated":
 		evt := V1BalanceSettingsUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing.alert.triggered":
 		evt := V1BillingAlertTriggeredEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing.credit_balance_transaction.created":
 		evt := V1BillingCreditBalanceTransactionCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing.credit_grant.created":
 		evt := V1BillingCreditGrantCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.billing.credit_grant.expires_at_changed":
+		evt := V1BillingCreditGrantExpiresAtChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing.credit_grant.updated":
 		evt := V1BillingCreditGrantUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.billing.credit_grant.voided":
+		evt := V1BillingCreditGrantVoidedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing.meter.created":
 		evt := V1BillingMeterCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing.meter.deactivated":
 		evt := V1BillingMeterDeactivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing.meter.error_report_triggered":
 		evt := V1BillingMeterErrorReportTriggeredEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing.meter.no_meter_found":
 		evt := V1BillingMeterNoMeterFoundEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing.meter.reactivated":
 		evt := V1BillingMeterReactivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing.meter.updated":
 		evt := V1BillingMeterUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing_portal.configuration.created":
 		evt := V1BillingPortalConfigurationCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.billing_portal.configuration.deactivated":
+		evt := V1BillingPortalConfigurationDeactivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.billing_portal.configuration.features_changed":
+		evt := V1BillingPortalConfigurationFeaturesChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.billing_portal.configuration.reactivated":
+		evt := V1BillingPortalConfigurationReactivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing_portal.configuration.updated":
 		evt := V1BillingPortalConfigurationUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.billing_portal.session.created":
 		evt := V1BillingPortalSessionCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.capability.active":
+		evt := V1CapabilityActiveEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.capability.inactive":
+		evt := V1CapabilityInactiveEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.capability.requirements_changed":
+		evt := V1CapabilityRequirementsChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.capability.unrequested":
+		evt := V1CapabilityUnrequestedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.capability.updated":
 		evt := V1CapabilityUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.cash_balance.funds_available":
 		evt := V1CashBalanceFundsAvailableEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.balance_transaction_created":
+		evt := V1ChargeBalanceTransactionCreatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.captured":
 		evt := V1ChargeCapturedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.appeal_needs_response":
+		evt := V1ChargeDisputeAppealNeedsResponseEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.appeal_under_review":
+		evt := V1ChargeDisputeAppealUnderReviewEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.dispute.closed":
 		evt := V1ChargeDisputeClosedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.dispute.created":
 		evt := V1ChargeDisputeCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.enhanced_eligibility_changed":
+		evt := V1ChargeDisputeEnhancedEligibilityChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.evidence_due_by_changed":
+		evt := V1ChargeDisputeEvidenceDueByChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.dispute.funds_reinstated":
 		evt := V1ChargeDisputeFundsReinstatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.dispute.funds_withdrawn":
 		evt := V1ChargeDisputeFundsWithdrawnEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.lost":
+		evt := V1ChargeDisputeLostEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.needs_response":
+		evt := V1ChargeDisputeNeedsResponseEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.prevented":
+		evt := V1ChargeDisputePreventedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.smart_disputes_available":
+		evt := V1ChargeDisputeSmartDisputesAvailableEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.smart_disputes_requires_evidence":
+		evt := V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.smart_disputes_unavailable":
+		evt := V1ChargeDisputeSmartDisputesUnavailableEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.under_review":
+		evt := V1ChargeDisputeUnderReviewEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.dispute.updated":
 		evt := V1ChargeDisputeUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.warning_closed":
+		evt := V1ChargeDisputeWarningClosedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.warning_needs_response":
+		evt := V1ChargeDisputeWarningNeedsResponseEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.warning_under_review":
+		evt := V1ChargeDisputeWarningUnderReviewEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.dispute.won":
+		evt := V1ChargeDisputeWonEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.disputed":
+		evt := V1ChargeDisputedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.expired":
 		evt := V1ChargeExpiredEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.failed":
 		evt := V1ChargeFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.fraud_details_updated":
+		evt := V1ChargeFraudDetailsUpdatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.pending":
 		evt := V1ChargePendingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.reauthorization_failed":
+		evt := V1ChargeReauthorizationFailedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.charge.reauthorization_succeeded":
+		evt := V1ChargeReauthorizationSucceededEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.refund.updated":
 		evt := V1ChargeRefundUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.refunded":
 		evt := V1ChargeRefundedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.succeeded":
 		evt := V1ChargeSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.charge.updated":
 		evt := V1ChargeUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.checkout.session.async_payment_failed":
 		evt := V1CheckoutSessionAsyncPaymentFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.checkout.session.async_payment_succeeded":
 		evt := V1CheckoutSessionAsyncPaymentSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.checkout.session.completed":
 		evt := V1CheckoutSessionCompletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.checkout.session.created":
+		evt := V1CheckoutSessionCreatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.checkout.session.expired":
 		evt := V1CheckoutSessionExpiredEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.climate.order.canceled":
 		evt := V1ClimateOrderCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.climate.order.created":
 		evt := V1ClimateOrderCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.climate.order.delayed":
 		evt := V1ClimateOrderDelayedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.climate.order.delivered":
 		evt := V1ClimateOrderDeliveredEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.climate.order.product_substituted":
 		evt := V1ClimateOrderProductSubstitutedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.climate.product.created":
 		evt := V1ClimateProductCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.climate.product.pricing_updated":
 		evt := V1ClimateProductPricingUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.coupon.created":
 		evt := V1CouponCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.coupon.deleted":
 		evt := V1CouponDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.coupon.updated":
 		evt := V1CouponUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.credit_note.created":
 		evt := V1CreditNoteCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.credit_note.updated":
 		evt := V1CreditNoteUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.credit_note.voided":
 		evt := V1CreditNoteVoidedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.address_changed":
+		evt := V1CustomerAddressChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.created":
 		evt := V1CustomerCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.default_source_changed":
+		evt := V1CustomerDefaultSourceChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.deleted":
 		evt := V1CustomerDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.delinquent":
+		evt := V1CustomerDelinquentEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.discount.created":
 		evt := V1CustomerDiscountCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.discount.deleted":
 		evt := V1CustomerDiscountDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.discount.source_changed":
 		evt := V1CustomerDiscountSourceChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.discount.updated":
 		evt := V1CustomerDiscountUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.invoice_settings_changed":
+		evt := V1CustomerInvoiceSettingsChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.no_longer_delinquent":
+		evt := V1CustomerNoLongerDelinquentEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.no_longer_tax_exempt":
+		evt := V1CustomerNoLongerTaxExemptEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.source.errored":
+		evt := V1CustomerSourceErroredEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.source.expiration_changed":
+		evt := V1CustomerSourceExpirationChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.source.tokenized_account_number_deactivated":
+		evt := V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.source.validated":
+		evt := V1CustomerSourceValidatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.source.verification_failed":
+		evt := V1CustomerSourceVerificationFailedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.source.verified":
+		evt := V1CustomerSourceVerifiedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.active":
 		evt := V1CustomerSubscriptionActiveEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.cancel_at_changed":
 		evt := V1CustomerSubscriptionCancelAtChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.created":
 		evt := V1CustomerSubscriptionCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.default_payment_method_changed":
 		evt := V1CustomerSubscriptionDefaultPaymentMethodChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.deleted":
 		evt := V1CustomerSubscriptionDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.incomplete":
 		evt := V1CustomerSubscriptionIncompleteEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.incomplete_expired":
 		evt := V1CustomerSubscriptionIncompleteExpiredEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.item_added":
 		evt := V1CustomerSubscriptionItemAddedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.item_price_changed":
 		evt := V1CustomerSubscriptionItemPriceChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.item_quantity_changed":
 		evt := V1CustomerSubscriptionItemQuantityChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.item_removed":
 		evt := V1CustomerSubscriptionItemRemovedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.item_tax_rates_changed":
 		evt := V1CustomerSubscriptionItemTaxRatesChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.past_due":
 		evt := V1CustomerSubscriptionPastDueEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.paused":
 		evt := V1CustomerSubscriptionPausedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.pending_update_applied":
 		evt := V1CustomerSubscriptionPendingUpdateAppliedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.pending_update_expired":
 		evt := V1CustomerSubscriptionPendingUpdateExpiredEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.resumed":
 		evt := V1CustomerSubscriptionResumedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.subscription.trial_end_changed":
+		evt := V1CustomerSubscriptionTrialEndChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.trial_will_end":
 		evt := V1CustomerSubscriptionTrialWillEndEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.trialing":
 		evt := V1CustomerSubscriptionTrialingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.unpaid":
 		evt := V1CustomerSubscriptionUnpaidEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.subscription.updated":
 		evt := V1CustomerSubscriptionUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.tax_exempt":
+		evt := V1CustomerTaxExemptEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.tax_exempt_reverse":
+		evt := V1CustomerTaxExemptReverseEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.tax_id.created":
 		evt := V1CustomerTaxIDCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.tax_id.deleted":
 		evt := V1CustomerTaxIDDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.tax_id.unavailable":
+		evt := V1CustomerTaxIDUnavailableEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.tax_id.unverified":
+		evt := V1CustomerTaxIDUnverifiedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.tax_id.updated":
 		evt := V1CustomerTaxIDUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.customer.tax_id.verified":
+		evt := V1CustomerTaxIDVerifiedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer.updated":
 		evt := V1CustomerUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.customer_cash_balance_transaction.created":
 		evt := V1CustomerCashBalanceTransactionCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.entitlements.active_entitlement_summary.entitlement_added":
 		evt := V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.entitlements.active_entitlement_summary.entitlement_removed":
 		evt := V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.entitlements.active_entitlement_summary.updated":
 		evt := V1EntitlementsActiveEntitlementSummaryUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.file.created":
 		evt := V1FileCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.account_numbers_updated":
 		evt := V1FinancialConnectionsAccountAccountNumbersUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.balance_refresh_failed":
 		evt := V1FinancialConnectionsAccountBalanceRefreshFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.balance_refresh_succeeded":
 		evt := V1FinancialConnectionsAccountBalanceRefreshSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.created":
 		evt := V1FinancialConnectionsAccountCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.deactivated":
 		evt := V1FinancialConnectionsAccountDeactivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.disconnected":
 		evt := V1FinancialConnectionsAccountDisconnectedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.expected_deactivation_date_updated":
 		evt := V1FinancialConnectionsAccountExpectedDeactivationDateUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.inferred_balances_refresh_failed":
 		evt := V1FinancialConnectionsAccountInferredBalancesRefreshFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.inferred_balances_refresh_succeeded":
 		evt := V1FinancialConnectionsAccountInferredBalancesRefreshSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.ownership_refresh_failed":
 		evt := V1FinancialConnectionsAccountOwnershipRefreshFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.ownership_refresh_succeeded":
 		evt := V1FinancialConnectionsAccountOwnershipRefreshSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.reactivated":
 		evt := V1FinancialConnectionsAccountReactivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.refreshed_balance":
 		evt := V1FinancialConnectionsAccountRefreshedBalanceEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.refreshed_ownership":
 		evt := V1FinancialConnectionsAccountRefreshedOwnershipEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.refreshed_transactions":
 		evt := V1FinancialConnectionsAccountRefreshedTransactionsEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.risk_intelligence_refresh_failed":
 		evt := V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.risk_intelligence_refresh_succeeded":
 		evt := V1FinancialConnectionsAccountRiskIntelligenceRefreshSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.supported_payment_method_types_updated":
 		evt := V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.transactions_refresh_failed":
 		evt := V1FinancialConnectionsAccountTransactionsRefreshFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.transactions_refresh_succeeded":
 		evt := V1FinancialConnectionsAccountTransactionsRefreshSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.upcoming_account_number_expiry":
 		evt := V1FinancialConnectionsAccountUpcomingAccountNumberExpiryEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.financial_connections.account.upcoming_deactivation":
 		evt := V1FinancialConnectionsAccountUpcomingDeactivationEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.identity.verification_session.canceled":
 		evt := V1IdentityVerificationSessionCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.identity.verification_session.created":
 		evt := V1IdentityVerificationSessionCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.identity.verification_session.processing":
 		evt := V1IdentityVerificationSessionProcessingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.identity.verification_session.redacted":
 		evt := V1IdentityVerificationSessionRedactedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.identity.verification_session.requires_input":
 		evt := V1IdentityVerificationSessionRequiresInputEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.identity.verification_session.verified":
 		evt := V1IdentityVerificationSessionVerifiedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.created":
 		evt := V1InvoiceCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.deleted":
 		evt := V1InvoiceDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.discount_added":
 		evt := V1InvoiceDiscountAddedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.discount_removed":
 		evt := V1InvoiceDiscountRemovedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.finalization_failed":
 		evt := V1InvoiceFinalizationFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.finalized":
 		evt := V1InvoiceFinalizedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.line_item_added":
 		evt := V1InvoiceLineItemAddedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.line_item_pricing_changed":
 		evt := V1InvoiceLineItemPricingChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.line_item_quantity_changed":
 		evt := V1InvoiceLineItemQuantityChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.line_item_removed":
 		evt := V1InvoiceLineItemRemovedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.marked_uncollectible":
 		evt := V1InvoiceMarkedUncollectibleEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.overdue":
 		evt := V1InvoiceOverdueEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.overpaid":
 		evt := V1InvoiceOverpaidEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.paid":
 		evt := V1InvoicePaidEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.payment_action_required":
 		evt := V1InvoicePaymentActionRequiredEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.payment_attempt_required":
 		evt := V1InvoicePaymentAttemptRequiredEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.payment_failed":
 		evt := V1InvoicePaymentFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.payment_succeeded":
 		evt := V1InvoicePaymentSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.sent":
 		evt := V1InvoiceSentEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.upcoming":
 		evt := V1InvoiceUpcomingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.updated":
 		evt := V1InvoiceUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.voided":
 		evt := V1InvoiceVoidedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice.will_be_due":
 		evt := V1InvoiceWillBeDueEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice_payment.canceled":
 		evt := V1InvoicePaymentCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice_payment.open":
 		evt := V1InvoicePaymentOpenEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoice_payment.paid":
 		evt := V1InvoicePaymentPaidEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoiceitem.amount_changed":
 		evt := V1InvoiceitemAmountChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoiceitem.created":
 		evt := V1InvoiceitemCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoiceitem.deleted":
 		evt := V1InvoiceitemDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoiceitem.discount_added":
 		evt := V1InvoiceitemDiscountAddedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.invoiceitem.discount_removed":
 		evt := V1InvoiceitemDiscountRemovedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_authorization.closed":
+		evt := V1IssuingAuthorizationClosedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_authorization.created":
 		evt := V1IssuingAuthorizationCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_authorization.expired":
+		evt := V1IssuingAuthorizationExpiredEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_authorization.request":
 		evt := V1IssuingAuthorizationRequestEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_authorization.reversed":
+		evt := V1IssuingAuthorizationReversedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_authorization.updated":
 		evt := V1IssuingAuthorizationUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.activated":
+		evt := V1IssuingCardActivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.canceled":
+		evt := V1IssuingCardCanceledEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.card_delivered":
+		evt := V1IssuingCardCardDeliveredEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.card_delivery_failed":
+		evt := V1IssuingCardCardDeliveryFailedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.card_returned":
+		evt := V1IssuingCardCardReturnedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.card_shipped":
+		evt := V1IssuingCardCardShippedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_card.created":
 		evt := V1IssuingCardCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.deactivated":
+		evt := V1IssuingCardDeactivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.offline_pin_active":
+		evt := V1IssuingCardOfflinePINActiveEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.offline_pin_blocked":
+		evt := V1IssuingCardOfflinePINBlockedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.offline_pin_updating":
+		evt := V1IssuingCardOfflinePINUpdatingEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.online_pin_active":
+		evt := V1IssuingCardOnlinePINActiveEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.online_pin_blocked":
+		evt := V1IssuingCardOnlinePINBlockedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_card.replaced":
+		evt := V1IssuingCardReplacedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_card.updated":
 		evt := V1IssuingCardUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_cardholder.activated":
+		evt := V1IssuingCardholderActivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_cardholder.billing_address_changed":
+		evt := V1IssuingCardholderBillingAddressChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_cardholder.blocked":
+		evt := V1IssuingCardholderBlockedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_cardholder.created":
 		evt := V1IssuingCardholderCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_cardholder.deactivated":
+		evt := V1IssuingCardholderDeactivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_cardholder.requirements_changed":
+		evt := V1IssuingCardholderRequirementsChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_cardholder.spending_controls_changed":
+		evt := V1IssuingCardholderSpendingControlsChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_cardholder.updated":
 		evt := V1IssuingCardholderUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_dispute.closed":
 		evt := V1IssuingDisputeClosedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_dispute.created":
 		evt := V1IssuingDisputeCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_dispute.expired":
+		evt := V1IssuingDisputeExpiredEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_dispute.funds_reinstated":
 		evt := V1IssuingDisputeFundsReinstatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_dispute.funds_rescinded":
 		evt := V1IssuingDisputeFundsRescindedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_dispute.lost":
+		evt := V1IssuingDisputeLostEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_dispute.submitted":
 		evt := V1IssuingDisputeSubmittedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_dispute.updated":
 		evt := V1IssuingDisputeUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_dispute.won":
+		evt := V1IssuingDisputeWonEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_personalization_design.activated":
 		evt := V1IssuingPersonalizationDesignActivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_personalization_design.created":
+		evt := V1IssuingPersonalizationDesignCreatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_personalization_design.deactivated":
 		evt := V1IssuingPersonalizationDesignDeactivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_personalization_design.rejected":
 		evt := V1IssuingPersonalizationDesignRejectedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_personalization_design.updated":
 		evt := V1IssuingPersonalizationDesignUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_token.activated":
+		evt := V1IssuingTokenActivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_token.created":
 		evt := V1IssuingTokenCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_token.deleted":
+		evt := V1IssuingTokenDeletedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_token.migrated":
+		evt := V1IssuingTokenMigratedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_token.suspended":
+		evt := V1IssuingTokenSuspendedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_token.updated":
 		evt := V1IssuingTokenUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_transaction.created":
 		evt := V1IssuingTransactionCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.issuing_transaction.dispute_linked":
+		evt := V1IssuingTransactionDisputeLinkedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_transaction.purchase_details_receipt_updated":
 		evt := V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.issuing_transaction.updated":
 		evt := V1IssuingTransactionUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.mandate.active":
+		evt := V1MandateActiveEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.mandate.inactive":
+		evt := V1MandateInactiveEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.mandate.pending":
+		evt := V1MandatePendingEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.mandate.updated":
 		evt := V1MandateUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.anomalous_guaranteed":
+		evt := V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.authenticated":
+		evt := V1PaymentAttemptRecordEntryAuthenticatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.authorized":
+		evt := V1PaymentAttemptRecordEntryAuthorizedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.canceled":
+		evt := V1PaymentAttemptRecordEntryCanceledEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.capture_initiated":
+		evt := V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.capture_settled":
+		evt := V1PaymentAttemptRecordEntryCaptureSettledEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.failed":
+		evt := V1PaymentAttemptRecordEntryFailedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.guaranteed":
+		evt := V1PaymentAttemptRecordEntryGuaranteedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.initiated":
+		evt := V1PaymentAttemptRecordEntryInitiatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.refund_failed":
+		evt := V1PaymentAttemptRecordEntryRefundFailedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.refund_initiated":
+		evt := V1PaymentAttemptRecordEntryRefundInitiatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_attempt_record_entry.refunded":
+		evt := V1PaymentAttemptRecordEntryRefundedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_intent.amount_capturable_updated":
 		evt := V1PaymentIntentAmountCapturableUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_intent.canceled":
 		evt := V1PaymentIntentCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_intent.created":
 		evt := V1PaymentIntentCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_intent.partially_funded":
 		evt := V1PaymentIntentPartiallyFundedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_intent.payment_failed":
 		evt := V1PaymentIntentPaymentFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_intent.processing":
 		evt := V1PaymentIntentProcessingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_intent.requires_action":
 		evt := V1PaymentIntentRequiresActionEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_intent.requires_capture":
+		evt := V1PaymentIntentRequiresCaptureEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_intent.requires_reauthorization":
+		evt := V1PaymentIntentRequiresReauthorizationEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_intent.succeeded":
 		evt := V1PaymentIntentSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_link.activated":
+		evt := V1PaymentLinkActivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_link.created":
 		evt := V1PaymentLinkCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_link.deactivated":
+		evt := V1PaymentLinkDeactivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_link.updated":
 		evt := V1PaymentLinkUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_method.allow_redisplay_changed":
+		evt := V1PaymentMethodAllowRedisplayChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_method.attached":
 		evt := V1PaymentMethodAttachedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_method.automatically_updated":
 		evt := V1PaymentMethodAutomaticallyUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.payment_method.created":
+		evt := V1PaymentMethodCreatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_method.detached":
 		evt := V1PaymentMethodDetachedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payment_method.updated":
 		evt := V1PaymentMethodUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payout.canceled":
 		evt := V1PayoutCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payout.created":
 		evt := V1PayoutCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payout.failed":
 		evt := V1PayoutFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.payout.in_transit":
+		evt := V1PayoutInTransitEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.payout.paid":
 		evt := V1PayoutPaidEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payout.reconciliation_completed":
 		evt := V1PayoutReconciliationCompletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.payout.updated":
 		evt := V1PayoutUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.person.address_changed":
+		evt := V1PersonAddressChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.person.created":
 		evt := V1PersonCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.person.deleted":
 		evt := V1PersonDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.person.id_number_changed":
+		evt := V1PersonIDNumberChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.person.relationship_changed":
+		evt := V1PersonRelationshipChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.person.requirements_changed":
+		evt := V1PersonRequirementsChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.person.updated":
 		evt := V1PersonUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.plan.created":
 		evt := V1PlanCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.plan.deleted":
 		evt := V1PlanDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.plan.updated":
 		evt := V1PlanUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.price.activated":
 		evt := V1PriceActivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.price.created":
 		evt := V1PriceCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.price.deactivated":
 		evt := V1PriceDeactivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.price.deleted":
 		evt := V1PriceDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.price.lookup_key_changed":
 		evt := V1PriceLookupKeyChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.price.tax_behavior_changed":
 		evt := V1PriceTaxBehaviorChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.price.updated":
 		evt := V1PriceUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.product.activated":
 		evt := V1ProductActivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.product.created":
 		evt := V1ProductCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.product.deactivated":
 		evt := V1ProductDeactivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.product.default_price_changed":
 		evt := V1ProductDefaultPriceChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.product.deleted":
 		evt := V1ProductDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.product.tax_code_changed":
 		evt := V1ProductTaxCodeChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.product.updated":
 		evt := V1ProductUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.promotion_code.created":
 		evt := V1PromotionCodeCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.promotion_code.fully_redeemed":
 		evt := V1PromotionCodeFullyRedeemedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.promotion_code.updated":
 		evt := V1PromotionCodeUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.quote.accepted":
 		evt := V1QuoteAcceptedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.quote.canceled":
 		evt := V1QuoteCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.quote.created":
 		evt := V1QuoteCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.quote.finalized":
 		evt := V1QuoteFinalizedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.radar.early_fraud_warning.actionable_changed":
+		evt := V1RadarEarlyFraudWarningActionableChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.radar.early_fraud_warning.created":
 		evt := V1RadarEarlyFraudWarningCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.radar.early_fraud_warning.updated":
 		evt := V1RadarEarlyFraudWarningUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.refund.canceled":
+		evt := V1RefundCanceledEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.refund.created":
 		evt := V1RefundCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.refund.failed":
 		evt := V1RefundFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.refund.pending":
+		evt := V1RefundPendingEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.refund.requires_action":
+		evt := V1RefundRequiresActionEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.refund.succeeded":
+		evt := V1RefundSucceededEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.refund.updated":
 		evt := V1RefundUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.reporting.report_type.data_available":
+		evt := V1ReportingReportTypeDataAvailableEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.reserve.hold.release_schedule_changed":
+		evt := V1ReserveHoldReleaseScheduleChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.reserve.plan.percent_changed":
+		evt := V1ReservePlanPercentChangedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.review.approved":
+		evt := V1ReviewApprovedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.review.closed":
 		evt := V1ReviewClosedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.review.opened":
 		evt := V1ReviewOpenedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.setup_intent.canceled":
 		evt := V1SetupIntentCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.setup_intent.created":
 		evt := V1SetupIntentCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.setup_intent.processing":
+		evt := V1SetupIntentProcessingEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.setup_intent.requires_action":
 		evt := V1SetupIntentRequiresActionEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.setup_intent.requires_confirmation":
+		evt := V1SetupIntentRequiresConfirmationEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.setup_intent.requires_payment_method":
+		evt := V1SetupIntentRequiresPaymentMethodEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.setup_intent.setup_failed":
 		evt := V1SetupIntentSetupFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.setup_intent.succeeded":
 		evt := V1SetupIntentSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.sigma.scheduled_query_run.created":
 		evt := V1SigmaScheduledQueryRunCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.source.canceled":
 		evt := V1SourceCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.source.chargeable":
 		evt := V1SourceChargeableEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.source.consumed":
+		evt := V1SourceConsumedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.source.failed":
 		evt := V1SourceFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.source.mandate_notification.pending":
+		evt := V1SourceMandateNotificationPendingEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.source.mandate_notification.submitted":
+		evt := V1SourceMandateNotificationSubmittedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.source.mandate_revoked":
+		evt := V1SourceMandateRevokedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.source.pending":
+		evt := V1SourcePendingEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.source.refund_attributes_required":
 		evt := V1SourceRefundAttributesRequiredEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.source.transaction.failed":
+		evt := V1SourceTransactionFailedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.source.transaction.pending":
+		evt := V1SourceTransactionPendingEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.source.transaction.succeeded":
+		evt := V1SourceTransactionSucceededEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.aborted":
 		evt := V1SubscriptionScheduleAbortedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.canceled":
 		evt := V1SubscriptionScheduleCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.completed":
 		evt := V1SubscriptionScheduleCompletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.created":
 		evt := V1SubscriptionScheduleCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.expiring":
 		evt := V1SubscriptionScheduleExpiringEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.phase_added":
 		evt := V1SubscriptionSchedulePhaseAddedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.phase_default_tax_rates_changed":
 		evt := V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.phase_end_date_changed":
 		evt := V1SubscriptionSchedulePhaseEndDateChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.phase_removed":
 		evt := V1SubscriptionSchedulePhaseRemovedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.subscription_schedule.phase_started":
+		evt := V1SubscriptionSchedulePhaseStartedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.phase_trial_end_changed":
 		evt := V1SubscriptionSchedulePhaseTrialEndChangedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.released":
 		evt := V1SubscriptionScheduleReleasedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.subscription_schedule.updated":
 		evt := V1SubscriptionScheduleUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.tax.settings.active":
+		evt := V1TaxSettingsActiveEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.tax.settings.pending":
+		evt := V1TaxSettingsPendingEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.tax.settings.updated":
 		evt := V1TaxSettingsUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.tax_rate.activated":
+		evt := V1TaxRateActivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.tax_rate.created":
 		evt := V1TaxRateCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.tax_rate.deactivated":
+		evt := V1TaxRateDeactivatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v1.tax_rate.updated":
 		evt := V1TaxRateUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.terminal.reader.action_failed":
 		evt := V1TerminalReaderActionFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.terminal.reader.action_succeeded":
 		evt := V1TerminalReaderActionSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.terminal.reader.action_updated":
 		evt := V1TerminalReaderActionUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.test_helpers.test_clock.advancing":
 		evt := V1TestHelpersTestClockAdvancingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.test_helpers.test_clock.created":
 		evt := V1TestHelpersTestClockCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.test_helpers.test_clock.deleted":
 		evt := V1TestHelpersTestClockDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.test_helpers.test_clock.internal_failure":
 		evt := V1TestHelpersTestClockInternalFailureEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.test_helpers.test_clock.ready":
 		evt := V1TestHelpersTestClockReadyEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.topup.canceled":
 		evt := V1TopupCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.topup.created":
 		evt := V1TopupCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.topup.failed":
 		evt := V1TopupFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.topup.reversed":
 		evt := V1TopupReversedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.topup.succeeded":
 		evt := V1TopupSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.transfer.created":
 		evt := V1TransferCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.transfer.reversed":
 		evt := V1TransferReversedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v1.transfer.updated":
 		evt := V1TransferUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v1.treasury.received_debit.failed":
+		evt := V1TreasuryReceivedDebitFailedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v1.treasury.received_debit.succeeded":
+		evt := V1TreasuryReceivedDebitSucceededEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v2.commerce.product_catalog.imports.failed":
 		evt := V2CommerceProductCatalogImportsFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.commerce.product_catalog.imports.processing":
 		evt := V2CommerceProductCatalogImportsProcessingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.commerce.product_catalog.imports.succeeded":
 		evt := V2CommerceProductCatalogImportsSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.commerce.product_catalog.imports.succeeded_with_errors":
 		evt := V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account.closed":
 		evt := V2CoreAccountClosedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.account.connected":
+		evt := V2CoreAccountConnectedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account.created":
 		evt := V2CoreAccountCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.account.disconnected":
+		evt := V2CoreAccountDisconnectedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account.updated":
 		evt := V2CoreAccountUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account[configuration.customer].capability_status_updated":
 		evt := V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account[configuration.customer].updated":
 		evt := V2CoreAccountIncludingConfigurationCustomerUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account[configuration.merchant].capability_status_updated":
 		evt := V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account[configuration.merchant].updated":
 		evt := V2CoreAccountIncludingConfigurationMerchantUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account[configuration.recipient].capability_status_updated":
 		evt := V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account[configuration.recipient].updated":
 		evt := V2CoreAccountIncludingConfigurationRecipientUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account[defaults].updated":
 		evt := V2CoreAccountIncludingDefaultsUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account[future_requirements].updated":
 		evt := V2CoreAccountIncludingFutureRequirementsUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account[identity].updated":
 		evt := V2CoreAccountIncludingIdentityUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account[requirements].updated":
 		evt := V2CoreAccountIncludingRequirementsUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account_link.returned":
 		evt := V2CoreAccountLinkReturnedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account_person.created":
 		evt := V2CoreAccountPersonCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account_person.deleted":
 		evt := V2CoreAccountPersonDeletedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.account_person.updated":
 		evt := V2CoreAccountPersonUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.claimable_sandbox.claimed":
+		evt := V2CoreClaimableSandboxClaimedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.claimable_sandbox.created":
+		evt := V2CoreClaimableSandboxCreatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.claimable_sandbox.expired":
+		evt := V2CoreClaimableSandboxExpiredEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.claimable_sandbox.expiring":
+		evt := V2CoreClaimableSandboxExpiringEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.core.claimable_sandbox.updated":
+		evt := V2CoreClaimableSandboxUpdatedEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	case "v2.core.event_destination.ping":
 		evt := V2CoreEventDestinationPingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.adjustment.created":
 		evt := V2MoneyManagementAdjustmentCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.financial_account.created":
 		evt := V2MoneyManagementFinancialAccountCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.financial_account.updated":
 		evt := V2MoneyManagementFinancialAccountUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.financial_address.activated":
 		evt := V2MoneyManagementFinancialAddressActivatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.financial_address.failed":
 		evt := V2MoneyManagementFinancialAddressFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.inbound_transfer.available":
 		evt := V2MoneyManagementInboundTransferAvailableEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.inbound_transfer.bank_debit_failed":
 		evt := V2MoneyManagementInboundTransferBankDebitFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.inbound_transfer.bank_debit_processing":
 		evt := V2MoneyManagementInboundTransferBankDebitProcessingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.inbound_transfer.bank_debit_queued":
 		evt := V2MoneyManagementInboundTransferBankDebitQueuedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.inbound_transfer.bank_debit_returned":
 		evt := V2MoneyManagementInboundTransferBankDebitReturnedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.inbound_transfer.bank_debit_succeeded":
 		evt := V2MoneyManagementInboundTransferBankDebitSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.outbound_payment.canceled":
 		evt := V2MoneyManagementOutboundPaymentCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.outbound_payment.created":
 		evt := V2MoneyManagementOutboundPaymentCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.outbound_payment.failed":
 		evt := V2MoneyManagementOutboundPaymentFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.outbound_payment.posted":
 		evt := V2MoneyManagementOutboundPaymentPostedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.outbound_payment.returned":
 		evt := V2MoneyManagementOutboundPaymentReturnedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.outbound_payment.under_review":
 		evt := V2MoneyManagementOutboundPaymentUnderReviewEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.outbound_payment.updated":
 		evt := V2MoneyManagementOutboundPaymentUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.payout_intent.canceled":
 		evt := V2MoneyManagementPayoutIntentCanceledEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.payout_intent.created":
 		evt := V2MoneyManagementPayoutIntentCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.payout_intent.pending":
 		evt := V2MoneyManagementPayoutIntentPendingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.payout_intent.posted":
 		evt := V2MoneyManagementPayoutIntentPostedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.payout_intent.processing":
 		evt := V2MoneyManagementPayoutIntentProcessingEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.payout_intent.requires_action":
 		evt := V2MoneyManagementPayoutIntentRequiresActionEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.payout_intent.updated":
 		evt := V2MoneyManagementPayoutIntentUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.payout_method.created":
 		evt := V2MoneyManagementPayoutMethodCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.payout_method.updated":
 		evt := V2MoneyManagementPayoutMethodUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.received_credit.available":
 		evt := V2MoneyManagementReceivedCreditAvailableEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.received_credit.failed":
 		evt := V2MoneyManagementReceivedCreditFailedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.received_credit.returned":
 		evt := V2MoneyManagementReceivedCreditReturnedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.received_credit.succeeded":
 		evt := V2MoneyManagementReceivedCreditSucceededEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.recipient_verification.created":
 		evt := V2MoneyManagementRecipientVerificationCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.recipient_verification.updated":
 		evt := V2MoneyManagementRecipientVerificationUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.transaction.created":
 		evt := V2MoneyManagementTransactionCreatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	case "v2.money_management.transaction.updated":
 		evt := V2MoneyManagementTransactionUpdatedEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
+		return &evt, nil
+	case "v2.signals.account_evaluation.complete":
+		evt := V2SignalsAccountEvaluationCompleteEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.signals.account_signal.fraudulent_merchant_ready":
+		evt := V2SignalsAccountSignalFraudulentMerchantReadyEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
+		return &evt, nil
+	case "v2.signals.account_signal.fraudulent_website_ready":
+		evt := V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification{}
+		if err := json.Unmarshal(payload, &evt); err != nil {
+			return nil, err
+		}
+		evt.client = &client
 		return &evt, nil
 	default:
 		evt := UnknownEventNotification{}
 		if err := json.Unmarshal(payload, &evt); err != nil {
 			return nil, err
 		}
-		evt.client = client
+		evt.client = &client
 		return &evt, nil
 	}
 	// V2EventNotificationTypes: The end of the section generated from our OpenAPI spec

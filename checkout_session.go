@@ -11,6 +11,15 @@ import (
 	"github.com/shopspring/decimal"
 )
 
+// Controls how much address information Checkout collects when automatic tax is enabled.
+type CheckoutSessionAutomaticTaxAddressCollectionPrecision string
+
+// List of values that CheckoutSessionAutomaticTaxAddressCollectionPrecision can take
+const (
+	CheckoutSessionAutomaticTaxAddressCollectionPrecisionFull    CheckoutSessionAutomaticTaxAddressCollectionPrecision = "full"
+	CheckoutSessionAutomaticTaxAddressCollectionPrecisionMinimal CheckoutSessionAutomaticTaxAddressCollectionPrecision = "minimal"
+)
+
 // Type of the account referenced.
 type CheckoutSessionAutomaticTaxLiabilityType string
 
@@ -1478,7 +1487,8 @@ const (
 
 // Describes the type of transaction being performed by Checkout in order to customize
 // relevant text on the page, such as the submit button. `submit_type` can only be
-// specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+// specified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,
+// `pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.
 type CheckoutSessionSubmitType string
 
 // List of values that CheckoutSessionSubmitType can take
@@ -1609,6 +1619,12 @@ type CheckoutSessionAutomaticTaxLiabilityParams struct {
 
 // Settings for automatic tax lookup for this session and resulting payments, invoices, and subscriptions.
 type CheckoutSessionAutomaticTaxParams struct {
+	// Controls how much address information Checkout collects when [automatic_tax](https://stripe.com/docs/api/checkout/sessions/object#checkout_session_object-automatic_tax-enabled) is enabled.
+	//
+	// Defaults to `full`, which collects the address fields needed for the most accurate tax calculation. Set to `minimal` to collect only the fields required for tax in the buyer's country, accepting potentially less precise tax calculation in exchange for a streamlined form.
+	//
+	// Only honored when `automatic_tax.enabled` is `true`, `billing_address_collection` is `auto`, the resolved tax address source is the session billing address, and `ui_mode` is `form`.
+	AddressCollectionPrecision *string `form:"address_collection_precision" json:"address_collection_precision,omitempty"`
 	// Set to `true` to [calculate tax automatically](https://docs.stripe.com/tax) using the customer's location.
 	//
 	// Enabling this parameter causes Checkout to collect any billing address information necessary for tax calculation.
@@ -1924,7 +1940,7 @@ type CheckoutSessionLineItemAdjustableQuantityParams struct {
 
 // Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes) and an optional performance location.
 type CheckoutSessionLineItemPriceDataProductDataTaxDetailsParams struct {
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
 	TaxCode     *string                                                                 `form:"tax_code" json:"tax_code,omitempty"`
@@ -1988,7 +2004,7 @@ type CheckoutSessionLineItemPriceDataParams struct {
 	ProductData *CheckoutSessionLineItemPriceDataProductDataParams `form:"product_data" json:"product_data,omitempty"`
 	// The recurring components of a price such as `interval` and `interval_count`.
 	Recurring *CheckoutSessionLineItemPriceDataRecurringParams `form:"recurring" json:"recurring,omitempty"`
-	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
 	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
 	// A non-negative integer in cents (or local equivalent) representing how much to charge. One of `unit_amount` or `unit_amount_decimal` is required.
 	UnitAmount *int64 `form:"unit_amount" json:"unit_amount,omitempty"`
@@ -2380,9 +2396,16 @@ type CheckoutSessionPaymentMethodOptionsBLIKMandateOptionsParams struct {
 // contains details about the BLIK payment method options.
 type CheckoutSessionPaymentMethodOptionsBLIKParams struct {
 	// Additional fields for Mandate creation
-	MandateOptions   *CheckoutSessionPaymentMethodOptionsBLIKMandateOptionsParams `form:"mandate_options" json:"mandate_options,omitempty"`
-	SetupFutureUsage *string                                                      `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
-	UnsetFields      []CheckoutSessionPaymentMethodOptionsBLIKParamsUnsetField    `form:"-" json:"-"`
+	MandateOptions *CheckoutSessionPaymentMethodOptionsBLIKMandateOptionsParams `form:"mandate_options" json:"mandate_options,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	SetupFutureUsage *string                                                   `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+	UnsetFields      []CheckoutSessionPaymentMethodOptionsBLIKParamsUnsetField `form:"-" json:"-"`
 }
 
 // CheckoutSessionPaymentMethodOptionsBLIKParamsUnsetField is the list of fields that can be cleared/unset on CheckoutSessionPaymentMethodOptionsBLIKParams.
@@ -3462,7 +3485,7 @@ type CheckoutSessionSubscriptionDataTrialSettingsParams struct {
 
 // A subset of parameters to be passed to subscription creation for Checkout Sessions in `subscription` mode.
 type CheckoutSessionSubscriptionDataParams struct {
-	// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+	// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key, or have `subscription_data.transfer_data.destination` set. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
 	ApplicationFeePercent *float64 `form:"application_fee_percent" json:"application_fee_percent,omitempty"`
 	// A future timestamp to anchor the subscription's billing cycle for new subscriptions.
 	BillingCycleAnchor *int64 `form:"billing_cycle_anchor" json:"billing_cycle_anchor,omitempty"`
@@ -3528,6 +3551,8 @@ type CheckoutSessionWalletOptionsParams struct {
 }
 
 // Creates a Checkout Session object.
+//
+// Validate requests on your server and protect your application's Session-creation endpoint with access controls and limits on repeated creation. See [Protect your Session-creation endpoint](https://docs.stripe.com/payments/accept-a-payment?payment-ui=elements&api-integration=checkout#protect-session-creation).
 type CheckoutSessionParams struct {
 	Params `form:"*"`
 	// Settings for price localization with [Adaptive Pricing](https://docs.stripe.com/payments/checkout/adaptive-pricing).
@@ -3683,7 +3708,8 @@ type CheckoutSessionParams struct {
 	// Describes the type of transaction being performed by Checkout in order
 	// to customize relevant text on the page, such as the submit button.
 	//  `submit_type` can only be specified on Checkout Sessions in
-	// `payment` or `subscription` mode. If blank or `auto`, `pay` is used.
+	// `payment` or `subscription` mode. If blank or `auto`, `pay` is used for
+	// `payment` mode sessions and `subscribe` for `subscription` mode sessions.
 	// You can't set this parameter if `ui_mode` is `elements`.
 	SubmitType *string `form:"submit_type" json:"submit_type,omitempty"`
 	// A subset of parameters to be passed to subscription creation for Checkout Sessions in `subscription` mode.
@@ -3804,6 +3830,12 @@ type CheckoutSessionCreateAutomaticTaxLiabilityParams struct {
 
 // Settings for automatic tax lookup for this session and resulting payments, invoices, and subscriptions.
 type CheckoutSessionCreateAutomaticTaxParams struct {
+	// Controls how much address information Checkout collects when [automatic_tax](https://stripe.com/docs/api/checkout/sessions/object#checkout_session_object-automatic_tax-enabled) is enabled.
+	//
+	// Defaults to `full`, which collects the address fields needed for the most accurate tax calculation. Set to `minimal` to collect only the fields required for tax in the buyer's country, accepting potentially less precise tax calculation in exchange for a streamlined form.
+	//
+	// Only honored when `automatic_tax.enabled` is `true`, `billing_address_collection` is `auto`, the resolved tax address source is the session billing address, and `ui_mode` is `form`.
+	AddressCollectionPrecision *string `form:"address_collection_precision" json:"address_collection_precision,omitempty"`
 	// Set to `true` to [calculate tax automatically](https://docs.stripe.com/tax) using the customer's location.
 	//
 	// Enabling this parameter causes Checkout to collect any billing address information necessary for tax calculation.
@@ -4119,7 +4151,7 @@ type CheckoutSessionCreateLineItemAdjustableQuantityParams struct {
 
 // Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes) and an optional performance location.
 type CheckoutSessionCreateLineItemPriceDataProductDataTaxDetailsParams struct {
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
 	TaxCode     *string                                                                       `form:"tax_code" json:"tax_code,omitempty"`
@@ -4183,7 +4215,7 @@ type CheckoutSessionCreateLineItemPriceDataParams struct {
 	ProductData *CheckoutSessionCreateLineItemPriceDataProductDataParams `form:"product_data" json:"product_data,omitempty"`
 	// The recurring components of a price such as `interval` and `interval_count`.
 	Recurring *CheckoutSessionCreateLineItemPriceDataRecurringParams `form:"recurring" json:"recurring,omitempty"`
-	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
 	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
 	// A non-negative integer in cents (or local equivalent) representing how much to charge. One of `unit_amount` or `unit_amount_decimal` is required.
 	UnitAmount *int64 `form:"unit_amount" json:"unit_amount,omitempty"`
@@ -4537,9 +4569,16 @@ type CheckoutSessionCreatePaymentMethodOptionsBLIKMandateOptionsParams struct {
 // contains details about the BLIK payment method options.
 type CheckoutSessionCreatePaymentMethodOptionsBLIKParams struct {
 	// Additional fields for Mandate creation
-	MandateOptions   *CheckoutSessionCreatePaymentMethodOptionsBLIKMandateOptionsParams `form:"mandate_options" json:"mandate_options,omitempty"`
-	SetupFutureUsage *string                                                            `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
-	UnsetFields      []CheckoutSessionCreatePaymentMethodOptionsBLIKParamsUnsetField    `form:"-" json:"-"`
+	MandateOptions *CheckoutSessionCreatePaymentMethodOptionsBLIKMandateOptionsParams `form:"mandate_options" json:"mandate_options,omitempty"`
+	// Indicates that you intend to make future payments with this PaymentIntent's payment method.
+	//
+	// If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+	//
+	// If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+	//
+	// When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+	SetupFutureUsage *string                                                         `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
+	UnsetFields      []CheckoutSessionCreatePaymentMethodOptionsBLIKParamsUnsetField `form:"-" json:"-"`
 }
 
 // CheckoutSessionCreatePaymentMethodOptionsBLIKParamsUnsetField is the list of fields that can be cleared/unset on CheckoutSessionCreatePaymentMethodOptionsBLIKParams.
@@ -5619,7 +5658,7 @@ type CheckoutSessionCreateSubscriptionDataTrialSettingsParams struct {
 
 // A subset of parameters to be passed to subscription creation for Checkout Sessions in `subscription` mode.
 type CheckoutSessionCreateSubscriptionDataParams struct {
-	// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+	// A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key, or have `subscription_data.transfer_data.destination` set. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
 	ApplicationFeePercent *float64 `form:"application_fee_percent" json:"application_fee_percent,omitempty"`
 	// A future timestamp to anchor the subscription's billing cycle for new subscriptions.
 	BillingCycleAnchor *int64 `form:"billing_cycle_anchor" json:"billing_cycle_anchor,omitempty"`
@@ -5685,6 +5724,8 @@ type CheckoutSessionCreateWalletOptionsParams struct {
 }
 
 // Creates a Checkout Session object.
+//
+// Validate requests on your server and protect your application's Session-creation endpoint with access controls and limits on repeated creation. See [Protect your Session-creation endpoint](https://docs.stripe.com/payments/accept-a-payment?payment-ui=elements&api-integration=checkout#protect-session-creation).
 type CheckoutSessionCreateParams struct {
 	Params `form:"*"`
 	// Settings for price localization with [Adaptive Pricing](https://docs.stripe.com/payments/checkout/adaptive-pricing).
@@ -5836,7 +5877,8 @@ type CheckoutSessionCreateParams struct {
 	// Describes the type of transaction being performed by Checkout in order
 	// to customize relevant text on the page, such as the submit button.
 	//  `submit_type` can only be specified on Checkout Sessions in
-	// `payment` or `subscription` mode. If blank or `auto`, `pay` is used.
+	// `payment` or `subscription` mode. If blank or `auto`, `pay` is used for
+	// `payment` mode sessions and `subscribe` for `subscription` mode sessions.
 	// You can't set this parameter if `ui_mode` is `elements`.
 	SubmitType *string `form:"submit_type" json:"submit_type,omitempty"`
 	// A subset of parameters to be passed to subscription creation for Checkout Sessions in `subscription` mode.
@@ -5907,7 +5949,7 @@ type CheckoutSessionUpdateLineItemAdjustableQuantityParams struct {
 
 // Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes) and an optional performance location.
 type CheckoutSessionUpdateLineItemPriceDataProductDataTaxDetailsParams struct {
-	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+	// A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
 	PerformanceLocation *string `form:"performance_location" json:"performance_location,omitempty"`
 	// A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
 	TaxCode     *string                                                                       `form:"tax_code" json:"tax_code,omitempty"`
@@ -5971,7 +6013,7 @@ type CheckoutSessionUpdateLineItemPriceDataParams struct {
 	ProductData *CheckoutSessionUpdateLineItemPriceDataProductDataParams `form:"product_data" json:"product_data,omitempty"`
 	// The recurring components of a price such as `interval` and `interval_count`.
 	Recurring *CheckoutSessionUpdateLineItemPriceDataRecurringParams `form:"recurring" json:"recurring,omitempty"`
-	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
+	// Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.
 	TaxBehavior *string `form:"tax_behavior" json:"tax_behavior,omitempty"`
 	// A non-negative integer in cents (or local equivalent) representing how much to charge. One of `unit_amount` or `unit_amount_decimal` is required.
 	UnitAmount *int64 `form:"unit_amount" json:"unit_amount,omitempty"`
@@ -6170,7 +6212,7 @@ type CheckoutSessionUpdateShippingOptionParams struct {
 
 // Updates a Checkout Session object.
 //
-// Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/advanced/dynamic-updates)
+// Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/checkout/dynamic-updates)
 type CheckoutSessionUpdateParams struct {
 	Params `form:"*"`
 	// Information about the customer collected within the Checkout Session. Can only be set when updating `embedded_page` or `elements` sessions.
@@ -6263,6 +6305,8 @@ type CheckoutSessionAutomaticTaxLiability struct {
 	Type CheckoutSessionAutomaticTaxLiabilityType `json:"type"`
 }
 type CheckoutSessionAutomaticTax struct {
+	// Controls how much address information Checkout collects when automatic tax is enabled.
+	AddressCollectionPrecision CheckoutSessionAutomaticTaxAddressCollectionPrecision `json:"address_collection_precision,omitempty"`
 	// Indicates whether automatic tax is enabled for the session
 	Enabled bool `json:"enabled"`
 	// The account that's liable for tax. If set, the business address and tax registrations required to perform the tax calculation are loaded from this account. The tax transaction is returned in the report of the connected account.
@@ -7484,7 +7528,7 @@ type CheckoutSession struct {
 	InvoiceCreation *CheckoutSessionInvoiceCreation `json:"invoice_creation"`
 	// The line items purchased by the customer.
 	LineItems *LineItemList `json:"line_items,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
 	Locale string `json:"locale"`
@@ -7543,7 +7587,8 @@ type CheckoutSession struct {
 	Status CheckoutSessionStatus `json:"status"`
 	// Describes the type of transaction being performed by Checkout in order to customize
 	// relevant text on the page, such as the submit button. `submit_type` can only be
-	// specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+	// specified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,
+	// `pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.
 	SubmitType CheckoutSessionSubmitType `json:"submit_type"`
 	// The ID of the [Subscription](https://docs.stripe.com/api/subscriptions) for Checkout Sessions in `subscription` mode.
 	Subscription *Subscription `json:"subscription"`

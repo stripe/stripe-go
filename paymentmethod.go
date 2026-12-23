@@ -33,7 +33,7 @@ const (
 	PaymentMethodCardBrandVisa       PaymentMethodCardBrand = "visa"
 )
 
-// If a address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
+// If an address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
 type PaymentMethodCardChecksAddressLine1Check string
 
 // List of values that PaymentMethodCardChecksAddressLine1Check can take
@@ -44,7 +44,7 @@ const (
 	PaymentMethodCardChecksAddressLine1CheckUnchecked   PaymentMethodCardChecksAddressLine1Check = "unchecked"
 )
 
-// If a address postal code was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
+// If an address postal code was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
 type PaymentMethodCardChecksAddressPostalCodeCheck string
 
 // List of values that PaymentMethodCardChecksAddressPostalCodeCheck can take
@@ -318,6 +318,7 @@ const (
 	PaymentMethodTypeUpi              PaymentMethodType = "upi"
 	PaymentMethodTypeUSBankAccount    PaymentMethodType = "us_bank_account"
 	PaymentMethodTypeWeChatPay        PaymentMethodType = "wechat_pay"
+	PaymentMethodTypeWero             PaymentMethodType = "wero"
 	PaymentMethodTypeZip              PaymentMethodType = "zip"
 )
 
@@ -739,10 +740,15 @@ type PaymentMethodUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
 
 // If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 type PaymentMethodWeChatPayParams struct{}
+
+// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+type PaymentMethodWeroParams struct{}
 
 // If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
 type PaymentMethodZipParams struct{}
@@ -878,6 +884,8 @@ type PaymentMethodParams struct {
 	USBankAccount *PaymentMethodUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
 	// If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 	WeChatPay *PaymentMethodWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+	Wero *PaymentMethodWeroParams `form:"wero" json:"wero,omitempty"`
 	// If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
 	Zip         *PaymentMethodZipParams         `form:"zip" json:"zip,omitempty"`
 	UnsetFields []PaymentMethodParamsUnsetField `form:"-" json:"-"`
@@ -1279,10 +1287,15 @@ type PaymentMethodCreateUSBankAccountParams struct {
 	FinancialConnectionsAccount *string `form:"financial_connections_account" json:"financial_connections_account,omitempty"`
 	// Routing number of the bank account.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
+	// The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+	Token *string `form:"token" json:"token,omitempty"`
 }
 
 // If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 type PaymentMethodCreateWeChatPayParams struct{}
+
+// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+type PaymentMethodCreateWeroParams struct{}
 
 // If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
 type PaymentMethodCreateZipParams struct{}
@@ -1422,6 +1435,8 @@ type PaymentMethodCreateParams struct {
 	USBankAccount *PaymentMethodCreateUSBankAccountParams `form:"us_bank_account" json:"us_bank_account,omitempty"`
 	// If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
 	WeChatPay *PaymentMethodCreateWeChatPayParams `form:"wechat_pay" json:"wechat_pay,omitempty"`
+	// If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
+	Wero *PaymentMethodCreateWeroParams `form:"wero" json:"wero,omitempty"`
 	// If this is a `zip` PaymentMethod, this hash contains details about the Zip payment method.
 	Zip *PaymentMethodCreateZipParams `form:"zip" json:"zip,omitempty"`
 }
@@ -1625,9 +1640,9 @@ type PaymentMethodBoleto struct {
 
 // Checks on Card address and CVC if provided.
 type PaymentMethodCardChecks struct {
-	// If a address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
+	// If an address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
 	AddressLine1Check PaymentMethodCardChecksAddressLine1Check `json:"address_line1_check"`
-	// If a address postal code was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
+	// If an address postal code was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
 	AddressPostalCodeCheck PaymentMethodCardChecksAddressPostalCodeCheck `json:"address_postal_code_check"`
 	// If a CVC was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
 	CVCCheck PaymentMethodCardChecksCVCCheck `json:"cvc_check"`
@@ -2140,6 +2155,7 @@ type PaymentMethodUSBankAccount struct {
 	StatusDetails *PaymentMethodUSBankAccountStatusDetails `json:"status_details"`
 }
 type PaymentMethodWeChatPay struct{}
+type PaymentMethodWero struct{}
 type PaymentMethodZip struct{}
 
 // PaymentMethod objects represent your customer's payment instruments.
@@ -2189,7 +2205,7 @@ type PaymentMethod struct {
 	Konbini        *PaymentMethodKonbini        `json:"konbini,omitempty"`
 	KrCard         *PaymentMethodKrCard         `json:"kr_card,omitempty"`
 	Link           *PaymentMethodLink           `json:"link,omitempty"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool                `json:"livemode"`
 	MbWay    *PaymentMethodMbWay `json:"mb_way,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
@@ -2227,6 +2243,7 @@ type PaymentMethod struct {
 	Upi           *PaymentMethodUpi           `json:"upi,omitempty"`
 	USBankAccount *PaymentMethodUSBankAccount `json:"us_bank_account,omitempty"`
 	WeChatPay     *PaymentMethodWeChatPay     `json:"wechat_pay,omitempty"`
+	Wero          *PaymentMethodWero          `json:"wero,omitempty"`
 	Zip           *PaymentMethodZip           `json:"zip,omitempty"`
 }
 

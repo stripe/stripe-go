@@ -1,5 +1,10 @@
 package stripe
 
+import (
+	"bytes"
+	"fmt"
+)
+
 // Client is the Stripe client. It contains all the different services available.
 type Client struct {
 	// stripeClientStruct: The beginning of the section generated from our OpenAPI spec
@@ -232,6 +237,14 @@ type Client struct {
 	V1TerminalConfigurations *v1TerminalConfigurationService
 	// V1TerminalConnectionTokens is the service used to invoke /v1/terminal/connection_tokens APIs.
 	V1TerminalConnectionTokens *v1TerminalConnectionTokenService
+	// V1TerminalDeployPlans is the service used to invoke /v1/terminal/deploy_plans APIs.
+	V1TerminalDeployPlans *v1TerminalDeployPlanService
+	// V1TerminalDeviceAssets is the service used to invoke /v1/terminal/device_assets APIs.
+	V1TerminalDeviceAssets *v1TerminalDeviceAssetService
+	// V1TerminalDeviceAssetVersions is the service used to invoke /v1/terminal/device_asset_versions APIs.
+	V1TerminalDeviceAssetVersions *v1TerminalDeviceAssetVersionService
+	// V1TerminalDeviceDeployGroups is the service used to invoke /v1/terminal/device_deploy_groups APIs.
+	V1TerminalDeviceDeployGroups *v1TerminalDeviceDeployGroupService
 	// V1TerminalLocations is the service used to invoke /v1/terminal/locations APIs.
 	V1TerminalLocations *v1TerminalLocationService
 	// V1TerminalOnboardingLinks is the service used to invoke /v1/terminal/onboarding_links APIs.
@@ -318,6 +331,8 @@ type Client struct {
 	V2CoreAccountsPersonTokens *v2CoreAccountsPersonTokenService
 	// V2CoreAccountTokens is the service used to invoke /v2/core/account_tokens APIs.
 	V2CoreAccountTokens *v2CoreAccountTokenService
+	// V2CoreClaimableSandboxes is the service used to invoke /v2/core/claimable_sandboxes APIs.
+	V2CoreClaimableSandboxes *v2CoreClaimableSandboxService
 	// V2CoreEventDestinations is the service used to invoke /v2/core/event_destinations APIs.
 	V2CoreEventDestinations *v2CoreEventDestinationService
 	// V2CoreEvents is the service used to invoke /v2/core/events APIs.
@@ -354,12 +369,21 @@ type Client struct {
 	V2MoneyManagementTransactionEntries *v2MoneyManagementTransactionEntryService
 	// V2MoneyManagementTransactions is the service used to invoke /v2/money_management/transactions APIs.
 	V2MoneyManagementTransactions *v2MoneyManagementTransactionService
+	// V2SignalsAccountActivities is the service used to invoke /v2/signals/account_activities APIs.
+	V2SignalsAccountActivities *v2SignalsAccountActivityService
+	// V2SignalsAccountEvaluations is the service used to invoke /v2/signals/account_evaluations APIs.
+	V2SignalsAccountEvaluations *v2SignalsAccountEvaluationService
+	// V2SignalsAccountSignals is the service used to invoke /v2/signals/account_signals APIs.
+	V2SignalsAccountSignals *v2SignalsAccountSignalService
 	// V2TestHelpersMoneyManagements is the service used to invoke moneymanagement related APIs.
 	V2TestHelpersMoneyManagements *v2TestHelpersMoneyManagementService
 	// stripeClientStruct: The end of the section generated from our OpenAPI spec
 
 	backends *Backends
-	key      string
+	// A pointer so that output fmt produces without calling Format (e.g. %p on a
+	// Client value, or a notification reached through an unexported field)
+	// prints an address instead of the key.
+	key *string
 }
 
 // NewClient creates a new Stripe [Client] with the given API key.
@@ -390,7 +414,7 @@ func initClient(client *Client, cfg clientConfig) {
 	backends := cfg.backends
 	key := cfg.key
 	client.backends = backends
-	client.key = key
+	client.key = &key
 
 	// stripeClientInit: The beginning of the section generated from our OpenAPI spec
 	client.OAuth = &oauthService{B: backends.Connect, Key: key}
@@ -507,6 +531,10 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V1TaxTransactions = &v1TaxTransactionService{B: backends.API, Key: key}
 	client.V1TerminalConfigurations = &v1TerminalConfigurationService{B: backends.API, Key: key}
 	client.V1TerminalConnectionTokens = &v1TerminalConnectionTokenService{B: backends.API, Key: key}
+	client.V1TerminalDeployPlans = &v1TerminalDeployPlanService{B: backends.API, Key: key}
+	client.V1TerminalDeviceAssets = &v1TerminalDeviceAssetService{B: backends.API, Key: key}
+	client.V1TerminalDeviceAssetVersions = &v1TerminalDeviceAssetVersionService{B: backends.API, Key: key}
+	client.V1TerminalDeviceDeployGroups = &v1TerminalDeviceDeployGroupService{B: backends.API, Key: key}
 	client.V1TerminalLocations = &v1TerminalLocationService{B: backends.API, Key: key}
 	client.V1TerminalOnboardingLinks = &v1TerminalOnboardingLinkService{B: backends.API, Key: key}
 	client.V1TerminalReaders = &v1TerminalReaderService{B: backends.API, Key: key}
@@ -550,6 +578,7 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2CoreAccountsPersons = &v2CoreAccountsPersonService{B: backends.API, Key: key}
 	client.V2CoreAccountsPersonTokens = &v2CoreAccountsPersonTokenService{B: backends.API, Key: key}
 	client.V2CoreAccountTokens = &v2CoreAccountTokenService{B: backends.API, Key: key}
+	client.V2CoreClaimableSandboxes = &v2CoreClaimableSandboxService{B: backends.API, Key: key}
 	client.V2CoreEventDestinations = &v2CoreEventDestinationService{B: backends.API, Key: key}
 	client.V2CoreEvents = &v2CoreEventService{B: backends.API, Key: key}
 	client.V2CoreVaultGBBankAccounts = &v2CoreVaultGBBankAccountService{B: backends.API, Key: key}
@@ -568,6 +597,9 @@ func initClient(client *Client, cfg clientConfig) {
 	client.V2MoneyManagementTestHelpersFinancialAddresses = &v2MoneyManagementTestHelpersFinancialAddressService{B: backends.API, Key: key}
 	client.V2MoneyManagementTransactionEntries = &v2MoneyManagementTransactionEntryService{B: backends.API, Key: key}
 	client.V2MoneyManagementTransactions = &v2MoneyManagementTransactionService{B: backends.API, Key: key}
+	client.V2SignalsAccountActivities = &v2SignalsAccountActivityService{B: backends.API, Key: key}
+	client.V2SignalsAccountEvaluations = &v2SignalsAccountEvaluationService{B: backends.API, Key: key}
+	client.V2SignalsAccountSignals = &v2SignalsAccountSignalService{B: backends.API, Key: key}
 	client.V2TestHelpersMoneyManagements = &v2TestHelpersMoneyManagementService{B: backends.API, Key: key}
 	// stripeClientInit: The end of the section generated from our OpenAPI spec
 }
@@ -588,6 +620,13 @@ func WithBackends(backends *Backends) ClientOption {
 	return func(c *clientConfig) {
 		c.backends = backends
 	}
+}
+
+// Format implements [fmt.Formatter] so that printing a Client with fmt or
+// slog's TextHandler doesn't write out its API key. It has a value receiver so
+// that it also covers Client values, not just pointers.
+func (c Client) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.Client{...}")
 }
 
 // ConstructEvent constructs a [snapshot event] from an incoming webhook after
@@ -629,6 +668,9 @@ func (c *Client) ConstructEventWithoutVerification(payload []byte, opts ...Webho
 //
 // [thin event notification]: https://docs.stripe.com/event-destinations#thin-payload
 func (c *Client) ParseEventNotification(payload []byte, header string, secret string, opts ...WebhookOption) (EventNotificationContainer, error) {
+	// Verify and parse a private copy, so both steps see the same bytes even if
+	// the caller's slice changes during the call.
+	payload = bytes.Clone(payload)
 	if err := ValidatePayload(payload, header, secret, opts...); err != nil {
 		return nil, err
 	}

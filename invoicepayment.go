@@ -91,7 +91,7 @@ type InvoicePaymentStatusTransitions struct {
 
 // Invoice Payments represent payments made against invoices. Invoice Payments can
 // be accessed in two ways:
-// 1. By expanding the `payments` field on the [Invoice](https://docs.stripe.com/api#invoice) resource.
+// 1. By expanding the `payments` field on the [Invoice](https://docs.stripe.com/api/invoices/object#invoice_object-payments) resource.
 // 2. By using the Invoice Payment retrieve and list endpoints.
 //
 // Invoice Payments include the mapping between payment objects, such as Payment Intent, and Invoices.
@@ -113,7 +113,7 @@ type InvoicePayment struct {
 	Invoice *Invoice `json:"invoice"`
 	// Stripe automatically creates a default InvoicePayment when the invoice is finalized, and keeps it synchronized with the invoice's `amount_remaining`. The PaymentIntent associated with the default payment can't be edited or canceled directly.
 	IsDefault bool `json:"is_default"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value.
 	Object  string                 `json:"object"`

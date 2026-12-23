@@ -13358,6 +13358,62 @@ func TestV2CoreAccountPost3Client(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+func TestV2CoreAccountPost4Service(t *testing.T) {
+	params := &stripe.V2CoreAccountRejectParams{
+		Reason: stripe.String("fraud_no_intent_to_fulfill"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/reject", params, "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreAccounts.Reject("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountPost4Client(t *testing.T) {
+	params := &stripe.V2CoreAccountRejectParams{
+		Reason: stripe.String("fraud_no_intent_to_fulfill"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/reject", params, "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreAccounts.Reject(context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountPost5Service(t *testing.T) {
+	params := &stripe.V2CoreAccountUnrejectParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/unreject", params, "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreAccounts.Unreject("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreAccountPost5Client(t *testing.T) {
+	params := &stripe.V2CoreAccountUnrejectParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/accounts/id_123/unreject", params, "{\"object\":\"v2.core.account\",\"applied_configurations\":[\"recipient\"],\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreAccounts.Unreject(context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
 func TestV2CoreAccountsPersonGetService(t *testing.T) {
 	params := &stripe.V2CoreAccountsPersonListParams{
 		AccountID: stripe.String("account_id_123"),
@@ -13574,6 +13630,9 @@ func TestV2CoreAccountLinkPostService(t *testing.T) {
 	params := &stripe.V2CoreAccountLinkParams{
 		Account: stripe.String("account"),
 		UseCase: &stripe.V2CoreAccountLinkUseCaseParams{
+			AccountDashboard: &stripe.V2CoreAccountLinkUseCaseAccountDashboardParams{
+				RefreshURL: stripe.String("refresh_url"),
+			},
 			AccountOnboarding: &stripe.V2CoreAccountLinkUseCaseAccountOnboardingParams{
 				CollectionOptions: &stripe.V2CoreAccountLinkUseCaseAccountOnboardingCollectionOptionsParams{
 					Fields:             stripe.String("eventually_due"),
@@ -13590,11 +13649,11 @@ func TestV2CoreAccountLinkPostService(t *testing.T) {
 				RefreshURL: stripe.String("refresh_url"),
 				ReturnURL:  stripe.String("return_url"),
 			},
-			Type: stripe.String("account_onboarding"),
+			Type: stripe.String("account_dashboard"),
 		},
 	}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/account_links", params, "{\"object\":\"v2.core.account_link\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"livemode\":true,\"url\":\"url\",\"use_case\":{\"type\":\"account_onboarding\"}}")
+		t, http.MethodPost, "/v2/core/account_links", params, "{\"object\":\"v2.core.account_link\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"livemode\":true,\"url\":\"url\",\"use_case\":{\"type\":\"account_dashboard\"}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -13608,6 +13667,9 @@ func TestV2CoreAccountLinkPostClient(t *testing.T) {
 	params := &stripe.V2CoreAccountLinkCreateParams{
 		Account: stripe.String("account"),
 		UseCase: &stripe.V2CoreAccountLinkCreateUseCaseParams{
+			AccountDashboard: &stripe.V2CoreAccountLinkCreateUseCaseAccountDashboardParams{
+				RefreshURL: stripe.String("refresh_url"),
+			},
 			AccountOnboarding: &stripe.V2CoreAccountLinkCreateUseCaseAccountOnboardingParams{
 				CollectionOptions: &stripe.V2CoreAccountLinkCreateUseCaseAccountOnboardingCollectionOptionsParams{
 					Fields:             stripe.String("eventually_due"),
@@ -13624,11 +13686,11 @@ func TestV2CoreAccountLinkPostClient(t *testing.T) {
 				RefreshURL: stripe.String("refresh_url"),
 				ReturnURL:  stripe.String("return_url"),
 			},
-			Type: stripe.String("account_onboarding"),
+			Type: stripe.String("account_dashboard"),
 		},
 	}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/account_links", params, "{\"object\":\"v2.core.account_link\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"livemode\":true,\"url\":\"url\",\"use_case\":{\"type\":\"account_onboarding\"}}")
+		t, http.MethodPost, "/v2/core/account_links", params, "{\"object\":\"v2.core.account_link\",\"account\":\"account\",\"created\":\"1970-01-12T21:42:34.472Z\",\"expires_at\":\"1970-01-10T15:36:51.170Z\",\"livemode\":true,\"url\":\"url\",\"use_case\":{\"type\":\"account_dashboard\"}}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -13686,6 +13748,109 @@ func TestV2CoreAccountTokenGetClient(t *testing.T) {
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
 	result, err := sc.V2CoreAccountTokens.Retrieve(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreClaimableSandboxPostService(t *testing.T) {
+	params := &stripe.V2CoreClaimableSandboxParams{
+		EnableMcpAccess: stripe.Bool(true),
+		OnboardingLinkDetails: &stripe.V2CoreClaimableSandboxOnboardingLinkDetailsParams{
+			RefreshURL: stripe.String("refresh_url"),
+			ReturnURL:  stripe.String("return_url"),
+		},
+		Prefill: &stripe.V2CoreClaimableSandboxPrefillParams{
+			Country: stripe.String("country"),
+			Email:   stripe.String("email"),
+			Name:    stripe.String("name"),
+		},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/claimable_sandboxes", params, "{\"object\":\"v2.core.claimable_sandbox\",\"channel\":\"testing\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"prefill\":{\"country\":\"country\",\"email\":\"email\",\"name\":\"name\"},\"sandbox_details\":{\"account\":\"account\"},\"status\":\"live\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreClaimableSandboxes.New(params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreClaimableSandboxPostClient(t *testing.T) {
+	params := &stripe.V2CoreClaimableSandboxCreateParams{
+		EnableMcpAccess: stripe.Bool(true),
+		OnboardingLinkDetails: &stripe.V2CoreClaimableSandboxCreateOnboardingLinkDetailsParams{
+			RefreshURL: stripe.String("refresh_url"),
+			ReturnURL:  stripe.String("return_url"),
+		},
+		Prefill: &stripe.V2CoreClaimableSandboxCreatePrefillParams{
+			Country: stripe.String("country"),
+			Email:   stripe.String("email"),
+			Name:    stripe.String("name"),
+		},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/claimable_sandboxes", params, "{\"object\":\"v2.core.claimable_sandbox\",\"channel\":\"testing\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"prefill\":{\"country\":\"country\",\"email\":\"email\",\"name\":\"name\"},\"sandbox_details\":{\"account\":\"account\"},\"status\":\"live\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreClaimableSandboxes.Create(context.TODO(), params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreClaimableSandboxGetService(t *testing.T) {
+	params := &stripe.V2CoreClaimableSandboxParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/core/claimable_sandboxes/id_123", params, "{\"object\":\"v2.core.claimable_sandbox\",\"channel\":\"testing\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"prefill\":{\"country\":\"country\",\"email\":\"email\",\"name\":\"name\"},\"sandbox_details\":{\"account\":\"account\"},\"status\":\"live\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreClaimableSandboxes.Get("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreClaimableSandboxGetClient(t *testing.T) {
+	params := &stripe.V2CoreClaimableSandboxRetrieveParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/core/claimable_sandboxes/id_123", params, "{\"object\":\"v2.core.claimable_sandbox\",\"channel\":\"testing\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"prefill\":{\"country\":\"country\",\"email\":\"email\",\"name\":\"name\"},\"sandbox_details\":{\"account\":\"account\"},\"status\":\"live\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreClaimableSandboxes.Retrieve(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreClaimableSandboxPost2Service(t *testing.T) {
+	params := &stripe.V2CoreClaimableSandboxRenewOnboardingLinkParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/claimable_sandboxes/id_123/renew_onboarding_link", params, "{\"object\":\"v2.core.claimable_sandbox\",\"channel\":\"testing\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"prefill\":{\"country\":\"country\",\"email\":\"email\",\"name\":\"name\"},\"sandbox_details\":{\"account\":\"account\"},\"status\":\"live\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2CoreClaimableSandboxes.RenewOnboardingLink(
+		"id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2CoreClaimableSandboxPost2Client(t *testing.T) {
+	params := &stripe.V2CoreClaimableSandboxRenewOnboardingLinkParams{}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/core/claimable_sandboxes/id_123/renew_onboarding_link", params, "{\"object\":\"v2.core.claimable_sandbox\",\"channel\":\"testing\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"prefill\":{\"country\":\"country\",\"email\":\"email\",\"name\":\"name\"},\"sandbox_details\":{\"account\":\"account\"},\"status\":\"live\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2CoreClaimableSandboxes.RenewOnboardingLink(
 		context.TODO(), "id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)
@@ -14671,7 +14836,7 @@ func TestV2MoneyManagementOutboundPaymentPostService(t *testing.T) {
 							TransactionPurpose: stripe.String("payroll"),
 						},
 					},
-					PreferredNetworks: []*string{stripe.String("rtp")},
+					PreferredNetworks: []*string{stripe.String("swift")},
 				},
 			},
 			Recipient: stripe.String("recipient"),
@@ -14706,7 +14871,7 @@ func TestV2MoneyManagementOutboundPaymentPostClient(t *testing.T) {
 							TransactionPurpose: stripe.String("payroll"),
 						},
 					},
-					PreferredNetworks: []*string{stripe.String("rtp")},
+					PreferredNetworks: []*string{stripe.String("swift")},
 				},
 			},
 			Recipient: stripe.String("recipient"),
@@ -14955,7 +15120,7 @@ func TestV2MoneyManagementPayoutIntentPostService(t *testing.T) {
 							TransactionPurpose: stripe.String("payroll"),
 						},
 					},
-					PreferredNetworks: []*string{stripe.String("rtp")},
+					PreferredNetworks: []*string{stripe.String("swift")},
 				},
 			},
 			Recipient: stripe.String("recipient"),
@@ -14990,7 +15155,7 @@ func TestV2MoneyManagementPayoutIntentPostClient(t *testing.T) {
 							TransactionPurpose: stripe.String("payroll"),
 						},
 					},
-					PreferredNetworks: []*string{stripe.String("rtp")},
+					PreferredNetworks: []*string{stripe.String("swift")},
 				},
 			},
 			Recipient: stripe.String("recipient"),
@@ -15628,6 +15793,248 @@ func TestV2MoneyManagementTransactionEntryGet2Client(t *testing.T) {
 		&stripe.BackendConfig{URL: &testServer.URL})
 	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
 	result, err := sc.V2MoneyManagementTransactionEntries.Retrieve(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountActivityPostService(t *testing.T) {
+	params := &stripe.V2SignalsAccountActivityParams{
+		Type: stripe.String("registration_attempt"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/signals/account_activities", params, "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2SignalsAccountActivities.New(params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountActivityPostClient(t *testing.T) {
+	params := &stripe.V2SignalsAccountActivityCreateParams{
+		Type: stripe.String("registration_attempt"),
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/signals/account_activities", params, "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2SignalsAccountActivities.Create(context.TODO(), params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountActivityDeleteService(t *testing.T) {
+	params := &stripe.V2SignalsAccountActivityParams{}
+	testServer := MockServer(
+		t, http.MethodDelete, "/v2/signals/account_activities/id_123", params, "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2SignalsAccountActivities.Del("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountActivityDeleteClient(t *testing.T) {
+	params := &stripe.V2SignalsAccountActivityDeleteParams{}
+	testServer := MockServer(
+		t, http.MethodDelete, "/v2/signals/account_activities/id_123", params, "{\"id\":\"abc_123\",\"object\":\"some.object.tag\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2SignalsAccountActivities.Delete(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountActivityGetService(t *testing.T) {
+	params := &stripe.V2SignalsAccountActivityParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/signals/account_activities/id_123", params, "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2SignalsAccountActivities.Get("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountActivityGetClient(t *testing.T) {
+	params := &stripe.V2SignalsAccountActivityRetrieveParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/signals/account_activities/id_123", params, "{\"object\":\"v2.signals.account_activity\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"occurred_at\":\"1970-01-10T01:49:44.717Z\",\"type\":\"registration_attempt\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2SignalsAccountActivities.Retrieve(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountEvaluationPostService(t *testing.T) {
+	params := &stripe.V2SignalsAccountEvaluationParams{
+		AccountDetails: &stripe.V2SignalsAccountEvaluationAccountDetailsParams{
+			Account:  stripe.String("account"),
+			Customer: stripe.String("customer"),
+			Data: &stripe.V2SignalsAccountEvaluationAccountDetailsDataParams{
+				ContactEmail: stripe.String("contact_email"),
+				Defaults: &stripe.V2SignalsAccountEvaluationAccountDetailsDataDefaultsParams{
+					Profile: &stripe.V2SignalsAccountEvaluationAccountDetailsDataDefaultsProfileParams{
+						BusinessURL:        stripe.String("business_url"),
+						DoingBusinessAs:    stripe.String("doing_business_as"),
+						ProductDescription: stripe.String("product_description"),
+					},
+				},
+				Identity: &stripe.V2SignalsAccountEvaluationAccountDetailsDataIdentityParams{
+					BusinessDetails: &stripe.V2SignalsAccountEvaluationAccountDetailsDataIdentityBusinessDetailsParams{
+						RegisteredName: stripe.String("registered_name"),
+					},
+				},
+			},
+		},
+		RequestedSignals: []*string{stripe.String("user_multi_accounting")},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/signals/account_evaluations", params, "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2SignalsAccountEvaluations.New(params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountEvaluationPostClient(t *testing.T) {
+	params := &stripe.V2SignalsAccountEvaluationCreateParams{
+		AccountDetails: &stripe.V2SignalsAccountEvaluationCreateAccountDetailsParams{
+			Account:  stripe.String("account"),
+			Customer: stripe.String("customer"),
+			Data: &stripe.V2SignalsAccountEvaluationCreateAccountDetailsDataParams{
+				ContactEmail: stripe.String("contact_email"),
+				Defaults: &stripe.V2SignalsAccountEvaluationCreateAccountDetailsDataDefaultsParams{
+					Profile: &stripe.V2SignalsAccountEvaluationCreateAccountDetailsDataDefaultsProfileParams{
+						BusinessURL:        stripe.String("business_url"),
+						DoingBusinessAs:    stripe.String("doing_business_as"),
+						ProductDescription: stripe.String("product_description"),
+					},
+				},
+				Identity: &stripe.V2SignalsAccountEvaluationCreateAccountDetailsDataIdentityParams{
+					BusinessDetails: &stripe.V2SignalsAccountEvaluationCreateAccountDetailsDataIdentityBusinessDetailsParams{
+						RegisteredName: stripe.String("registered_name"),
+					},
+				},
+			},
+		},
+		RequestedSignals: []*string{stripe.String("user_multi_accounting")},
+	}
+	testServer := MockServer(
+		t, http.MethodPost, "/v2/signals/account_evaluations", params, "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2SignalsAccountEvaluations.Create(context.TODO(), params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountEvaluationGetService(t *testing.T) {
+	params := &stripe.V2SignalsAccountEvaluationParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/signals/account_evaluations/id_123", params, "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2SignalsAccountEvaluations.Get("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountEvaluationGetClient(t *testing.T) {
+	params := &stripe.V2SignalsAccountEvaluationRetrieveParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/signals/account_evaluations/id_123", params, "{\"object\":\"v2.signals.account_evaluation\",\"account_details\":{},\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"pending_signals\":[\"fraudulent_website\"],\"requested_signals\":[\"user_multi_accounting\"]}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2SignalsAccountEvaluations.Retrieve(
+		context.TODO(), "id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountSignalGetService(t *testing.T) {
+	params := &stripe.V2SignalsAccountSignalListParams{
+		AccountDetails: &stripe.V2SignalsAccountSignalListAccountDetailsParams{
+			Account:  stripe.String("account"),
+			Customer: stripe.String("customer"),
+		},
+		Type: []*string{stripe.String("user_account_sharing")},
+	}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/signals/account_signals", params, "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result := sc.V2SignalsAccountSignals.All(params)
+	assert.NotNil(t, result)
+}
+
+func TestV2SignalsAccountSignalGetClient(t *testing.T) {
+	params := &stripe.V2SignalsAccountSignalListParams{
+		AccountDetails: &stripe.V2SignalsAccountSignalListAccountDetailsParams{
+			Account:  stripe.String("account"),
+			Customer: stripe.String("customer"),
+		},
+		Type: []*string{stripe.String("user_account_sharing")},
+	}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/signals/account_signals", params, "{\"data\":[{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result := sc.V2SignalsAccountSignals.List(context.TODO(), params)
+	assert.NotNil(t, result)
+}
+
+func TestV2SignalsAccountSignalGet2Service(t *testing.T) {
+	params := &stripe.V2SignalsAccountSignalParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/signals/account_signals/id_123", params, "{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := client.New(TestAPIKey, backends)
+	result, err := sc.V2SignalsAccountSignals.Get("id_123", params)
+	assert.NotNil(t, result)
+	assert.NoError(t, err)
+}
+
+func TestV2SignalsAccountSignalGet2Client(t *testing.T) {
+	params := &stripe.V2SignalsAccountSignalRetrieveParams{}
+	testServer := MockServer(
+		t, http.MethodGet, "/v2/signals/account_signals/id_123", params, "{\"object\":\"v2.signals.account_signal\",\"created\":\"1970-01-12T21:42:34.472Z\",\"id\":\"obj_123\",\"livemode\":true,\"type\":\"user_account_sharing\"}")
+	defer testServer.Close()
+	backends := stripe.NewBackendsWithConfig(
+		&stripe.BackendConfig{URL: &testServer.URL})
+	sc := stripe.NewClient(TestAPIKey, stripe.WithBackends(backends))
+	result, err := sc.V2SignalsAccountSignals.Retrieve(
 		context.TODO(), "id_123", params)
 	assert.NotNil(t, result)
 	assert.NoError(t, err)

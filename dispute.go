@@ -27,6 +27,17 @@ const (
 	DisputeEvidenceEnhancedEvidenceVisaCompellingEvidence3DisputedTransactionMerchandiseOrServicesServices    DisputeEvidenceEnhancedEvidenceVisaCompellingEvidence3DisputedTransactionMerchandiseOrServices = "services"
 )
 
+// If the dispute was eligible for appeal, whether the appeal was submitted manually, with Smart Disputes, or not submitted.
+type DisputeEvidenceDetailsAppealMethod string
+
+// List of values that DisputeEvidenceDetailsAppealMethod can take
+const (
+	DisputeEvidenceDetailsAppealMethodManual        DisputeEvidenceDetailsAppealMethod = "manual"
+	DisputeEvidenceDetailsAppealMethodNotApplicable DisputeEvidenceDetailsAppealMethod = "not_applicable"
+	DisputeEvidenceDetailsAppealMethodNotSubmitted  DisputeEvidenceDetailsAppealMethod = "not_submitted"
+	DisputeEvidenceDetailsAppealMethodSmartDisputes DisputeEvidenceDetailsAppealMethod = "smart_disputes"
+)
+
 // Mastercard compliance eligibility status.
 type DisputeEvidenceDetailsEnhancedEligibilityMastercardComplianceStatus string
 
@@ -811,7 +822,7 @@ type DisputeEvidence struct {
 	// Any server or activity logs showing proof that the customer accessed or downloaded the purchased digital product. This information should include IP addresses, corresponding timestamps, and any detailed recorded activity.
 	AccessActivityLog string `json:"access_activity_log"`
 	// Appeal evidence submitted during the appeal stage.
-	Appeal *DisputeEvidenceAppeal `json:"appeal,omitempty"`
+	Appeal *DisputeEvidenceAppeal `json:"appeal"`
 	// The billing address provided by the customer.
 	BillingAddress string `json:"billing_address"`
 	// (ID of a [file upload](https://stripe.com/docs/guides/file-upload)) Your subscription cancellation policy, as shown to the customer.
@@ -886,6 +897,8 @@ type DisputeEvidenceDetailsEnhancedEligibility struct {
 	VisaCompliance          *DisputeEvidenceDetailsEnhancedEligibilityVisaCompliance          `json:"visa_compliance,omitempty"`
 }
 type DisputeEvidenceDetails struct {
+	// If the dispute was eligible for appeal, whether the appeal was submitted manually, with Smart Disputes, or not submitted.
+	AppealMethod DisputeEvidenceDetailsAppealMethod `json:"appeal_method,omitempty"`
 	// Date by which evidence must be submitted in order to successfully challenge dispute. Will be 0 if the customer's bank or credit card company doesn't allow a response for this particular dispute.
 	DueBy               int64                                      `json:"due_by"`
 	EnhancedEligibility *DisputeEvidenceDetailsEnhancedEligibility `json:"enhanced_eligibility"`
@@ -915,6 +928,8 @@ type DisputePaymentMethodDetailsCard struct {
 type DisputePaymentMethodDetailsKlarna struct {
 	// Chargeback loss reason mapped by Stripe from Klarna's chargeback loss reason
 	ChargebackLossReasonCode string `json:"chargeback_loss_reason_code,omitempty"`
+	// The ID of the dispute in Klarna.
+	DisputeID string `json:"dispute_id,omitempty"`
 	// The reason for the dispute as defined by Klarna
 	ReasonCode string `json:"reason_code"`
 }
@@ -942,7 +957,7 @@ type Dispute struct {
 	APIResource
 	// Disputed amount. Usually the amount of the charge, but it can differ (usually because of currency fluctuation or because only part of the order is disputed).
 	Amount int64 `json:"amount"`
-	// List of zero, one, or two balance transactions that show funds withdrawn and reinstated to your Stripe account as a result of this dispute.
+	// List of balance transactions that show funds withdrawn and reinstated to your Stripe account as a result of this dispute.
 	BalanceTransactions []*BalanceTransaction `json:"balance_transactions"`
 	// ID of the charge that's disputed.
 	Charge *Charge `json:"charge"`
@@ -960,7 +975,7 @@ type Dispute struct {
 	IntendedSubmissionMethod DisputeIntendedSubmissionMethod `json:"intended_submission_method"`
 	// If true, it's still possible to refund the disputed payment. After the payment has been fully refunded, no further funds are withdrawn from your Stripe account as a result of this dispute.
 	IsChargeRefundable bool `json:"is_charge_refundable"`
-	// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
 	Metadata map[string]string `json:"metadata"`

@@ -20,6 +20,8 @@ type v1CheckoutSessionService struct {
 }
 
 // Creates a Checkout Session object.
+//
+// Validate requests on your server and protect your application's Session-creation endpoint with access controls and limits on repeated creation. See [Protect your Session-creation endpoint](https://docs.stripe.com/payments/accept-a-payment?payment-ui=elements&api-integration=checkout#protect-session-creation).
 func (c v1CheckoutSessionService) Create(ctx context.Context, params *CheckoutSessionCreateParams) (*CheckoutSession, error) {
 	if params == nil {
 		params = &CheckoutSessionCreateParams{}
@@ -45,7 +47,7 @@ func (c v1CheckoutSessionService) Retrieve(ctx context.Context, id string, param
 
 // Updates a Checkout Session object.
 //
-// Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/advanced/dynamic-updates)
+// Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/checkout/dynamic-updates)
 func (c v1CheckoutSessionService) Update(ctx context.Context, id string, params *CheckoutSessionUpdateParams) (*CheckoutSession, error) {
 	if params == nil {
 		params = &CheckoutSessionUpdateParams{}

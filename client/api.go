@@ -127,6 +127,10 @@ import (
 	"github.com/stripe/stripe-go/v87/taxrate"
 	terminalconfiguration "github.com/stripe/stripe-go/v87/terminal/configuration"
 	terminalconnectiontoken "github.com/stripe/stripe-go/v87/terminal/connectiontoken"
+	terminaldeployplan "github.com/stripe/stripe-go/v87/terminal/deployplan"
+	terminaldeviceasset "github.com/stripe/stripe-go/v87/terminal/deviceasset"
+	terminaldeviceassetversion "github.com/stripe/stripe-go/v87/terminal/deviceassetversion"
+	terminaldevicedeploygroup "github.com/stripe/stripe-go/v87/terminal/devicedeploygroup"
 	terminallocation "github.com/stripe/stripe-go/v87/terminal/location"
 	terminalonboardinglink "github.com/stripe/stripe-go/v87/terminal/onboardinglink"
 	terminalreader "github.com/stripe/stripe-go/v87/terminal/reader"
@@ -168,6 +172,7 @@ import (
 	v2coreaccountsperson "github.com/stripe/stripe-go/v87/v2/core/accounts/person"
 	v2coreaccountspersontoken "github.com/stripe/stripe-go/v87/v2/core/accounts/persontoken"
 	v2coreaccounttoken "github.com/stripe/stripe-go/v87/v2/core/accounttoken"
+	v2coreclaimablesandbox "github.com/stripe/stripe-go/v87/v2/core/claimablesandbox"
 	v2coreevent "github.com/stripe/stripe-go/v87/v2/core/event"
 	v2coreeventdestination "github.com/stripe/stripe-go/v87/v2/core/eventdestination"
 	v2corevaultgbbankaccount "github.com/stripe/stripe-go/v87/v2/core/vault/gbbankaccount"
@@ -186,6 +191,9 @@ import (
 	v2moneymanagementtesthelpersfinancialaddress "github.com/stripe/stripe-go/v87/v2/moneymanagement/testhelpers/financialaddress"
 	v2moneymanagementtransaction "github.com/stripe/stripe-go/v87/v2/moneymanagement/transaction"
 	v2moneymanagementtransactionentry "github.com/stripe/stripe-go/v87/v2/moneymanagement/transactionentry"
+	v2signalsaccountactivity "github.com/stripe/stripe-go/v87/v2/signals/accountactivity"
+	v2signalsaccountevaluation "github.com/stripe/stripe-go/v87/v2/signals/accountevaluation"
+	v2signalsaccountsignal "github.com/stripe/stripe-go/v87/v2/signals/accountsignal"
 	v2testhelpersmoneymanagement "github.com/stripe/stripe-go/v87/v2/testhelpers/moneymanagement"
 	"github.com/stripe/stripe-go/v87/webhookendpoint"
 )
@@ -424,6 +432,14 @@ type API struct {
 	TerminalConfigurations *terminalconfiguration.Client
 	// TerminalConnectionTokens is the client used to invoke /v1/terminal/connection_tokens APIs.
 	TerminalConnectionTokens *terminalconnectiontoken.Client
+	// TerminalDeployPlans is the client used to invoke /v1/terminal/deploy_plans APIs.
+	TerminalDeployPlans *terminaldeployplan.Client
+	// TerminalDeviceAssets is the client used to invoke /v1/terminal/device_assets APIs.
+	TerminalDeviceAssets *terminaldeviceasset.Client
+	// TerminalDeviceAssetVersions is the client used to invoke /v1/terminal/device_asset_versions APIs.
+	TerminalDeviceAssetVersions *terminaldeviceassetversion.Client
+	// TerminalDeviceDeployGroups is the client used to invoke /v1/terminal/device_deploy_groups APIs.
+	TerminalDeviceDeployGroups *terminaldevicedeploygroup.Client
 	// TerminalLocations is the client used to invoke /v1/terminal/locations APIs.
 	TerminalLocations *terminallocation.Client
 	// TerminalOnboardingLinks is the client used to invoke /v1/terminal/onboarding_links APIs.
@@ -506,6 +522,8 @@ type API struct {
 	V2CoreAccountsPersonTokens *v2coreaccountspersontoken.Client
 	// V2CoreAccountTokens is the client used to invoke /v2/core/account_tokens APIs.
 	V2CoreAccountTokens *v2coreaccounttoken.Client
+	// V2CoreClaimableSandboxes is the client used to invoke /v2/core/claimable_sandboxes APIs.
+	V2CoreClaimableSandboxes *v2coreclaimablesandbox.Client
 	// V2CoreEventDestinations is the client used to invoke /v2/core/event_destinations APIs.
 	V2CoreEventDestinations *v2coreeventdestination.Client
 	// V2CoreEvents is the client used to invoke /v2/core/events APIs.
@@ -542,6 +560,12 @@ type API struct {
 	V2MoneyManagementTransactionEntries *v2moneymanagementtransactionentry.Client
 	// V2MoneyManagementTransactions is the client used to invoke /v2/money_management/transactions APIs.
 	V2MoneyManagementTransactions *v2moneymanagementtransaction.Client
+	// V2SignalsAccountActivities is the client used to invoke /v2/signals/account_activities APIs.
+	V2SignalsAccountActivities *v2signalsaccountactivity.Client
+	// V2SignalsAccountEvaluations is the client used to invoke /v2/signals/account_evaluations APIs.
+	V2SignalsAccountEvaluations *v2signalsaccountevaluation.Client
+	// V2SignalsAccountSignals is the client used to invoke /v2/signals/account_signals APIs.
+	V2SignalsAccountSignals *v2signalsaccountsignal.Client
 	// V2TestHelpersMoneyManagements is the client used to invoke moneymanagement related APIs.
 	V2TestHelpersMoneyManagements *v2testhelpersmoneymanagement.Client
 	// WebhookEndpoints is the client used to invoke /v1/webhook_endpoints APIs.
@@ -676,6 +700,10 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.TaxTransactions = &taxtransaction.Client{B: backends.API, Key: key}
 	a.TerminalConfigurations = &terminalconfiguration.Client{B: backends.API, Key: key}
 	a.TerminalConnectionTokens = &terminalconnectiontoken.Client{B: backends.API, Key: key}
+	a.TerminalDeployPlans = &terminaldeployplan.Client{B: backends.API, Key: key}
+	a.TerminalDeviceAssets = &terminaldeviceasset.Client{B: backends.API, Key: key}
+	a.TerminalDeviceAssetVersions = &terminaldeviceassetversion.Client{B: backends.API, Key: key}
+	a.TerminalDeviceDeployGroups = &terminaldevicedeploygroup.Client{B: backends.API, Key: key}
 	a.TerminalLocations = &terminallocation.Client{B: backends.API, Key: key}
 	a.TerminalOnboardingLinks = &terminalonboardinglink.Client{B: backends.API, Key: key}
 	a.TerminalReaders = &terminalreader.Client{B: backends.API, Key: key}
@@ -717,6 +745,7 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.V2CoreAccountsPersons = &v2coreaccountsperson.Client{B: backends.API, Key: key}
 	a.V2CoreAccountsPersonTokens = &v2coreaccountspersontoken.Client{B: backends.API, Key: key}
 	a.V2CoreAccountTokens = &v2coreaccounttoken.Client{B: backends.API, Key: key}
+	a.V2CoreClaimableSandboxes = &v2coreclaimablesandbox.Client{B: backends.API, Key: key}
 	a.V2CoreEventDestinations = &v2coreeventdestination.Client{B: backends.API, Key: key}
 	a.V2CoreEvents = &v2coreevent.Client{B: backends.API, Key: key}
 	a.V2CoreVaultGBBankAccounts = &v2corevaultgbbankaccount.Client{B: backends.API, Key: key}
@@ -735,6 +764,9 @@ func (a *API) Init(key string, backends *stripe.Backends) {
 	a.V2MoneyManagementTestHelpersFinancialAddresses = &v2moneymanagementtesthelpersfinancialaddress.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementTransactionEntries = &v2moneymanagementtransactionentry.Client{B: backends.API, Key: key}
 	a.V2MoneyManagementTransactions = &v2moneymanagementtransaction.Client{B: backends.API, Key: key}
+	a.V2SignalsAccountActivities = &v2signalsaccountactivity.Client{B: backends.API, Key: key}
+	a.V2SignalsAccountEvaluations = &v2signalsaccountevaluation.Client{B: backends.API, Key: key}
+	a.V2SignalsAccountSignals = &v2signalsaccountsignal.Client{B: backends.API, Key: key}
 	a.V2TestHelpersMoneyManagements = &v2testhelpersmoneymanagement.Client{B: backends.API, Key: key}
 	a.WebhookEndpoints = &webhookendpoint.Client{B: backends.API, Key: key}
 }
