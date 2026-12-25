@@ -1326,7 +1326,7 @@ type SetupIntentPaymentMethodOptionsCardNetworkTokenParams struct {
 	// The cryptogram, also known as the "token authentication verification value" (TAVV).
 	// This value is base64-encoded and is retrieved from your Token Service
 	// Provider.
-	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	Cryptogram *string `form:"cryptogram" json:"cryptogram,omitempty"`
 	// The dynamic CVC (dCVC) for an externally provisioned American Express or
 	// Discover network token. This is a 3 to 6 digit one-time value retrieved from
 	// your Token Service Provider, and is the credential those networks use in
@@ -3334,7 +3334,7 @@ type SetupIntentCreatePaymentMethodOptionsCardNetworkTokenParams struct {
 	// The cryptogram, also known as the "token authentication verification value" (TAVV).
 	// This value is base64-encoded and is retrieved from your Token Service
 	// Provider.
-	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	Cryptogram *string `form:"cryptogram" json:"cryptogram,omitempty"`
 	// The dynamic CVC (dCVC) for an externally provisioned American Express or
 	// Discover network token. This is a 3 to 6 digit one-time value retrieved from
 	// your Token Service Provider, and is the credential those networks use in
@@ -4612,7 +4612,7 @@ type SetupIntentUpdatePaymentMethodOptionsCardNetworkTokenParams struct {
 	// The cryptogram, also known as the "token authentication verification value" (TAVV).
 	// This value is base64-encoded and is retrieved from your Token Service
 	// Provider.
-	Cryptogram *string `form:"cryptogram" json:"cryptogram"`
+	Cryptogram *string `form:"cryptogram" json:"cryptogram,omitempty"`
 	// The dynamic CVC (dCVC) for an externally provisioned American Express or
 	// Discover network token. This is a 3 to 6 digit one-time value retrieved from
 	// your Token Service Provider, and is the credential those networks use in

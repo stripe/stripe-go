@@ -13,7 +13,8 @@ type GiftCardBrand string
 
 // List of values that GiftCardBrand can take
 const (
-	GiftCardBrandSvs GiftCardBrand = "svs"
+	GiftCardBrandFiservValuelink GiftCardBrand = "fiserv_valuelink"
+	GiftCardBrandSvs             GiftCardBrand = "svs"
 )
 
 // Retrieves a third-party gift card object.

@@ -79,7 +79,7 @@ const (
 	PayoutStatusPending   PayoutStatus = "pending"
 )
 
-// Can be `bank_account` or `card`.
+// Can be `bank_account`, `card`, or `payout_method`.
 type PayoutType string
 
 // List of values that PayoutType can take
@@ -403,7 +403,7 @@ type Payout struct {
 	Status PayoutStatus `json:"status"`
 	// A value that generates from the beneficiary's bank that allows users to track payouts with their bank. Banks might call this a "reference number" or something similar.
 	TraceID *PayoutTraceID `json:"trace_id"`
-	// Can be `bank_account` or `card`.
+	// Can be `bank_account`, `card`, or `payout_method`.
 	Type PayoutType `json:"type"`
 }
 type PayoutDestination struct {

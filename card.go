@@ -125,9 +125,10 @@ const cardSource = "source"
 
 // Delete a specified source for a given customer.
 type CardParams struct {
-	Params   `form:"*"`
-	Token    *string `form:"-"` // Included in URL
-	Account  *string `form:"-"` // Included in URL
+	Params  `form:"*"`
+	Token   *string `form:"-"` // Included in URL
+	Account *string `form:"-"` // Included in URL
+	// The ID of the customer whose source to update.
 	Customer *string `form:"-"` // Included in URL
 	// The name of the person or business that owns the bank account.
 	AccountHolderName *string `form:"account_holder_name" json:"account_holder_name,omitempty"`
@@ -324,8 +325,9 @@ func (p *CardListParams) AddExpand(f string) {
 
 // Delete a specified source for a given customer.
 type CardDeleteParams struct {
-	Params   `form:"*"`
-	Account  *string `form:"-"` // Included in URL
+	Params  `form:"*"`
+	Account *string `form:"-"` // Included in URL
+	// The ID of the customer whose source to delete.
 	Customer *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
@@ -349,8 +351,9 @@ type CardUpdateOwnerParams struct {
 
 // Update a specified source for a given customer.
 type CardUpdateParams struct {
-	Params   `form:"*"`
-	Account  *string `form:"-"` // Included in URL
+	Params  `form:"*"`
+	Account *string `form:"-"` // Included in URL
+	// The ID of the customer whose source to update.
 	Customer *string `form:"-"` // Included in URL
 	// City/District/Suburb/Town/Village.
 	AddressCity *string `form:"address_city" json:"address_city,omitempty"`

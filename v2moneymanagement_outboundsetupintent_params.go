@@ -133,7 +133,7 @@ type V2MoneyManagementOutboundSetupIntentCreateFromFinancialConnectionsParams st
 	UsageIntent *string `form:"usage_intent" json:"usage_intent,omitempty"`
 }
 
-// Create an OutboundSetupIntent object from a bank account token.
+// Create an Outbound Setup Intent object from a token.
 type V2MoneyManagementOutboundSetupIntentCreateFromTokenParams struct {
 	Params `form:"*"`
 	// Used to reference the token the user wants to create an OSI off of.

@@ -83,7 +83,7 @@ func SourceParamsFor(obj interface{}) (*PaymentSourceSourceParams, error) {
 // To change the default, you should [update the customer](https://docs.stripe.com/api/customers/update) to have a new default_source.
 type PaymentSourceParams struct {
 	Params `form:"*"`
-	// Unique identifier for the object.
+	// The ID of the customer whose source to delete.
 	Customer *string `form:"-"` // Included in URL
 	// The name of the person or business that owns the bank account.
 	AccountHolderName *string `form:"account_holder_name" json:"account_holder_name,omitempty"`
@@ -229,7 +229,8 @@ type PaymentSourceUpdateOwnerParams struct {
 
 // Update a specified source for a given customer.
 type PaymentSourceUpdateParams struct {
-	Params   `form:"*"`
+	Params `form:"*"`
+	// The ID of the customer whose source to update.
 	Customer *string `form:"-"` // Included in URL
 	// The name of the person or business that owns the bank account.
 	AccountHolderName *string `form:"account_holder_name" json:"account_holder_name,omitempty"`
@@ -289,7 +290,8 @@ func (p *PaymentSourceUpdateParams) AddMetadata(key string, value string) {
 
 // Delete a specified source for a given customer.
 type PaymentSourceDeleteParams struct {
-	Params   `form:"*"`
+	Params `form:"*"`
+	// The ID of the customer whose source to delete.
 	Customer *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`

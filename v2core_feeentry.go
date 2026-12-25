@@ -8,6 +8,17 @@ package stripe
 
 import "time"
 
+// The category of network cost. Currently populated only for IC+ network costs.
+type V2CoreFeeEntryChargedByNetworkCostType string
+
+// List of values that V2CoreFeeEntryChargedByNetworkCostType can take
+const (
+	V2CoreFeeEntryChargedByNetworkCostTypeCardScheme                 V2CoreFeeEntryChargedByNetworkCostType = "card_scheme"
+	V2CoreFeeEntryChargedByNetworkCostTypeDiscount                   V2CoreFeeEntryChargedByNetworkCostType = "discount"
+	V2CoreFeeEntryChargedByNetworkCostTypeInterchange                V2CoreFeeEntryChargedByNetworkCostType = "interchange"
+	V2CoreFeeEntryChargedByNetworkCostTypeNonTransactionalCardScheme V2CoreFeeEntryChargedByNetworkCostType = "non_transactional_card_scheme"
+)
+
 // The type of entity that charged this fee.
 type V2CoreFeeEntryChargedByType string
 
@@ -71,7 +82,16 @@ type V2CoreFeeEntryChargedByApplication struct {
 
 // Details for a fee charged by the payment network.
 type V2CoreFeeEntryChargedByNetwork struct {
-	// Human-readable product name, e.g. "Card payments - Stripe fee".
+	// The card brand for this network cost, e.g. `visa`, `mastercard`, `amex`,
+	// `cartes_bancaires` or `unknown`. The list of values is non-exhaustive. Null for network
+	// fees that aren't tied to a card brand.
+	CardBrand string `json:"card_brand,omitempty"`
+	// The human-readable network plan name, matching the Cost+ IC+ report. This is a display
+	// string, not a stable identifier.
+	CostPlanName string `json:"cost_plan_name,omitempty"`
+	// The category of network cost. Currently populated only for IC+ network costs.
+	CostType V2CoreFeeEntryChargedByNetworkCostType `json:"cost_type,omitempty"`
+	// Human-readable product name, e.g. "Card payments - Network fee".
 	FeatureName string `json:"feature_name,omitempty"`
 }
 

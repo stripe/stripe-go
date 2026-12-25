@@ -242,7 +242,7 @@ type V2PaymentsOffSessionPaymentPresentmentDetails struct {
 type V2PaymentsOffSessionPaymentRetries struct {
 	// Number of authorization attempts so far.
 	Attempts int64 `json:"attempts"`
-	// Whether retries are enabled for this OffSessionPayment.
+	// Whether Stripe retries this payment if an attempt fails, following the retry settings in your Dashboard. If `false`, the payment fails after a single unsuccessful attempt.
 	Enabled bool `json:"enabled"`
 	// The pre-configured retry policy to use for the payment.
 	RetryPolicy string `json:"retry_policy,omitempty"`

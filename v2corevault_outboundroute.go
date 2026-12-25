@@ -15,6 +15,7 @@ type V2CoreVaultOutboundRouteContentType string
 const (
 	V2CoreVaultOutboundRouteContentTypeFORMURLENCODED V2CoreVaultOutboundRouteContentType = "FORM_URLENCODED"
 	V2CoreVaultOutboundRouteContentTypeJSON           V2CoreVaultOutboundRouteContentType = "JSON"
+	V2CoreVaultOutboundRouteContentTypeXML            V2CoreVaultOutboundRouteContentType = "XML"
 )
 
 // The HTTP method.

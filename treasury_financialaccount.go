@@ -147,7 +147,7 @@ type TreasuryFinancialAccountFeaturesDepositInsuranceParams struct {
 
 // Adds an ABA FinancialAddress to the FinancialAccount.
 type TreasuryFinancialAccountFeaturesFinancialAddressesABAParams struct {
-	// Requested bank partner
+	// Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
 	Bank *string `form:"bank" json:"bank,omitempty"`
 	// Whether the FinancialAccount should have the Feature.
 	Requested *bool `form:"requested" json:"requested"`
@@ -328,7 +328,7 @@ type TreasuryFinancialAccountUpdateFeaturesDepositInsuranceParams struct {
 
 // Adds an ABA FinancialAddress to the FinancialAccount.
 type TreasuryFinancialAccountUpdateFeaturesFinancialAddressesABAParams struct {
-	// Requested bank partner
+	// Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
 	Bank *string `form:"bank" json:"bank,omitempty"`
 	// Whether the FinancialAccount should have the Feature.
 	Requested *bool `form:"requested" json:"requested"`
@@ -462,7 +462,7 @@ type TreasuryFinancialAccountCreateFeaturesDepositInsuranceParams struct {
 
 // Adds an ABA FinancialAddress to the FinancialAccount.
 type TreasuryFinancialAccountCreateFeaturesFinancialAddressesABAParams struct {
-	// Requested bank partner
+	// Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
 	Bank *string `form:"bank" json:"bank,omitempty"`
 	// Whether the FinancialAccount should have the Feature.
 	Requested *bool `form:"requested" json:"requested"`
