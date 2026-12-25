@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1RadarEarlyFraudWarningService is used to invoke /v1/radar/early_fraud_warnings APIs.
 type v1RadarEarlyFraudWarningService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1RadarEarlyFraudWarningService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1RadarEarlyFraudWarningService{...}")
 }
 
 // Retrieves the details of an early fraud warning that has previously been created.

@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1ReviewService is used to invoke /v1/reviews APIs.
 type v1ReviewService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1ReviewService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1ReviewService{...}")
 }
 
 // Retrieves a Review object.

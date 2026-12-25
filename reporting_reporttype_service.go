@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1ReportingReportTypeService is used to invoke /v1/reporting/report_types APIs.
 type v1ReportingReportTypeService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1ReportingReportTypeService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1ReportingReportTypeService{...}")
 }
 
 // Retrieves the details of a Report Type. (Certain report types require a [live-mode API key](https://stripe.com/docs/keys#test-live-modes).)

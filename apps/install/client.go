@@ -8,6 +8,7 @@
 package install
 
 import (
+	"fmt"
 	"net/http"
 
 	stripe "github.com/stripe/stripe-go/v87"
@@ -20,7 +21,12 @@ import (
 // [migration guide]: https://github.com/stripe/stripe-go/wiki/Migration-guide-for-Stripe-Client
 type Client struct {
 	B   stripe.Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c Client) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "install.Client{...}")
 }
 
 // Creates an app install. An account installs its own private app with its own key; public and testing installs are made from the Dashboard. An app developer acting on a connected account through Stripe-Account installs or reinstalls its app there, and an embedding platform can do the same once the app's developer approves its request to embed the app and the platform has accepted the Embedding Platform Terms and Conditions in the Dashboard. For a private app, creating an install installs the newest completed upload; when that version is already installed with nothing pending, the existing install is returned.

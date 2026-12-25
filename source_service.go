@@ -15,7 +15,12 @@ import (
 // v1SourceService is used to invoke /v1/sources APIs.
 type v1SourceService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1SourceService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1SourceService{...}")
 }
 
 // Creates a new source object.

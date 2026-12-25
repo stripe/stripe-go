@@ -8,6 +8,7 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"github.com/stripe/stripe-go/v87/form"
@@ -16,7 +17,12 @@ import (
 // v1IssuingPersonalizationDesignService is used to invoke /v1/issuing/personalization_designs APIs.
 type v1IssuingPersonalizationDesignService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1IssuingPersonalizationDesignService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1IssuingPersonalizationDesignService{...}")
 }
 
 // Creates a personalization design object.

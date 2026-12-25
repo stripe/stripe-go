@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2CoreAccountsPersonTokenService is used to invoke persontoken related APIs.
 type v2CoreAccountsPersonTokenService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2CoreAccountsPersonTokenService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2CoreAccountsPersonTokenService{...}")
 }
 
 // Creates a single-use token that represents the details for a person. Use this when you create or update persons associated with an Account v2. Learn more about [account tokens](https://docs.stripe.com/connect/account-tokens).

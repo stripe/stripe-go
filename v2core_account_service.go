@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v2CoreAccountService is used to invoke account related APIs.
 type v2CoreAccountService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v2CoreAccountService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v2CoreAccountService{...}")
 }
 
 // Create an Account that represents a company, individual, or other entity that your business interacts with. Accounts contain identifying information about the entity, and configurations that store the features an account has access to. An account can be configured as any or all of the following configurations: Customer, Merchant and/or Recipient.

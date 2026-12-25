@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v1TestHelpersTerminalReaderService is used to invoke /v1/terminal/readers APIs.
 type v1TestHelpersTerminalReaderService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1TestHelpersTerminalReaderService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersTerminalReaderService{...}")
 }
 
 // Presents a payment method on a simulated reader. Can be used to simulate accepting a payment, saving a card or refunding a transaction.

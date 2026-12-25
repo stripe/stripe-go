@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v1TestHelpersIssuingCardService is used to invoke /v1/issuing/cards APIs.
 type v1TestHelpersIssuingCardService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1TestHelpersIssuingCardService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1TestHelpersIssuingCardService{...}")
 }
 
 // Updates the shipping status of the specified Issuing Card object to delivered.

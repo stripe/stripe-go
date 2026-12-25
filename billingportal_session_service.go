@@ -8,13 +8,19 @@ package stripe
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 )
 
 // v1BillingPortalSessionService is used to invoke /v1/billing_portal/sessions APIs.
 type v1BillingPortalSessionService struct {
 	B   Backend
-	Key string
+	Key string `json:"-"`
+}
+
+// Format implements [fmt.Formatter] to keep the API key out of formatted output.
+func (c v1BillingPortalSessionService) Format(f fmt.State, verb rune) {
+	_, _ = fmt.Fprint(f, "stripe.v1BillingPortalSessionService{...}")
 }
 
 // Creates a session of the customer portal.
