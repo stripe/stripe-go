@@ -356,7 +356,7 @@ type PaymentLinkCustomFieldTextParams struct {
 type PaymentLinkCustomFieldParams struct {
 	// Configuration for `type=dropdown` fields.
 	Dropdown *PaymentLinkCustomFieldDropdownParams `form:"dropdown" json:"dropdown,omitempty"`
-	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
 	Key *string `form:"key" json:"key"`
 	// The label for the field, displayed to the customer.
 	Label *PaymentLinkCustomFieldLabelParams `form:"label" json:"label"`
@@ -1174,7 +1174,7 @@ type PaymentLinkCreateCustomFieldTextParams struct {
 type PaymentLinkCreateCustomFieldParams struct {
 	// Configuration for `type=dropdown` fields.
 	Dropdown *PaymentLinkCreateCustomFieldDropdownParams `form:"dropdown" json:"dropdown,omitempty"`
-	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
 	Key *string `form:"key" json:"key"`
 	// The label for the field, displayed to the customer.
 	Label *PaymentLinkCreateCustomFieldLabelParams `form:"label" json:"label"`
@@ -1888,7 +1888,7 @@ type PaymentLinkUpdateCustomFieldTextParams struct {
 type PaymentLinkUpdateCustomFieldParams struct {
 	// Configuration for `type=dropdown` fields.
 	Dropdown *PaymentLinkUpdateCustomFieldDropdownParams `form:"dropdown" json:"dropdown,omitempty"`
-	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
 	Key *string `form:"key" json:"key"`
 	// The label for the field, displayed to the customer.
 	Label *PaymentLinkUpdateCustomFieldLabelParams `form:"label" json:"label"`
@@ -2580,7 +2580,7 @@ type PaymentLinkCustomFieldText struct {
 // Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.
 type PaymentLinkCustomField struct {
 	Dropdown *PaymentLinkCustomFieldDropdown `json:"dropdown,omitempty"`
-	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
 	Key     string                         `json:"key"`
 	Label   *PaymentLinkCustomFieldLabel   `json:"label"`
 	Numeric *PaymentLinkCustomFieldNumeric `json:"numeric,omitempty"`
