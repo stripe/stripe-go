@@ -3720,6 +3720,8 @@ type ChargePaymentMethodDetailsACSSDebit struct {
 	Last4 string `json:"last4"`
 	// ID of the mandate used to make this payment.
 	Mandate string `json:"mandate,omitempty"`
+	// The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+	PaymentReference string `json:"payment_reference"`
 	// Transit number of the bank account.
 	TransitNumber string `json:"transit_number"`
 }
@@ -3791,6 +3793,8 @@ type ChargePaymentMethodDetailsAUBECSDebit struct {
 	Last4 string `json:"last4"`
 	// ID of the mandate used to make this payment.
 	Mandate string `json:"mandate,omitempty"`
+	// The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+	PaymentReference string `json:"payment_reference"`
 }
 type ChargePaymentMethodDetailsBACSDebit struct {
 	// Estimated date to debit the customer's bank account. A date string in YYYY-MM-DD format.
@@ -3801,6 +3805,8 @@ type ChargePaymentMethodDetailsBACSDebit struct {
 	Last4 string `json:"last4"`
 	// ID of the mandate used to make this payment.
 	Mandate string `json:"mandate"`
+	// The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+	PaymentReference string `json:"payment_reference"`
 	// Sort code of the bank account. (e.g., `10-20-30`)
 	SortCode string `json:"sort_code"`
 }
@@ -4592,6 +4598,8 @@ type ChargePaymentMethodDetailsNzBankAccount struct {
 	ExpectedDebitDate string `json:"expected_debit_date,omitempty"`
 	// Last four digits of the bank account number.
 	Last4 string `json:"last4"`
+	// The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+	PaymentReference string `json:"payment_reference"`
 	// The suffix of the bank account number.
 	Suffix string `json:"suffix"`
 }
@@ -4756,6 +4764,8 @@ type ChargePaymentMethodDetailsSEPADebit struct {
 	Last4 string `json:"last4"`
 	// Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
 	Mandate string `json:"mandate"`
+	// The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+	PaymentReference string `json:"payment_reference"`
 }
 type ChargePaymentMethodDetailsSequra struct {
 	// The SeQura transaction ID associated with this payment.
@@ -4826,6 +4836,8 @@ type ChargePaymentMethodDetailsUSBankAccount struct {
 	Mandate *Mandate `json:"mandate,omitempty"`
 	// Reference number to locate ACH payments with customer's bank.
 	PaymentReference string `json:"payment_reference"`
+	// Reference number of the ACH return entry sent by the customer's bank when this payment was returned.
+	ReturnReference string `json:"return_reference"`
 	// Routing number of the bank account.
 	RoutingNumber string `json:"routing_number"`
 }

@@ -43,8 +43,10 @@ type ThreeDSecureAuthenticationFlowPreferenceChallengeType string
 
 // List of values that ThreeDSecureAuthenticationFlowPreferenceChallengeType can take
 const (
-	ThreeDSecureAuthenticationFlowPreferenceChallengeTypeMandated  ThreeDSecureAuthenticationFlowPreferenceChallengeType = "mandated"
-	ThreeDSecureAuthenticationFlowPreferenceChallengeTypePreferred ThreeDSecureAuthenticationFlowPreferenceChallengeType = "preferred"
+	ThreeDSecureAuthenticationFlowPreferenceChallengeTypeIssuerRequested          ThreeDSecureAuthenticationFlowPreferenceChallengeType = "issuer_requested"
+	ThreeDSecureAuthenticationFlowPreferenceChallengeTypeMandated                 ThreeDSecureAuthenticationFlowPreferenceChallengeType = "mandated"
+	ThreeDSecureAuthenticationFlowPreferenceChallengeTypePreferred                ThreeDSecureAuthenticationFlowPreferenceChallengeType = "preferred"
+	ThreeDSecureAuthenticationFlowPreferenceChallengeTypeTrustListPromptRequested ThreeDSecureAuthenticationFlowPreferenceChallengeType = "trust_list_prompt_requested"
 )
 
 // Type of data share flow you requested for this 3DS Authentication.
@@ -61,8 +63,12 @@ type ThreeDSecureAuthenticationFlowPreferenceFrictionlessType string
 
 // List of values that ThreeDSecureAuthenticationFlowPreferenceFrictionlessType can take
 const (
-	ThreeDSecureAuthenticationFlowPreferenceFrictionlessTypeLowRisk ThreeDSecureAuthenticationFlowPreferenceFrictionlessType = "low_risk"
-	ThreeDSecureAuthenticationFlowPreferenceFrictionlessTypeNone    ThreeDSecureAuthenticationFlowPreferenceFrictionlessType = "none"
+	ThreeDSecureAuthenticationFlowPreferenceFrictionlessTypeLowRisk                ThreeDSecureAuthenticationFlowPreferenceFrictionlessType = "low_risk"
+	ThreeDSecureAuthenticationFlowPreferenceFrictionlessTypeLowValue               ThreeDSecureAuthenticationFlowPreferenceFrictionlessType = "low_value"
+	ThreeDSecureAuthenticationFlowPreferenceFrictionlessTypeNone                   ThreeDSecureAuthenticationFlowPreferenceFrictionlessType = "none"
+	ThreeDSecureAuthenticationFlowPreferenceFrictionlessTypeScaAlreadyPerformed    ThreeDSecureAuthenticationFlowPreferenceFrictionlessType = "sca_already_performed"
+	ThreeDSecureAuthenticationFlowPreferenceFrictionlessTypeSecureCorporatePayment ThreeDSecureAuthenticationFlowPreferenceFrictionlessType = "secure_corporate_payment"
+	ThreeDSecureAuthenticationFlowPreferenceFrictionlessTypeTrustList              ThreeDSecureAuthenticationFlowPreferenceFrictionlessType = "trust_list"
 )
 
 // Type of flow you requested for this 3DS Authentication.
@@ -181,6 +187,12 @@ const (
 	ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator04 ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator = "04"
 	ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator05 ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator = "05"
 	ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator06 ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator = "06"
+	ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator07 ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator = "07"
+	ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator08 ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator = "08"
+	ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator09 ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator = "09"
+	ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator10 ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator = "10"
+	ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator11 ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator = "11"
+	ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator13 ThreeDSecureAuthenticationOutcomeDetailsRequestorChallengeIndicator = "13"
 )
 
 // TransStatus field on the RReq

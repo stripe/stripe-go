@@ -63,7 +63,11 @@ type SharedPaymentIssuedTokenParams struct {
 	SetupFutureUsage *string `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the SharedPaymentIssuedToken. The values here are visible by default with the party that you share this SharedPaymentIssuedToken with.
 	SharedMetadata map[string]string `form:"shared_metadata" json:"shared_metadata,omitempty"`
+	// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+	// Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+	// {% else /%}
 	// Limits on how this SharedPaymentToken can be used.
+	// {% /if %}
 	UsageLimits *SharedPaymentIssuedTokenUsageLimitsParams `form:"usage_limits" json:"usage_limits,omitempty"`
 	// Set to true when using Stripe.js, iOS, or Android client-side SDKs to handle next actions.
 	UseStripeSDK *bool `form:"use_stripe_sdk" json:"use_stripe_sdk,omitempty"`
@@ -86,7 +90,11 @@ type SharedPaymentIssuedTokenSellerDetailsParams struct {
 	NetworkBusinessProfile *string `form:"network_business_profile" json:"network_business_profile,omitempty"`
 }
 
+// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+// Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+// {% else /%}
 // Limits on how this SharedPaymentToken can be used.
+// {% /if %}
 type SharedPaymentIssuedTokenUsageLimitsParams struct {
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency *string `form:"currency" json:"currency"`
@@ -132,7 +140,11 @@ type SharedPaymentIssuedTokenCreateSellerDetailsParams struct {
 	NetworkBusinessProfile *string `form:"network_business_profile" json:"network_business_profile,omitempty"`
 }
 
+// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+// Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+// {% else /%}
 // Limits on how this SharedPaymentToken can be used.
+// {% /if %}
 type SharedPaymentIssuedTokenCreateUsageLimitsParams struct {
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency *string `form:"currency" json:"currency"`
@@ -161,7 +173,11 @@ type SharedPaymentIssuedTokenCreateParams struct {
 	SetupFutureUsage *string `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the SharedPaymentIssuedToken. The values here are visible by default with the party that you share this SharedPaymentIssuedToken with.
 	SharedMetadata map[string]string `form:"shared_metadata" json:"shared_metadata,omitempty"`
+	// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+	// Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+	// {% else /%}
 	// Limits on how this SharedPaymentToken can be used.
+	// {% /if %}
 	UsageLimits *SharedPaymentIssuedTokenCreateUsageLimitsParams `form:"usage_limits" json:"usage_limits"`
 	// Set to true when using Stripe.js, iOS, or Android client-side SDKs to handle next actions.
 	UseStripeSDK *bool `form:"use_stripe_sdk" json:"use_stripe_sdk,omitempty"`

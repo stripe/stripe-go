@@ -1788,7 +1788,7 @@ type CheckoutSessionAfterExpirationRecoveryParams struct {
 	Enabled *bool `form:"enabled" json:"enabled"`
 }
 
-// Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements`.
+// Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements` or `form`.
 type CheckoutSessionAfterExpirationParams struct {
 	// Configure a Checkout Session that can be used to recover an expired session.
 	Recovery *CheckoutSessionAfterExpirationRecoveryParams `form:"recovery" json:"recovery,omitempty"`
@@ -1940,7 +1940,7 @@ type CheckoutSessionCustomFieldTextParams struct {
 type CheckoutSessionCustomFieldParams struct {
 	// Configuration for `type=dropdown` fields.
 	Dropdown *CheckoutSessionCustomFieldDropdownParams `form:"dropdown" json:"dropdown,omitempty"`
-	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
 	Key *string `form:"key" json:"key"`
 	// The label for the field, displayed to the customer.
 	Label *CheckoutSessionCustomFieldLabelParams `form:"label" json:"label"`
@@ -2146,6 +2146,9 @@ func (p *CheckoutSessionInvoiceCreationInvoiceDataParams) AddMetadata(key string
 }
 
 // Generate a post-purchase Invoice for one-time payments.
+//
+// You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+// For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
 type CheckoutSessionInvoiceCreationParams struct {
 	// Set to `true` to enable invoice creation.
 	Enabled *bool `form:"enabled" json:"enabled,omitempty"`
@@ -3830,7 +3833,7 @@ type CheckoutSessionParams struct {
 	Params `form:"*"`
 	// Settings for price localization with [Adaptive Pricing](https://docs.stripe.com/payments/checkout/adaptive-pricing).
 	AdaptivePricing *CheckoutSessionAdaptivePricingParams `form:"adaptive_pricing" json:"adaptive_pricing,omitempty"`
-	// Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements`.
+	// Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements` or `form`.
 	AfterExpiration *CheckoutSessionAfterExpirationParams `form:"after_expiration" json:"after_expiration,omitempty"`
 	// A list of the types of payment methods (e.g., `card`) this Checkout Session can accept.
 	//
@@ -3905,6 +3908,9 @@ type CheckoutSessionParams struct {
 	// The integration identifier for this Checkout Session. Multiple Checkout Sessions can have the same integration identifier.
 	IntegrationIdentifier *string `form:"integration_identifier" json:"integration_identifier,omitempty"`
 	// Generate a post-purchase Invoice for one-time payments.
+	//
+	// You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+	// For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
 	InvoiceCreation *CheckoutSessionInvoiceCreationParams `form:"invoice_creation" json:"invoice_creation,omitempty"`
 	// A list of items the customer is purchasing. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices). The parameter is required for `payment` and `subscription` mode.
 	//
@@ -4044,7 +4050,7 @@ type CheckoutSessionCollectedInformationParams struct {
 	ShippingDetails *CheckoutSessionCollectedInformationShippingDetailsParams `form:"shipping_details" json:"shipping_details,omitempty"`
 }
 
-// When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+// When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
 type CheckoutSessionListLineItemsParams struct {
 	ListParams `form:"*"`
 	// Unique identifier for the object.
@@ -4088,7 +4094,7 @@ type CheckoutSessionCreateAfterExpirationRecoveryParams struct {
 	Enabled *bool `form:"enabled" json:"enabled"`
 }
 
-// Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements`.
+// Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements` or `form`.
 type CheckoutSessionCreateAfterExpirationParams struct {
 	// Configure a Checkout Session that can be used to recover an expired session.
 	Recovery *CheckoutSessionCreateAfterExpirationRecoveryParams `form:"recovery" json:"recovery,omitempty"`
@@ -4240,7 +4246,7 @@ type CheckoutSessionCreateCustomFieldTextParams struct {
 type CheckoutSessionCreateCustomFieldParams struct {
 	// Configuration for `type=dropdown` fields.
 	Dropdown *CheckoutSessionCreateCustomFieldDropdownParams `form:"dropdown" json:"dropdown,omitempty"`
-	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
 	Key *string `form:"key" json:"key"`
 	// The label for the field, displayed to the customer.
 	Label *CheckoutSessionCreateCustomFieldLabelParams `form:"label" json:"label"`
@@ -4446,6 +4452,9 @@ func (p *CheckoutSessionCreateInvoiceCreationInvoiceDataParams) AddMetadata(key 
 }
 
 // Generate a post-purchase Invoice for one-time payments.
+//
+// You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+// For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
 type CheckoutSessionCreateInvoiceCreationParams struct {
 	// Set to `true` to enable invoice creation.
 	Enabled *bool `form:"enabled" json:"enabled"`
@@ -6078,7 +6087,7 @@ type CheckoutSessionCreateParams struct {
 	Params `form:"*"`
 	// Settings for price localization with [Adaptive Pricing](https://docs.stripe.com/payments/checkout/adaptive-pricing).
 	AdaptivePricing *CheckoutSessionCreateAdaptivePricingParams `form:"adaptive_pricing" json:"adaptive_pricing,omitempty"`
-	// Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements`.
+	// Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements` or `form`.
 	AfterExpiration *CheckoutSessionCreateAfterExpirationParams `form:"after_expiration" json:"after_expiration,omitempty"`
 	// A list of the types of payment methods (e.g., `card`) this Checkout Session can accept.
 	//
@@ -6151,6 +6160,9 @@ type CheckoutSessionCreateParams struct {
 	// The integration identifier for this Checkout Session. Multiple Checkout Sessions can have the same integration identifier.
 	IntegrationIdentifier *string `form:"integration_identifier" json:"integration_identifier,omitempty"`
 	// Generate a post-purchase Invoice for one-time payments.
+	//
+	// You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+	// For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
 	InvoiceCreation *CheckoutSessionCreateInvoiceCreationParams `form:"invoice_creation" json:"invoice_creation,omitempty"`
 	// A list of items the customer is purchasing. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices). The parameter is required for `payment` and `subscription` mode.
 	//
@@ -6955,7 +6967,7 @@ type CheckoutSessionCustomFieldText struct {
 // Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.
 type CheckoutSessionCustomField struct {
 	Dropdown *CheckoutSessionCustomFieldDropdown `json:"dropdown,omitempty"`
-	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+	// String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
 	Key     string                             `json:"key"`
 	Label   *CheckoutSessionCustomFieldLabel   `json:"label"`
 	Numeric *CheckoutSessionCustomFieldNumeric `json:"numeric,omitempty"`
@@ -8066,7 +8078,7 @@ type CheckoutSession struct {
 	Invoice *Invoice `json:"invoice"`
 	// Details on the state of invoice creation for the Checkout Session.
 	InvoiceCreation *CheckoutSessionInvoiceCreation `json:"invoice_creation"`
-	// The line items purchased by the customer.
+	// The line items purchased by the customer. When expanded, this list includes only the first 10 items. Check `has_more` and use the [list line items endpoint](https://docs.stripe.com/api/checkout/sessions/line_items) to retrieve the remaining items.
 	LineItems *LineItemList `json:"line_items,omitempty"`
 	// If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
 	Livemode bool `json:"livemode"`

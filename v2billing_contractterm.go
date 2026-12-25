@@ -58,6 +58,48 @@ const (
 	V2BillingContractTermScheduledFeeBillScheduleTypeCustom V2BillingContractTermScheduledFeeBillScheduleType = "custom"
 )
 
+// The interval type of notice period commitment.
+type V2BillingContractTermTimeCommitmentNoticePeriodInterval string
+
+// List of values that V2BillingContractTermTimeCommitmentNoticePeriodInterval can take
+const (
+	V2BillingContractTermTimeCommitmentNoticePeriodIntervalDay   V2BillingContractTermTimeCommitmentNoticePeriodInterval = "day"
+	V2BillingContractTermTimeCommitmentNoticePeriodIntervalMonth V2BillingContractTermTimeCommitmentNoticePeriodInterval = "month"
+	V2BillingContractTermTimeCommitmentNoticePeriodIntervalWeek  V2BillingContractTermTimeCommitmentNoticePeriodInterval = "week"
+	V2BillingContractTermTimeCommitmentNoticePeriodIntervalYear  V2BillingContractTermTimeCommitmentNoticePeriodInterval = "year"
+)
+
+// The interval type of recurring interval commitment.
+type V2BillingContractTermTimeCommitmentRecurringIntervalInterval string
+
+// List of values that V2BillingContractTermTimeCommitmentRecurringIntervalInterval can take
+const (
+	V2BillingContractTermTimeCommitmentRecurringIntervalIntervalDay   V2BillingContractTermTimeCommitmentRecurringIntervalInterval = "day"
+	V2BillingContractTermTimeCommitmentRecurringIntervalIntervalMonth V2BillingContractTermTimeCommitmentRecurringIntervalInterval = "month"
+	V2BillingContractTermTimeCommitmentRecurringIntervalIntervalWeek  V2BillingContractTermTimeCommitmentRecurringIntervalInterval = "week"
+	V2BillingContractTermTimeCommitmentRecurringIntervalIntervalYear  V2BillingContractTermTimeCommitmentRecurringIntervalInterval = "year"
+)
+
+// The type of `starts_at`.
+type V2BillingContractTermTimeCommitmentStartsAtType string
+
+// List of values that V2BillingContractTermTimeCommitmentStartsAtType can take
+const (
+	V2BillingContractTermTimeCommitmentStartsAtTypeActivation V2BillingContractTermTimeCommitmentStartsAtType = "activation"
+	V2BillingContractTermTimeCommitmentStartsAtTypeTimestamp  V2BillingContractTermTimeCommitmentStartsAtType = "timestamp"
+)
+
+// The type of cancellation restriction imposed by this commitment.
+type V2BillingContractTermTimeCommitmentType string
+
+// List of values that V2BillingContractTermTimeCommitmentType can take
+const (
+	V2BillingContractTermTimeCommitmentTypeBillingPeriod     V2BillingContractTermTimeCommitmentType = "billing_period"
+	V2BillingContractTermTimeCommitmentTypeFullTerm          V2BillingContractTermTimeCommitmentType = "full_term"
+	V2BillingContractTermTimeCommitmentTypeNoticePeriod      V2BillingContractTermTimeCommitmentType = "notice_period"
+	V2BillingContractTermTimeCommitmentTypeRecurringInterval V2BillingContractTermTimeCommitmentType = "recurring_interval"
+)
+
 // The kind of term. The attribute with the same name as the type holds the term's details. For example, if `type` is
 // `recurring_price`, then `recurring_price` holds the details of the term.
 type V2BillingContractTermType string
@@ -67,6 +109,7 @@ const (
 	V2BillingContractTermTypePricingOverride V2BillingContractTermType = "pricing_override"
 	V2BillingContractTermTypeRecurringPrice  V2BillingContractTermType = "recurring_price"
 	V2BillingContractTermTypeScheduledFee    V2BillingContractTermType = "scheduled_fee"
+	V2BillingContractTermTypeTimeCommitment  V2BillingContractTermType = "time_commitment"
 )
 
 // Rules that choose which terms the override applies to. If this is empty, the override applies to all
@@ -235,6 +278,50 @@ type V2BillingContractTermScheduledFee struct {
 	ServicePeriod *V2BillingContractTermScheduledFeeServicePeriod `json:"service_period,omitempty"`
 }
 
+// When the commitment ends. `null` means the commitment has no end.
+type V2BillingContractTermTimeCommitmentEndsAt struct {
+	// The exclusive end time.
+	Timestamp time.Time `json:"timestamp"`
+}
+
+// Present when `type` is `notice_period`.
+type V2BillingContractTermTimeCommitmentNoticePeriod struct {
+	// The interval type of notice period commitment.
+	Interval V2BillingContractTermTimeCommitmentNoticePeriodInterval `json:"interval"`
+	// The number of intervals in the notice period.
+	IntervalCount int64 `json:"interval_count"`
+}
+
+// Present when `type` is `recurring_interval`.
+type V2BillingContractTermTimeCommitmentRecurringInterval struct {
+	// The interval type of recurring interval commitment.
+	Interval V2BillingContractTermTimeCommitmentRecurringIntervalInterval `json:"interval"`
+	// The number of intervals in the recurring interval.
+	IntervalCount int64 `json:"interval_count"`
+}
+
+// When the commitment starts.
+type V2BillingContractTermTimeCommitmentStartsAt struct {
+	// The start timestamp.
+	Timestamp time.Time `json:"timestamp,omitempty"`
+	// The type of `starts_at`.
+	Type V2BillingContractTermTimeCommitmentStartsAtType `json:"type"`
+}
+
+// Present when `type` is `time_commitment`.
+type V2BillingContractTermTimeCommitment struct {
+	// When the commitment ends. `null` means the commitment has no end.
+	EndsAt *V2BillingContractTermTimeCommitmentEndsAt `json:"ends_at,omitempty"`
+	// Present when `type` is `notice_period`.
+	NoticePeriod *V2BillingContractTermTimeCommitmentNoticePeriod `json:"notice_period,omitempty"`
+	// Present when `type` is `recurring_interval`.
+	RecurringInterval *V2BillingContractTermTimeCommitmentRecurringInterval `json:"recurring_interval,omitempty"`
+	// When the commitment starts.
+	StartsAt *V2BillingContractTermTimeCommitmentStartsAt `json:"starts_at"`
+	// The type of cancellation restriction imposed by this commitment.
+	Type V2BillingContractTermTimeCommitmentType `json:"type"`
+}
+
 // A term is one part of a contract's agreement. Each term has a `type`, and the attribute with the same name holds its
 // details. For example, a term with `type: "recurring_price"` has its details in `recurring_price`. A `recurring_price`
 // term bills a recurring price on a regular interval, such as 50 seats at $20 per seat each month. A `scheduled_fee`
@@ -261,6 +348,8 @@ type V2BillingContractTerm struct {
 	RecurringPrice *V2BillingContractTermRecurringPrice `json:"recurring_price,omitempty"`
 	// Details of the scheduled fee. Present when `type` is `scheduled_fee`.
 	ScheduledFee *V2BillingContractTermScheduledFee `json:"scheduled_fee,omitempty"`
+	// Present when `type` is `time_commitment`.
+	TimeCommitment *V2BillingContractTermTimeCommitment `json:"time_commitment,omitempty"`
 	// The kind of term. The attribute with the same name as the type holds the term's details. For example, if `type` is
 	// `recurring_price`, then `recurring_price` holds the details of the term.
 	Type V2BillingContractTermType `json:"type"`

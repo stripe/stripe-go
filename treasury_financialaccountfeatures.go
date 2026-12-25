@@ -96,7 +96,7 @@ const (
 	TreasuryFinancialAccountFeaturesDepositInsuranceStatusDetailRestrictionOutboundFlows TreasuryFinancialAccountFeaturesDepositInsuranceStatusDetailRestriction = "outbound_flows"
 )
 
-// Requested bank partner for this Financial Account
+// Bank partner requested for this FinancialAccount's ABA FinancialAddress.
 type TreasuryFinancialAccountFeaturesFinancialAddressesABABank string
 
 // List of values that TreasuryFinancialAccountFeaturesFinancialAddressesABABank can take
@@ -473,7 +473,7 @@ type TreasuryFinancialAccountFeaturesFinancialAddressesABAStatusDetail struct {
 
 // Toggle settings for enabling/disabling the ABA address feature
 type TreasuryFinancialAccountFeaturesFinancialAddressesABA struct {
-	// Requested bank partner for this Financial Account
+	// Bank partner requested for this FinancialAccount's ABA FinancialAddress.
 	Bank TreasuryFinancialAccountFeaturesFinancialAddressesABABank `json:"bank,omitempty"`
 	// Whether the FinancialAccount should have the Feature.
 	Requested bool `json:"requested"`
