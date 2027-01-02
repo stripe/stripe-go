@@ -112,7 +112,8 @@ const (
 
 // Delete a specified source for a given customer.
 type SourceDetachParams struct {
-	Params   `form:"*"`
+	Params `form:"*"`
+	// The ID of the customer whose source to delete.
 	Customer *string `form:"-"` // Included in URL
 	// Specifies which fields in the response should be expanded.
 	Expand []*string `form:"expand" json:"expand,omitempty"`
