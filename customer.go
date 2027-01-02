@@ -112,7 +112,7 @@ type CustomerParams struct {
 	TaxExempt *string `form:"tax_exempt" json:"tax_exempt,omitempty"`
 	// The customer's tax IDs.
 	TaxIDData []*CustomerTaxIDDataParams `form:"tax_id_data" json:"tax_id_data,omitempty"`
-	// ID of the test clock to attach to the customer.
+	// ID of the test clock to attach to the customer. By default, you can attach up to three customers to each test clock. See [test clock limits](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage#restrictions).
 	TestClock   *string                    `form:"test_clock" json:"test_clock,omitempty"`
 	Validate    *bool                      `form:"validate" json:"validate,omitempty"`
 	UnsetFields []CustomerParamsUnsetField `form:"-" json:"-"`
@@ -820,7 +820,7 @@ type CustomerCreateParams struct {
 	TaxExempt *string `form:"tax_exempt" json:"tax_exempt,omitempty"`
 	// The customer's tax IDs.
 	TaxIDData []*CustomerCreateTaxIDDataParams `form:"tax_id_data" json:"tax_id_data,omitempty"`
-	// ID of the test clock to attach to the customer.
+	// ID of the test clock to attach to the customer. By default, you can attach up to three customers to each test clock. See [test clock limits](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage#restrictions).
 	TestClock   *string                          `form:"test_clock" json:"test_clock,omitempty"`
 	Validate    *bool                            `form:"validate" json:"validate,omitempty"`
 	UnsetFields []CustomerCreateParamsUnsetField `form:"-" json:"-"`

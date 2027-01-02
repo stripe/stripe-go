@@ -218,6 +218,15 @@ const (
 	FinancialConnectionsAccountSupportedPaymentMethodTypeUSBankAccount FinancialConnectionsAccountSupportedPaymentMethodType = "us_bank_account"
 )
 
+// The lookback mode configured for the platform when this refresh was requested: `extended` or `standard`. This is not a guarantee of the transaction history range actually retrieved.
+type FinancialConnectionsAccountTransactionRefreshRequestedLookback string
+
+// List of values that FinancialConnectionsAccountTransactionRefreshRequestedLookback can take
+const (
+	FinancialConnectionsAccountTransactionRefreshRequestedLookbackExtended FinancialConnectionsAccountTransactionRefreshRequestedLookback = "extended"
+	FinancialConnectionsAccountTransactionRefreshRequestedLookbackStandard FinancialConnectionsAccountTransactionRefreshRequestedLookback = "standard"
+)
+
 // The status of the last refresh attempt.
 type FinancialConnectionsAccountTransactionRefreshStatus string
 
@@ -477,6 +486,8 @@ type FinancialConnectionsAccountTransactionRefresh struct {
 	LastAttemptedAt int64 `json:"last_attempted_at"`
 	// Time at which the next transaction refresh can be initiated. This value will be `null` when `status` is `pending`. Measured in seconds since the Unix epoch.
 	NextRefreshAvailableAt int64 `json:"next_refresh_available_at"`
+	// The lookback mode configured for the platform when this refresh was requested: `extended` or `standard`. This is not a guarantee of the transaction history range actually retrieved.
+	RequestedLookback FinancialConnectionsAccountTransactionRefreshRequestedLookback `json:"requested_lookback,omitempty"`
 	// The status of the last refresh attempt.
 	Status FinancialConnectionsAccountTransactionRefreshStatus `json:"status"`
 }

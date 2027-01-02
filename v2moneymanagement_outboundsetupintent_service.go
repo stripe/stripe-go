@@ -78,7 +78,7 @@ func (c v2MoneyManagementOutboundSetupIntentService) CreateFromFinancialConnecti
 	return outboundsetupintent, err
 }
 
-// Create an OutboundSetupIntent object from a bank account token.
+// Create an Outbound Setup Intent object from a token.
 func (c v2MoneyManagementOutboundSetupIntentService) CreateFromToken(ctx context.Context, params *V2MoneyManagementOutboundSetupIntentCreateFromTokenParams) (*V2MoneyManagementOutboundSetupIntent, error) {
 	if params == nil {
 		params = &V2MoneyManagementOutboundSetupIntentCreateFromTokenParams{}

@@ -6,11 +6,21 @@
 
 package stripe
 
+// Where the CEL expression for this block comes from.
+type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCelType string
+
+// List of values that InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCelType can take
+const (
+	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCelTypeCodeSnippet InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCelType = "code_snippet"
+	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCelTypeFile        InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCelType = "file"
+)
+
 // The type of content block
 type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType string
 
 // List of values that InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType can take
 const (
+	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeCustomHtmlCel                 InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "custom_html_cel"
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeCustomPlainText               InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "custom_plain_text"
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeCustomPlainTextCel            InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "custom_plain_text_cel"
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeFooterContent                 InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "footer_content"
@@ -18,6 +28,7 @@ const (
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeLineItems                     InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "line_items"
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeParties                       InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "parties"
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypePaymentRemittanceInstructions InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "payment_remittance_instructions"
+	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeQRCode                        InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "qr_code"
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeStatusAndMemo                 InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "status_and_memo"
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeTaxFootnotes                  InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "tax_footnotes"
 	InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockTypeTitleAndLogo                  InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockType = "title_and_logo"
@@ -74,6 +85,16 @@ type InvoiceRenderingTemplateLineItemPolicyParams struct {
 	Display *string `form:"display" json:"display,omitempty"`
 }
 
+// Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCelParams struct {
+	// A CEL expression that returns an HTML string, at most 5,000 characters. Required when `type` is `code_snippet`; rejected otherwise.
+	CodeSnippet *string `form:"code_snippet" json:"code_snippet,omitempty"`
+	// ID of a File containing one CEL expression that returns an HTML string, as UTF-8 text. Required when `type` is `file`; rejected otherwise.
+	File *string `form:"file" json:"file,omitempty"`
+	// How the CEL expression is supplied.
+	Type *string `form:"type" json:"type"`
+}
+
 // Configuration for a repeatable literal text block. Omit this hash on a keyed update to retain saved text; supply it to replace the text.
 type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomPlainTextParams struct {
 	// Literal text to render, preserving whitespace and newlines. Required, at most 10,000 characters; an empty string renders no text.
@@ -88,6 +109,8 @@ type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomPlainTextCelP
 
 // Ordered invoice PDF blocks, at most 20. Include every default type exactly once; custom text blocks may repeat.
 type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockParams struct {
+	// Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+	CustomHtmlCel *InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCelParams `form:"custom_html_cel" json:"custom_html_cel,omitempty"`
 	// Configuration for a repeatable literal text block. Omit this hash on a keyed update to retain saved text; supply it to replace the text.
 	CustomPlainText *InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomPlainTextParams `form:"custom_plain_text" json:"custom_plain_text,omitempty"`
 	// Configuration for a custom CEL text block.
@@ -305,6 +328,16 @@ type InvoiceRenderingTemplateCreateLineItemPolicyParams struct {
 	Display *string `form:"display" json:"display,omitempty"`
 }
 
+// Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+type InvoiceRenderingTemplateCreateRenderingSettingsInvoicePDFBlockCustomHtmlCelParams struct {
+	// A CEL expression that returns an HTML string, at most 5,000 characters. Required when `type` is `code_snippet`; rejected otherwise.
+	CodeSnippet *string `form:"code_snippet" json:"code_snippet,omitempty"`
+	// ID of a File containing one CEL expression that returns an HTML string, as UTF-8 text. Required when `type` is `file`; rejected otherwise.
+	File *string `form:"file" json:"file,omitempty"`
+	// How the CEL expression is supplied.
+	Type *string `form:"type" json:"type"`
+}
+
 // Configuration for a repeatable literal text block. Omit this hash on a keyed update to retain saved text; supply it to replace the text.
 type InvoiceRenderingTemplateCreateRenderingSettingsInvoicePDFBlockCustomPlainTextParams struct {
 	// Literal text to render, preserving whitespace and newlines. Required, at most 10,000 characters; an empty string renders no text.
@@ -319,6 +352,8 @@ type InvoiceRenderingTemplateCreateRenderingSettingsInvoicePDFBlockCustomPlainTe
 
 // Ordered invoice PDF blocks, at most 20. Include every default type exactly once; custom text blocks may repeat.
 type InvoiceRenderingTemplateCreateRenderingSettingsInvoicePDFBlockParams struct {
+	// Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+	CustomHtmlCel *InvoiceRenderingTemplateCreateRenderingSettingsInvoicePDFBlockCustomHtmlCelParams `form:"custom_html_cel" json:"custom_html_cel,omitempty"`
 	// Configuration for a repeatable literal text block. Omit this hash on a keyed update to retain saved text; supply it to replace the text.
 	CustomPlainText *InvoiceRenderingTemplateCreateRenderingSettingsInvoicePDFBlockCustomPlainTextParams `form:"custom_plain_text" json:"custom_plain_text,omitempty"`
 	// Configuration for a custom CEL text block.
@@ -456,6 +491,16 @@ type InvoiceRenderingTemplateUpdateLineItemPolicyParams struct {
 	Display *string `form:"display" json:"display,omitempty"`
 }
 
+// Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+type InvoiceRenderingTemplateUpdateRenderingSettingsInvoicePDFBlockCustomHtmlCelParams struct {
+	// A CEL expression that returns an HTML string, at most 5,000 characters. Required when `type` is `code_snippet`; rejected otherwise.
+	CodeSnippet *string `form:"code_snippet" json:"code_snippet,omitempty"`
+	// ID of a File containing one CEL expression that returns an HTML string, as UTF-8 text. Required when `type` is `file`; rejected otherwise.
+	File *string `form:"file" json:"file,omitempty"`
+	// How the CEL expression is supplied.
+	Type *string `form:"type" json:"type"`
+}
+
 // Configuration for a repeatable literal text block. Omit this hash on a keyed update to retain saved text; supply it to replace the text.
 type InvoiceRenderingTemplateUpdateRenderingSettingsInvoicePDFBlockCustomPlainTextParams struct {
 	// Literal text to render, preserving whitespace and newlines. Required, at most 10,000 characters; an empty string renders no text.
@@ -470,6 +515,8 @@ type InvoiceRenderingTemplateUpdateRenderingSettingsInvoicePDFBlockCustomPlainTe
 
 // The complete replacement order of at most 20 invoice PDF blocks. Keys retain saved configuration when its hash is omitted. Omitted custom blocks are removed; include every default type exactly once. Omit blocks to preserve settings, or supply an empty string to reset to defaults.
 type InvoiceRenderingTemplateUpdateRenderingSettingsInvoicePDFBlockParams struct {
+	// Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+	CustomHtmlCel *InvoiceRenderingTemplateUpdateRenderingSettingsInvoicePDFBlockCustomHtmlCelParams `form:"custom_html_cel" json:"custom_html_cel,omitempty"`
 	// Configuration for a repeatable literal text block. Omit this hash on a keyed update to retain saved text; supply it to replace the text.
 	CustomPlainText *InvoiceRenderingTemplateUpdateRenderingSettingsInvoicePDFBlockCustomPlainTextParams `form:"custom_plain_text" json:"custom_plain_text,omitempty"`
 	// Configuration for a custom CEL text block.
@@ -663,6 +710,14 @@ type InvoiceRenderingTemplateLineItemPolicy struct {
 	//  If 'visible', the line item will be shown regardless of the line item's amount.
 	Display string `json:"display"`
 }
+type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCel struct {
+	// The inline CEL expression for this block. Present only when `type` is `code_snippet`.
+	CodeSnippet string `json:"code_snippet,omitempty"`
+	// ID of the File that contains the CEL expression for this block. Present only when `type` is `file`.
+	File string `json:"file,omitempty"`
+	// Where the CEL expression for this block comes from.
+	Type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCelType `json:"type"`
+}
 type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomPlainText struct {
 	// Literal text to render, preserving whitespace and newlines.
 	PlainText string `json:"plain_text"`
@@ -674,6 +729,7 @@ type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomPlainTextCel 
 
 // The ordered invoice PDF blocks.
 type InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlock struct {
+	CustomHtmlCel      *InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomHtmlCel      `json:"custom_html_cel,omitempty"`
 	CustomPlainText    *InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomPlainText    `json:"custom_plain_text,omitempty"`
 	CustomPlainTextCel *InvoiceRenderingTemplateRenderingSettingsInvoicePDFBlockCustomPlainTextCel `json:"custom_plain_text_cel,omitempty"`
 	// The key of this block in the template.

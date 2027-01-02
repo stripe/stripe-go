@@ -34,7 +34,9 @@ type IssuingCardFlexibleCredentialSecondaryCredentialFunding string
 
 // List of values that IssuingCardFlexibleCredentialSecondaryCredentialFunding can take
 const (
-	IssuingCardFlexibleCredentialSecondaryCredentialFundingCredit IssuingCardFlexibleCredentialSecondaryCredentialFunding = "credit"
+	IssuingCardFlexibleCredentialSecondaryCredentialFundingCredit  IssuingCardFlexibleCredentialSecondaryCredentialFunding = "credit"
+	IssuingCardFlexibleCredentialSecondaryCredentialFundingDebit   IssuingCardFlexibleCredentialSecondaryCredentialFunding = "debit"
+	IssuingCardFlexibleCredentialSecondaryCredentialFundingPrepaid IssuingCardFlexibleCredentialSecondaryCredentialFunding = "prepaid"
 )
 
 // The type of fraud warning that most recently took place on this card. This field updates with every new fraud warning, so the value changes over time. If populated, cancel and reissue the card.

@@ -19,11 +19,22 @@ const (
 	SharedPaymentIssuedTokenDeactivatedReasonRevoked  SharedPaymentIssuedTokenDeactivatedReason = "revoked"
 )
 
+// The verification code delivery channel.
+type SharedPaymentIssuedTokenNextActionInitiateOtpAuthMethodType string
+
+// List of values that SharedPaymentIssuedTokenNextActionInitiateOtpAuthMethodType can take
+const (
+	SharedPaymentIssuedTokenNextActionInitiateOtpAuthMethodTypeEmail SharedPaymentIssuedTokenNextActionInitiateOtpAuthMethodType = "email"
+	SharedPaymentIssuedTokenNextActionInitiateOtpAuthMethodTypeSms   SharedPaymentIssuedTokenNextActionInitiateOtpAuthMethodType = "sms"
+)
+
 // Specifies the type of next action required. Determines which child attribute contains action details.
 type SharedPaymentIssuedTokenNextActionType string
 
 // List of values that SharedPaymentIssuedTokenNextActionType can take
 const (
+	SharedPaymentIssuedTokenNextActionTypeConfirmOtp    SharedPaymentIssuedTokenNextActionType = "confirm_otp"
+	SharedPaymentIssuedTokenNextActionTypeInitiateOtp   SharedPaymentIssuedTokenNextActionType = "initiate_otp"
 	SharedPaymentIssuedTokenNextActionTypeRedirectToURL SharedPaymentIssuedTokenNextActionType = "redirect_to_url"
 	SharedPaymentIssuedTokenNextActionTypeUseStripeSDK  SharedPaymentIssuedTokenNextActionType = "use_stripe_sdk"
 )
@@ -81,7 +92,11 @@ type SharedPaymentIssuedTokenParams struct {
 	SetupFutureUsage *string `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the SharedPaymentIssuedToken. The values here are visible by default with the party that you share this SharedPaymentIssuedToken with.
 	SharedMetadata map[string]string `form:"shared_metadata" json:"shared_metadata,omitempty"`
+	// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+	// Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+	// {% else /%}
 	// Limits on how this SharedPaymentToken can be used.
+	// {% /if %}
 	UsageLimits *SharedPaymentIssuedTokenUsageLimitsParams `form:"usage_limits" json:"usage_limits,omitempty"`
 	// Set to true when using Stripe.js, iOS, or Android client-side SDKs to handle next actions.
 	UseStripeSDK *bool `form:"use_stripe_sdk" json:"use_stripe_sdk,omitempty"`
@@ -122,7 +137,11 @@ type SharedPaymentIssuedTokenUsageLimitsRecurringParams struct {
 	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
 }
 
+// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+// Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+// {% else /%}
 // Limits on how this SharedPaymentToken can be used.
+// {% /if %}
 type SharedPaymentIssuedTokenUsageLimitsParams struct {
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency *string `form:"currency" json:"currency"`
@@ -190,7 +209,11 @@ type SharedPaymentIssuedTokenCreateUsageLimitsRecurringParams struct {
 	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
 }
 
+// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+// Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+// {% else /%}
 // Limits on how this SharedPaymentToken can be used.
+// {% /if %}
 type SharedPaymentIssuedTokenCreateUsageLimitsParams struct {
 	// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
 	Currency *string `form:"currency" json:"currency"`
@@ -227,8 +250,12 @@ type SharedPaymentIssuedTokenCreateParams struct {
 	SetupFutureUsage *string `form:"setup_future_usage" json:"setup_future_usage,omitempty"`
 	// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the SharedPaymentIssuedToken. The values here are visible by default with the party that you share this SharedPaymentIssuedToken with.
 	SharedMetadata map[string]string `form:"shared_metadata" json:"shared_metadata,omitempty"`
+	// {% if $features.spt_issuer_scoped_creation_lifecycle %}
+	// Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+	// {% else /%}
 	// Limits on how this SharedPaymentToken can be used.
-	UsageLimits *SharedPaymentIssuedTokenCreateUsageLimitsParams `form:"usage_limits" json:"usage_limits"`
+	// {% /if %}
+	UsageLimits *SharedPaymentIssuedTokenCreateUsageLimitsParams `form:"usage_limits" json:"usage_limits,omitempty"`
 	// Set to true when using Stripe.js, iOS, or Android client-side SDKs to handle next actions.
 	UseStripeSDK *bool `form:"use_stripe_sdk" json:"use_stripe_sdk,omitempty"`
 }
@@ -236,6 +263,28 @@ type SharedPaymentIssuedTokenCreateParams struct {
 // AddExpand appends a new field to expand.
 func (p *SharedPaymentIssuedTokenCreateParams) AddExpand(f string) {
 	p.Expand = append(p.Expand, &f)
+}
+
+// The selected verification method when `next_action.type` is `confirm_otp`.
+type SharedPaymentIssuedTokenNextActionConfirmOtp struct {
+	// The selected authentication method ID.
+	AuthMethodID string `json:"auth_method_id"`
+}
+
+// The available issuer-provided methods for receiving a verification code.
+type SharedPaymentIssuedTokenNextActionInitiateOtpAuthMethod struct {
+	// The opaque partner authentication method ID.
+	ID string `json:"id"`
+	// The masked phone number or email address supplied by the issuer.
+	MaskedDestination string `json:"masked_destination"`
+	// The verification code delivery channel.
+	Type SharedPaymentIssuedTokenNextActionInitiateOtpAuthMethodType `json:"type"`
+}
+
+// Available verification methods when `next_action.type` is `initiate_otp`.
+type SharedPaymentIssuedTokenNextActionInitiateOtp struct {
+	// The available issuer-provided methods for receiving a verification code.
+	AuthMethods []*SharedPaymentIssuedTokenNextActionInitiateOtpAuthMethod `json:"auth_methods"`
 }
 
 // Contains details for handling the next action by redirecting the customer. Present when `next_action.type` is `redirect_to_url`.
@@ -254,6 +303,10 @@ type SharedPaymentIssuedTokenNextActionUseStripeSDK struct {
 
 // If present, describes the action required to make this `SharedPaymentIssuedToken` usable for payments. Present when the token is in `requires_action` state.
 type SharedPaymentIssuedTokenNextAction struct {
+	// The selected verification method when `next_action.type` is `confirm_otp`.
+	ConfirmOtp *SharedPaymentIssuedTokenNextActionConfirmOtp `json:"confirm_otp,omitempty"`
+	// Available verification methods when `next_action.type` is `initiate_otp`.
+	InitiateOtp *SharedPaymentIssuedTokenNextActionInitiateOtp `json:"initiate_otp,omitempty"`
 	// Contains details for handling the next action by redirecting the customer. Present when `next_action.type` is `redirect_to_url`.
 	RedirectToURL *SharedPaymentIssuedTokenNextActionRedirectToURL `json:"redirect_to_url"`
 	// Specifies the type of next action required. Determines which child attribute contains action details.

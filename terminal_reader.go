@@ -87,7 +87,8 @@ type TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrand string
 
 // List of values that TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrand can take
 const (
-	TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrandSvs TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrand = "svs"
+	TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrandFiservValuelink TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrand = "fiserv_valuelink"
+	TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrandSvs             TerminalReaderActionRefundPaymentRefundPaymentConfigGiftCardBrand = "svs"
 )
 
 // The gift card operation to perform with the refund amount.
@@ -450,7 +451,7 @@ func (p *TerminalReaderCollectInputsParams) AddMetadata(key string, value string
 
 // Tipping configuration for this transaction.
 type TerminalReaderCollectPaymentMethodCollectConfigTippingParams struct {
-	// Amount used to calculate tip suggestions on tipping selection screen for this transaction. Must be a positive integer in the smallest currency unit (e.g., 100 cents to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
+	// Amount used to calculate tip suggestions on tipping selection screen for this transaction. Must be a non-negative integer in the smallest currency unit (e.g., 100 cents to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
 	AmountEligible *int64 `form:"amount_eligible" json:"amount_eligible,omitempty"`
 }
 
@@ -532,7 +533,7 @@ func (p *TerminalReaderConfirmPaymentIntentParams) AddExpand(f string) {
 
 // Tipping configuration for this transaction.
 type TerminalReaderProcessPaymentIntentProcessConfigTippingParams struct {
-	// Amount used to calculate tip suggestions on tipping selection screen for this transaction. Must be a positive integer in the smallest currency unit (e.g., 100 cents to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
+	// Amount used to calculate tip suggestions on tipping selection screen for this transaction. Must be a non-negative integer in the smallest currency unit (e.g., 100 cents to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
 	AmountEligible *int64 `form:"amount_eligible" json:"amount_eligible,omitempty"`
 }
 
@@ -935,7 +936,7 @@ type TerminalReaderActionCollectInputs struct {
 
 // Represents a per-transaction tipping configuration
 type TerminalReaderActionCollectPaymentMethodCollectConfigTipping struct {
-	// Amount used to calculate tip suggestions on tipping selection screen for this transaction. Must be a positive integer in the smallest currency unit (e.g., 100 cents to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
+	// Amount used to calculate tip suggestions on tipping selection screen for this transaction. Must be a non-negative integer in the smallest currency unit (e.g., 100 cents to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
 	AmountEligible int64 `json:"amount_eligible,omitempty"`
 }
 
@@ -1047,7 +1048,7 @@ type TerminalReaderActionPrintContent struct {
 
 // Represents a per-transaction tipping configuration
 type TerminalReaderActionProcessPaymentIntentProcessConfigTipping struct {
-	// Amount used to calculate tip suggestions on tipping selection screen for this transaction. Must be a positive integer in the smallest currency unit (e.g., 100 cents to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
+	// Amount used to calculate tip suggestions on tipping selection screen for this transaction. Must be a non-negative integer in the smallest currency unit (e.g., 100 cents to represent $1.00 or 100 to represent ¥100, a zero-decimal currency).
 	AmountEligible int64 `json:"amount_eligible,omitempty"`
 }
 

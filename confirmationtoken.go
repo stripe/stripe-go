@@ -295,7 +295,8 @@ type ConfirmationTokenPaymentMethodPreviewGiftCardBrand string
 
 // List of values that ConfirmationTokenPaymentMethodPreviewGiftCardBrand can take
 const (
-	ConfirmationTokenPaymentMethodPreviewGiftCardBrandSvs ConfirmationTokenPaymentMethodPreviewGiftCardBrand = "svs"
+	ConfirmationTokenPaymentMethodPreviewGiftCardBrandFiservValuelink ConfirmationTokenPaymentMethodPreviewGiftCardBrand = "fiserv_valuelink"
+	ConfirmationTokenPaymentMethodPreviewGiftCardBrandSvs             ConfirmationTokenPaymentMethodPreviewGiftCardBrand = "svs"
 )
 
 type ConfirmationTokenPaymentMethodPreviewIDBankTransferBank string

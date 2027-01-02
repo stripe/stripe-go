@@ -301,7 +301,8 @@ type PaymentMethodGiftCardBrand string
 
 // List of values that PaymentMethodGiftCardBrand can take
 const (
-	PaymentMethodGiftCardBrandSvs PaymentMethodGiftCardBrand = "svs"
+	PaymentMethodGiftCardBrandFiservValuelink PaymentMethodGiftCardBrand = "fiserv_valuelink"
+	PaymentMethodGiftCardBrandSvs             PaymentMethodGiftCardBrand = "svs"
 )
 
 type PaymentMethodIDBankTransferBank string

@@ -1505,7 +1505,7 @@ type PaymentRecordReportRefundProcessorDetailsParams struct {
 // Information about the payment attempt refund.
 type PaymentRecordReportRefundRefundedParams struct {
 	// When the reported refund completed. Measured in seconds since the Unix epoch.
-	RefundedAt *int64 `form:"refunded_at" json:"refunded_at"`
+	RefundedAt *int64 `form:"refunded_at" json:"refunded_at,omitempty"`
 }
 
 // Report that the most recent payment attempt on the specified Payment Record
@@ -1573,7 +1573,7 @@ type PaymentRecordReportPaymentAmountRequestedParams struct {
 // Information about the payment attempt cancelation.
 type PaymentRecordReportPaymentCanceledParams struct {
 	// When the reported payment was canceled. Measured in seconds since the Unix epoch.
-	CanceledAt *int64 `form:"canceled_at" json:"canceled_at"`
+	CanceledAt *int64 `form:"canceled_at" json:"canceled_at,omitempty"`
 	// Payment evaluations associated with this reported payment.
 	PaymentEvaluations []*string `form:"payment_evaluations" json:"payment_evaluations,omitempty"`
 	// The reason the payment attempt was canceled.
@@ -1609,7 +1609,7 @@ type PaymentRecordReportPaymentFailedProcessorDetailsParams struct {
 // Information about the payment attempt failure.
 type PaymentRecordReportPaymentFailedParams struct {
 	// When the reported payment failed. Measured in seconds since the Unix epoch.
-	FailedAt *int64 `form:"failed_at" json:"failed_at"`
+	FailedAt *int64 `form:"failed_at" json:"failed_at,omitempty"`
 	// The failure code for this payment attempt. Must be one of `payment_method_customer_decline`, `payment_method_provider_unknown_outcome`, `authentication_failure`, `expired_payment_method`, `incorrect_cvc`, `incorrect_number`, `incorrect_postal_code`, `insufficient_funds`, `processing_error`, or `payment_method_restricted`.
 	FailureCode *string `form:"failure_code" json:"failure_code,omitempty"`
 	// Payment evaluations associated with this reported payment.
@@ -1635,7 +1635,7 @@ type PaymentRecordReportPaymentGuaranteedProcessorDetailsParams struct {
 // Information about the payment attempt guarantee.
 type PaymentRecordReportPaymentGuaranteedParams struct {
 	// When the reported payment was guaranteed. Measured in seconds since the Unix epoch.
-	GuaranteedAt *int64 `form:"guaranteed_at" json:"guaranteed_at"`
+	GuaranteedAt *int64 `form:"guaranteed_at" json:"guaranteed_at,omitempty"`
 	// Payment evaluations associated with this reported payment.
 	PaymentEvaluations []*string `form:"payment_evaluations" json:"payment_evaluations,omitempty"`
 	// Processor information for this payment.
@@ -1969,6 +1969,8 @@ type PaymentRecordPaymentMethodDetailsACSSDebit struct {
 	Last4 string `json:"last4"`
 	// ID of the mandate used to make this payment.
 	Mandate string `json:"mandate,omitempty"`
+	// The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+	PaymentReference string `json:"payment_reference"`
 	// Transit number of the bank account.
 	TransitNumber string `json:"transit_number"`
 }
@@ -2041,6 +2043,8 @@ type PaymentRecordPaymentMethodDetailsAUBECSDebit struct {
 	Last4 string `json:"last4"`
 	// ID of the mandate used to make this payment.
 	Mandate string `json:"mandate,omitempty"`
+	// The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+	PaymentReference string `json:"payment_reference"`
 }
 type PaymentRecordPaymentMethodDetailsAuPay struct{}
 type PaymentRecordPaymentMethodDetailsBACSDebit struct {
@@ -2052,6 +2056,8 @@ type PaymentRecordPaymentMethodDetailsBACSDebit struct {
 	Last4 string `json:"last4"`
 	// ID of the mandate used to make this payment.
 	Mandate string `json:"mandate"`
+	// The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+	PaymentReference string `json:"payment_reference"`
 	// Sort code of the bank account. (e.g., `10-20-30`)
 	SortCode string `json:"sort_code"`
 }
@@ -2749,6 +2755,8 @@ type PaymentRecordPaymentMethodDetailsNzBankAccount struct {
 	ExpectedDebitDate string `json:"expected_debit_date,omitempty"`
 	// Last four digits of the bank account number.
 	Last4 string `json:"last4"`
+	// The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+	PaymentReference string `json:"payment_reference"`
 	// The suffix of the bank account number.
 	Suffix string `json:"suffix"`
 }
@@ -2912,6 +2920,8 @@ type PaymentRecordPaymentMethodDetailsSEPADebit struct {
 	Last4 string `json:"last4"`
 	// Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
 	Mandate string `json:"mandate"`
+	// The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+	PaymentReference string `json:"payment_reference"`
 }
 type PaymentRecordPaymentMethodDetailsSequra struct {
 	// The SeQura transaction ID associated with this payment.

@@ -265,7 +265,7 @@ type V2PaymentsOffSessionPaymentRawAmountParams struct {
 
 // Retry configuration for this OffSessionPayment.
 type V2PaymentsOffSessionPaymentRetriesParams struct {
-	// Whether Stripe should retry failed payment attempts.
+	// Whether Stripe retries this payment if an attempt fails. If `true`, Stripe follows the retry settings [configured in your Dashboard](https://dashboard.stripe.com/settings/payment-retries). If `false`, Stripe makes a single attempt and the payment fails if that attempt is unsuccessful.
 	Enabled *bool `form:"enabled" json:"enabled"`
 	// The pre-configured retry policy to use for the payment.
 	RetryPolicy *string `form:"retry_policy" json:"retry_policy,omitempty"`
@@ -627,7 +627,7 @@ type V2PaymentsOffSessionPaymentCreateRawAmountParams struct {
 
 // Retry configuration for this OffSessionPayment.
 type V2PaymentsOffSessionPaymentCreateRetriesParams struct {
-	// Whether Stripe should retry failed payment attempts.
+	// Whether Stripe retries this payment if an attempt fails. If `true`, Stripe follows the retry settings [configured in your Dashboard](https://dashboard.stripe.com/settings/payment-retries). If `false`, Stripe makes a single attempt and the payment fails if that attempt is unsuccessful.
 	Enabled *bool `form:"enabled" json:"enabled"`
 	// The pre-configured retry policy to use for the payment.
 	RetryPolicy *string `form:"retry_policy" json:"retry_policy,omitempty"`

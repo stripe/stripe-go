@@ -18544,7 +18544,7 @@ func TestV2CoreVaultNetworkTokenPost3Client(t *testing.T) {
 func TestV2CoreVaultOutboundRouteGetService(t *testing.T) {
 	params := &stripe.V2CoreVaultOutboundRouteListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/core/vault/outbound_routes", params, "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/core/vault/outbound_routes", params, "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -18556,7 +18556,7 @@ func TestV2CoreVaultOutboundRouteGetService(t *testing.T) {
 func TestV2CoreVaultOutboundRouteGetClient(t *testing.T) {
 	params := &stripe.V2CoreVaultOutboundRouteListParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/core/vault/outbound_routes", params, "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}")
+		t, http.MethodGet, "/v2/core/vault/outbound_routes", params, "{\"data\":[{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}],\"next_page_url\":null,\"previous_page_url\":null}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -18567,7 +18567,7 @@ func TestV2CoreVaultOutboundRouteGetClient(t *testing.T) {
 
 func TestV2CoreVaultOutboundRoutePostService(t *testing.T) {
 	params := &stripe.V2CoreVaultOutboundRouteParams{
-		ContentType: stripe.String("FORM_URLENCODED"),
+		ContentType: stripe.String("JSON"),
 		Host:        stripe.String("host"),
 		Name:        stripe.String("name"),
 		Operation: &stripe.V2CoreVaultOutboundRouteOperationParams{
@@ -18575,7 +18575,7 @@ func TestV2CoreVaultOutboundRoutePostService(t *testing.T) {
 		},
 	}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/vault/outbound_routes", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+		t, http.MethodPost, "/v2/core/vault/outbound_routes", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -18587,7 +18587,7 @@ func TestV2CoreVaultOutboundRoutePostService(t *testing.T) {
 
 func TestV2CoreVaultOutboundRoutePostClient(t *testing.T) {
 	params := &stripe.V2CoreVaultOutboundRouteCreateParams{
-		ContentType: stripe.String("FORM_URLENCODED"),
+		ContentType: stripe.String("JSON"),
 		Host:        stripe.String("host"),
 		Name:        stripe.String("name"),
 		Operation: &stripe.V2CoreVaultOutboundRouteCreateOperationParams{
@@ -18595,7 +18595,7 @@ func TestV2CoreVaultOutboundRoutePostClient(t *testing.T) {
 		},
 	}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/vault/outbound_routes", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+		t, http.MethodPost, "/v2/core/vault/outbound_routes", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -18635,7 +18635,7 @@ func TestV2CoreVaultOutboundRouteDeleteClient(t *testing.T) {
 func TestV2CoreVaultOutboundRouteGet2Service(t *testing.T) {
 	params := &stripe.V2CoreVaultOutboundRouteParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+		t, http.MethodGet, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -18648,7 +18648,7 @@ func TestV2CoreVaultOutboundRouteGet2Service(t *testing.T) {
 func TestV2CoreVaultOutboundRouteGet2Client(t *testing.T) {
 	params := &stripe.V2CoreVaultOutboundRouteRetrieveParams{}
 	testServer := MockServer(
-		t, http.MethodGet, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+		t, http.MethodGet, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -18662,7 +18662,7 @@ func TestV2CoreVaultOutboundRouteGet2Client(t *testing.T) {
 func TestV2CoreVaultOutboundRoutePost2Service(t *testing.T) {
 	params := &stripe.V2CoreVaultOutboundRouteParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+		t, http.MethodPost, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})
@@ -18675,7 +18675,7 @@ func TestV2CoreVaultOutboundRoutePost2Service(t *testing.T) {
 func TestV2CoreVaultOutboundRoutePost2Client(t *testing.T) {
 	params := &stripe.V2CoreVaultOutboundRouteUpdateParams{}
 	testServer := MockServer(
-		t, http.MethodPost, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"FORM_URLENCODED\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
+		t, http.MethodPost, "/v2/core/vault/outbound_routes/id_123", params, "{\"object\":\"v2.core.vault.outbound_route\",\"content_type\":\"JSON\",\"created\":\"1970-01-12T21:42:34.472Z\",\"host\":\"host\",\"id\":\"obj_123\",\"livemode\":true,\"name\":\"name\",\"operation\":{\"type\":\"POST\"},\"proxy_url\":\"proxy_url\"}")
 	defer testServer.Close()
 	backends := stripe.NewBackendsWithConfig(
 		&stripe.BackendConfig{URL: &testServer.URL})

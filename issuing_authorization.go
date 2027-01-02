@@ -378,7 +378,9 @@ type IssuingAuthorizationFlexibleCredentialSecondaryCredentialFunding string
 
 // List of values that IssuingAuthorizationFlexibleCredentialSecondaryCredentialFunding can take
 const (
-	IssuingAuthorizationFlexibleCredentialSecondaryCredentialFundingCredit IssuingAuthorizationFlexibleCredentialSecondaryCredentialFunding = "credit"
+	IssuingAuthorizationFlexibleCredentialSecondaryCredentialFundingCredit  IssuingAuthorizationFlexibleCredentialSecondaryCredentialFunding = "credit"
+	IssuingAuthorizationFlexibleCredentialSecondaryCredentialFundingDebit   IssuingAuthorizationFlexibleCredentialSecondaryCredentialFunding = "debit"
+	IssuingAuthorizationFlexibleCredentialSecondaryCredentialFundingPrepaid IssuingAuthorizationFlexibleCredentialSecondaryCredentialFunding = "prepaid"
 )
 
 // The method by which the fraud challenge was delivered to the cardholder.
