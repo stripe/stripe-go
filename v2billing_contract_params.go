@@ -72,8 +72,10 @@ type V2BillingContractBillingSettingsTaxParams struct {
 	Type *string `form:"type" json:"type"`
 }
 
-// The billing settings for the contract. In the flat format, omitting these settings
-// or collection_method defaults collection_method to charge_automatically.
+// Customize how Stripe calculates and collects the contract's invoices. All settings are optional. If you omit
+// `collection_method`, Stripe charges the customer's payment method automatically (`charge_automatically`). Settings
+// that you omit fall back to the defaults of the customer and your account, where they apply. If you omit `tax`,
+// Stripe doesn't calculate tax (`off`).
 type V2BillingContractBillingSettingsParams struct {
 	// How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method, so the
 	// contract or the customer must have a default payment method. With `send_invoice`, Stripe emails the invoice and the
@@ -298,6 +300,52 @@ type V2BillingContractTermScheduledFeeParams struct {
 	ServicePeriod *V2BillingContractTermScheduledFeeServicePeriodParams `form:"service_period" json:"service_period,omitempty"`
 }
 
+// When the commitment ends. Omission means no end.
+type V2BillingContractTermTimeCommitmentEndsAtParams struct {
+	// The end timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `ends_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Required when `type` is `notice_period`.
+type V2BillingContractTermTimeCommitmentNoticePeriodParams struct {
+	// The interval type of notice period commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the notice period. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// Required when `type` is `recurring_interval`.
+type V2BillingContractTermTimeCommitmentRecurringIntervalParams struct {
+	// The interval type of recurring interval commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the recurring interval. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// When the commitment starts.
+type V2BillingContractTermTimeCommitmentStartsAtParams struct {
+	// The start timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `starts_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Required when `type` is `time_commitment`.
+type V2BillingContractTermTimeCommitmentParams struct {
+	// When the commitment ends. Omission means no end.
+	EndsAt *V2BillingContractTermTimeCommitmentEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
+	// Required when `type` is `notice_period`.
+	NoticePeriod *V2BillingContractTermTimeCommitmentNoticePeriodParams `form:"notice_period" json:"notice_period,omitempty"`
+	// Required when `type` is `recurring_interval`.
+	RecurringInterval *V2BillingContractTermTimeCommitmentRecurringIntervalParams `form:"recurring_interval" json:"recurring_interval,omitempty"`
+	// When the commitment starts.
+	StartsAt *V2BillingContractTermTimeCommitmentStartsAtParams `form:"starts_at" json:"starts_at"`
+	// The type of cancellation restriction to impose.
+	Type *string `form:"type" json:"type"`
+}
+
 // The terms of the agreement. Each term is one part of the deal. For example, to bill 50 seats at a monthly price for
 // one year with 20% off the first three months, send two terms: a `recurring_price` term with a `quantity` of `"50"`
 // that ends one year after it starts, and a `pricing_override` term of type `multiply` with a `factor` of `"0.8"`
@@ -316,6 +364,8 @@ type V2BillingContractTermParams struct {
 	RecurringPrice *V2BillingContractTermRecurringPriceParams `form:"recurring_price" json:"recurring_price,omitempty"`
 	// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 	ScheduledFee *V2BillingContractTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
+	// Required when `type` is `time_commitment`.
+	TimeCommitment *V2BillingContractTermTimeCommitmentParams `form:"time_commitment" json:"time_commitment,omitempty"`
 	// The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
 	// send `scheduled_fee`. You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
@@ -349,9 +399,13 @@ type V2BillingContractParams struct {
 	// "config", config: {day_of_month: 1}}` to bill on the first day of each month. If you omit it, each recurring price
 	// term bills from its own start time. The anchor applies to all `recurring_price` terms of the contract.
 	BillingCycleAnchor *V2BillingContractBillingCycleAnchorParams `form:"billing_cycle_anchor" json:"billing_cycle_anchor,omitempty"`
-	// The billing settings for the contract. In the flat format, omitting these settings
-	// or collection_method defaults collection_method to charge_automatically.
+	// Customize how Stripe calculates and collects the contract's invoices. All settings are optional. If you omit
+	// `collection_method`, Stripe charges the customer's payment method automatically (`charge_automatically`). Settings
+	// that you omit fall back to the defaults of the customer and your account, where they apply. If you omit `tax`,
+	// Stripe doesn't calculate tax (`off`).
 	BillingSettings *V2BillingContractBillingSettingsParams `form:"billing_settings" json:"billing_settings,omitempty"`
+	// Update scheduled cancellation. Applies before term actions.
+	Cancellation *V2BillingContractCancellationParams `form:"cancellation" json:"cancellation,omitempty"`
 	// Your own reference number for the contract, for example `C-2026-0001`. It must be unique among your `draft` and
 	// `active` contracts. When a contract ends or is canceled, you can use its number again. Maximum length of 200
 	// characters.
@@ -587,6 +641,52 @@ type V2BillingContractActionAddTermScheduledFeeParams struct {
 	ServicePeriod *V2BillingContractActionAddTermScheduledFeeServicePeriodParams `form:"service_period" json:"service_period,omitempty"`
 }
 
+// When the commitment ends. Omission means no end.
+type V2BillingContractActionAddTermTimeCommitmentEndsAtParams struct {
+	// The end timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `ends_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Required when `type` is `notice_period`.
+type V2BillingContractActionAddTermTimeCommitmentNoticePeriodParams struct {
+	// The interval type of notice period commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the notice period. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// Required when `type` is `recurring_interval`.
+type V2BillingContractActionAddTermTimeCommitmentRecurringIntervalParams struct {
+	// The interval type of recurring interval commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the recurring interval. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// When the commitment starts.
+type V2BillingContractActionAddTermTimeCommitmentStartsAtParams struct {
+	// The start timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `starts_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Required when `type` is `time_commitment`.
+type V2BillingContractActionAddTermTimeCommitmentParams struct {
+	// When the commitment ends. Omission means no end.
+	EndsAt *V2BillingContractActionAddTermTimeCommitmentEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
+	// Required when `type` is `notice_period`.
+	NoticePeriod *V2BillingContractActionAddTermTimeCommitmentNoticePeriodParams `form:"notice_period" json:"notice_period,omitempty"`
+	// Required when `type` is `recurring_interval`.
+	RecurringInterval *V2BillingContractActionAddTermTimeCommitmentRecurringIntervalParams `form:"recurring_interval" json:"recurring_interval,omitempty"`
+	// When the commitment starts.
+	StartsAt *V2BillingContractActionAddTermTimeCommitmentStartsAtParams `form:"starts_at" json:"starts_at"`
+	// The type of cancellation restriction to impose.
+	Type *string `form:"type" json:"type"`
+}
+
 // A new term to add.
 type V2BillingContractActionAddTermParams struct {
 	// Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
@@ -601,6 +701,8 @@ type V2BillingContractActionAddTermParams struct {
 	RecurringPrice *V2BillingContractActionAddTermRecurringPriceParams `form:"recurring_price" json:"recurring_price,omitempty"`
 	// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 	ScheduledFee *V2BillingContractActionAddTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
+	// Required when `type` is `time_commitment`.
+	TimeCommitment *V2BillingContractActionAddTermTimeCommitmentParams `form:"time_commitment" json:"time_commitment,omitempty"`
 	// The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
 	// send `scheduled_fee`. You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
@@ -772,6 +874,50 @@ type V2BillingContractActionUpdateTermTermParams struct {
 	Type *string `form:"type" json:"type"`
 }
 
+// When the commitment ends. `null` means the commitment has no end.
+type V2BillingContractActionUpdateTermTimeCommitmentEndsAtParams struct {
+	// The end timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `ends_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Update the `notice_period` commitment.
+type V2BillingContractActionUpdateTermTimeCommitmentNoticePeriodParams struct {
+	// The interval type of notice period commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the notice period. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// Update the `recurring_interval` commitment.
+type V2BillingContractActionUpdateTermTimeCommitmentRecurringIntervalParams struct {
+	// The interval type of recurring interval commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the recurring interval. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// When the commitment starts.
+type V2BillingContractActionUpdateTermTimeCommitmentStartsAtParams struct {
+	// The start timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `starts_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Must match the existing term's type. The time commitment type is immutable.
+type V2BillingContractActionUpdateTermTimeCommitmentParams struct {
+	// When the commitment ends. `null` means the commitment has no end.
+	EndsAt *V2BillingContractActionUpdateTermTimeCommitmentEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
+	// Update the `notice_period` commitment.
+	NoticePeriod *V2BillingContractActionUpdateTermTimeCommitmentNoticePeriodParams `form:"notice_period" json:"notice_period,omitempty"`
+	// Update the `recurring_interval` commitment.
+	RecurringInterval *V2BillingContractActionUpdateTermTimeCommitmentRecurringIntervalParams `form:"recurring_interval" json:"recurring_interval,omitempty"`
+	// When the commitment starts.
+	StartsAt *V2BillingContractActionUpdateTermTimeCommitmentStartsAtParams `form:"starts_at" json:"starts_at,omitempty"`
+}
+
 // Changes to an existing term.
 type V2BillingContractActionUpdateTermParams struct {
 	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object. To remove a key, set its value to `null`. Omitted keys stay unchanged.
@@ -786,6 +932,8 @@ type V2BillingContractActionUpdateTermParams struct {
 	ScheduledFee *V2BillingContractActionUpdateTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
 	// The term to update, by ID or `lookup_key`.
 	Term *V2BillingContractActionUpdateTermTermParams `form:"term" json:"term"`
+	// Must match the existing term's type. The time commitment type is immutable.
+	TimeCommitment *V2BillingContractActionUpdateTermTimeCommitmentParams `form:"time_commitment" json:"time_commitment,omitempty"`
 }
 
 // AddMetadata adds a new key-value pair to the Metadata.
@@ -815,6 +963,18 @@ type V2BillingContractActionParams struct {
 	UpdateTerm *V2BillingContractActionUpdateTermParams `form:"update_term" json:"update_term,omitempty"`
 }
 
+// Set `type` to `none` to remove a pending cancellation. Omission leaves it unchanged.
+type V2BillingContractCancellationEffectiveAtParams struct {
+	// The cancellation update to apply.
+	Type *string `form:"type" json:"type"`
+}
+
+// Update scheduled cancellation. Applies before term actions.
+type V2BillingContractCancellationParams struct {
+	// Set `type` to `none` to remove a pending cancellation. Omission leaves it unchanged.
+	EffectiveAt *V2BillingContractCancellationEffectiveAtParams `form:"effective_at" json:"effective_at,omitempty"`
+}
+
 // Activates a `draft` contract so that it starts billing the customer.
 // After activation, the contract status changes to `active` and Stripe creates invoices on the schedule that the
 // contract's terms define. You can only activate a contract in `draft` status, and the contract must have at least
@@ -824,6 +984,14 @@ type V2BillingContractActivateParams struct {
 	// Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
 	// include them. For example, pass `include: ["terms"]` to get the terms.
 	Include []*string `form:"include" json:"include,omitempty"`
+}
+
+// When cancellation takes effect. Requests immediate cancellation if omitted.
+type V2BillingContractCancelEffectiveAtParams struct {
+	// The cancellation timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// How to determine the cancellation timestamp.
+	Type *string `form:"type" json:"type"`
 }
 
 // The term that this setting applies to, by ID or `lookup_key`.
@@ -852,6 +1020,12 @@ type V2BillingContractCancelTermParams struct {
 // whole contract or for specific terms.
 type V2BillingContractCancelParams struct {
 	Params `form:"*"`
+	// Optional cancellation comment.
+	Comment *string `form:"comment" json:"comment,omitempty"`
+	// When cancellation takes effect. Requests immediate cancellation if omitted.
+	EffectiveAt *V2BillingContractCancelEffectiveAtParams `form:"effective_at" json:"effective_at,omitempty"`
+	// Optional cancellation feedback.
+	Feedback *string `form:"feedback" json:"feedback,omitempty"`
 	// Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
 	// include them. For example, pass `include: ["terms"]` to get the terms.
 	Include []*string `form:"include" json:"include,omitempty"`
@@ -910,8 +1084,10 @@ type V2BillingContractCreateBillingSettingsTaxParams struct {
 	Type *string `form:"type" json:"type"`
 }
 
-// The billing settings for the contract. In the flat format, omitting these settings
-// or collection_method defaults collection_method to charge_automatically.
+// Customize how Stripe calculates and collects the contract's invoices. All settings are optional. If you omit
+// `collection_method`, Stripe charges the customer's payment method automatically (`charge_automatically`). Settings
+// that you omit fall back to the defaults of the customer and your account, where they apply. If you omit `tax`,
+// Stripe doesn't calculate tax (`off`).
 type V2BillingContractCreateBillingSettingsParams struct {
 	// How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method, so the
 	// contract or the customer must have a default payment method. With `send_invoice`, Stripe emails the invoice and the
@@ -1135,6 +1311,52 @@ type V2BillingContractCreateTermScheduledFeeParams struct {
 	ServicePeriod *V2BillingContractCreateTermScheduledFeeServicePeriodParams `form:"service_period" json:"service_period,omitempty"`
 }
 
+// When the commitment ends. Omission means no end.
+type V2BillingContractCreateTermTimeCommitmentEndsAtParams struct {
+	// The end timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `ends_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Required when `type` is `notice_period`.
+type V2BillingContractCreateTermTimeCommitmentNoticePeriodParams struct {
+	// The interval type of notice period commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the notice period. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// Required when `type` is `recurring_interval`.
+type V2BillingContractCreateTermTimeCommitmentRecurringIntervalParams struct {
+	// The interval type of recurring interval commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the recurring interval. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// When the commitment starts.
+type V2BillingContractCreateTermTimeCommitmentStartsAtParams struct {
+	// The start timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `starts_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Required when `type` is `time_commitment`.
+type V2BillingContractCreateTermTimeCommitmentParams struct {
+	// When the commitment ends. Omission means no end.
+	EndsAt *V2BillingContractCreateTermTimeCommitmentEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
+	// Required when `type` is `notice_period`.
+	NoticePeriod *V2BillingContractCreateTermTimeCommitmentNoticePeriodParams `form:"notice_period" json:"notice_period,omitempty"`
+	// Required when `type` is `recurring_interval`.
+	RecurringInterval *V2BillingContractCreateTermTimeCommitmentRecurringIntervalParams `form:"recurring_interval" json:"recurring_interval,omitempty"`
+	// When the commitment starts.
+	StartsAt *V2BillingContractCreateTermTimeCommitmentStartsAtParams `form:"starts_at" json:"starts_at"`
+	// The type of cancellation restriction to impose.
+	Type *string `form:"type" json:"type"`
+}
+
 // The terms of the agreement. Each term is one part of the deal. For example, to bill 50 seats at a monthly price for
 // one year with 20% off the first three months, send two terms: a `recurring_price` term with a `quantity` of `"50"`
 // that ends one year after it starts, and a `pricing_override` term of type `multiply` with a `factor` of `"0.8"`
@@ -1153,6 +1375,8 @@ type V2BillingContractCreateTermParams struct {
 	RecurringPrice *V2BillingContractCreateTermRecurringPriceParams `form:"recurring_price" json:"recurring_price,omitempty"`
 	// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 	ScheduledFee *V2BillingContractCreateTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
+	// Required when `type` is `time_commitment`.
+	TimeCommitment *V2BillingContractCreateTermTimeCommitmentParams `form:"time_commitment" json:"time_commitment,omitempty"`
 	// The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
 	// send `scheduled_fee`. You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
@@ -1181,8 +1405,10 @@ type V2BillingContractCreateParams struct {
 	// "config", config: {day_of_month: 1}}` to bill on the first day of each month. If you omit it, each recurring price
 	// term bills from its own start time. The anchor applies to all `recurring_price` terms of the contract.
 	BillingCycleAnchor *V2BillingContractCreateBillingCycleAnchorParams `form:"billing_cycle_anchor" json:"billing_cycle_anchor,omitempty"`
-	// The billing settings for the contract. In the flat format, omitting these settings
-	// or collection_method defaults collection_method to charge_automatically.
+	// Customize how Stripe calculates and collects the contract's invoices. All settings are optional. If you omit
+	// `collection_method`, Stripe charges the customer's payment method automatically (`charge_automatically`). Settings
+	// that you omit fall back to the defaults of the customer and your account, where they apply. If you omit `tax`,
+	// Stripe doesn't calculate tax (`off`).
 	BillingSettings *V2BillingContractCreateBillingSettingsParams `form:"billing_settings" json:"billing_settings,omitempty"`
 	// Your own reference number for the contract, for example `C-2026-0001`. It must be unique among your `draft` and
 	// `active` contracts. When a contract ends or is canceled, you can use its number again. Maximum length of 200
@@ -1435,6 +1661,52 @@ type V2BillingContractUpdateActionAddTermScheduledFeeParams struct {
 	ServicePeriod *V2BillingContractUpdateActionAddTermScheduledFeeServicePeriodParams `form:"service_period" json:"service_period,omitempty"`
 }
 
+// When the commitment ends. Omission means no end.
+type V2BillingContractUpdateActionAddTermTimeCommitmentEndsAtParams struct {
+	// The end timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `ends_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Required when `type` is `notice_period`.
+type V2BillingContractUpdateActionAddTermTimeCommitmentNoticePeriodParams struct {
+	// The interval type of notice period commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the notice period. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// Required when `type` is `recurring_interval`.
+type V2BillingContractUpdateActionAddTermTimeCommitmentRecurringIntervalParams struct {
+	// The interval type of recurring interval commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the recurring interval. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// When the commitment starts.
+type V2BillingContractUpdateActionAddTermTimeCommitmentStartsAtParams struct {
+	// The start timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `starts_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Required when `type` is `time_commitment`.
+type V2BillingContractUpdateActionAddTermTimeCommitmentParams struct {
+	// When the commitment ends. Omission means no end.
+	EndsAt *V2BillingContractUpdateActionAddTermTimeCommitmentEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
+	// Required when `type` is `notice_period`.
+	NoticePeriod *V2BillingContractUpdateActionAddTermTimeCommitmentNoticePeriodParams `form:"notice_period" json:"notice_period,omitempty"`
+	// Required when `type` is `recurring_interval`.
+	RecurringInterval *V2BillingContractUpdateActionAddTermTimeCommitmentRecurringIntervalParams `form:"recurring_interval" json:"recurring_interval,omitempty"`
+	// When the commitment starts.
+	StartsAt *V2BillingContractUpdateActionAddTermTimeCommitmentStartsAtParams `form:"starts_at" json:"starts_at"`
+	// The type of cancellation restriction to impose.
+	Type *string `form:"type" json:"type"`
+}
+
 // A new term to add.
 type V2BillingContractUpdateActionAddTermParams struct {
 	// Your own unique name for the term, for example `platform_fee`. It must be unique among all terms on the contract.
@@ -1449,6 +1721,8 @@ type V2BillingContractUpdateActionAddTermParams struct {
 	RecurringPrice *V2BillingContractUpdateActionAddTermRecurringPriceParams `form:"recurring_price" json:"recurring_price,omitempty"`
 	// Details of the scheduled fee. Required when `type` is `scheduled_fee`.
 	ScheduledFee *V2BillingContractUpdateActionAddTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
+	// Required when `type` is `time_commitment`.
+	TimeCommitment *V2BillingContractUpdateActionAddTermTimeCommitmentParams `form:"time_commitment" json:"time_commitment,omitempty"`
 	// The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
 	// send `scheduled_fee`. You can't change it after you create the term.
 	Type *string `form:"type" json:"type"`
@@ -1620,6 +1894,50 @@ type V2BillingContractUpdateActionUpdateTermTermParams struct {
 	Type *string `form:"type" json:"type"`
 }
 
+// When the commitment ends. `null` means the commitment has no end.
+type V2BillingContractUpdateActionUpdateTermTimeCommitmentEndsAtParams struct {
+	// The end timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `ends_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Update the `notice_period` commitment.
+type V2BillingContractUpdateActionUpdateTermTimeCommitmentNoticePeriodParams struct {
+	// The interval type of notice period commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the notice period. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// Update the `recurring_interval` commitment.
+type V2BillingContractUpdateActionUpdateTermTimeCommitmentRecurringIntervalParams struct {
+	// The interval type of recurring interval commitment.
+	Interval *string `form:"interval" json:"interval"`
+	// The number of intervals in the recurring interval. Defaults to 1 when omitted.
+	IntervalCount *int64 `form:"interval_count" json:"interval_count,omitempty"`
+}
+
+// When the commitment starts.
+type V2BillingContractUpdateActionUpdateTermTimeCommitmentStartsAtParams struct {
+	// The start timestamp. Required only when `type` is `timestamp`.
+	Timestamp *time.Time `form:"timestamp" json:"timestamp,omitempty"`
+	// The type of `starts_at`.
+	Type *string `form:"type" json:"type"`
+}
+
+// Must match the existing term's type. The time commitment type is immutable.
+type V2BillingContractUpdateActionUpdateTermTimeCommitmentParams struct {
+	// When the commitment ends. `null` means the commitment has no end.
+	EndsAt *V2BillingContractUpdateActionUpdateTermTimeCommitmentEndsAtParams `form:"ends_at" json:"ends_at,omitempty"`
+	// Update the `notice_period` commitment.
+	NoticePeriod *V2BillingContractUpdateActionUpdateTermTimeCommitmentNoticePeriodParams `form:"notice_period" json:"notice_period,omitempty"`
+	// Update the `recurring_interval` commitment.
+	RecurringInterval *V2BillingContractUpdateActionUpdateTermTimeCommitmentRecurringIntervalParams `form:"recurring_interval" json:"recurring_interval,omitempty"`
+	// When the commitment starts.
+	StartsAt *V2BillingContractUpdateActionUpdateTermTimeCommitmentStartsAtParams `form:"starts_at" json:"starts_at,omitempty"`
+}
+
 // Changes to an existing term.
 type V2BillingContractUpdateActionUpdateTermParams struct {
 	// Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object. To remove a key, set its value to `null`. Omitted keys stay unchanged.
@@ -1634,6 +1952,8 @@ type V2BillingContractUpdateActionUpdateTermParams struct {
 	ScheduledFee *V2BillingContractUpdateActionUpdateTermScheduledFeeParams `form:"scheduled_fee" json:"scheduled_fee,omitempty"`
 	// The term to update, by ID or `lookup_key`.
 	Term *V2BillingContractUpdateActionUpdateTermTermParams `form:"term" json:"term"`
+	// Must match the existing term's type. The time commitment type is immutable.
+	TimeCommitment *V2BillingContractUpdateActionUpdateTermTimeCommitmentParams `form:"time_commitment" json:"time_commitment,omitempty"`
 }
 
 // AddMetadata adds a new key-value pair to the Metadata.
@@ -1699,6 +2019,18 @@ type V2BillingContractUpdateBillingSettingsParams struct {
 	Tax *V2BillingContractUpdateBillingSettingsTaxParams `form:"tax" json:"tax,omitempty"`
 }
 
+// Set `type` to `none` to remove a pending cancellation. Omission leaves it unchanged.
+type V2BillingContractUpdateCancellationEffectiveAtParams struct {
+	// The cancellation update to apply.
+	Type *string `form:"type" json:"type"`
+}
+
+// Update scheduled cancellation. Applies before term actions.
+type V2BillingContractUpdateCancellationParams struct {
+	// Set `type` to `none` to remove a pending cancellation. Omission leaves it unchanged.
+	EffectiveAt *V2BillingContractUpdateCancellationEffectiveAtParams `form:"effective_at" json:"effective_at,omitempty"`
+}
+
 // Updates a `draft` or `active` contract.
 // You can change the contract's details (such as `metadata` or `billing_settings`) and change its terms with
 // `actions`. For example, you can add a recurring price term, change a seat quantity, or end a pricing override term
@@ -1716,6 +2048,8 @@ type V2BillingContractUpdateParams struct {
 	Actions []*V2BillingContractUpdateActionParams `form:"actions" json:"actions,omitempty"`
 	// Changes to how Stripe calculates and collects the contract's invoices. Omitted settings stay unchanged.
 	BillingSettings *V2BillingContractUpdateBillingSettingsParams `form:"billing_settings" json:"billing_settings,omitempty"`
+	// Update scheduled cancellation. Applies before term actions.
+	Cancellation *V2BillingContractUpdateCancellationParams `form:"cancellation" json:"cancellation,omitempty"`
 	// Your own reference number for the contract, for example `C-2026-0001`. You can change it only while the contract is
 	// a `draft`. It must be unique among your `draft` and `active` contracts. Maximum length of 200 characters.
 	ContractNumber *string `form:"contract_number" json:"contract_number,omitempty"`

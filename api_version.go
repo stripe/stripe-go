@@ -7,6 +7,6 @@
 package stripe
 
 const (
-	APIVersion      string = "2026-12-16.preview"
+	APIVersion      string = "development.preview"
 	APIMajorVersion string = ""
 )

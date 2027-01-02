@@ -114,13 +114,14 @@ type V2MoneyManagementFinancialAddress struct {
 	// The creation timestamp of the FinancialAddress.
 	Created time.Time `json:"created"`
 	// The ID of the FinancialAccount this FinancialAddress corresponds to.
-	FinancialAccount string `json:"financial_account"`
+	FinancialAccount string `json:"financial_account,omitempty"`
 	// The ID of the FinancialAddress.
 	ID string `json:"id"`
 	// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
 	Livemode bool `json:"livemode"`
 	// String representing the object's type. Objects of the same type share the same value of the object field.
-	Object             string   `json:"object"`
+	Object string `json:"object"`
+	// Open Enum. The currency the FinancialAddress settles into the FinancialAccount.
 	SettlementCurrency Currency `json:"settlement_currency"`
 	// Closed Enum. The status of the FinancialAddress.
 	Status V2MoneyManagementFinancialAddressStatus `json:"status"`

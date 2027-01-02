@@ -28,7 +28,10 @@ const (
 	V2ExtendWorkflowTriggerTypeManual       V2ExtendWorkflowTriggerType = "manual"
 )
 
-// The Workflow can be launched when Stripe emits a certain event.
+// The Workflow can be launched when Stripe emits a certain event. The trigger payload is a
+// snapshot of the event's object when the Workflow fired. To use the object's current state,
+// such as after a wait step, or an object referenced only by ID, add an api step that
+// retrieves it (for example, `stripe.v1.customers.retrieve`) and read that step's output.
 type V2ExtendWorkflowTriggerEventTrigger struct {
 	// Specifies which accounts' events will trigger this Workflow.
 	EventsFrom []string `json:"events_from"`
@@ -41,7 +44,10 @@ type V2ExtendWorkflowTriggerManual struct{}
 
 // Under what conditions will this Workflow launch.
 type V2ExtendWorkflowTrigger struct {
-	// The Workflow can be launched when Stripe emits a certain event.
+	// The Workflow can be launched when Stripe emits a certain event. The trigger payload is a
+	// snapshot of the event's object when the Workflow fired. To use the object's current state,
+	// such as after a wait step, or an object referenced only by ID, add an api step that
+	// retrieves it (for example, `stripe.v1.customers.retrieve`) and read that step's output.
 	EventTrigger *V2ExtendWorkflowTriggerEventTrigger `json:"event_trigger,omitempty"`
 	// The Workflow can be launched through a direct call, using either the Dashboard or the Stripe API.
 	Manual *V2ExtendWorkflowTriggerManual `json:"manual,omitempty"`

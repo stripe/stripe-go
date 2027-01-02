@@ -245,6 +245,21 @@ func (h *eventNotificationHandlerBase) OnV1ApplicationFeeRefunded(callback func(
 	return registerTypedHandler(h, "v1.application_fee.refunded", callback)
 }
 
+// OnV1AppsInstallCreated registers a callback to handle notifications about the "v1.apps.install.created" event.
+func (h *eventNotificationHandlerBase) OnV1AppsInstallCreated(callback func(ctx context.Context, notif *V1AppsInstallCreatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.apps.install.created", callback)
+}
+
+// OnV1AppsInstallDeleted registers a callback to handle notifications about the "v1.apps.install.deleted" event.
+func (h *eventNotificationHandlerBase) OnV1AppsInstallDeleted(callback func(ctx context.Context, notif *V1AppsInstallDeletedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.apps.install.deleted", callback)
+}
+
+// OnV1AppsInstallUpdated registers a callback to handle notifications about the "v1.apps.install.updated" event.
+func (h *eventNotificationHandlerBase) OnV1AppsInstallUpdated(callback func(ctx context.Context, notif *V1AppsInstallUpdatedEventNotification, client *Client) error) error {
+	return registerTypedHandler(h, "v1.apps.install.updated", callback)
+}
+
 // OnV1BalanceAvailable registers a callback to handle notifications about the "v1.balance.available" event.
 func (h *eventNotificationHandlerBase) OnV1BalanceAvailable(callback func(ctx context.Context, notif *V1BalanceAvailableEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.balance.available", callback)
@@ -1283,11 +1298,6 @@ func (h *eventNotificationHandlerBase) OnV1IssuingAuthorizationCreated(callback 
 // OnV1IssuingAuthorizationExpired registers a callback to handle notifications about the "v1.issuing_authorization.expired" event.
 func (h *eventNotificationHandlerBase) OnV1IssuingAuthorizationExpired(callback func(ctx context.Context, notif *V1IssuingAuthorizationExpiredEventNotification, client *Client) error) error {
 	return registerTypedHandler(h, "v1.issuing_authorization.expired", callback)
-}
-
-// OnV1IssuingAuthorizationRequest registers a callback to handle notifications about the "v1.issuing_authorization.request" event.
-func (h *eventNotificationHandlerBase) OnV1IssuingAuthorizationRequest(callback func(ctx context.Context, notif *V1IssuingAuthorizationRequestEventNotification, client *Client) error) error {
-	return registerTypedHandler(h, "v1.issuing_authorization.request", callback)
 }
 
 // OnV1IssuingAuthorizationReversed registers a callback to handle notifications about the "v1.issuing_authorization.reversed" event.
@@ -2341,6 +2351,18 @@ func (h *eventNotificationHandlerBase) OnV2BillingContractCanceled(callback func
 	return registerTypedHandler(h, "v2.billing.contract.canceled", callback)
 }
 
+// OnV2BillingContractCancellationScheduled registers a callback to handle notifications about the "v2.billing.contract.cancellation_scheduled" event.
+func (h *eventNotificationHandlerBase) OnV2BillingContractCancellationScheduled(callback func(ctx context.Context, notif *V2BillingContractCancellationScheduledEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.billing.contract.cancellation_scheduled", callback)
+}
+
+// OnV2BillingContractCancellationUnscheduled registers a callback to handle notifications about the "v2.billing.contract.cancellation_unscheduled" event.
+func (h *eventNotificationHandlerBase) OnV2BillingContractCancellationUnscheduled(callback func(ctx context.Context, notif *V2BillingContractCancellationUnscheduledEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.billing.contract.cancellation_unscheduled", callback)
+}
+
 // OnV2BillingContractCollectionBlocked registers a callback to handle notifications about the "v2.billing.contract.collection_blocked" event.
 func (h *eventNotificationHandlerBase) OnV2BillingContractCollectionBlocked(callback func(ctx context.Context, notif *V2BillingContractCollectionBlockedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
@@ -2424,6 +2446,24 @@ func (h *eventNotificationHandlerBase) OnV2BillingContractTermScheduledFeeServic
 func (h *eventNotificationHandlerBase) OnV2BillingContractTermScheduledFeeServicePeriodStarted(callback func(ctx context.Context, notif *V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification, client *Client) error) error {
 	return registerTypedHandler(
 		h, "v2.billing.contract_term.scheduled_fee_service_period_started", callback)
+}
+
+// OnV2BillingContractTermTimeCommitmentEnded registers a callback to handle notifications about the "v2.billing.contract_term.time_commitment_ended" event.
+func (h *eventNotificationHandlerBase) OnV2BillingContractTermTimeCommitmentEnded(callback func(ctx context.Context, notif *V2BillingContractTermTimeCommitmentEndedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.billing.contract_term.time_commitment_ended", callback)
+}
+
+// OnV2BillingContractTermTimeCommitmentRenewed registers a callback to handle notifications about the "v2.billing.contract_term.time_commitment_renewed" event.
+func (h *eventNotificationHandlerBase) OnV2BillingContractTermTimeCommitmentRenewed(callback func(ctx context.Context, notif *V2BillingContractTermTimeCommitmentRenewedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.billing.contract_term.time_commitment_renewed", callback)
+}
+
+// OnV2BillingContractTermTimeCommitmentStarted registers a callback to handle notifications about the "v2.billing.contract_term.time_commitment_started" event.
+func (h *eventNotificationHandlerBase) OnV2BillingContractTermTimeCommitmentStarted(callback func(ctx context.Context, notif *V2BillingContractTermTimeCommitmentStartedEventNotification, client *Client) error) error {
+	return registerTypedHandler(
+		h, "v2.billing.contract_term.time_commitment_started", callback)
 }
 
 // OnV2BillingContractTermUpdated registers a callback to handle notifications about the "v2.billing.contract_term.updated" event.

@@ -49,9 +49,10 @@ type V2CoreAccountLinkUseCaseAccountUpdateParams struct {
 	ReturnURL *string `form:"return_url" json:"return_url,omitempty"`
 }
 
-// Specifies the Stripe-hosted flow for this Account Link. Set `type` and the matching options hash—for example,
-// `account_onboarding`—to configure the flow, including which Account configurations to collect information for and
-// any flow-specific collection or redirect options.
+// What the account owner can do with the link, such as complete onboarding or update account information.
+// Set `type` to `account_onboarding` to collect the information Stripe needs for the configurations
+// already on the account. By default, Stripe asks only for information that's due now. Use
+// `collection_options` to also ask for information that's due later.
 type V2CoreAccountLinkUseCaseParams struct {
 	// Hash containing configuration options for an Account Link that provides access to the account's Stripe-hosted Dashboard.
 	AccountDashboard *V2CoreAccountLinkUseCaseAccountDashboardParams `form:"account_dashboard" json:"account_dashboard,omitempty"`
@@ -68,9 +69,10 @@ type V2CoreAccountLinkParams struct {
 	Params `form:"*"`
 	// The ID of the Account to create link for.
 	Account *string `form:"account" json:"account"`
-	// Specifies the Stripe-hosted flow for this Account Link. Set `type` and the matching options hash—for example,
-	// `account_onboarding`—to configure the flow, including which Account configurations to collect information for and
-	// any flow-specific collection or redirect options.
+	// What the account owner can do with the link, such as complete onboarding or update account information.
+	// Set `type` to `account_onboarding` to collect the information Stripe needs for the configurations
+	// already on the account. By default, Stripe asks only for information that's due now. Use
+	// `collection_options` to also ask for information that's due later.
 	UseCase *V2CoreAccountLinkUseCaseParams `form:"use_case" json:"use_case"`
 }
 
@@ -117,9 +119,10 @@ type V2CoreAccountLinkCreateUseCaseAccountUpdateParams struct {
 	ReturnURL *string `form:"return_url" json:"return_url,omitempty"`
 }
 
-// Specifies the Stripe-hosted flow for this Account Link. Set `type` and the matching options hash—for example,
-// `account_onboarding`—to configure the flow, including which Account configurations to collect information for and
-// any flow-specific collection or redirect options.
+// What the account owner can do with the link, such as complete onboarding or update account information.
+// Set `type` to `account_onboarding` to collect the information Stripe needs for the configurations
+// already on the account. By default, Stripe asks only for information that's due now. Use
+// `collection_options` to also ask for information that's due later.
 type V2CoreAccountLinkCreateUseCaseParams struct {
 	// Hash containing configuration options for an Account Link that provides access to the account's Stripe-hosted Dashboard.
 	AccountDashboard *V2CoreAccountLinkCreateUseCaseAccountDashboardParams `form:"account_dashboard" json:"account_dashboard,omitempty"`
@@ -136,8 +139,9 @@ type V2CoreAccountLinkCreateParams struct {
 	Params `form:"*"`
 	// The ID of the Account to create link for.
 	Account *string `form:"account" json:"account"`
-	// Specifies the Stripe-hosted flow for this Account Link. Set `type` and the matching options hash—for example,
-	// `account_onboarding`—to configure the flow, including which Account configurations to collect information for and
-	// any flow-specific collection or redirect options.
+	// What the account owner can do with the link, such as complete onboarding or update account information.
+	// Set `type` to `account_onboarding` to collect the information Stripe needs for the configurations
+	// already on the account. By default, Stripe asks only for information that's due now. Use
+	// `collection_options` to also ask for information that's due later.
 	UseCase *V2CoreAccountLinkCreateUseCaseParams `form:"use_case" json:"use_case"`
 }

@@ -146,12 +146,12 @@ func (i *Iter) CheckoutSessionList() *stripe.CheckoutSessionList {
 	return i.List().(*stripe.CheckoutSessionList)
 }
 
-// When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+// When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
 func ListLineItems(params *stripe.CheckoutSessionListLineItemsParams) *LineItemIter {
 	return getC().ListLineItems(params)
 }
 
-// When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+// When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
 //
 // Deprecated: Client methods are deprecated. This should be accessed instead through [stripe.Client]. See the [migration guide] for more info.
 //

@@ -33,6 +33,8 @@ type V2MoneyManagementOutboundSetupIntentPayoutMethodDataBankAccountParams struc
 	Country *string `form:"country" json:"country"`
 	// The currency of the bank account.
 	Currency *string `form:"currency" json:"currency"`
+	// The SWIFT code of the intermediary bank, if present.
+	IntermediarySwiftCode *string `form:"intermediary_swift_code" json:"intermediary_swift_code,omitempty"`
 	// The routing number of the bank account, if present.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
 	// The swift code of the bank account, if present.
@@ -126,6 +128,8 @@ type V2MoneyManagementOutboundSetupIntentCreatePayoutMethodDataBankAccountParams
 	Country *string `form:"country" json:"country"`
 	// The currency of the bank account.
 	Currency *string `form:"currency" json:"currency"`
+	// The SWIFT code of the intermediary bank, if present.
+	IntermediarySwiftCode *string `form:"intermediary_swift_code" json:"intermediary_swift_code,omitempty"`
 	// The routing number of the bank account, if present.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
 	// The swift code of the bank account, if present.
@@ -200,6 +204,8 @@ type V2MoneyManagementOutboundSetupIntentUpdatePayoutMethodDataBankAccountParams
 	Country *string `form:"country" json:"country"`
 	// The currency of the bank account.
 	Currency *string `form:"currency" json:"currency"`
+	// The SWIFT code of the intermediary bank, if present.
+	IntermediarySwiftCode *string `form:"intermediary_swift_code" json:"intermediary_swift_code,omitempty"`
 	// The routing number of the bank account, if present.
 	RoutingNumber *string `form:"routing_number" json:"routing_number,omitempty"`
 	// The swift code of the bank account, if present.

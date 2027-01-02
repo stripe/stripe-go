@@ -39,6 +39,30 @@ const (
 	V2BillingContractBillingSettingsTaxTypeOff       V2BillingContractBillingSettingsTaxType = "off"
 )
 
+// Feedback supplied by the user.
+type V2BillingContractCancellationFeedback string
+
+// List of values that V2BillingContractCancellationFeedback can take
+const (
+	V2BillingContractCancellationFeedbackCustomerService V2BillingContractCancellationFeedback = "customer_service"
+	V2BillingContractCancellationFeedbackLowQuality      V2BillingContractCancellationFeedback = "low_quality"
+	V2BillingContractCancellationFeedbackMissingFeatures V2BillingContractCancellationFeedback = "missing_features"
+	V2BillingContractCancellationFeedbackOther           V2BillingContractCancellationFeedback = "other"
+	V2BillingContractCancellationFeedbackSwitchedService V2BillingContractCancellationFeedback = "switched_service"
+	V2BillingContractCancellationFeedbackTooComplex      V2BillingContractCancellationFeedback = "too_complex"
+	V2BillingContractCancellationFeedbackTooExpensive    V2BillingContractCancellationFeedback = "too_expensive"
+	V2BillingContractCancellationFeedbackUnused          V2BillingContractCancellationFeedback = "unused"
+)
+
+// Why the contract was canceled or scheduled for cancellation.
+type V2BillingContractCancellationReason string
+
+// List of values that V2BillingContractCancellationReason can take
+const (
+	V2BillingContractCancellationReasonCanceledByRetentionPolicy V2BillingContractCancellationReason = "canceled_by_retention_policy"
+	V2BillingContractCancellationReasonCancellationRequested     V2BillingContractCancellationReason = "cancellation_requested"
+)
+
 // Whether the customer is up to date with payments for the contract's invoices.
 type V2BillingContractCollectionStatus string
 
@@ -107,6 +131,32 @@ type V2BillingContractBillingSettings struct {
 	Tax *V2BillingContractBillingSettingsTax `json:"tax,omitempty"`
 }
 
+// When cancellation takes effect.
+type V2BillingContractCancellationEffectiveAt struct {
+	// The effective timestamp.
+	Timestamp time.Time `json:"timestamp"`
+}
+
+// When cancellation was requested.
+type V2BillingContractCancellationRequestedAt struct {
+	// The requested timestamp.
+	Timestamp time.Time `json:"timestamp"`
+}
+
+// Details around the contract's cancellation, if applicable.
+type V2BillingContractCancellation struct {
+	// Cancellation comment supplied by the user.
+	Comment string `json:"comment,omitempty"`
+	// When cancellation takes effect.
+	EffectiveAt *V2BillingContractCancellationEffectiveAt `json:"effective_at,omitempty"`
+	// Feedback supplied by the user.
+	Feedback V2BillingContractCancellationFeedback `json:"feedback,omitempty"`
+	// Why the contract was canceled or scheduled for cancellation.
+	Reason V2BillingContractCancellationReason `json:"reason,omitempty"`
+	// When cancellation was requested.
+	RequestedAt *V2BillingContractCancellationRequestedAt `json:"requested_at,omitempty"`
+}
+
 // The times at which `collection_status` last changed to each value.
 type V2BillingContractCollectionStatusTransitions struct {
 	// Time at which `collection_status` last changed to `blocked`, meaning that Stripe couldn't finalize an invoice, so
@@ -132,16 +182,6 @@ type V2BillingContractStatusTransitions struct {
 	EndedAt time.Time `json:"ended_at,omitempty"`
 }
 
-// The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override.
-// Present only when you include `terms` in the `include` parameter. If the contract has more terms than the response
-// contains, use the List contract terms endpoint to get all terms.
-type V2BillingContractTerms struct {
-	// The terms.
-	Data []*V2BillingContractTerm `json:"data"`
-	// Whether the contract has more terms than this list includes. Use the List contract terms API to get more terms.
-	HasMore bool `json:"has_more"`
-}
-
 // A contract is a sales agreement between you and a customer. It records what the customer buys, the price they agreed
 // to pay, and how long the agreement lasts.
 // You describe the agreement with terms. Each term is one part of the deal. For example, a recurring price term can
@@ -158,6 +198,8 @@ type V2BillingContract struct {
 	BillingCycleAnchor *V2BillingContractBillingCycleAnchor `json:"billing_cycle_anchor,omitempty"`
 	// How Stripe creates and collects the contract's invoices, such as the payment method and the tax settings.
 	BillingSettings *V2BillingContractBillingSettings `json:"billing_settings,omitempty"`
+	// Details around the contract's cancellation, if applicable.
+	Cancellation *V2BillingContractCancellation `json:"cancellation"`
 	// Whether the customer is up to date with payments for the contract's invoices.
 	CollectionStatus V2BillingContractCollectionStatus `json:"collection_status"`
 	// The times at which `collection_status` last changed to each value.
@@ -188,7 +230,7 @@ type V2BillingContract struct {
 	// The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override.
 	// Present only when you include `terms` in the `include` parameter. If the contract has more terms than the response
 	// contains, use the List contract terms endpoint to get all terms.
-	Terms *V2BillingContractTerms `json:"terms,omitempty"`
+	Terms *V2Page[*V2BillingContractTerm] `json:"terms,omitempty"`
 	// The test clock this contract's customer is attached to, if any.
 	TestClock string `json:"test_clock,omitempty"`
 }

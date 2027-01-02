@@ -79,13 +79,14 @@ const (
 	PayoutStatusPending   PayoutStatus = "pending"
 )
 
-// Can be `bank_account` or `card`.
+// Can be `bank_account`, `card`, or `payout_method`.
 type PayoutType string
 
 // List of values that PayoutType can take
 const (
-	PayoutTypeBank PayoutType = "bank_account"
-	PayoutTypeCard PayoutType = "card"
+	PayoutTypeBank         PayoutType = "bank_account"
+	PayoutTypeCard         PayoutType = "card"
+	PayoutTypePayoutMethod PayoutType = "payout_method"
 )
 
 // Returns a list of existing payouts sent to third-party bank accounts or payouts that Stripe sent to you. The payouts return in sorted order, with the most recently created payouts appearing first.
@@ -366,7 +367,7 @@ type Payout struct {
 	Status PayoutStatus `json:"status"`
 	// A value that generates from the beneficiary's bank that allows users to track payouts with their bank. Banks might call this a "reference number" or something similar.
 	TraceID *PayoutTraceID `json:"trace_id"`
-	// Can be `bank_account` or `card`.
+	// Can be `bank_account`, `card`, or `payout_method`.
 	Type PayoutType `json:"type"`
 }
 type PayoutDestination struct {

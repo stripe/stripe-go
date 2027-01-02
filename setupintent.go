@@ -1090,7 +1090,7 @@ type SetupIntentPaymentMethodDataParams struct {
 	// If this is a TWINT PaymentMethod, this hash contains details about the TWINT payment method.
 	TWINT *SetupIntentPaymentMethodDataTWINTParams `form:"twint" json:"twint,omitempty"`
 	// The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.
-	Type *string `form:"type" json:"type"`
+	Type *string `form:"type" json:"type,omitempty"`
 	// If this is a `upi` PaymentMethod, this hash contains details about the UPI payment method.
 	Upi *SetupIntentPaymentMethodDataUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
@@ -2233,7 +2233,7 @@ type SetupIntentConfirmPaymentMethodDataParams struct {
 	// If this is a TWINT PaymentMethod, this hash contains details about the TWINT payment method.
 	TWINT *SetupIntentConfirmPaymentMethodDataTWINTParams `form:"twint" json:"twint,omitempty"`
 	// The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.
-	Type *string `form:"type" json:"type"`
+	Type *string `form:"type" json:"type,omitempty"`
 	// If this is a `upi` PaymentMethod, this hash contains details about the UPI payment method.
 	Upi *SetupIntentConfirmPaymentMethodDataUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
@@ -2868,7 +2868,7 @@ type SetupIntentCreatePaymentMethodDataParams struct {
 	// If this is a TWINT PaymentMethod, this hash contains details about the TWINT payment method.
 	TWINT *SetupIntentCreatePaymentMethodDataTWINTParams `form:"twint" json:"twint,omitempty"`
 	// The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.
-	Type *string `form:"type" json:"type"`
+	Type *string `form:"type" json:"type,omitempty"`
 	// If this is a `upi` PaymentMethod, this hash contains details about the UPI payment method.
 	Upi *SetupIntentCreatePaymentMethodDataUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
@@ -4008,7 +4008,7 @@ type SetupIntentUpdatePaymentMethodDataParams struct {
 	// If this is a TWINT PaymentMethod, this hash contains details about the TWINT payment method.
 	TWINT *SetupIntentUpdatePaymentMethodDataTWINTParams `form:"twint" json:"twint,omitempty"`
 	// The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.
-	Type *string `form:"type" json:"type"`
+	Type *string `form:"type" json:"type,omitempty"`
 	// If this is a `upi` PaymentMethod, this hash contains details about the UPI payment method.
 	Upi *SetupIntentUpdatePaymentMethodDataUpiParams `form:"upi" json:"upi,omitempty"`
 	// If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.

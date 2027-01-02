@@ -132,6 +132,8 @@ type V2MoneyManagementPayoutMethodBankAccount struct {
 	// Uniquely identifies this particular bank account. You can use this attribute to check whether two
 	// recipients who've signed up with you are using the same bank account, for example.
 	Fingerprint string `json:"fingerprint,omitempty"`
+	// The SWIFT code of the intermediary bank, if present.
+	IntermediarySwiftCode string `json:"intermediary_swift_code,omitempty"`
 	// The last 4 digits of the account number.
 	Last4 string `json:"last4"`
 	// The routing number of the bank account, if present.
